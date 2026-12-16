@@ -8,7 +8,7 @@ type CategoryId =
   | "longevity" | "housewarming";
 
 type Field = { key: string; label: string; placeholder: string; type?: string };
-type CSSVars = CSSProperties & { "--paper": string; "--ink": string };
+type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--font-scale": number };
 type CategoryInfo = {
   id: CategoryId; name: string; subtitle: string; count: number;
   fields: Field[]; defaultTitle: string; defaultHost: string;
