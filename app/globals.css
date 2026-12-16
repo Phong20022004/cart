@@ -490,3 +490,25 @@ footer { padding-top:58px; padding-bottom:58px; }
 .canvas-toolbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;padding:8px 10px;background:#f7f6f3;color:#777165;font-size:9px}.canvas-toolbar>div{display:flex;align-items:center;gap:7px}.canvas-toolbar button{padding:4px 7px;border:1px solid #e4ded4;border-radius:3px;background:white;font-size:10px}.canvas-toolbar b{font-size:10px}.preview-stage{transition:transform .18s}
 @media(max-width:900px){.editor-body{grid-template-columns:1fr}.preview-column{order:-1}.studio-topbar{flex-wrap:wrap}.studio-top-actions{gap:3px}}
 @media(max-width:560px){.editor-backdrop{padding:0}.editor-workspace{height:100vh;max-height:100vh;border-radius:0}.studio-topbar{gap:7px;padding:8px}.studio-document{max-width:110px;overflow:hidden}.studio-top-actions .studio-icon-button{display:none}.studio-top-actions{margin-left:auto}.studio-toolrail{padding:6px}.studio-toolrail button{min-width:49px}.editor-body{padding:9px;gap:9px}.editor-form,.preview-column{padding:11px}.preview-stage{transform:scale(.76)!important;transform-origin:top center!important;margin-bottom:-110px}}
+
+
+/* Wedding invitation content, schedule, venue and RSVP */
+.magazine-extra-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding:13px 0;border-top:1px solid #c8b99e;border-bottom:1px solid #c8b99e}
+.magazine-calendar,.magazine-map{display:flex;flex-direction:column;gap:6px;text-align:left}
+.magazine-calendar>span,.magazine-map>span{font-size:8px;letter-spacing:1.5px;color:#947b55}
+.magazine-calendar>b,.magazine-map>b{font:16px Georgia,serif;color:#4a4034}
+.magazine-calendar small,.magazine-map small{font-size:10px;line-height:1.5;color:#776e61}
+.magazine-calendar em{font-size:10px;font-style:normal;color:#96784f}
+.magazine-map a{font-size:10px;color:#85663e;text-decoration:underline}
+.story-anniversary{display:block;margin-top:10px;color:#92784e;font-size:8px;letter-spacing:1px}
+.magazine-rsvp-form{display:flex;flex-direction:column;gap:8px;max-width:330px;margin:18px auto;padding:16px;border:1px solid #cbbd9f;background:#fffdf8;text-align:left}
+.magazine-rsvp-form>b{text-align:center;font:16px Georgia,serif;letter-spacing:1.5px;color:#62513b}
+.magazine-rsvp-form>p{text-align:center;margin:0 0 4px;font-size:10px;color:#7c7160}
+.magazine-rsvp-form input,.magazine-rsvp-form select,.magazine-rsvp-form textarea{width:100%;padding:9px;border:1px solid #e4dccd;background:#fff;color:#50483d;font-size:10px}
+.magazine-rsvp-form textarea{min-height:60px;resize:vertical}
+.magazine-rsvp-form button{padding:10px;border:0;background:#756044;color:#fff;font-size:10px;cursor:pointer}
+.studio-rsvp-settings{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px;border:1px solid #eee8de;background:#fcfbf8}
+.studio-rsvp-settings label{font-size:10px;color:#625d53}
+.studio-rsvp-settings input:not([type=checkbox]){width:100%;padding:8px;border:1px solid #e7e1d7;border-radius:4px;background:#fff;font-size:10px}
+.preview-audio{width:100%;max-width:280px;margin:0 auto 8px}
+@media(max-width:560px){.magazine-extra-details{grid-template-columns:1fr}.magazine-rsvp-form{max-width:100%}}
