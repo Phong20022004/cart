@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 type CategoryId =
   | "wedding" | "birthday" | "grand-opening" | "first-birthday"
@@ -14,9 +14,10 @@ type CategoryInfo = {
   fields: Field[]; defaultTitle: string; defaultHost: string;
 };
 
+type WeddingMode = "vertical" | "flip";
 type Template = {
   id: string; category: CategoryId; name: string; description: string;
-  style: number; palette: string; featured: boolean;
+  style: number; palette: string; featured: boolean; weddingMode?: WeddingMode;
 };
 
 const categories: CategoryInfo[] = [
@@ -129,7 +130,7 @@ const palettes = [
 ];
 
 const names: Record<CategoryId, string[]> = {
-  wedding: ["Classic Ivory", "Botanical Romance", "Modern Minimal", "Golden Elegance", "Floral Garden", "Soft Watercolor", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance"],
+  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance"],
   birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends"],
@@ -143,13 +144,14 @@ const names: Record<CategoryId, string[]> = {
 
 const templates: Template[] = categories.flatMap((category) =>
   names[category.id].map((name, index) => ({
-    id: category.id + "-" + (index + 1),
+    id: category.id === "wedding" && index < 6 ? "W0" + (index + 1) : category.id + "-" + (index + 1),
     category: category.id,
     name,
     description: category.subtitle + " · " + name,
     style: index,
     palette: palettes[index % palettes.length][0],
     featured: index === 0 || index === 3 || index === 6,
+    weddingMode: category.id === "wedding" ? (index < 3 ? "vertical" : "flip") : undefined,
 
   })),
 );
@@ -180,6 +182,9 @@ export default function Home() {
   const [previewOpened, setPreviewOpened] = useState(false);
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact" | "save-date">("save-date");
+  const [weddingMode, setWeddingMode] = useState<WeddingMode>("vertical");
+  const [autoScroll, setAutoScroll] = useState(false);
+  const previewScrollRef = useRef<HTMLDivElement>(null);
   const [fontScale, setFontScale] = useState(1);
   const [activeTool, setActiveTool] = useState("text");
   const [settingsTab, setSettingsTab] = useState("general");
@@ -208,6 +213,17 @@ export default function Home() {
   }, [activeCategory, search, sortMode, featuredOnly]);
 
   const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
+
+  useEffect(() => {
+    if (!selected || selected.category !== "wedding" || weddingMode !== "vertical" || !autoScroll) return;
+    const timer = window.setInterval(() => {
+      const el = previewScrollRef.current;
+      if (!el) return;
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) el.scrollTo({ top: 0, behavior: "smooth" });
+      else el.scrollBy({ top: 1, behavior: "smooth" });
+    }, 45);
+    return () => window.clearInterval(timer);
+  }, [selected, weddingMode, autoScroll]);
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
 
   function openEditor(template: Template) {
@@ -222,6 +238,8 @@ export default function Home() {
     setShowExtra(false);
     setPreviewOpened(false);
     setLayoutMode(template.category === "wedding" ? "save-date" : "classic");
+    setWeddingMode(template.weddingMode ?? "vertical");
+    setAutoScroll(false);
     setTextAlign("center");
     setFontScale(1);
     setActiveTool("text"); setSettingsTab("general"); setZoom(100);
@@ -321,14 +339,15 @@ export default function Home() {
               <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
-            <div className="preview-column"><div className="studio-settings-box"><div className="studio-settings-head"><span>CẤU HÌNH XUẤT BẢN</span><b>Cài đặt thiệp</b></div><div className="studio-settings-tabs"><button className={settingsTab==="general"?"active":""} onClick={()=>setSettingsTab("general")}>Chung</button><button className={settingsTab==="display"?"active":""} onClick={()=>setSettingsTab("display")}>Hiển thị</button><button className={settingsTab==="interaction"?"active":""} onClick={()=>setSettingsTab("interaction")}>Tương tác</button><button className={settingsTab==="other"?"active":""} onClick={()=>setSettingsTab("other")}>Khác</button></div>{settingsTab==="general"&&<div className="studio-settings-fields"><label>Tên thiết kế</label><input value={designName} onChange={e=>setDesignName(e.target.value)}/><label>Danh mục</label><p>{selectedCategory.subtitle}</p><label>Trạng thái</label><select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="draft">Bản nháp</option><option value="private">Riêng tư</option><option value="public">Công khai (khi có xuất bản)</option></select><div className="studio-check-card"><b>Kiểm tra thiệp</b><span>3 mục cần rà soát</span><small>Ảnh bìa · Thông tin sự kiện · RSVP</small></div></div>}{settingsTab==="display"&&<div className="studio-settings-fields"><label>Bố cục</label><select value={layoutMode} onChange={e=>setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="save-date">Save the Date · Champagne</option><option value="compact">Tối giản</option></select><label>Căn chữ</label><select value={textAlign} onChange={e=>setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>}{settingsTab==="interaction"&&<div className="studio-settings-fields"><b>Bảo vệ thiệp bằng mật mã</b><label><input type="checkbox" checked={passwordEnabled} onChange={e=>setPasswordEnabled(e.target.checked)}/> Bật mật mã</label>{passwordEnabled&&<><label>Mật mã</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Nhập mật mã"/><label>Gợi ý mật mã</label><input value={hint} onChange={e=>setHint(e.target.value)} placeholder="Gợi ý (không bắt buộc)"/></>}<div className="studio-rsvp-settings"><label><input type="checkbox" checked={rsvpEnabled} onChange={e=>setRsvpEnabled(e.target.checked)}/> Bật xác nhận tham dự (RSVP)</label>{rsvpEnabled&&<><label>Email nhận phản hồi</label><input type="email" value={rsvpEmail} onChange={e=>setRsvpEmail(e.target.value)} placeholder="you@example.com"/><label>Hạn xác nhận</label><input type="date" value={rsvpDeadline} onChange={e=>setRsvpDeadline(e.target.value)}/></>}</div><p className="security-note">Cấu hình RSVP được lưu trong bản nháp. Gửi và tổng hợp phản hồi trực tuyến cần backend.</p></div>}{settingsTab==="other"&&<div className="studio-settings-fields"><label>Liên hệ / RSVP</label><input value={values.contact??""} onChange={e=>setField("contact",e.target.value)} placeholder="Số điện thoại, email..."/><label>Nhóm khách mời</label><input value={values.guestList??""} onChange={e=>setField("guestList",e.target.value)} placeholder="Gia đình, bạn bè..."/></div>}</div>
+            <div className="preview-column"><div className="studio-settings-box"><div className="studio-settings-head"><span>CẤU HÌNH XUẤT BẢN</span><b>Cài đặt thiệp</b></div><div className="studio-settings-tabs"><button className={settingsTab==="general"?"active":""} onClick={()=>setSettingsTab("general")}>Chung</button><button className={settingsTab==="display"?"active":""} onClick={()=>setSettingsTab("display")}>Hiển thị</button><button className={settingsTab==="interaction"?"active":""} onClick={()=>setSettingsTab("interaction")}>Tương tác</button><button className={settingsTab==="other"?"active":""} onClick={()=>setSettingsTab("other")}>Khác</button></div>{settingsTab==="general"&&<div className="studio-settings-fields"><label>Tên thiết kế</label><input value={designName} onChange={e=>setDesignName(e.target.value)}/><label>Danh mục</label><p>{selectedCategory.subtitle}</p><label>Trạng thái</label><select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="draft">Bản nháp</option><option value="private">Riêng tư</option><option value="public">Công khai (khi có xuất bản)</option></select><div className="studio-check-card"><b>Kiểm tra thiệp</b><span>3 mục cần rà soát</span><small>Ảnh bìa · Thông tin sự kiện · RSVP</small></div></div>}{settingsTab==="display"&&<div className="studio-settings-fields">{selected.category === "wedding" && <><label>Kiểu trình bày thiệp</label><select value={weddingMode} onChange={e=>{setWeddingMode(e.target.value as WeddingMode);setAutoScroll(false);}}><option value="vertical">Vertical Wedding · Cuộn dọc</option><option value="flip">Flip Wedding · Lật trang 3D</option></select></>}<label>Bố cục</label><select value={layoutMode} onChange={e=>setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="save-date">Save the Date · Champagne</option><option value="compact">Tối giản</option></select><label>Căn chữ</label><select value={textAlign} onChange={e=>setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>}{settingsTab==="interaction"&&<div className="studio-settings-fields"><b>Bảo vệ thiệp bằng mật mã</b><label><input type="checkbox" checked={passwordEnabled} onChange={e=>setPasswordEnabled(e.target.checked)}/> Bật mật mã</label>{passwordEnabled&&<><label>Mật mã</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Nhập mật mã"/><label>Gợi ý mật mã</label><input value={hint} onChange={e=>setHint(e.target.value)} placeholder="Gợi ý (không bắt buộc)"/></>}<div className="studio-rsvp-settings"><label><input type="checkbox" checked={rsvpEnabled} onChange={e=>setRsvpEnabled(e.target.checked)}/> Bật xác nhận tham dự (RSVP)</label>{rsvpEnabled&&<><label>Email nhận phản hồi</label><input type="email" value={rsvpEmail} onChange={e=>setRsvpEmail(e.target.value)} placeholder="you@example.com"/><label>Hạn xác nhận</label><input type="date" value={rsvpDeadline} onChange={e=>setRsvpDeadline(e.target.value)}/></>}</div><p className="security-note">Cấu hình RSVP được lưu trong bản nháp. Gửi và tổng hợp phản hồi trực tuyến cần backend.</p></div>}{settingsTab==="other"&&<div className="studio-settings-fields"><label>Liên hệ / RSVP</label><input value={values.contact??""} onChange={e=>setField("contact",e.target.value)} placeholder="Số điện thoại, email..."/><label>Nhóm khách mời</label><input value={values.guestList??""} onChange={e=>setField("guestList",e.target.value)} placeholder="Gia đình, bạn bè..."/></div>}</div>
               <div className="canvas-toolbar"><span>● Trang thiết kế · {selectedCategory.subtitle}</span><div><button onClick={()=>setZoom(z=>Math.max(60,z-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(z=>Math.min(130,z+10))}>＋</button><button onClick={()=>setZoom(100)}>100%</button></div></div><div className="layout-controls">
+                {selected.category === "wedding" && <><div className="layout-control"><label htmlFor="wedding-mode">Kiểu thiệp</label><select id="wedding-mode" value={weddingMode} onChange={e=>{setWeddingMode(e.target.value as WeddingMode);setAutoScroll(false);}}><option value="vertical">Cuộn dọc</option><option value="flip">Lật trang 3D</option></select></div><div className="layout-control"><label>Tự động cuộn</label><button type="button" className={"auto-scroll-toggle "+(autoScroll?"active":"")} disabled={weddingMode!=="vertical"} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"Ⅱ Tạm dừng":"▶ Bắt đầu"}</button></div></>}
                 <div className="layout-control"><label htmlFor="layout-mode">Bố cục</label><select id="layout-mode" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="compact">Tối giản</option></select></div>
                 <div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
-              <div className={"preview-stage " + (previewOpened ? "is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+              <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "wedding" ? layoutMode === "save-date" ? <>
                        <div className="save-date-top"><span className="save-date-play">▶</span><span className="save-date-mark">⌁</span></div>
@@ -365,7 +384,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="preview-actions">{values.audio && <audio controls preload="none" src={values.audio} className="preview-audio"/>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+              <div className="preview-actions">{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <audio controls preload="none" src={values.audio} className="preview-audio"/>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
         </section>
