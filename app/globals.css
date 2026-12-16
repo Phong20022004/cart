@@ -887,3 +887,117 @@ footer .logo span { color:#ff8b83; }
  .hero-stats b { font-size:26px; }
  .hero-art { margin-top:12px; }
 }
+
+
+/* ─── Wedding presentation systems: Vertical Wedding + Flip Wedding ─── */
+.wedding-mode-caption {
+  margin:0; color:#8a8298; font-size:9px; font-weight:800; letter-spacing:1.7px;
+  text-align:center;
+}
+.auto-scroll-toggle {
+  min-height:34px; padding:7px 11px; border:1px solid #dcd7e8; border-radius:7px;
+  background:#fff; color:#595274; font-size:10px; font-weight:750; cursor:pointer;
+}
+.auto-scroll-toggle.active { color:#fff; border-color:#66588f; background:#66588f; }
+.auto-scroll-toggle:disabled { opacity:.4; cursor:not-allowed; }
+
+/* Vertical Wedding is a continuous, scrollable invitation, not a page-flip card. */
+.preview-stage.wedding-scroll-stage {
+  display:block; height:590px; min-height:590px; overflow-y:auto; overflow-x:hidden;
+  padding:18px; overscroll-behavior:contain; scroll-behavior:smooth;
+  scrollbar-width:thin; scrollbar-color:#c9b8a6 transparent;
+}
+.preview-stage.wedding-scroll-stage .preview-card.wedding-vertical {
+  display:block; width:min(100%,390px); min-height:0; height:auto; margin:0 auto;
+  padding:0; overflow:visible; transform:none !important; transform-style:flat;
+  box-shadow:0 12px 36px #29213a18; transition:none;
+}
+.preview-card.wedding-vertical .cover-face,
+.preview-card.wedding-vertical .inside-face {
+  position:relative; inset:auto; width:100%; min-height:540px; height:auto;
+  padding:42px 34px; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:17px; overflow:hidden; backface-visibility:visible;
+  transform:none !important; box-shadow:none;
+}
+.preview-card.wedding-vertical .cover-face { border-bottom:1px solid color-mix(in srgb,var(--ink),transparent 72%); }
+.preview-card.wedding-vertical .inside-face { min-height:650px; justify-content:flex-start; }
+.preview-card.wedding-vertical .save-date-photo,
+.preview-card.wedding-vertical .save-date-photo-placeholder { height:190px; }
+.preview-card.wedding-vertical .wedding-inside { align-items:stretch; }
+.preview-card.wedding-vertical .magazine-event-grid { width:100%; }
+.preview-card.wedding-vertical .magazine-columns { width:100%; }
+.preview-card.wedding-vertical .magazine-extra-details { width:100%; }
+.preview-card.wedding-vertical .magazine-rsvp-form { width:100%; }
+.preview-card.wedding-vertical .save-date-side-tools,
+.preview-card.wedding-vertical .save-date-credit { display:none; }
+
+/* W01 — Romantic Beige */
+.preview-card.wedding-skin-w01 { --paper:#f3e9dc; --ink:#a17b55; }
+.preview-card.wedding-skin-w01 .cover-face,
+.preview-card.wedding-skin-w01 .inside-face { background:linear-gradient(155deg,#fffaf2,#f1e4d5); color:#846b52; }
+.preview-card.wedding-skin-w01 .save-date-heading,
+.preview-card.wedding-skin-w01 .magazine-title { color:#a17b55; }
+
+/* W02 — Floral Wedding */
+.preview-card.wedding-skin-w02 { --paper:#f5e5e8; --ink:#a45d70; }
+.preview-card.wedding-skin-w02 .cover-face,
+.preview-card.wedding-skin-w02 .inside-face { background:radial-gradient(ellipse at 10% 12%,#fff 0,transparent 30%),linear-gradient(145deg,#fff8f7,#f3e0e7); color:#885d6d; }
+.preview-card.wedding-skin-w02 .save-date-heading,
+.preview-card.wedding-skin-w02 .magazine-title { color:#a45d70; }
+.preview-card.wedding-skin-w02 .save-date-heading:after { content:"❀  ✿  ❀"; display:block; color:#c78b9d; font:18px Georgia,serif; letter-spacing:12px; }
+
+/* W03 — Luxury Gold */
+.preview-card.wedding-skin-w03 { --paper:#f3edcf; --ink:#9b8745; }
+.preview-card.wedding-skin-w03 .cover-face,
+.preview-card.wedding-skin-w03 .inside-face { background:linear-gradient(135deg,#fff9e7,#eee1b8); color:#806b38; }
+.preview-card.wedding-skin-w03 .cover-face:before,
+.preview-card.wedding-skin-w03 .inside-face:before { inset:17px; border:2px double #b89b55; }
+.preview-card.wedding-skin-w03 .save-date-heading,
+.preview-card.wedding-skin-w03 .magazine-title { color:#a1843d; }
+
+/* Flip-book modes use a distinct spread, spine, and cover treatment. */
+.preview-card.wedding-flip {
+  width:min(100%,390px); min-height:520px; border-radius:4px 12px 12px 4px;
+  background:#e9e0d2; box-shadow:-9px 0 0 #c8b99f,0 22px 55px #29213a2b;
+}
+.preview-card.wedding-flip .cover-face,
+.preview-card.wedding-flip .inside-face { min-height:520px; border-radius:3px 9px 9px 3px; }
+.preview-card.wedding-flip .cover-face { transform-origin:left center; }
+.preview-card.wedding-flip.is-opened .cover-face { transform:rotateY(-165deg); }
+.preview-card.wedding-flip .inside-face { background:#fffaf1; }
+.preview-card.wedding-flip .wedding-cover { padding:42px 34px; }
+.preview-card.wedding-flip .magazine-title { font-size:40px !important; }
+
+/* W04 — Classic Wedding Book */
+.preview-card.wedding-skin-w04 { --paper:#f5f0e4; --ink:#876c4c; }
+.preview-card.wedding-skin-w04 .cover-face { background:linear-gradient(140deg,#eee4d2,#faf5e9); border:1px solid #bca47e; }
+.preview-card.wedding-skin-w04 .cover-face:after { content:""; position:absolute; inset:20px; border:3px double #b99d70; pointer-events:none; }
+.preview-card.wedding-skin-w04 .inside-face { background:#fbf7ed; color:#796347; }
+
+/* W05 — Modern Wedding Album */
+.preview-card.wedding-skin-w05 { --paper:#e6edf0; --ink:#5e7887; }
+.preview-card.wedding-skin-w05 .cover-face { background:linear-gradient(145deg,#fff,#e3edf0); border:0; }
+.preview-card.wedding-skin-w05 .cover-face:before { inset:0; border:0; background:linear-gradient(90deg,#d4e0e5 0 7px,transparent 7px); }
+.preview-card.wedding-skin-w05 .save-date-heading { transform:translateY(-8px); }
+.preview-card.wedding-skin-w05 .save-date-script { color:#527486; }
+.preview-card.wedding-skin-w05 .inside-face { background:#f7fbfc; color:#526b78; }
+
+/* W06 — Elegant Rose */
+.preview-card.wedding-skin-w06 { --paper:#f1e4e0; --ink:#986d62; }
+.preview-card.wedding-skin-w06 .cover-face { background:radial-gradient(ellipse at 50% 0,#fff 0,transparent 45%),linear-gradient(150deg,#f9eeeb,#ead6d1); }
+.preview-card.wedding-skin-w06 .cover-face:before { inset:15px; border:1px solid #c89f98; border-radius:46% 46% 3px 3px; }
+.preview-card.wedding-skin-w06 .save-date-heading,
+.preview-card.wedding-skin-w06 .magazine-title { color:#986d62; }
+.preview-card.wedding-skin-w06 .inside-face { background:#fff8f5; color:#815d58; }
+
+@media(max-width:720px) {
+ .preview-stage.wedding-scroll-stage { height:560px; min-height:560px; padding:10px; }
+ .preview-card.wedding-vertical .cover-face,
+ .preview-card.wedding-vertical .inside-face { padding:34px 25px; }
+ .preview-card.wedding-vertical .cover-face { min-height:490px; }
+ .preview-card.wedding-vertical .inside-face { min-height:620px; }
+ .preview-card.wedding-flip { width:min(100%,340px); }
+}
+@media(prefers-reduced-motion:reduce) {
+ .preview-stage.wedding-scroll-stage { scroll-behavior:auto; }
+}
