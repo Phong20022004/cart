@@ -1250,3 +1250,65 @@ footer .logo span { color:#ff8b83; }
  .led-main-screen { animation:led-glow 4s ease-in-out infinite alternate; }
  @keyframes led-glow { from { box-shadow:0 0 20px #bd7cff24,inset 0 0 20px #fff1; } to { box-shadow:0 0 42px #e9a4ff55,inset 0 0 35px #fff2; } }
 }
+
+
+/* ─── Dedicated invitation identities for all non-wedding categories ─── */
+.preview-card[class*="category-preview-"]:not([class*="category-preview-wedding"]) {
+  --category-accent:var(--ink); --category-soft:color-mix(in srgb,var(--paper),white 34%);
+}
+.preview-card[class*="category-preview-"] .cover-face:not(.wedding-cover) {
+  background:radial-gradient(ellipse at 50% 12%,#ffffffb8,transparent 42%),linear-gradient(155deg,var(--category-soft),var(--paper) 72%);
+  color:var(--category-accent); gap:18px; padding:48px 34px; position:relative;
+}
+.preview-card[class*="category-preview-"] .cover-face:not(.wedding-cover)::before {
+  content:""; position:absolute; inset:18px; border:1px solid color-mix(in srgb,var(--category-accent),transparent 55%);
+  pointer-events:none;
+}
+.category-cover-kicker { font-size:9px; letter-spacing:2.4px; font-weight:850; text-align:center; }
+.category-cover-symbol { font:52px/1 Georgia,serif; color:var(--category-accent); margin:10px 0; }
+.preview-card .cover-face .category-cover-date { font-size:11px; letter-spacing:1px; font-weight:700; }
+.preview-card .cover-face h2 { max-width:100%; font:clamp(29px,5vw,43px)/1.12 Georgia,serif; text-align:center; color:var(--category-accent); }
+.preview-card .cover-face h3 { font:italic 17px Georgia,serif; color:color-mix(in srgb,var(--category-accent),#333 20%); }
+.category-inside-heading { text-align:center; padding:12px 0 25px; border-bottom:1px solid color-mix(in srgb,var(--category-accent),transparent 75%); }
+.category-inside-heading>span,.category-message>small { font-size:9px; font-weight:850; letter-spacing:2px; }
+.category-inside-heading h2 { margin:15px 0; color:var(--category-accent); font:34px/1.12 Georgia,serif; }
+.category-inside-heading p { max-width:290px; margin:0 auto; font:italic 14px/1.8 Georgia,serif; }
+.category-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; margin:22px 0; }
+.category-detail { min-height:76px; padding:13px 12px; border:1px solid color-mix(in srgb,var(--category-accent),transparent 78%); background:#ffffff70; display:flex; flex-direction:column; justify-content:center; gap:7px; }
+.category-detail small { font-size:8px; letter-spacing:1px; opacity:.7; }
+.category-detail b { font:600 13px/1.5 Georgia,serif; overflow-wrap:anywhere; }
+.category-message { width:100%; padding:17px; background:#ffffff75; border-left:2px solid var(--category-accent); }
+.category-message p { margin:8px 0 0; font:italic 13px/1.8 Georgia,serif; }
+.category-inside-photo { width:100%; max-height:190px; object-fit:cover; margin:15px 0; }
+.category-inside-footer { display:flex; flex-direction:column; align-items:center; gap:9px; margin-top:auto; padding-top:22px; text-align:center; }
+.category-inside-footer span,.category-inside-footer small { font-size:8px; letter-spacing:2px; }
+.category-inside-footer b { font:italic 19px Georgia,serif; }
+.preview-card[class*="category-preview-"]:not([class*="category-preview-wedding"]) .inside-face:not(.wedding-inside) {
+  min-height:560px; height:auto; padding:38px 30px; display:flex; flex-direction:column; justify-content:flex-start;
+  background:linear-gradient(160deg,#fffdf9,var(--category-soft)); color:var(--category-accent);
+}
+.category-preview-birthday { --category-accent:#b64f78; --category-soft:#fff0f5; }
+.category-preview-grand-opening { --category-accent:#a17a35; --category-soft:#f8f0dc; }
+.category-preview-first-birthday { --category-accent:#7794a3; --category-soft:#eff7f8; }
+.category-preview-graduation { --category-accent:#344d73; --category-soft:#edf1f8; }
+.category-preview-anniversary { --category-accent:#a45f68; --category-soft:#f8edef; }
+.category-preview-engagement { --category-accent:#a34f51; --category-soft:#f8e9e6; }
+.category-preview-event { --category-accent:#586a9a; --category-soft:#edf0fa; }
+.category-preview-longevity { --category-accent:#9c6730; --category-soft:#f8efd9; }
+.category-preview-housewarming { --category-accent:#64816c; --category-soft:#edf3e9; }
+
+.template-art.category-birthday { background:radial-gradient(circle at 20% 18%,#fff8 0 8%,transparent 9%),radial-gradient(circle at 82% 78%,#fff8 0 10%,transparent 11%),linear-gradient(145deg,#fff0f5,#eac5d4); }
+.template-art.category-grand-opening { background:linear-gradient(135deg,#fff9e8,#d9bd7b); }
+.template-art.category-first-birthday { background:radial-gradient(circle at 50% 20%,#fff 0 14%,transparent 15%),linear-gradient(145deg,#f3fbfa,#c9e1e3); }
+.template-art.category-graduation { background:linear-gradient(145deg,#edf2fa,#b9c8df); }
+.template-art.category-anniversary { background:linear-gradient(145deg,#fff3ef,#e9c9c8); }
+.template-art.category-engagement { background:linear-gradient(145deg,#fff4ef,#d9aaa0); }
+.template-art.category-event { background:linear-gradient(145deg,#f1f2fb,#c4c9e4); }
+.template-art.category-longevity { background:linear-gradient(145deg,#fff8e4,#e4cb8d); }
+.template-art.category-housewarming { background:linear-gradient(145deg,#f2f7ec,#c4d3b9); }
+.template-art[class*="category-"] .design-title { max-width:85%; }
+@media(max-width:720px) {
+ .preview-card[class*="category-preview-"]:not([class*="category-preview-wedding"]) .inside-face:not(.wedding-inside) { padding:30px 22px; }
+ .category-detail-grid { gap:7px; }
+ .category-detail { padding:10px 8px; }
+}
