@@ -257,7 +257,7 @@ export default function Home() {
   return (
     <main>
       <header className="navbar">
-        <a className="logo" href="#">Cine<span>Love</span></a>
+        <a className="logo" href="#">CART<span>✦</span></a>
         <nav aria-label="Main navigation"><a href="#templates">Mẫu thiệp</a><a href="#led">Màn hình LED</a><a href="#features">Tính năng</a></nav>
         <div className="navbar-actions"><a className="login" href="#templates">Đăng nhập</a><a className="menu-trigger" href="#about" aria-label="Mở menu">☰</a></div>
       </header>
@@ -321,7 +321,7 @@ export default function Home() {
       </section>
 
       {serviceBannerVisible && <aside className="service-banner"><div><b>Bận rộn? Để CART làm giúp</b><p>Dịch vụ thiết kế thiệp mời chỉn chu theo yêu cầu của bạn.</p><a href="#about">Xem dịch vụ →</a></div><button onClick={() => setServiceBannerVisible(false)} aria-label="Đóng thông báo">×</button></aside>}
-      <a className="support-fab" href="mailto:support@cart.example" aria-label="Liên hệ hỗ trợ">☏</a>
+      <a className="support-fab" href="#about" aria-label="Liên hệ hỗ trợ">☏</a>
 
       <section className="led-landing" id="led">
         <div className="led-inner">
