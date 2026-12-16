@@ -173,6 +173,11 @@ export default function Home() {
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact">("classic");
   const [fontScale, setFontScale] = useState(1);
+  const [activeTool, setActiveTool] = useState("text");
+  const [settingsTab, setSettingsTab] = useState("general");
+  const [zoom, setZoom] = useState(100);
+  const [designName, setDesignName] = useState("");
+  const [visibility, setVisibility] = useState("draft");
 
   const visibleTemplates = useMemo(() => {
     const filtered = templates.filter((template) => {
@@ -205,6 +210,8 @@ export default function Home() {
     setLayoutMode(template.category === "wedding" ? "editorial" : "classic");
     setTextAlign("center");
     setFontScale(1);
+    setActiveTool("text"); setSettingsTab("general"); setZoom(100);
+    setDesignName(template.name + " · " + template.id.toUpperCase()); setVisibility("draft");
     setSelected(template);
   }
 
@@ -284,10 +291,11 @@ export default function Home() {
       <footer id="about"><a className="logo" href="#">INVITATION<span>.</span></a><p>Gửi lời mời. Lưu giữ khoảnh khắc.</p><small>© 2026 Online Invitation Studio</small></footer>
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
-        <section className="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <div className="editor-header"><div><span className="eyebrow">TRÌNH CHỈNH SỬA THIỆP · {selectedCategory.name.toUpperCase()}</span><h2 id="editor-title">{selected.name}</h2></div><button className="close" onClick={closeEditor} aria-label="Đóng">×</button></div>
+        <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,textAlign,fontScale,visibility}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setSettingsTab(settingsTab==="general"?"display":"general")}>⚙</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
+          <div className="studio-toolrail">{[["text","T","Chữ"],["image","▧","Ảnh"],["graphics","✿","Đồ họa"],["shape","◇","Hình"],["background","▤","Nền"],["music","♫","Nhạc"],["widgets","⊞","Tiện ích"],["blocks","▦","Khối"],["templates","▧","Mẫu"],["effects","✧","Hiệu ứng"],["layers","☷","Lớp"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
-            <div className="editor-form">
+            <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
               <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
               <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
               {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
@@ -298,13 +306,13 @@ export default function Home() {
               <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
-            <div className="preview-column">
-              <div className="layout-controls">
+            <div className="preview-column"><div className="studio-settings-box"><div className="studio-settings-head"><span>CẤU HÌNH XUẤT BẢN</span><b>Cài đặt thiệp</b></div><div className="studio-settings-tabs"><button className={settingsTab==="general"?"active":""} onClick={()=>setSettingsTab("general")}>Chung</button><button className={settingsTab==="display"?"active":""} onClick={()=>setSettingsTab("display")}>Hiển thị</button><button className={settingsTab==="interaction"?"active":""} onClick={()=>setSettingsTab("interaction")}>Tương tác</button><button className={settingsTab==="other"?"active":""} onClick={()=>setSettingsTab("other")}>Khác</button></div>{settingsTab==="general"&&<div className="studio-settings-fields"><label>Tên thiết kế</label><input value={designName} onChange={e=>setDesignName(e.target.value)}/><label>Danh mục</label><p>{selectedCategory.subtitle}</p><label>Trạng thái</label><select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="draft">Bản nháp</option><option value="private">Riêng tư</option><option value="public">Công khai (khi có xuất bản)</option></select><div className="studio-check-card"><b>Kiểm tra thiệp</b><span>3 mục cần rà soát</span><small>Ảnh bìa · Thông tin sự kiện · RSVP</small></div></div>}{settingsTab==="display"&&<div className="studio-settings-fields"><label>Bố cục</label><select value={layoutMode} onChange={e=>setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="compact">Tối giản</option></select><label>Căn chữ</label><select value={textAlign} onChange={e=>setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>}{settingsTab==="interaction"&&<div className="studio-settings-fields"><b>Bảo vệ thiệp bằng mật mã</b><label><input type="checkbox" checked={passwordEnabled} onChange={e=>setPasswordEnabled(e.target.checked)}/> Bật mật mã</label>{passwordEnabled&&<><label>Mật mã</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Nhập mật mã"/><label>Gợi ý mật mã</label><input value={hint} onChange={e=>setHint(e.target.value)} placeholder="Gợi ý (không bắt buộc)"/></>}<p className="security-note">RSVP và xác thực mật mã cần backend để hoạt động khi xuất bản.</p></div>}{settingsTab==="other"&&<div className="studio-settings-fields"><label>Liên hệ / RSVP</label><input value={values.contact??""} onChange={e=>setField("contact",e.target.value)} placeholder="Số điện thoại, email..."/><label>Nhóm khách mời</label><input value={values.guestList??""} onChange={e=>setField("guestList",e.target.value)} placeholder="Gia đình, bạn bè..."/></div>}</div>
+              <div className="canvas-toolbar"><span>● Trang thiết kế · {selectedCategory.subtitle}</span><div><button onClick={()=>setZoom(z=>Math.max(60,z-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(z=>Math.min(130,z+10))}>＋</button><button onClick={()=>setZoom(100)}>100%</button></div></div><div className="layout-controls">
                 <div className="layout-control"><label htmlFor="layout-mode">Bố cục</label><select id="layout-mode" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="compact">Tối giản</option></select></div>
                 <div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
-              <div className={"preview-stage " + (previewOpened ? "is-opened" : "")}>
+              <div className={"preview-stage " + (previewOpened ? "is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "wedding" ? <>
