@@ -2,202 +2,267 @@
 
 import { useMemo, useState } from "react";
 
-type Category = "all" | "wedding" | "birthday";
-type Template = {
-  id: string;
-  name: string;
-  category: "wedding" | "birthday";
-  description: string;
-  color: string;
+type CategoryId =
+  | "wedding" | "birthday" | "grand-opening" | "first-birthday"
+  | "graduation" | "anniversary" | "engagement" | "event"
+  | "longevity" | "housewarming";
+
+type Field = { key: string; label: string; placeholder: string; type?: string };
+type CategoryInfo = {
+  id: CategoryId; name: string; subtitle: string; count: number;
+  fields: Field[]; defaultTitle: string; defaultHost: string;
 };
 
-const templates: Template[] = [
-  ...Array.from({ length: 17 }, (_, i) => ({
-    id: `w${i + 1}`,
-    name: `Wedding Design ${i + 1}`,
-    category: "wedding" as const,
-    description: "Elegant wedding invitation",
-    color: ["#f2e6d7", "#e9d9c7", "#eee8df", "#e8e1d5"][i % 4],
+type Template = {
+  id: string; category: CategoryId; name: string; description: string;
+  style: number; palette: string;
+};
+
+const categories: CategoryInfo[] = [
+  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 17, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+    fields: [
+      { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
+      { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
+      { key: "family", label: "Đại diện gia đình", placeholder: "Gia đình hai bên" },
+      { key: "ceremony", label: "Lễ cưới / Tiệc cưới", placeholder: "Lễ thành hôn" },
+      { key: "date", label: "Ngày tổ chức", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "11:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Tên nhà hàng, địa chỉ" },
+      { key: "guest", label: "Lời mời / Người nhận", placeholder: "Trân trọng kính mời..." },
+    ] },
+  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 17, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
+    fields: [
+      { key: "celebrant", label: "Tên người tổ chức sinh nhật", placeholder: "Tên chủ tiệc" },
+      { key: "age", label: "Tuổi / Cột mốc", placeholder: "18 tuổi" },
+      { key: "date", label: "Ngày sinh nhật", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "18:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
+      { key: "theme", label: "Chủ đề / Dress code", placeholder: "Pastel, white party..." },
+      { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
+    ] },
+  { id: "grand-opening", name: "Grand Opening", subtitle: "Khai trương", count: 7, defaultTitle: "Grand Opening", defaultHost: "Tên cửa hàng / doanh nghiệp",
+    fields: [
+      { key: "business", label: "Tên thương hiệu / cửa hàng", placeholder: "Tên doanh nghiệp" },
+      { key: "owner", label: "Chủ doanh nghiệp", placeholder: "Tên chủ cửa hàng" },
+      { key: "date", label: "Ngày khai trương", placeholder: "", type: "date" },
+      { key: "time", label: "Giờ đón khách / cắt băng", placeholder: "09:00" },
+      { key: "venue", label: "Địa chỉ", placeholder: "Địa chỉ cửa hàng" },
+      { key: "offer", label: "Ưu đãi khai trương", placeholder: "Ưu đãi đặc biệt..." },
+    ] },
+  { id: "first-birthday", name: "First Birthday", subtitle: "Thôi nôi / Sinh nhật 1 tuổi", count: 7, defaultTitle: "Our Little One Turns One", defaultHost: "Gia đình bé",
+    fields: [
+      { key: "child", label: "Tên em bé", placeholder: "Tên bé" },
+      { key: "parents", label: "Tên ba mẹ", placeholder: "Ba ... & Mẹ ..." },
+      { key: "date", label: "Ngày tổ chức", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "11:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Nhà hàng / địa chỉ" },
+      { key: "theme", label: "Chủ đề trang trí", placeholder: "Gấu, mây, pastel..." },
+    ] },
+  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 7, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+    fields: [
+      { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
+      { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
+      { key: "degree", label: "Bậc học / Khóa", placeholder: "Class of 2027" },
+      { key: "date", label: "Ngày buổi lễ / tiệc", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "17:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
+    ] },
+  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 7, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
+    fields: [
+      { key: "couple", label: "Tên người / cặp đôi", placeholder: "Tên hai người" },
+      { key: "milestone", label: "Dịp kỷ niệm", placeholder: "10 năm, ngày thành lập..." },
+      { key: "date", label: "Ngày tổ chức", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "18:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
+      { key: "message", label: "Thông điệp", placeholder: "Cùng nhìn lại hành trình..." },
+    ] },
+  { id: "engagement", name: "Engagement", subtitle: "Lễ đính hôn", count: 7, defaultTitle: "A Promise of Forever", defaultHost: "Tên hai gia đình",
+    fields: [
+      { key: "bride", label: "Tên cô dâu", placeholder: "Tên cô dâu" },
+      { key: "groom", label: "Tên chú rể", placeholder: "Tên chú rể" },
+      { key: "family", label: "Đại diện gia đình", placeholder: "Gia đình hai bên" },
+      { key: "date", label: "Ngày lễ", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "09:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
+    ] },
+  { id: "event", name: "Event", subtitle: "Sự kiện", count: 7, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
+    fields: [
+      { key: "eventName", label: "Tên sự kiện", placeholder: "Tên chương trình" },
+      { key: "organizer", label: "Đơn vị tổ chức", placeholder: "Tên đơn vị" },
+      { key: "date", label: "Ngày diễn ra", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "14:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ / nền tảng online" },
+      { key: "agenda", label: "Nội dung / Lịch trình", placeholder: "Các hoạt động chính..." },
+    ] },
+  { id: "longevity", name: "Longevity", subtitle: "Mừng thọ", count: 7, defaultTitle: "Mừng Thọ", defaultHost: "Gia đình",
+    fields: [
+      { key: "honoree", label: "Tên người được mừng thọ", placeholder: "Ông / Bà ..." },
+      { key: "age", label: "Tuổi mừng thọ", placeholder: "70, 80, 90..." },
+      { key: "family", label: "Đại diện gia đình", placeholder: "Con cháu ..." },
+      { key: "date", label: "Ngày tổ chức", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "11:00" },
+      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
+    ] },
+  { id: "housewarming", name: "Housewarming", subtitle: "Tân gia", count: 7, defaultTitle: "A New Home, A New Beginning", defaultHost: "Gia đình",
+    fields: [
+      { key: "family", label: "Tên gia chủ", placeholder: "Tên gia đình" },
+      { key: "address", label: "Địa chỉ nhà mới", placeholder: "Địa chỉ đầy đủ" },
+      { key: "date", label: "Ngày nhập trạch / tiệc", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "17:00" },
+      { key: "venue", label: "Địa điểm đón khách", placeholder: "Địa chỉ / chỉ dẫn" },
+      { key: "message", label: "Lời nhắn", placeholder: "Rất mong được đón tiếp..." },
+    ] },
+];
+
+const palettes = [
+  ["#f3e9dc", "#a17b55"], ["#f5e5e8", "#a45d70"], ["#e6edf0", "#5e7887"],
+  ["#f3edcf", "#9b8745"], ["#e6eee3", "#63816a"], ["#eee6f4", "#80628e"],
+  ["#f4e3d1", "#ad7046"], ["#e2e8f6", "#6277a7"], ["#f1e4e0", "#986d62"],
+  ["#e7e2d7", "#77715f"], ["#e8edf0", "#647d88"], ["#f7e9d8", "#b1844d"],
+  ["#e8e3dc", "#92785d"], ["#f1e7ed", "#9c7186"], ["#e3eee9", "#5f8978"],
+  ["#eee9d9", "#a18a55"], ["#e7e3f0", "#7b719d"],
+];
+
+const names: Record<CategoryId, string[]> = {
+  wedding: ["Classic Ivory", "Botanical Romance", "Modern Minimal", "Golden Elegance", "Floral Garden", "Soft Watercolor", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance"],
+  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories"],
+  "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch"],
+  "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends"],
+  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment"],
+  anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us"],
+  engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge"],
+  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception"],
+  longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration"],
+  housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door"],
+};
+
+const templates: Template[] = categories.flatMap((category) =>
+  names[category.id].map((name, index) => ({
+    id: category.id + "-" + (index + 1),
+    category: category.id,
+    name,
+    description: category.subtitle + " · " + name,
+    style: index,
+    palette: palettes[index % palettes.length][0],
   })),
-  ...Array.from({ length: 17 }, (_, i) => ({
-    id: `b${i + 1}`,
-    name: `Birthday Design ${i + 1}`,
-    category: "birthday" as const,
-    description: "Beautiful birthday invitation",
-    color: ["#f5dce5", "#e3e7f5", "#f5e6c9", "#e0eee5"][i % 4],
-  })),
+);
+
+const extras: Field[] = [
+  { key: "photo", label: "Ảnh bìa (URL ảnh)", placeholder: "https://..." },
+  { key: "video", label: "Video giới thiệu (URL)", placeholder: "https://..." },
+  { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
+  { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Số điện thoại, email..." },
+  { key: "guestList", label: "Danh sách khách / nhóm nhận thiệp (nếu cần)", placeholder: "Tên khách hoặc nhóm khách..." },
 ];
 
 export default function Home() {
-  const [category, setCategory] = useState<Category>("all");
+  const [activeCategory, setActiveCategory] = useState<CategoryId | "all">("all");
   const [selected, setSelected] = useState<Template | null>(null);
-  const [title, setTitle] = useState("Our Special Day");
-  const [host, setHost] = useState("Minh & Anh");
-  const [date, setDate] = useState("2027-01-20");
-  const [location, setLocation] = useState("Grand Wedding Hall");
+  const [values, setValues] = useState<Record<string, string>>({});
   const [passwordEnabled, setPasswordEnabled] = useState(false);
   const [password, setPassword] = useState("");
   const [hint, setHint] = useState("");
+  const [showExtra, setShowExtra] = useState(false);
+  const [search, setSearch] = useState("");
 
-  const filtered = useMemo(
-    () => templates.filter((item) => category === "all" || item.category === category),
-    [category],
-  );
+  const visibleTemplates = useMemo(() => templates.filter((template) => {
+    const categoryMatch = activeCategory === "all" || template.category === activeCategory;
+    const textMatch = (template.name + " " + template.description).toLowerCase().includes(search.toLowerCase());
+    return categoryMatch && textMatch;
+  }), [activeCategory, search]);
+
+  const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
+  const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
 
   function openEditor(template: Template) {
-    setSelected(template);
-    setTitle(template.category === "wedding" ? "Together Forever" : "Birthday Celebration");
+    const category = categories.find((item) => item.id === template.category)!;
+    const initial: Record<string, string> = { title: category.defaultTitle, host: category.defaultHost };
+    category.fields.forEach((field) => { initial[field.key] = ""; });
+    extras.forEach((field) => { initial[field.key] = ""; });
+    setValues(initial);
     setPasswordEnabled(false);
     setPassword("");
     setHint("");
+    setShowExtra(false);
+    setSelected(template);
   }
+
+  function closeEditor() { setSelected(null); }
 
   return (
     <main>
       <header className="navbar">
         <a className="logo" href="#">INVITATION<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#templates">Templates</a>
-          <a href="#features">Features</a>
-          <a href="#about">About</a>
-        </nav>
-        <a className="login" href="#templates">Get started</a>
+        <nav aria-label="Main navigation"><a href="#templates">Bộ sưu tập</a><a href="#features">Tính năng</a><a href="#about">Giới thiệu</a></nav>
+        <a className="login" href="#templates">Tạo thiệp ngay</a>
       </header>
 
       <section className="hero">
         <div className="hero-content">
-          <span className="eyebrow">MAKE EVERY MOMENT SPECIAL</span>
-          <h1>Every invitation<br />tells a <i>beautiful story.</i></h1>
-          <p>Create stunning digital invitations for weddings, birthdays and your most memorable occasions.</p>
-          <a href="#templates" className="primary">Explore invitations ↗</a>
+          <span className="eyebrow">DIGITAL INVITATION STUDIO</span>
+          <h1>Mỗi lời mời<br />là một <i>kỷ niệm đẹp.</i></h1>
+          <p>Tạo thiệp mời trực tuyến cho những cột mốc quan trọng. Chọn mẫu, cá nhân hóa nội dung và xem trước ngay lập tức.</p>
+          <a href="#templates" className="primary">Khám phá bộ sưu tập ↗</a>
+          <div className="hero-stats"><span><b>10</b> loại thiệp</span><span><b>83</b> mẫu thiết kế</span><span><b>100%</b> tùy chỉnh</span></div>
         </div>
-        <div className="hero-art" aria-label="Invitation design preview">
-          <div className="invitation-card">
-            <span>YOU ARE INVITED</span>
-            <h2>A Beautiful<br /><i>Celebration</i></h2>
-            <div className="flower">✿</div>
-            <p>JOIN US FOR A SPECIAL DAY</p>
-            <small>LOVE · JOY · HAPPINESS</small>
-          </div>
+        <div className="hero-art">
+          <div className="hero-card hero-card-back">A SPECIAL DAY</div>
+          <div className="invitation-card"><span>YOU ARE INVITED</span><div className="hero-flower">✿</div><h2>A Beautiful<br /><i>Celebration</i></h2><p>LOVE · JOY · HAPPINESS</p><small>WITH OUR WARMEST INVITATION</small></div>
         </div>
       </section>
 
       <section className="templates" id="templates">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">OUR COLLECTION</span>
-            <h2>Find your perfect invitation</h2>
-          </div>
-          <span className="count">34 DESIGNS</span>
+        <div className="section-heading"><div><span className="eyebrow">83 DESIGNS · 10 OCCASIONS</span><h2>Chọn mẫu thiệp của bạn</h2><p className="section-subtitle">Mỗi dịp có phong cách và trường thông tin riêng.</p></div><span className="count">{visibleTemplates.length} / 83 MẪU</span></div>
+        <div className="category-pills">
+          <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>83</small></button>
+          {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
         </div>
-
-        <div className="filters" aria-label="Filter templates">
-          {([
-            ["all", "All designs"],
-            ["wedding", "Wedding"],
-            ["birthday", "Birthday"],
-          ] as const).map(([key, label]) => (
-            <button key={key} className={category === key ? "active" : ""} onClick={() => setCategory(key)}>
-              {label}
-            </button>
-          ))}
-        </div>
-
+        <div className="template-tools"><input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm theo tên mẫu hoặc loại thiệp..." /><span>Chọn một mẫu để mở trình chỉnh sửa</span></div>
         <div className="template-grid">
-          {filtered.map((item) => (
-            <article className="template" key={item.id}>
-              <div className="template-art" style={{ background: item.color }}>
-                <div className="mini-card">
-                  <small>YOU ARE INVITED</small>
-                  <div className="mini-flower">✿</div>
-                  <h3>{item.category === "wedding" ? "Wedding" : "Birthday"}</h3>
-                  <i>Special Moments</i>
-                  <small>2027 · CELEBRATION</small>
-                </div>
-                <span className="template-number">{item.id.toUpperCase()}</span>
-              </div>
-              <div className="template-info">
-                <div>
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                </div>
-                <button onClick={() => openEditor(item)}>Customize ↗</button>
-              </div>
-            </article>
-          ))}
+          {visibleTemplates.map((item) => {
+            const cat = categories.find((entry) => entry.id === item.category)!;
+            return <article className="template" key={item.id}>
+              <button className={"template-art design design-" + (item.style % 17)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as React.CSSProperties} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+                <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
+                <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
+                <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
+              </button>
+              <div className="template-info"><div><h3>{item.name}</h3><p>{cat.name} · {item.description.split("·")[1]?.trim()}</p></div><button onClick={() => openEditor(item)}>Tùy chỉnh ↗</button></div>
+            </article>;
+          })}
+          {visibleTemplates.length === 0 && <div className="empty-state">Không tìm thấy mẫu phù hợp. Thử từ khóa khác nhé.</div>}
         </div>
       </section>
 
-      <section className="features" id="features">
-        <span className="eyebrow">WHY INVITATION</span>
-        <h2>Everything you need<br />to create something special.</h2>
-        <div className="feature-grid">
-          <div><span>01</span><h3>Beautiful templates</h3><p>Professional designs for every occasion.</p></div>
-          <div><span>02</span><h3>Easy customization</h3><p>Personalize every detail of your invitation.</p></div>
-          <div><span>03</span><h3>Password protection</h3><p>Keep private events accessible to invited guests.</p></div>
-        </div>
+      <section className="features" id="features"><span className="eyebrow">SIMPLE · PERSONAL · MEMORABLE</span><h2>Mọi thứ cần thiết để tạo<br />một lời mời thật riêng.</h2>
+        <div className="feature-grid"><div><span>01</span><h3>83 mẫu cho 10 dịp</h3><p>Từ lễ cưới, sinh nhật đến khai trương, tốt nghiệp, mừng thọ và tân gia.</p></div><div><span>02</span><h3>Biểu mẫu theo từng dịp</h3><p>Nhập đúng thông tin cần thiết cho từng loại thiệp, không phải form chung một kiểu.</p></div><div><span>03</span><h3>Xem trước trực tiếp</h3><p>Quan sát nội dung thay đổi ngay trên bản xem trước khi chỉnh sửa.</p></div></div>
       </section>
+      <footer id="about"><a className="logo" href="#">INVITATION<span>.</span></a><p>Gửi lời mời. Lưu giữ khoảnh khắc.</p><small>© 2026 Online Invitation Studio</small></footer>
 
-      <footer id="about">
-        <a className="logo" href="#">INVITATION<span>.</span></a>
-        <p>Make every moment unforgettable.</p>
-        <small>© 2026 Online Invitation. All rights reserved.</small>
-      </footer>
-
-      {selected && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setSelected(null);
-        }}>
-          <section className="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-            <div className="editor-header">
-              <div><span className="eyebrow">DESIGN EDITOR</span><h2 id="editor-title">{selected.name}</h2></div>
-              <button className="close" onClick={() => setSelected(null)} aria-label="Close editor">×</button>
+      {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
+        <section className="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+          <div className="editor-header"><div><span className="eyebrow">TRÌNH CHỈNH SỬA THIỆP · {selectedCategory.name.toUpperCase()}</span><h2 id="editor-title">{selected.name}</h2></div><button className="close" onClick={closeEditor} aria-label="Đóng">×</button></div>
+          <div className="editor-body">
+            <div className="editor-form">
+              <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
+              <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
+              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
+              {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              <div className="security-toggle"><div><b>Bảo vệ thiệp bằng mật mã</b><p>Khách cần nhập mật mã mới xem được thiệp.</p></div><input aria-label="Bật bảo vệ mật mã" type="checkbox" checked={passwordEnabled} onChange={(e) => setPasswordEnabled(e.target.checked)} /></div>
+              {passwordEnabled && <><label htmlFor="inv-password">Mật mã (số hoặc chữ/ký tự)</label><input id="inv-password" type="password" autoComplete="new-password" placeholder="Nhập mật mã" value={password} onChange={(e) => setPassword(e.target.value)} /><label htmlFor="inv-hint">Gợi ý mật mã (không bắt buộc)</label><input id="inv-hint" placeholder="Ví dụ: ngày kỷ niệm của chúng tôi" value={hint} onChange={(e) => setHint(e.target.value)} /><p className="security-note">Lưu ý: giao diện hiện mới cho phép cấu hình và xem trước. Chưa có máy chủ xác thực nên chưa thể dùng mật mã này để bảo vệ thiệp thật.</p></>}
+              <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
+              <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
-            <div className="editor-body">
-              <div className="editor-form">
-                <label htmlFor="inv-title">Invitation title</label>
-                <input id="inv-title" value={title} onChange={(e) => setTitle(e.target.value)} />
-                <label htmlFor="inv-host">Names / Host</label>
-                <input id="inv-host" value={host} onChange={(e) => setHost(e.target.value)} />
-                <label htmlFor="inv-date">Event date</label>
-                <input id="inv-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-                <label htmlFor="inv-location">Location</label>
-                <input id="inv-location" value={location} onChange={(e) => setLocation(e.target.value)} />
-
-                <div className="security-toggle">
-                  <div><b>Password protection</b><p>Require a password to open this invitation.</p></div>
-                  <input aria-label="Enable password protection" type="checkbox" checked={passwordEnabled} onChange={(e) => setPasswordEnabled(e.target.checked)} />
-                </div>
-                {passwordEnabled && (
-                  <>
-                    <label htmlFor="inv-password">Invitation password</label>
-                    <input id="inv-password" type="password" autoComplete="new-password" placeholder="Enter password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                    <label htmlFor="inv-hint">Password hint (optional)</label>
-                    <input id="inv-hint" placeholder="Enter a hint" value={hint} onChange={(e) => setHint(e.target.value)} />
-                    <p className="security-note">Prototype only: password settings are not saved or secured until a server-side authentication API is implemented.</p>
-                  </>
-                )}
-                <button className="primary full" onClick={() => window.alert("Preview only. Saving and publishing will be connected to the backend in a later development phase.")}>
-                  Save invitation
-                </button>
-              </div>
-
-              <div className="preview-area">
-                <div className="preview-card" style={{ background: selected.color }}>
-                  <span>YOU ARE INVITED</span>
-                  <div className="flower">✿</div>
-                  <h2>{title}</h2>
-                  <h3>{host}</h3>
-                  <p>{date}</p>
-                  <p>{location}</p>
-                  <small>WITH LOVE & JOY</small>
-                </div>
-                <p className="preview-label">LIVE PREVIEW</p>
-              </div>
-            </div>
-          </section>
-        </div>
-      )}
+            <div className="preview-area"><div className={"preview-card design design-" + (selected.style % 17)} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1] } as React.CSSProperties}>
+              <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span>
+              <h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
+              {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
+              <span className="design-line"></span><small>WE WOULD LOVE TO SEE YOU</small>
+            </div><p className="preview-label">XEM TRƯỚC TRỰC TIẾP · {selectedCategory.name.toUpperCase()}</p></div>
+          </div>
+        </section>
+      </div>}
     </main>
   );
 }
