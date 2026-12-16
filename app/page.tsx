@@ -247,7 +247,7 @@ export default function Home() {
         </div>
         <div className="template-tools">
           <div className="search-wrap"><span aria-hidden="true">⌕</span><input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm theo tên, dịp hoặc mã mẫu..." />{search && <button type="button" onClick={() => setSearch("")} aria-label="Xóa tìm kiếm">×</button>}</div>
-          <div className="template-filter-controls">
+          <div className="catalog-result-note">{search || featuredOnly || activeCategory !== "all" ? `Đang hiển thị ${visibleTemplates.length} mẫu phù hợp` : "Khám phá thiết kế theo từng dịp đặc biệt"}</div><div className="template-filter-controls">
             <label className="featured-filter"><input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} /> Mẫu đề xuất</label>
             <label className="sort-filter">Sắp xếp
               <select value={sortMode} onChange={(event) => setSortMode(event.target.value as typeof sortMode)}>
@@ -260,7 +260,7 @@ export default function Home() {
           {visibleTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
-              <button className={"template-art design design-" + (item.style % 17)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
