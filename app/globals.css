@@ -131,3 +131,62 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline: 2px solid #a
  .preview-stage { min-height:410px; padding:16px; }
  .preview-card,.preview-card .cover-face,.preview-card .inside-face { min-height:370px; }
 }
+
+
+/* Editorial wedding invitation inspired by magazine layouts */
+.preview-card.layout-editorial {
+  width: min(100%, 390px);
+  min-height: 520px;
+  background: #f4eee3;
+  color: #8d744e;
+  border: 1px solid #cbb994;
+}
+.preview-card.layout-editorial .cover-face,
+.preview-card.layout-editorial .inside-face {
+  min-height: 520px;
+  background: #f4eee3;
+  color: #8d744e;
+}
+.preview-card .wedding-cover { gap: 11px; padding: 28px 34px 25px; }
+.magazine-kicker,.magazine-overline,.magazine-cover-footer,.magazine-open-hint {
+  z-index:1; font-size:8px; letter-spacing:2px; text-align:center;
+}
+.magazine-rule { width:100%; height:1px; background:#b49a6e; opacity:.65; z-index:1; }
+.magazine-overline { margin-top:9px; }
+.magazine-title { z-index:1; font: italic 43px/.98 Georgia,serif !important; text-align:center; color:#9a7b4e; }
+.magazine-couple { z-index:1; font: 15px Georgia,serif; letter-spacing:1px; text-align:center; }
+.magazine-couple i,.inside-couple i { font-style:italic; color:#b69767; padding:0 5px; }
+.magazine-photo-placeholder {
+  z-index:1; width:100%; height:160px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px;
+  border:1px solid #cdbb9b; background:linear-gradient(145deg,#e7ddcc,#f9f5ed 52%,#d9cbb5);
+  color:#9a805b;
+}
+.magazine-photo-placeholder span { font-size:34px; }
+.magazine-photo-placeholder small { font-size:8px; letter-spacing:2px; }
+.magazine-cover-photo { z-index:1; width:100%; height:160px; object-fit:cover; }
+.magazine-cover-footer { width:100%; display:flex; justify-content:space-between; }
+.magazine-open-hint { font-size:7px; letter-spacing:1.2px; margin-top:5px; }
+.preview-card .wedding-inside { align-items:stretch; justify-content:flex-start; gap:12px; padding:28px 28px 22px; }
+.magazine-inside-head { display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid #c8b48f; padding-bottom:8px; font-size:7px; letter-spacing:1.2px; }
+.magazine-inside-head span:last-child { text-align:right; }
+.preview-card .inside-couple { text-align:center; font:italic 29px Georgia,serif !important; color:#8f754f; }
+.preview-card .magazine-intro { text-align:center; font:italic 10px/1.5 Georgia,serif; color:#74634b; }
+.magazine-event-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.magazine-event-grid div { border-top:1px solid #cbb994; padding:7px 4px; display:flex; flex-direction:column; gap:5px; }
+.magazine-event-grid .magazine-venue { grid-column:1/-1; }
+.magazine-event-grid small { font-size:7px; letter-spacing:1.5px; }
+.magazine-event-grid b { font:11px/1.3 Georgia,serif; overflow-wrap:anywhere; }
+.magazine-columns { display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid #cbb994; padding-top:10px; }
+.magazine-columns section { min-width:0; }
+.magazine-columns section>span { font-size:7px; letter-spacing:1px; }
+.magazine-columns h3 { font:italic 18px Georgia,serif; margin:5px 0; }
+.magazine-columns p { font:9px/1.5 Georgia,serif; }
+.magazine-columns img { width:100%; height:82px; object-fit:cover; }
+.gallery-placeholder { min-height:82px; display:grid; place-items:center; padding:5px; text-align:center; background:#e7ddcc; font-size:7px; letter-spacing:1px; }
+.magazine-rsvp { margin-top:auto; border-top:1px solid #cbb994; padding-top:8px; text-align:center; font-size:7px; letter-spacing:1.3px; }
+.preview-card.layout-editorial .wedding-inside { align-items:stretch; }
+@media(max-width:720px) {
+ .preview-card.layout-editorial,.preview-card.layout-editorial .cover-face,.preview-card.layout-editorial .inside-face { min-height:490px; }
+ .magazine-title { font-size:36px !important; }
+}
