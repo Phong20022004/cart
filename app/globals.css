@@ -538,6 +538,9 @@ footer { padding-top:58px; padding-bottom:58px; }
 .save-date-side-tools { position:absolute; z-index:4; right:7px; top:48%; transform:translateY(-20%); display:flex; flex-direction:column; align-items:center; gap:17px; color:#4b4a45; font-size:21px; }
 .save-date-side-tools span { display:flex; flex-direction:column; align-items:center; gap:3px; }
 .save-date-side-tools small { font:9px Arial,sans-serif; white-space:nowrap; }
+.save-date-side-tools a { color:inherit; text-decoration:none; }
+.save-date-side-tools .save-date-comment { font-size:19px; }
+.save-date-side-tools .save-date-comment small { font-size:9px; letter-spacing:0; }
 .save-date-credit { position:absolute; right:4px; bottom:18px; writing-mode:vertical-rl; transform:rotate(180deg); color:#928879; font-size:8px!important; letter-spacing:1px!important; }
 .preview-card.layout-save-date.is-opened .cover-face { transform:rotateY(-155deg); }
 @media(max-width:560px) {
