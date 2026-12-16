@@ -161,6 +161,9 @@ const extras: Field[] = [
   { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
   { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Số điện thoại, email..." },
   { key: "guestList", label: "Danh sách khách / nhóm nhận thiệp (nếu cần)", placeholder: "Tên khách hoặc nhóm khách..." },
+  { key: "coverCaption", label: "Dòng chữ nhỏ trên bìa", placeholder: "At this moment" },
+  { key: "coverSubtitle", label: "Thông điệp dưới tiêu đề", placeholder: "love and being loved happen at the same time" },
+  { key: "giftUrl", label: "Liên kết quà mừng", placeholder: "https://..." },
 ];
 
 export default function Home() {
@@ -330,10 +333,10 @@ export default function Home() {
                     {selected.category === "wedding" ? layoutMode === "save-date" ? <>
                        <div className="save-date-top"><span className="save-date-play">▶</span><span className="save-date-mark">⌁</span></div>
                        <div className="save-date-heading"><span className="save-date-script">Save</span><span className="save-date-the">THE</span><span className="save-date-script save-date-date">Date</span></div>
-                       <p className="save-date-tagline">At this moment<br/><span>love and being loved happen at the same time</span></p>
+                       <p className="save-date-tagline">{values.coverCaption || "At this moment"}<br/><span>{values.coverSubtitle || "love and being loved happen at the same time"}</span></p>
                        {values.photo ? <img className="save-date-photo" src={values.photo} alt="Ảnh cưới của cô dâu và chú rể" /> : <div className="save-date-photo-placeholder">YOUR WEDDING PHOTO</div>}
                        <div className="save-date-greeting"><b>{values.bride || "Tên cô dâu"} & {values.groom || "Tên chú rể"}</b><p>Hi!!</p><p>{values.guest || "Khi bạn nhận được thiệp mời này, thời gian đếm ngược đến ngày cưới của chúng tôi đã bắt đầu rồi!"}</p>{values.date && <small>WE ARE GETTING MARRIED · {values.date}</small>}</div>
-                       <div className="save-date-side-tools"><span>♫</span><span>▢</span><span>♧<small>Quà mừng</small></span><span>↥<small>Chia sẻ</small></span><span>▦<small>Mã QR</small></span></div>
+                       <div className="save-date-side-tools"><span className="save-date-comment">▢<small>0</small></span><span>♧<small>{values.giftUrl ? <a href={values.giftUrl} target="_blank" rel="noreferrer">Quà mừng</a> : "Quà mừng"}</small></span><span>↥<small>Chia sẻ</small></span><span>▦<small>Mã QR</small></span></div>
                        <small className="save-date-credit">MADE WITH CART</small>
                      </> : <>
                       <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small>
