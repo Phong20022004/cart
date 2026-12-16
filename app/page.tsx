@@ -165,6 +165,10 @@ export default function Home() {
   const [hint, setHint] = useState("");
   const [showExtra, setShowExtra] = useState(false);
   const [search, setSearch] = useState("");
+  const [previewOpened, setPreviewOpened] = useState(false);
+  const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
+  const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact">("classic");
+  const [fontScale, setFontScale] = useState(1);
 
   const visibleTemplates = useMemo(() => templates.filter((template) => {
     const categoryMatch = activeCategory === "all" || template.category === activeCategory;
@@ -255,12 +259,23 @@ export default function Home() {
               <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
-            <div className="preview-area"><div className={"preview-card design design-" + (selected.style % 17)} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1] } as CSSVars}>
-              <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span>
-              <h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
-              {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
-              <span className="design-line"></span><small>WE WOULD LOVE TO SEE YOU</small>
-            </div><p className="preview-label">XEM TRƯỚC TRỰC TIẾP · {selectedCategory.name.toUpperCase()}</p></div>
+            <div className="preview-column">
+              <div className="layout-controls">
+                <div className="layout-control"><label htmlFor="layout-mode">Bố cục</label><select id="layout-mode" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="compact">Tối giản</option></select></div>
+                <div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
+                <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
+              </div>
+              <div className={"preview-stage " + (previewOpened ? "is-opened" : "")}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                  <div className="cover-face"><span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small></div>
+                  <div className="inside-face"><span className="design-top">A SPECIAL INVITATION</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
+                    {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
+                    <span className="design-line"></span><small>WE WOULD LOVE TO SEE YOU</small>
+                  </div>
+                </div>
+              </div>
+              <div className="preview-actions"><button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+            </div>
           </div>
         </section>
       </div>}
