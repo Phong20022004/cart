@@ -16,7 +16,7 @@ type CategoryInfo = {
 
 type Template = {
   id: string; category: CategoryId; name: string; description: string;
-  style: number; palette: string;
+  style: number; palette: string; featured: boolean;
 };
 
 const categories: CategoryInfo[] = [
@@ -145,6 +145,8 @@ const templates: Template[] = categories.flatMap((category) =>
     description: category.subtitle + " · " + name,
     style: index,
     palette: palettes[index % palettes.length][0],
+    featured: index === 0 || index === 3 || index === 6,
+
   })),
 );
 
@@ -165,16 +167,26 @@ export default function Home() {
   const [hint, setHint] = useState("");
   const [showExtra, setShowExtra] = useState(false);
   const [search, setSearch] = useState("");
+  const [sortMode, setSortMode] = useState<"recommended" | "name" | "code">("recommended");
+  const [featuredOnly, setFeaturedOnly] = useState(false);
   const [previewOpened, setPreviewOpened] = useState(false);
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact">("classic");
   const [fontScale, setFontScale] = useState(1);
 
-  const visibleTemplates = useMemo(() => templates.filter((template) => {
-    const categoryMatch = activeCategory === "all" || template.category === activeCategory;
-    const textMatch = (template.name + " " + template.description).toLowerCase().includes(search.toLowerCase());
-    return categoryMatch && textMatch;
-  }), [activeCategory, search]);
+  const visibleTemplates = useMemo(() => {
+    const filtered = templates.filter((template) => {
+      const categoryMatch = activeCategory === "all" || template.category === activeCategory;
+      const textMatch = (template.name + " " + template.description + " " + template.id).toLowerCase().includes(search.trim().toLowerCase());
+      const featuredMatch = !featuredOnly || template.featured;
+      return categoryMatch && textMatch && featuredMatch;
+    });
+    return filtered.sort((a, b) => {
+      if (sortMode === "name") return a.name.localeCompare(b.name);
+      if (sortMode === "code") return a.id.localeCompare(b.id);
+      return Number(b.featured) - Number(a.featured) || a.style - b.style;
+    });
+  }, [activeCategory, search, sortMode, featuredOnly]);
 
   const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
@@ -226,7 +238,17 @@ export default function Home() {
           <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>90</small></button>
           {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
         </div>
-        <div className="template-tools"><input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm theo tên mẫu hoặc loại thiệp..." /><span>Chọn một mẫu để mở trình chỉnh sửa</span></div>
+        <div className="template-tools">
+          <input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm tên mẫu, loại thiệp hoặc mã mẫu..." />
+          <div className="template-filter-controls">
+            <label className="featured-filter"><input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} /> Mẫu đề xuất</label>
+            <label className="sort-filter">Sắp xếp
+              <select value={sortMode} onChange={(event) => setSortMode(event.target.value as typeof sortMode)}>
+                <option value="recommended">Đề xuất</option><option value="name">Tên A–Z</option><option value="code">Mã mẫu</option>
+              </select>
+            </label>
+          </div>
+        </div>
         <div className="template-grid">
           {visibleTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
@@ -236,7 +258,7 @@ export default function Home() {
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
               </button>
-              <div className="template-info"><div><h3>{item.name}</h3><p>{cat.name} · {item.description.split("·")[1]?.trim()}</p></div><button onClick={() => openEditor(item)}>Tùy chỉnh ↗</button></div>
+              <div className="template-info"><div><div className="template-title-row"><h3>{item.name}</h3>{item.featured && <span className="template-featured">ĐỀ XUẤT</span>}</div><p>{cat.name} · Mã {item.id.toUpperCase()}</p></div><button onClick={() => openEditor(item)}>Xem & tùy chỉnh ↗</button></div>
             </article>;
           })}
           {visibleTemplates.length === 0 && <div className="empty-state">Không tìm thấy mẫu phù hợp. Thử từ khóa khác nhé.</div>}
