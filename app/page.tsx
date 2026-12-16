@@ -335,7 +335,7 @@ export default function Home() {
                        <div className="save-date-greeting"><b>{values.bride || "Tên cô dâu"} & {values.groom || "Tên chú rể"}</b><p>Hi!!</p><p>{values.guest || "Khi bạn nhận được thiệp mời này, thời gian đếm ngược đến ngày cưới của chúng tôi đã bắt đầu rồi!"}</p>{values.date && <small>WE ARE GETTING MARRIED · {values.date}</small>}</div>
                        <div className="save-date-side-tools"><span>♫</span><span>▢</span><span>♧<small>Quà mừng</small></span><span>↥<small>Chia sẻ</small></span><span>▦<small>Mã QR</small></span></div>
                        <small className="save-date-credit">MADE WITH CART</small>
-                     </> : <>>
+                     </> : <>
                       <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small>
                     </>}
                   </div>
