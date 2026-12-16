@@ -220,26 +220,33 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-content">
-          <span className="eyebrow">DIGITAL INVITATION STUDIO</span>
-          <h1>Mỗi lời mời<br />là một <i>kỷ niệm đẹp.</i></h1>
-          <p>Tạo thiệp mời trực tuyến cho những cột mốc quan trọng. Chọn mẫu, cá nhân hóa nội dung và xem trước ngay lập tức.</p>
-          <a href="#templates" className="primary">Khám phá bộ sưu tập ↗</a>
-          <div className="hero-stats"><span><b>10</b> loại thiệp</span><span><b>90</b> mẫu thiết kế</span><span><b>100%</b> tùy chỉnh</span></div>
+          <span className="eyebrow"><span className="eyebrow-dot"></span> DIGITAL INVITATION STUDIO</span>
+          <h1>Khoảnh khắc đẹp,<br />xứng đáng với một <i>lời mời đẹp.</i></h1>
+          <p>Thiết kế thiệp mời trực tuyến mang dấu ấn riêng. Chọn phong cách, thêm câu chuyện của bạn và gửi lời mời chỉ trong vài phút.</p>
+          <div className="hero-actions"><a href="#templates" className="primary">Khám phá mẫu thiệp <span>↗</span></a><a href="#features" className="hero-secondary">Khám phá cách hoạt động <span>↓</span></a></div>
+          <div className="hero-stats"><span><b>90<span>+</span></b> mẫu thiệp chọn lọc</span><span><b>10</b> dịp đặc biệt</span><span><b>3</b> bước để hoàn thành</span></div>
         </div>
         <div className="hero-art">
-          <div className="hero-card hero-card-back">A SPECIAL DAY</div>
-          <div className="invitation-card"><span>YOU ARE INVITED</span><div className="hero-flower">✿</div><h2>A Beautiful<br /><i>Celebration</i></h2><p>LOVE · JOY · HAPPINESS</p><small>WITH OUR WARMEST INVITATION</small></div>
+          <div className="hero-art-note">A LITTLE MOMENT<br/>A LIFETIME MEMORY</div>
+          <div className="hero-card hero-card-back"><span>EST. 2027</span><b>THE<br/>CELEBRATION</b></div>
+          <div className="invitation-card"><span className="hero-card-kicker">YOU ARE CORDIALLY INVITED</span><div className="hero-flower">✳</div><h2>A Beautiful<br /><i>Beginning</i></h2><div className="hero-card-rule"></div><p>LOVE · JOY · TOGETHERNESS</p><small>SAVE THE DATE · 2027</small></div>
+          <div className="hero-floating-tag"><span>✦</span><div><b>Your story, your style</b><small>Personalized invitations</small></div></div>
         </div>
+      </section>
+      <section className="trust-strip" aria-label="Điểm nổi bật">
+        <div><span>01</span><b>Thiết kế tinh tế</b><small>Mẫu thiệp cho từng dịp</small></div>
+        <div><span>02</span><b>Cá nhân hóa dễ dàng</b><small>Nội dung theo câu chuyện của bạn</small></div>
+        <div><span>03</span><b>Xem trước tức thì</b><small>Chỉnh sửa và kiểm tra trực tiếp</small></div>
       </section>
 
       <section className="templates" id="templates">
-        <div className="section-heading"><div><span className="eyebrow">90 DESIGNS · 10 OCCASIONS</span><h2>Chọn mẫu thiệp của bạn</h2><p className="section-subtitle">Mỗi dịp có phong cách và trường thông tin riêng.</p></div><span className="count">{visibleTemplates.length} / 90 MẪU</span></div>
+        <div className="section-heading"><div><span className="eyebrow">THE INVITATION COLLECTION</span><h2>Tìm thiết kế dành riêng cho dịp của bạn</h2><p className="section-subtitle">Từ những buổi tiệc thân mật đến ngày trọng đại — bắt đầu với một mẫu bạn yêu thích.</p></div><div className="catalog-total"><b>{visibleTemplates.length.toString().padStart(2,"0")}</b><span> / 90<br/>MẪU HIỂN THỊ</span></div></div>
         <div className="category-pills">
           <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>90</small></button>
           {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
         </div>
         <div className="template-tools">
-          <input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm tên mẫu, loại thiệp hoặc mã mẫu..." />
+          <div className="search-wrap"><span aria-hidden="true">⌕</span><input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm theo tên, dịp hoặc mã mẫu..." />{search && <button type="button" onClick={() => setSearch("")} aria-label="Xóa tìm kiếm">×</button>}</div>
           <div className="template-filter-controls">
             <label className="featured-filter"><input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} /> Mẫu đề xuất</label>
             <label className="sort-filter">Sắp xếp
@@ -265,9 +272,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="features" id="features"><span className="eyebrow">SIMPLE · PERSONAL · MEMORABLE</span><h2>Mọi thứ cần thiết để tạo<br />một lời mời thật riêng.</h2>
-        <div className="feature-grid"><div><span>01</span><h3>90 mẫu cho 10 dịp</h3><p>Từ lễ cưới, sinh nhật đến khai trương, tốt nghiệp, mừng thọ và tân gia.</p></div><div><span>02</span><h3>Biểu mẫu theo từng dịp</h3><p>Nhập đúng thông tin cần thiết cho từng loại thiệp, không phải form chung một kiểu.</p></div><div><span>03</span><h3>Xem trước trực tiếp</h3><p>Quan sát nội dung thay đổi ngay trên bản xem trước khi chỉnh sửa.</p></div></div>
+      <section className="features" id="features">
+        <div className="features-intro"><span className="eyebrow">A THOUGHTFUL WAY TO INVITE</span><h2>Một trải nghiệm tạo thiệp<br/><i>đơn giản mà đáng nhớ.</i></h2><p>Không cần kỹ năng thiết kế. Chỉ cần chọn mẫu, kể câu chuyện của bạn và hoàn thiện lời mời.</p></div>
+        <div className="feature-grid">
+          <div className="feature-card"><span className="feature-number">01 / CHOOSE</span><div className="feature-symbol">✳</div><h3>Chọn phong cách</h3><p>Khám phá bộ sưu tập được phân loại theo từng dịp, từ thanh lịch tối giản đến nổi bật và hiện đại.</p></div>
+          <div className="feature-card"><span className="feature-number">02 / PERSONALIZE</span><div className="feature-symbol">✎</div><h3>Thêm dấu ấn riêng</h3><p>Điền thông tin, thay đổi bố cục, căn chữ và xem nội dung cập nhật ngay trên thiệp.</p></div>
+          <div className="feature-card"><span className="feature-number">03 / PREVIEW</span><div className="feature-symbol">♡</div><h3>Kiểm tra trước khi gửi</h3><p>Xem hiệu ứng mở thiệp và rà soát từng chi tiết để lời mời được chỉn chu nhất.</p></div>
+        </div>
       </section>
+      <section className="closing-cta"><span className="eyebrow">YOUR MOMENT STARTS HERE</span><h2>Hãy bắt đầu bằng<br/><i>một lời mời thật đẹp.</i></h2><a className="primary" href="#templates">Chọn mẫu thiệp ngay ↗</a></section>
       <footer id="about"><a className="logo" href="#">INVITATION<span>.</span></a><p>Gửi lời mời. Lưu giữ khoảnh khắc.</p><small>© 2026 Online Invitation Studio</small></footer>
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
