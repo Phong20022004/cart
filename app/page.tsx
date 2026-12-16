@@ -8,6 +8,7 @@ type CategoryId =
   | "longevity" | "housewarming";
 
 type Field = { key: string; label: string; placeholder: string; type?: string };
+type CSSVars = CSSProperties & { "--paper": string; "--ink": string };
 type CategoryInfo = {
   id: CategoryId; name: string; subtitle: string; count: number;
   fields: Field[]; defaultTitle: string; defaultHost: string;
@@ -222,7 +223,7 @@ export default function Home() {
           {visibleTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
-              <button className={"template-art design design-" + (item.style % 17)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSProperties} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 17)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
@@ -254,7 +255,7 @@ export default function Home() {
               <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
-            <div className="preview-area"><div className={"preview-card design design-" + (selected.style % 17)} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1] } as CSSProperties}>
+            <div className="preview-area"><div className={"preview-card design design-" + (selected.style % 17)} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1] } as CSSVars}>
               <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span>
               <h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
               {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
