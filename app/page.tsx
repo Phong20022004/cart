@@ -203,7 +203,7 @@ export default function Home() {
           <h1>Mỗi lời mời<br />là một <i>kỷ niệm đẹp.</i></h1>
           <p>Tạo thiệp mời trực tuyến cho những cột mốc quan trọng. Chọn mẫu, cá nhân hóa nội dung và xem trước ngay lập tức.</p>
           <a href="#templates" className="primary">Khám phá bộ sưu tập ↗</a>
-          <div className="hero-stats"><span><b>10</b> loại thiệp</span><span><b>83</b> mẫu thiết kế</span><span><b>100%</b> tùy chỉnh</span></div>
+          <div className="hero-stats"><span><b>10</b> loại thiệp</span><span><b>90</b> mẫu thiết kế</span><span><b>100%</b> tùy chỉnh</span></div>
         </div>
         <div className="hero-art">
           <div className="hero-card hero-card-back">A SPECIAL DAY</div>
@@ -214,7 +214,7 @@ export default function Home() {
       <section className="templates" id="templates">
         <div className="section-heading"><div><span className="eyebrow">90 DESIGNS · 10 OCCASIONS</span><h2>Chọn mẫu thiệp của bạn</h2><p className="section-subtitle">Mỗi dịp có phong cách và trường thông tin riêng.</p></div><span className="count">{visibleTemplates.length} / 90 MẪU</span></div>
         <div className="category-pills">
-          <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>83</small></button>
+          <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>90</small></button>
           {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
         </div>
         <div className="template-tools"><input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm theo tên mẫu hoặc loại thiệp..." /><span>Chọn một mẫu để mở trình chỉnh sửa</span></div>
@@ -235,7 +235,7 @@ export default function Home() {
       </section>
 
       <section className="features" id="features"><span className="eyebrow">SIMPLE · PERSONAL · MEMORABLE</span><h2>Mọi thứ cần thiết để tạo<br />một lời mời thật riêng.</h2>
-        <div className="feature-grid"><div><span>01</span><h3>83 mẫu cho 10 dịp</h3><p>Từ lễ cưới, sinh nhật đến khai trương, tốt nghiệp, mừng thọ và tân gia.</p></div><div><span>02</span><h3>Biểu mẫu theo từng dịp</h3><p>Nhập đúng thông tin cần thiết cho từng loại thiệp, không phải form chung một kiểu.</p></div><div><span>03</span><h3>Xem trước trực tiếp</h3><p>Quan sát nội dung thay đổi ngay trên bản xem trước khi chỉnh sửa.</p></div></div>
+        <div className="feature-grid"><div><span>01</span><h3>90 mẫu cho 10 dịp</h3><p>Từ lễ cưới, sinh nhật đến khai trương, tốt nghiệp, mừng thọ và tân gia.</p></div><div><span>02</span><h3>Biểu mẫu theo từng dịp</h3><p>Nhập đúng thông tin cần thiết cho từng loại thiệp, không phải form chung một kiểu.</p></div><div><span>03</span><h3>Xem trước trực tiếp</h3><p>Quan sát nội dung thay đổi ngay trên bản xem trước khi chỉnh sửa.</p></div></div>
       </section>
       <footer id="about"><a className="logo" href="#">INVITATION<span>.</span></a><p>Gửi lời mời. Lưu giữ khoảnh khắc.</p><small>© 2026 Online Invitation Studio</small></footer>
 
