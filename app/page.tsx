@@ -179,6 +179,9 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [sortMode, setSortMode] = useState<"recommended" | "name" | "code">("recommended");
   const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [packageFilter, setPackageFilter] = useState<"all" | "basic" | "premium">("all");
+  const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
+  const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact" | "save-date">("save-date");
@@ -203,14 +206,15 @@ export default function Home() {
       const categoryMatch = activeCategory === "all" || template.category === activeCategory;
       const textMatch = (template.name + " " + template.description + " " + template.id).toLowerCase().includes(search.trim().toLowerCase());
       const featuredMatch = !featuredOnly || template.featured;
-      return categoryMatch && textMatch && featuredMatch;
+      const packageMatch = packageFilter === "all" || (packageFilter === "premium" ? template.style % 5 === 0 : template.style % 5 !== 0);
+      return categoryMatch && textMatch && featuredMatch && packageMatch;
     });
     return filtered.sort((a, b) => {
       if (sortMode === "name") return a.name.localeCompare(b.name);
       if (sortMode === "code") return a.id.localeCompare(b.id);
       return Number(b.featured) - Number(a.featured) || a.style - b.style;
     });
-  }, [activeCategory, search, sortMode, featuredOnly]);
+  }, [activeCategory, search, sortMode, featuredOnly, packageFilter]);
 
   const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
 
@@ -253,9 +257,9 @@ export default function Home() {
   return (
     <main>
       <header className="navbar">
-        <a className="logo" href="#">INVITATION<span>.</span></a>
-        <nav aria-label="Main navigation"><a href="#templates">Bộ sưu tập</a><a href="#features">Tính năng</a><a href="#about">Giới thiệu</a></nav>
-        <a className="login" href="#templates">Tạo thiệp ngay</a>
+        <a className="logo" href="#">Cine<span>Love</span></a>
+        <nav aria-label="Main navigation"><a href="#templates">Mẫu thiệp</a><a href="#led">Màn hình LED</a><a href="#features">Tính năng</a></nav>
+        <div className="navbar-actions"><a className="login" href="#templates">Đăng nhập</a><a className="menu-trigger" href="#about" aria-label="Mở menu">☰</a></div>
       </header>
 
       <section className="hero">
@@ -281,14 +285,17 @@ export default function Home() {
 
       <section className="templates" id="templates">
         <div className="section-heading"><div><span className="eyebrow">THE INVITATION COLLECTION</span><h2>Tìm thiết kế dành riêng cho dịp của bạn</h2><p className="section-subtitle">Từ những buổi tiệc thân mật đến ngày trọng đại — bắt đầu với một mẫu bạn yêu thích.</p></div><div className="catalog-total"><b>{visibleTemplates.length.toString().padStart(2,"0")}</b><span> / 90<br/>MẪU HIỂN THỊ</span></div></div>
-        <div className="category-pills">
+        <div className="category-pills catalog-tabs">
           <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>90</small></button>
           {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
         </div>
         <div className="template-tools">
           <div className="search-wrap"><span aria-hidden="true">⌕</span><input aria-label="Tìm mẫu thiệp" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm theo tên, dịp hoặc mã mẫu..." />{search && <button type="button" onClick={() => setSearch("")} aria-label="Xóa tìm kiếm">×</button>}</div>
           <div className="catalog-result-note">{search || featuredOnly || activeCategory !== "all" ? `Đang hiển thị ${visibleTemplates.length} mẫu phù hợp` : "Khám phá thiết kế theo từng dịp đặc biệt"}</div><div className="template-filter-controls">
-            <label className="featured-filter"><input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} /> Mẫu đề xuất</label>
+            <label className="featured-filter"><input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} /> Đề xuất</label>
+            <label className="sort-filter">Gói
+              <select value={packageFilter} onChange={(event) => setPackageFilter(event.target.value as typeof packageFilter)}><option value="all">Tất cả gói</option><option value="basic">Basic</option><option value="premium">Premium</option></select>
+            </label>
             <label className="sort-filter">Sắp xếp
               <select value={sortMode} onChange={(event) => setSortMode(event.target.value as typeof sortMode)}>
                 <option value="recommended">Đề xuất</option><option value="name">Tên A–Z</option><option value="code">Mã mẫu</option>
@@ -300,6 +307,7 @@ export default function Home() {
           {visibleTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
+              <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
               <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
@@ -309,6 +317,18 @@ export default function Home() {
             </article>;
           })}
           {visibleTemplates.length === 0 && <div className="empty-state">Không tìm thấy mẫu phù hợp. Thử từ khóa khác nhé.</div>}
+        </div>
+      </section>
+
+      {serviceBannerVisible && <aside className="service-banner"><div><b>Bận rộn? Để CART làm giúp</b><p>Dịch vụ thiết kế thiệp mời chỉn chu theo yêu cầu của bạn.</p><a href="#about">Xem dịch vụ →</a></div><button onClick={() => setServiceBannerVisible(false)} aria-label="Đóng thông báo">×</button></aside>}
+      <a className="support-fab" href="mailto:support@cart.example" aria-label="Liên hệ hỗ trợ">☏</a>
+
+      <section className="led-landing" id="led">
+        <div className="led-inner">
+          <div className="led-copy"><a className="led-breadcrumb" href="#">Trang chủ</a><span className="led-kicker">PHÔNG NỀN SÂN KHẤU TIỆC CƯỚI</span><h2>Màn hình LED đám cưới <i>có tên hai bạn</i></h2><p>Biến sân khấu ngày trọng đại thành khoảnh khắc đáng nhớ với hiệu ứng ngân hà, sao băng và dải lụa chuyển động. Cá nhân hóa tên cô dâu chú rể cùng thông tin gia đình.</p><div className="led-actions"><a href="#templates" className="led-primary">Tạo màn hình miễn phí →</a><a href="#led-preview" className="led-secondary">Xem mẫu</a></div></div>
+          <div className={"led-stage led-layout-" + ledLayout} id="led-preview"><div className="led-stars"></div><div className="led-side-screen"><small>HAPPY</small><b>♡</b><small>WEDDING</small></div><div className="led-main-screen"><small>THE WEDDING CELEBRATION</small><h3>MINH <i>&</i> ANH</h3><p>FOREVER STARTS HERE</p><span>✦　✧　✦</span></div><div className="led-side-screen"><small>MINH</small><b>✧</b><small>ANH</small></div></div>
+          <div className="led-layout-picker"><button className={ledLayout==="triple"?"active":""} onClick={()=>setLedLayout("triple")}>▥ <small>3 màn hình</small></button><button className={ledLayout==="wide"?"active":""} onClick={()=>setLedLayout("wide")}>▭ <small>Màn hình rộng</small></button><button className={ledLayout==="single"?"active":""} onClick={()=>setLedLayout("single")}>▯ <small>Màn hình đơn</small></button></div>
+          <div className="led-library-title"><span>CURATED SCENES</span><b>THƯ VIỆN MẪU</b></div>
         </div>
       </section>
 
