@@ -1137,3 +1137,116 @@ footer .logo span { color:#ff8b83; }
   .studio-toolrail button { flex:0 0 54px; }
   .studio-settings-tabs button { font-size:9px; padding-inline:4px; }
 }
+
+/* ─── CineLove-inspired discovery catalog and wedding LED landing ─── */
+.navbar .logo { font-size:22px; letter-spacing:-1px; font-weight:850; }
+.navbar .logo span { color:#e83e83; }
+.navbar-actions { display:flex; align-items:center; gap:12px; }
+.navbar .menu-trigger {
+  width:40px; height:40px; display:grid; place-items:center;
+  border:1px solid #eee5ec; border-radius:12px; color:#39354a;
+  background:#fff; font-size:19px; text-decoration:none;
+}
+.catalog-tabs { flex-wrap:nowrap; overflow-x:auto; padding:5px 2px 12px; scrollbar-width:thin; }
+.catalog-tabs button { flex:0 0 auto; white-space:nowrap; }
+.catalog-tabs button.active {
+  color:#315f7b; background:#fff; border-color:#9fb5c4;
+  box-shadow:0 3px 10px #263a4a12;
+}
+.template-tools { box-shadow:0 8px 24px #25264a07; }
+.template-filter-controls { gap:10px; }
+.sort-filter select { min-width:120px; }
+.template { position:relative; overflow:hidden; }
+.template-tier {
+  position:absolute; z-index:2; top:12px; right:12px;
+  padding:6px 9px; border-radius:7px; font-size:9px;
+  font-weight:850; letter-spacing:.6px; box-shadow:0 3px 12px #17172a18;
+}
+.template-tier.basic { color:#34313a; background:#fff; }
+.template-tier.premium { color:#fff; background:linear-gradient(135deg,#282633,#4a4658); }
+.service-banner {
+  position:fixed; z-index:30; left:50%; bottom:24px; transform:translateX(-50%);
+  width:min(560px,calc(100vw - 32px)); display:flex; justify-content:space-between;
+  align-items:flex-start; gap:18px; padding:17px 19px; border:1px solid #f4d8e5;
+  border-radius:16px; background:linear-gradient(110deg,#fff,#fff5f9);
+  box-shadow:0 18px 55px #25213a24;
+}
+.service-banner b { color:#2e2b3d; font-size:14px; }
+.service-banner p { margin:5px 0 7px; color:#777486; font-size:12px; }
+.service-banner a { color:#dc397d; font-size:12px; font-weight:800; text-decoration:none; }
+.service-banner>button { width:28px; height:28px; border:0; border-radius:50%; background:#f6e8ee; color:#746778; font-size:20px; cursor:pointer; }
+.support-fab {
+  position:fixed; z-index:29; right:22px; bottom:22px; width:54px; height:54px;
+  display:grid; place-items:center; border-radius:50%; color:#fff; background:#e83e83;
+  box-shadow:0 9px 25px #e83e8350; font-size:25px; text-decoration:none;
+}
+.led-landing {
+  position:relative; overflow:hidden; color:#fff;
+  background:
+    radial-gradient(ellipse at 75% 28%,#4b367e66 0,transparent 34%),
+    radial-gradient(ellipse at 12% 90%,#7a3b7850 0,transparent 35%),
+    linear-gradient(145deg,#100f20,#19162e 55%,#111322);
+  padding:86px clamp(20px,7vw,100px) 70px;
+}
+.led-inner { max-width:1180px; margin:0 auto; }
+.led-copy { max-width:650px; margin:0 auto 40px; text-align:center; }
+.led-breadcrumb { display:inline-block; margin-bottom:22px; color:#b7aecb; font-size:11px; text-decoration:none; }
+.led-kicker { display:block; width:max-content; max-width:100%; margin:0 auto 17px; padding:8px 13px; border:1px solid #c8a9e34a; border-radius:99px; color:#e3b8df; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+.led-copy h2 { margin:0; color:#fff; font:clamp(34px,5vw,58px)/1.08 Georgia,serif; letter-spacing:-1.5px; }
+.led-copy h2 i { color:#f18ab5; font-weight:400; }
+.led-copy>p { max-width:590px; margin:18px auto 24px; color:#c0bbd1; font-size:13px; line-height:1.9; }
+.led-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:11px; }
+.led-primary,.led-secondary { min-height:45px; display:inline-flex; align-items:center; justify-content:center; padding:0 19px; border-radius:10px; font-size:12px; font-weight:800; text-decoration:none; }
+.led-primary { color:#fff; background:linear-gradient(120deg,#ed4b91,#c92d80); box-shadow:0 10px 25px #e83e8338; }
+.led-secondary { color:#fff; border:1px solid #ffffff4a; background:#ffffff0b; }
+.led-stage {
+  position:relative; isolation:isolate; min-height:300px; display:flex; align-items:center; justify-content:center; gap:13px;
+  padding:34px; border:1px solid #b89ce344; border-radius:18px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 80%,#9e5cae55,transparent 55%),linear-gradient(180deg,#16152b,#25203b 68%,#110f20);
+  box-shadow:0 25px 65px #0008,inset 0 0 60px #c18dff12;
+}
+.led-stars { position:absolute; z-index:-1; inset:0; opacity:.8; background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#dcb5ff 1px,transparent 1.5px); background-size:47px 47px,73px 73px; background-position:0 0,19px 25px; }
+.led-main-screen,.led-side-screen {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  border:1px solid #e9c9ff75; background:linear-gradient(145deg,#33284fdd,#17182fef);
+  box-shadow:0 0 30px #bd7cff35,inset 0 0 24px #fff1;
+}
+.led-main-screen { width:58%; min-height:210px; padding:25px 15px; outline:5px solid #d7b7f31c; }
+.led-main-screen small,.led-side-screen small { color:#e8c5df; font-size:8px; letter-spacing:2px; }
+.led-main-screen h3 { margin:13px 0 5px; color:#fff0e8; font:clamp(27px,5vw,48px)/1 Georgia,serif; letter-spacing:4px; text-shadow:0 0 20px #f5c5e8a8; }
+.led-main-screen h3 i { color:#e9a5ca; font-weight:400; }
+.led-main-screen p { color:#d8c4e5; font-size:9px; letter-spacing:2px; }
+.led-main-screen>span { color:#f1c7e5; }
+.led-side-screen { width:18%; min-height:150px; padding:12px 5px; }
+.led-side-screen b { margin:12px 0; color:#f5c4e6; font-size:27px; text-shadow:0 0 18px #eeb1ff; }
+.led-layout-wide .led-side-screen { display:none; }
+.led-layout-wide .led-main-screen { width:88%; min-height:220px; }
+.led-layout-single .led-side-screen { display:none; }
+.led-layout-single .led-main-screen { width:62%; min-height:250px; border-radius:48% 48% 8px 8px; }
+.led-layout-picker { display:flex; justify-content:center; gap:10px; margin:18px auto 42px; }
+.led-layout-picker button { min-width:104px; display:flex; flex-direction:column; align-items:center; gap:5px; padding:10px 13px; border:1px solid #ffffff25; border-radius:10px; color:#bdb5ce; background:#ffffff08; cursor:pointer; font-size:18px; }
+.led-layout-picker button.active { border-color:#c8a5f0; color:#fff; background:#a17bd22b; box-shadow:0 0 0 2px #c8a5f022; }
+.led-layout-picker small { font-size:9px; }
+.led-library-title { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.led-library-title span { color:#d69ac8; font-size:9px; font-weight:800; letter-spacing:2.5px; }
+.led-library-title b { color:#fff; font:26px Georgia,serif; letter-spacing:2px; }
+@media(max-width:640px) {
+ .navbar nav { display:none; }
+ .navbar .login { padding:10px 13px; font-size:11px; }
+ .catalog-tabs { margin-right:-18px; }
+ .template-grid { gap:12px; }
+ .template-art { min-height:190px; }
+ .service-banner { bottom:84px; }
+ .support-fab { width:48px; height:48px; right:15px; bottom:18px; }
+ .led-landing { padding:62px 16px 52px; }
+ .led-stage { min-height:220px; gap:6px; padding:18px 8px; }
+ .led-main-screen { min-height:160px; width:62%; padding:15px 7px; }
+ .led-side-screen { min-height:115px; width:17%; }
+ .led-main-screen h3 { letter-spacing:1px; }
+ .led-layout-picker { gap:6px; }
+ .led-layout-picker button { min-width:0; flex:1; padding:9px 5px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .led-main-screen { animation:led-glow 4s ease-in-out infinite alternate; }
+ @keyframes led-glow { from { box-shadow:0 0 20px #bd7cff24,inset 0 0 20px #fff1; } to { box-shadow:0 0 42px #e9a4ff55,inset 0 0 35px #fff2; } }
+}
