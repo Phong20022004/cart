@@ -189,6 +189,10 @@ export default function Home() {
     setPassword("");
     setHint("");
     setShowExtra(false);
+    setPreviewOpened(false);
+    setLayoutMode(template.category === "wedding" ? "editorial" : "classic");
+    setTextAlign("center");
+    setFontScale(1);
     setSelected(template);
   }
 
@@ -267,10 +271,40 @@ export default function Home() {
               </div>
               <div className={"preview-stage " + (previewOpened ? "is-opened" : "")}>
                 <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
-                  <div className="cover-face"><span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small></div>
-                  <div className="inside-face"><span className="design-top">A SPECIAL INVITATION</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
-                    {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
-                    <span className="design-line"></span><small>WE WOULD LOVE TO SEE YOU</small>
+                  <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
+                    {selected.category === "wedding" ? <>
+                      <span className="magazine-kicker">THE WEDDING EDITION · NO. 01</span>
+                      <span className="magazine-rule"></span>
+                      <span className="magazine-overline">A STORY OF TWO HEARTS</span>
+                      <h2 className="magazine-title">{values.title || "Our Love Begins"}</h2>
+                      <div className="magazine-couple">{values.bride || "Tên cô dâu"} <i>&</i> {values.groom || "Tên chú rể"}</div>
+                      {values.photo ? <img className="magazine-cover-photo" src={values.photo} alt="Ảnh bìa thiệp cưới" /> : <div className="magazine-photo-placeholder"><span>✦</span><small>YOUR PHOTO HERE</small></div>}
+                      <div className="magazine-cover-footer"><span>{values.date || "THE WEDDING DAY"}</span><span>ISSUE · 2027</span></div>
+                      <small className="magazine-open-hint">MỞ THIỆP ĐỂ KHÁM PHÁ CÂU CHUYỆN</small>
+                    </> : <>
+                      <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small>
+                    </>}
+                  </div>
+                  <div className={"inside-face " + (selected.category === "wedding" ? "wedding-inside" : "")}>
+                    {selected.category === "wedding" ? <>
+                      <div className="magazine-inside-head"><span>OUR LOVE BEGINS</span><span>THE WEDDING JOURNAL · 2027</span></div>
+                      <h2 className="inside-couple">{values.bride || "Tên cô dâu"} <i>&</i> {values.groom || "Tên chú rể"}</h2>
+                      <p className="magazine-intro">{values.guest || "Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc đặc biệt trong hành trình của chúng tôi."}</p>
+                      <div className="magazine-event-grid">
+                        <div><small>THE DATE</small><b>{values.date || "Ngày cưới"}</b></div>
+                        <div><small>THE TIME</small><b>{values.time || "Thời gian"}</b></div>
+                        <div className="magazine-venue"><small>THE PLACE</small><b>{values.venue || "Địa điểm tổ chức"}</b></div>
+                      </div>
+                      <div className="magazine-columns">
+                        <section><span>01 / INTERVIEW</span><h3>Our story</h3><p>{values.ceremony || "Một hành trình yêu thương, một lời hẹn ước và một ngày chúng tôi muốn sẻ chia cùng bạn."}</p></section>
+                        <section><span>02 / GALLERY</span><h3>Moments</h3>{values.photo ? <img src={values.photo} alt="Khoảnh khắc của đôi uyên ương" /> : <div className="gallery-placeholder">A COLLECTION OF MEMORIES</div>}</section>
+                      </div>
+                      <div className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
+                    </> : <>
+                      <span className="design-top">A SPECIAL INVITATION</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
+                      {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
+                      <span className="design-line"></span><small>WE WOULD LOVE TO SEE YOU</small>
+                    </>}
                   </div>
                 </div>
               </div>
