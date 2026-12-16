@@ -266,7 +266,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div className={"preview-stage " + (previewOpened ? "is-opened" : "")}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className="cover-face"><span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small></div>
                   <div className="inside-face"><span className="design-top">A SPECIAL INVITATION</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3>
                     {selectedCategory.fields.filter((field) => values[field.key]).map((field) => <p key={field.key}><b>{field.label}:</b> {values[field.key]}</p>)}
