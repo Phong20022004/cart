@@ -5005,3 +5005,9 @@ footer .logo span { color:#ff8b83; }
 .preview-stage.is-opened .invitation-particle{animation-duration:calc(var(--duration,12s) * .68)}
 @media(max-width:720px){.particle-settings{gap:10px;padding:12px}.particle-settings-copy{flex-basis:100%}.particle-toggle,.particle-intensity{font-size:10px}.invitation-particle{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.invitation-particle{animation:none!important;opacity:.28!important;transform:none!important}.invitation-atmosphere.effects-enabled .invitation-particle{top:12%}.invitation-atmosphere.effects-enabled .invitation-particle:nth-child(3n){top:72%}}
+
+/* Replay control for the category particle preview */
+.particle-replay-button{min-height:36px;padding:0 14px;border:1px solid #cbd9d5;border-radius:999px;background:linear-gradient(135deg,#edf5f1,#fff);color:#3f6c5c;font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.particle-replay-button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px #3f6c5c20}
+.particle-replay-button:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.particle-replay-button{transition:none}}
