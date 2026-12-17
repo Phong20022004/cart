@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import WeddingEnhancements from "./wedding-enhancements";
 
 type CategoryId =
-  | "wedding" | "birthday" | "graduation" | "anniversary" | "event" | "congratulations";
+  | "wedding" | "birthday" | "grand-opening" | "first-birthday"
+  | "graduation" | "anniversary" | "engagement" | "event"
+  | "longevity" | "housewarming" | "congratulations";
 
 type Field = { key: string; label: string; placeholder: string; type?: string };
 type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--category-accent"?: string; "--font-scale": number };
