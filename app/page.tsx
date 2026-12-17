@@ -77,14 +77,24 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm", placeholder: "Nhà hàng / địa chỉ" },
       { key: "theme", label: "Chủ đề trang trí", placeholder: "Gấu, mây, pastel..." },
     ] },
-  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 12, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 20, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
     fields: [
       { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
       { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
       { key: "degree", label: "Bậc học / Khóa", placeholder: "Class of 2027" },
+      { key: "slogan", label: "Slogan / câu truyền cảm hứng", placeholder: "The best is yet to come..." },
       { key: "date", label: "Ngày buổi lễ / tiệc", placeholder: "", type: "date" },
       { key: "time", label: "Thời gian", placeholder: "17:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
+      { key: "mapUrl", label: "Liên kết bản đồ", placeholder: "https://maps.google.com/..." },
+      { key: "intro", label: "Thư mời / lời dẫn", placeholder: "Trân trọng kính mời bạn đến chung vui..." },
+      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "08:00 | Check-in\\n08:30 | Khai mạc\\n09:00 | Trao bằng\\n10:00 | Chụp ảnh lưu niệm" },
+      { key: "photo", label: "Ảnh chân dung / ảnh bìa (URL)", placeholder: "https://..." },
+      { key: "photo2", label: "Ảnh kỷ niệm 2 (URL)", placeholder: "https://..." },
+      { key: "photo3", label: "Ảnh kỷ niệm 3 (URL)", placeholder: "https://..." },
+      { key: "gratitude", label: "Lời tri ân", placeholder: "Cảm ơn gia đình, thầy cô và bạn bè..." },
+      { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
+      { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
   { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 12, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
     fields: [
@@ -161,7 +171,7 @@ const names: Record<CategoryId, string[]> = {
   birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
-  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion"],
+  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion", "Midnight Scholar", "Ivory Laureate", "Campus Memories", "Minimal Degree", "Royal Academia", "Sunrise Horizon", "Botanical Graduate", "The Last Bell"],
   anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years"],
   engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge", "Champagne Promise", "Modern Heirloom Ring", "Olive Vows", "Satin Ceremony", "The Engagement Edit"],
   event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours"],
@@ -618,6 +628,27 @@ export default function Home() {
                         {selectedCategory.fields.filter((field) => values[field.key] && !["guest","message","agenda","story"].includes(field.key)).map((field) => <div className="category-detail" key={field.key}><small>{field.label.toUpperCase()}</small><b>{values[field.key]}</b></div>)}
                       </div>
                       {(values.agenda || values.story || values.message) && <div className="category-message"><small> A NOTE FOR YOU </small><p>{values.agenda || values.story || values.message}</p></div>}
+                      {selected.category === "graduation" && <>
+                        <section className="graduation-hero">
+                          <span className="graduation-eyebrow">THE CLASS OF {values.degree || "2027"}</span>
+                          <h2>{values.graduate || values.host || "Tên tân cử nhân"}</h2>
+                          <p>{values.school || "Tên trường · Chuyên ngành"}</p>
+                          <strong>{values.slogan || "The best is yet to come."}</strong>
+                        </section>
+                        {values.intro && <section className="graduation-letter"><span>A PERSONAL INVITATION</span><p>{values.intro}</p></section>}
+                        {values.timeline && <section className="graduation-timeline"><span>CELEBRATION SCHEDULE</span><h3>Lịch trình buổi lễ</h3><ol>{values.timeline.split(/\\r?\\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{(parts[0]||"").trim()}</b><span>{(parts.slice(1).join("|")||"Hoạt động").trim()}</span></li>;})}</ol></section>}
+                        {(values.photo || values.photo2 || values.photo3) && <section className="graduation-gallery"><span>THE JOURNEY SO FAR</span><h3>Những khoảnh khắc đáng nhớ</h3><div>{[values.photo,values.photo2,values.photo3].filter(Boolean).map((url,index)=><img key={url} src={url} alt={"Kỷ niệm tốt nghiệp "+(index+1)}/>)}</div></section>}
+                        {(values.venue || values.mapUrl) && <section className="graduation-location"><span>MEET ME THERE</span><h3>{values.venue || "Địa điểm tổ chức"}</h3>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở bản đồ chỉ đường ↗</a>}</section>}
+                        {(values.gratitude || values.futureMessage) && <section className="graduation-gratitude"><span>WITH GRATITUDE & HOPE</span>{values.gratitude && <p>{values.gratitude}</p>}{values.futureMessage && <em>{values.futureMessage}</em>}</section>}
+                        {rsvpEnabled && <form className="graduation-rsvp" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã lưu xác nhận trên trình duyệt này. Muốn đồng bộ phản hồi của khách trên nhiều thiết bị, CART cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");setRsvpReply("");}}>
+                          <span>PLEASE RSVP</span><h3>Bạn sẽ tham dự chứ?</h3>
+                          <input required placeholder="Họ tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/>
+                          <select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Chọn xác nhận</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select>
+                          <textarea placeholder="Gửi lời chúc (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/>
+                          <button type="submit">Gửi xác nhận & lời chúc</button>
+                        </form>}
+                        <div className="graduation-signoff">CONGRATULATIONS · MADE WITH CART</div>
+                      </>}
                       {selected.category === "anniversary" && <>
                         {values.intro && <section className="anniversary-letter"><span> A LETTER FROM THE HOST </span><p>{values.intro}</p></section>}
                         {(values.guestRole || values.tableNumber || values.dressCode) && <section className="anniversary-guest-card"><span>YOUR PERSONAL INVITATION</span><b>{previewGuestName || "Quý khách"}</b><div>{values.guestRole}</div><div>{values.tableNumber && "Khu vực / bàn: " + values.tableNumber}</div><div>{values.dressCode && "Dress code: " + values.dressCode}</div></section>}
