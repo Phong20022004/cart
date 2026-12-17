@@ -468,9 +468,7 @@ export default function Home() {
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
               <button className={"template-art design design-" + (item.style % 36) + " category-" + item.category + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
-                <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
-                <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
-                <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
+                {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
               </button>
               <div className="template-info"><div><div className="template-title-row"><h3>{item.name}</h3>{item.featured && <span className="template-featured">ĐỀ XUẤT</span>}</div><p>{cat.name} · Mã {item.id.toUpperCase()}</p></div><button onClick={() => openEditor(item)}>Xem & tùy chỉnh ↗</button></div>
             </article>;
@@ -547,9 +545,20 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
-                    {selected.category === "birthday" ? <>
+                    {selected.category === "graduation" ? <>
+                      <div className="graduation-cover-top"><span>COMMENCEMENT</span><b>✦</b><span>CLASS OF {values.degree || "2027"}</span></div>
+                      <div className="graduation-cover-emblem">{["✦","❧","✧","▦","✺","❋","◈","✳"][selected.style % 8]}</div>
+                      {values.photo ? <img className="graduation-cover-photo" src={values.photo} alt="Ảnh chân dung tân cử nhân"/> : <div className="graduation-cover-photo graduation-cover-placeholder"><span>🎓</span><small>YOUR GRADUATION PORTRAIT</small></div>}
+                      <span className="graduation-cover-kicker">THE NEXT CHAPTER BEGINS</span>
+                      <h2>{values.graduate || values.host || "Tên tân cử nhân"}</h2>
+                      <p>{values.school || "Tên trường · Chuyên ngành"}</p>
+                      <div className="graduation-cover-rule"></div>
+                      <strong>{values.slogan || "Dream big. Go beyond."}</strong>
+                      <span className="graduation-cover-date">{values.date || "COMMENCEMENT DAY"}{values.time ? " · " + values.time : ""}</span>
+                      <small className="graduation-cover-hint">OPEN TO CELEBRATE ↓</small>
+                    </> : selected.category === "birthday" ? <>
                       <span className="birthday-kicker">✦ YOU ARE INVITED ✦</span>
                       <div className="birthday-cover-art">{values.photo ? <img src={values.photo} alt="Ảnh nhân vật chính" /> : <span>🎂</span>}</div>
                       <span className="birthday-age">{values.age || "A SPECIAL DAY"}</span>
@@ -629,8 +638,8 @@ export default function Home() {
                       </div>
                       {(values.agenda || values.story || values.message) && <div className="category-message"><small> A NOTE FOR YOU </small><p>{values.agenda || values.story || values.message}</p></div>}
                       {selected.category === "graduation" && <>
-                        <section className="graduation-hero">
-                          <span className="graduation-eyebrow">THE CLASS OF {values.degree || "2027"}</span>
+                        <section className={"graduation-hero graduation-hero-skin graduation-hero-skin-" + (selected.style % 8)}>
+                          <span className="graduation-eyebrow">✦ THE CLASS OF {values.degree || "2027"} · COMMENCEMENT ✦</span>
                           <h2>{values.graduate || values.host || "Tên tân cử nhân"}</h2>
                           <p>{values.school || "Tên trường · Chuyên ngành"}</p>
                           <strong>{values.slogan || "The best is yet to come."}</strong>
