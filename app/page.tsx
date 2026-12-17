@@ -292,8 +292,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     mapUrl: "https://www.google.com/maps/search/?api=1&query=convention+center+Seoul",
     speaker: "Khách mời và diễn giả sẽ được ban tổ chức công bố",
     dressCode: "Smart casual",
-    agenda: "08:30 | Check-in và networking\n09:30 | Khai mạc\n10:00 | Chia sẻ chủ đề chính\n13:30 | Workshop thực hành\n15:30 | Kết nối cộng đồng"
-16:30 | Tổng kết",
+    agenda: "08:30 | Check-in và networking\n09:30 | Khai mạc\n10:00 | Chia sẻ chủ đề chính\n13:30 | Workshop thực hành\n15:30 | Kết nối cộng đồng\n16:30 | Tổng kết",
     registrationUrl: "",
     contact: "Liên hệ ban tổ chức CART Community để được hỗ trợ.",
     guest: "Trân trọng kính mời bạn tham gia ngày hội kết nối, học hỏi và chia sẻ ý tưởng.",
