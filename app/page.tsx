@@ -80,7 +80,7 @@ const categories: CategoryInfo[] = [
       { key: "contactPhone", label: "Số điện thoại liên hệ", placeholder: "090..." },
       { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
     ] },
-  { id: "greeting", name: "Greeting Cards", subtitle: "Thiệp chúc mừng", count: 12, defaultTitle: "With Love & Gratitude", defaultHost: "Người gửi",
+  { id: "greeting", name: "Greeting Cards", subtitle: "Thiệp chúc mừng", count: 24, defaultTitle: "With Love & Gratitude", defaultHost: "Người gửi",
     fields: [
       { key: "occasion", label: "Dịp chúc mừng", placeholder: "Ngày Phụ nữ Việt Nam 20/10" },
       { key: "recipient", label: "Tên người nhận", placeholder: "Tên người được chúc mừng" },
@@ -197,12 +197,24 @@ const palettes = [
   ["#f5e5d5", "#ad805a"], ["#e7edff", "#566fbd"], ["#f9e9f4", "#b77ca6"],
   ["#e4e7f7", "#626da5"], ["#e2f1e9", "#438b72"], ["#f2e8da", "#9b7754"],
   ["#eee7fa", "#8870a9"], ["#f7ebd8", "#b28a4c"], ["#f0e6d8", "#9d7655"],
+  ["#f5ecd8", "#a77c36"],
+  ["#f8e6eb", "#b66d83"],
+  ["#e4eef5", "#527c98"],
+  ["#e3eee7", "#4e8067"],
+  ["#ece5f5", "#80649c"],
+  ["#f7e5d8", "#b56e50"],
+  ["#f2efe8", "#817865"],
+  ["#e6eaf7", "#6879a9"],
+  ["#e4f0e2", "#5f8d67"],
+  ["#29263d", "#d9bb78"],
+  ["#f8e9df", "#bd8068"],
+  ["#e9edf1", "#617889"],
 ];
 
 const names: Record<CategoryId, string[]> = {
   wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Jade Harmony", "Cherry Blossom", "Royal Sapphire", "Champagne Garden", "Vietnamese Heritage", "Minimalist Editorial", "Lavender Promise", "Emerald Palace", "Sunset Terracotta", "Pearl Lace", "Celestial Night", "Lotus Serenity"],
   birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Pearl Balloon", "Enchanted Garden", "Disco Fever", "Pink Champagne", "Superhero Bash", "Kawaii Dream", "Midnight Galaxy", "Tropical Fiesta", "Vintage Postcard", "Lavender Cake", "Royal Celebration", "Boho Picnic"],
-  greeting: ["20/10 · Blooming Gratitude", "8/3 · A Day for Her", "20/11 · Thank You, Teacher", "Birthday Wishes", "Christmas Warmth", "New Year Blessings", "Mother's Day", "Father's Day", "Congratulations", "Best Wishes", "Thank You with Love", "Just for You"],
+  greeting: ["20/10 · Blooming Gratitude", "8/3 · A Day for Her", "20/11 · Thank You, Teacher", "Birthday Wishes", "Christmas Warmth", "New Year Blessings", "Mother's Day", "Father's Day", "Congratulations", "Best Wishes", "Thank You with Love", "Just for You", "Golden Laurel", "Sakura Wishes", "Ocean Blue", "Emerald Thanks", "Royal Purple", "Sunset Celebration", "Minimal Ivory", "Blue Hydrangea", "Tropical Joy", "Midnight Gold", "Peach Blossom", "Modern Confetti"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
   graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion"],
@@ -551,7 +563,7 @@ export default function Home() {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : item.category === "birthday" ? " birthday-catalog-b" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : item.category === "birthday" ? " birthday-catalog-b" + String(item.style + 1).padStart(2,"0") : item.category === "greeting" ? " greeting-catalog-g" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
@@ -631,7 +643,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : selected.category === "greeting" ? " greeting-skin-g" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "greeting" ? <>
                       <div className="greeting-petals" aria-hidden="true"><i>✿</i><i>❀</i><i>✾</i><i>❁</i><i>✿</i><i>❀</i><i>✾</i><i>❁</i></div>
