@@ -5684,11 +5684,10 @@ footer .logo span { color:#b7a5ff; }
     min-height: 0;
     overflow: hidden;
     display: grid;
-    grid-template-columns: minmax(250px, .88fr) minmax(220px, .68fr) minmax(390px, 1.24fr);
+    grid-template-columns: minmax(300px, .9fr) minmax(420px, 1.1fr);
     align-items: stretch;
   }
   .editor-form,
-  .settings-column,
   .preview-column {
     min-width: 0;
     min-height: 0;
@@ -5698,30 +5697,15 @@ footer .logo span { color:#b7a5ff; }
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
   }
-  .settings-column {
-    padding: 20px;
-    border: 1px solid #e8eaf1;
-    border-radius: 13px;
-    background: #fff;
-    box-shadow: 0 5px 18px #252b4308;
-  }
-  .settings-column .studio-settings-box { position: static; width: 100%; }
   .preview-column { display: flex; flex-direction: column; }
 }
 @media (max-width: 900px) {
   .editor-body { overflow-y: auto; min-height: 0; }
   .editor-form,
-  .settings-column,
   .preview-column {
     min-width: 0;
     max-height: none;
     overflow: visible;
-  }
-  .settings-column {
-    padding: 13px;
-    border: 1px solid #e8eaf1;
-    border-radius: 13px;
-    background: #fff;
   }
 }
 
