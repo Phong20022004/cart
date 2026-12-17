@@ -54,3 +54,10 @@ Open http://localhost:3000.
 ## Project status
 
 The six-category, 235-template Premium catalog is implemented on the feature branch. Build and browser QA must still be run before production release.
+
+
+## Shared particle effects
+- One reusable particle overlay powers all six invitation categories with category-specific symbols and motion: graduation, birthday, event, anniversary, greeting, and wedding.
+- Preview controls offer Off / Light / Medium / High intensity plus a manual effect trigger.
+- Intensity preference is stored locally in the browser. Particle animation respects reduced-motion preferences and is disabled when Off is selected.
+- Current implementation is a front-end preview effect; published invitation persistence and cross-device settings require a backend.
