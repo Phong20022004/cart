@@ -118,6 +118,9 @@ const categories: CategoryInfo[] = [
     fields: [
       { key: "couple", label: "Tên cá nhân / cặp đôi / đơn vị", placeholder: "Tên hai người hoặc tổ chức" },
       { key: "milestone", label: "Dịp kỷ niệm / số năm", placeholder: "10 năm yêu nhau, 20 năm thành lập..." },
+      { key: "storyHighlight", label: "Dấu mốc đáng nhớ", placeholder: "Ngày gặp nhau, thành tựu, chuyến đi đáng nhớ..." },
+      { key: "yearsTogether", label: "Số năm / cột mốc", placeholder: "5 năm, 10 năm, 25 năm, 50 năm..." },
+      { key: "celebrationType", label: "Loại kỷ niệm", placeholder: "Ngày cưới, ngày yêu, thành lập công ty, hội khóa..." },
       { key: "anniversaryDate", label: "Ngày kỷ niệm gốc", placeholder: "", type: "date" },
       { key: "date", label: "Ngày tổ chức buổi tiệc", placeholder: "", type: "date" },
       { key: "time", label: "Thời gian", placeholder: "18:00" },
