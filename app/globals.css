@@ -1602,3 +1602,17 @@ footer .logo span { color:#ff8b83; }
 .wedding-gift-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:#17231dcc;animation:greeting-rise .25s ease both}.wedding-gift-modal{position:relative;width:min(100%,680px);max-height:88vh;overflow:auto;padding:32px 22px;background:#fffdf8;border-radius:18px;text-align:center;color:#53695d;box-shadow:0 24px 80px #0005}.wedding-gift-close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:30px;color:#667b69;cursor:pointer}.wedding-gift-modal>span{letter-spacing:3px;font-size:10px;color:#a28b60}.wedding-gift-modal h3{font:28px Georgia,serif}.wedding-gift-accounts article{display:grid;justify-items:center;gap:7px;padding:16px;border:1px solid #e2dacb;border-radius:12px;min-width:0}.wedding-gift-accounts article img{width:min(100%,180px);aspect-ratio:1;object-fit:contain;margin-top:8px}.wedding-gift-accounts article a{color:#607d69;font-size:12px}.wedding-gift-thanks{margin:22px 0 0;font:italic 15px Georgia,serif}
 @media(max-width:560px){.wedding-family-grid,.wedding-gift-accounts{grid-template-columns:1fr}.wedding-family-grid article,.wedding-date-panel,.wedding-dresscode,.wedding-timeline,.wedding-gallery,.wedding-wishes,.wedding-gift-teaser{padding:18px 14px}.wedding-gallery-stage{height:240px}.wedding-date-panel>div{gap:10px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.wedding-gallery-stage img,.wedding-gift-overlay{transition:none;animation:none}}
+
+
+.wedding-mini-calendar{display:block!important;width:min(100%,330px);margin:20px auto!important;padding:14px;border:1px solid #e1d8c7;border-radius:12px;background:#fff}
+.wedding-calendar-week,.wedding-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wedding-calendar-week span{padding:5px 0;color:#9a8d76;font-size:10px}
+.wedding-calendar-days{margin-top:7px}
+.wedding-calendar-days b,.wedding-calendar-days i{display:grid;place-items:center;min-height:30px;border-radius:50%;font-size:11px;font-weight:500;font-style:normal}
+.wedding-calendar-days .wedding-day-selected{background:#617f6b;color:#fff;font-weight:800;box-shadow:0 3px 10px #617f6b40}
+.wedding-quick-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.wedding-quick-actions a{padding:10px 16px;border:1px solid #8ba18e;border-radius:24px;color:#5c7865;text-decoration:none;font-size:12px;background:#fffdf8}
+.wedding-quick-actions a:hover,.wedding-action-button:hover{background:#eaf0e9}
+.wedding-gift-overlay{cursor:pointer}.wedding-gift-modal{cursor:default}
+.magazine-rsvp-form{scroll-margin-top:24px}
+@media(max-width:560px){.wedding-mini-calendar{padding:10px}.wedding-calendar-days b,.wedding-calendar-days i{min-height:28px}.wedding-quick-actions{gap:8px}.wedding-quick-actions a{font-size:11px;padding:9px 12px}}
