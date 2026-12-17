@@ -512,6 +512,7 @@ export default function Home() {
   const [rsvpGuestName, setRsvpGuestName] = useState("");
   const [rsvpGuestMessage, setRsvpGuestMessage] = useState("");
   const [birthdayMusicPlaying, setBirthdayMusicPlaying] = useState(false);
+  const [giftDetailsOpen, setGiftDetailsOpen] = useState(false);
   const [birthdayLikes, setBirthdayLikes] = useState(0);
   const [birthdayWish, setBirthdayWish] = useState("");
   const [birthdayWishes, setBirthdayWishes] = useState<string[]>([]);
@@ -551,10 +552,10 @@ export default function Home() {
   }, [selected?.id]);
 
   useEffect(() => {
-    if (!selected || selected.category !== "birthday") return;
+    if (!selected || !values.date) return;
     const timer = window.setInterval(() => setCountdownNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
-  }, [selected?.id]);
+  }, [selected?.id, values.date]);
 
   useEffect(() => {
     setBirthdayMusicPlaying(false);
@@ -564,10 +565,11 @@ export default function Home() {
   }, [selected?.id]);
 
   useEffect(() => {
-    if (!birthdayAudioRef.current) return;
-    if (birthdayMusicPlaying && values.audio) void birthdayAudioRef.current.play().catch(() => setBirthdayMusicPlaying(false));
-    else birthdayAudioRef.current.pause();
-  }, [birthdayMusicPlaying, values.audio]);
+    const player = birthdayAudioRef.current;
+    if (!player) return;
+    if (previewOpened && values.audio) void player.play().catch(() => {});
+    else player.pause();
+  }, [previewOpened, values.audio, selected?.id]);
 
   useEffect(() => {
     if (!selected || (selected.category === "wedding" && weddingMode !== "vertical") || !autoScroll) return;
@@ -1063,7 +1065,9 @@ export default function Home() {
                         <section><span>01 / OUR STORY</span><h3>Our story</h3><p>{values.story || values.ceremony || "Một hành trình yêu thương, một lời hẹn ước và một ngày chúng tôi muốn sẻ chia cùng bạn."}</p>{values.anniversaryDate && <small className="story-anniversary">OUR JOURNEY BEGAN · {values.anniversaryDate}</small>}</section>
                         <section><span>02 / GALLERY</span><h3>Moments</h3>{values.photo ? <img src={values.photo} alt="Khoảnh khắc của đôi uyên ương" /> : <div className="gallery-placeholder">A COLLECTION OF MEMORIES</div>}</section>
                       </div>
-                      <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small>{values.date && <em>{Math.max(0,Math.ceil((new Date(values.date+"T"+(values.time||"00:00")).getTime()-Date.now())/86400000))} ngày nữa</em>}</div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>{rsvpEnabled && <form className="magazine-rsvp-form" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã ghi nhận phản hồi trên trình duyệt này. Để chủ thiệp nhận phản hồi từ khách ở thiết bị khác cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");}}><b>PLEASE RSVP</b><p>Vui lòng xác nhận tham dự</p><input required placeholder="Tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/><select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select><textarea placeholder="Lời nhắn gửi đến cô dâu chú rể (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/><button type="submit">Gửi xác nhận</button></form>}<div id="wedding-rsvp" className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
+                      <section className="event-countdown-card"><span>COUNTDOWN TO OUR DAY</span><h3>Đếm ngược đến giờ tổ chức</h3>{(() => { const target=values.date?new Date(values.date+"T"+(values.time||"00:00")+":00").getTime():0; const total=Math.max(0,Math.floor((target-countdownNow)/1000)); return <div className="event-countdown-units">{[{n:Math.floor(total/86400),t:"Ngày"},{n:Math.floor(total%86400/3600),t:"Giờ"},{n:Math.floor(total%3600/60),t:"Phút"},{n:total%60,t:"Giây"}].map(v=><div key={v.t}><b>{String(v.n).padStart(2,"0")}</b><small>{v.t}</small></div>)}</div>; })()}</section>
+                       <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small></div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{(values.venue || values.venueName) && <iframe title="Bản đồ địa điểm tổ chức" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={"https://www.google.com/maps?q="+encodeURIComponent([values.venueName,values.venue].filter(Boolean).join(", "))+"&output=embed"}/ >}{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>
+                       {(values.brideBank || values.brideAccount || values.groomBank || values.groomAccount || values.brideQr || values.groomQr) && <section className="wedding-gift-section"><button type="button" className="wedding-gift-toggle" aria-expanded={giftDetailsOpen} onClick={()=>setGiftDetailsOpen(v=>!v)}>♡ Gửi quà mừng <span>{giftDetailsOpen?"−":"＋"}</span></button>{giftDetailsOpen && <div className="wedding-gift-details">{(values.brideBank||values.brideAccount||values.brideQr) && <div><b>Mừng cưới cô dâu</b><p>{values.brideBank}</p><p>{values.brideAccountName}</p><strong>{values.brideAccount}</strong>{values.brideQr && <img src={values.brideQr} alt="QR mừng cưới cô dâu"/>}</div>}{(values.groomBank||values.groomAccount||values.groomQr) && <div><b>Mừng cưới chú rể</b><p>{values.groomBank}</p><p>{values.groomAccountName}</p><strong>{values.groomAccount}</strong>{values.groomQr && <img src={values.groomQr} alt="QR mừng cưới chú rể"/>}</div>}</div>}</section>}{rsvpEnabled && <form className="magazine-rsvp-form" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã ghi nhận phản hồi trên trình duyệt này. Để chủ thiệp nhận phản hồi từ khách ở thiết bị khác cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");}}><b>PLEASE RSVP</b><p>Vui lòng xác nhận tham dự</p><input required placeholder="Tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/><select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select><textarea placeholder="Lời nhắn gửi đến cô dâu chú rể (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/><button type="submit">Gửi xác nhận</button></form>}<div id="wedding-rsvp" className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
                       <WeddingEnhancements values={values} templateId={selected.id} />
                       {supplementalPhotos.length > 0 && <section className="extra-album-preview"><span>ẢNH PHỤ</span><h3>Những khoảnh khắc đáng nhớ</h3><div className="birthday-gallery">{supplementalPhotos.map((src,index)=><figure key={"wedding-extra-photo-"+index}><img src={src} alt={"Ảnh phụ "+(index+1)}/><figcaption>Ảnh {index+1}</figcaption></figure>)}</div></section>}
                     </> : <>
@@ -1120,7 +1124,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="preview-actions">{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền · nhấn Play để nghe</span><audio controls loop preload="metadata" src={values.audio} className="preview-audio"/></div>}{values.video && <div className="anniversary-audio-control"><span>▶ Video giới thiệu</span><video controls playsInline preload="metadata" src={values.video} style={{width:"100%",maxHeight:420,borderRadius:14}}/></div>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+              <div className="preview-actions">{values.audio && <audio ref={birthdayAudioRef} loop preload="auto" src={values.audio} style={{display:"none"}}/>}{values.video && <div className="anniversary-audio-control"><span>▶ Video giới thiệu</span><video controls playsInline preload="metadata" src={values.video} style={{width:"100%",maxHeight:420,borderRadius:14}}/></div>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
         </section>
