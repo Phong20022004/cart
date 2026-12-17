@@ -574,9 +574,10 @@ export default function Home() {
 
   function openEditor(template: Template) {
     const category = categories.find((item) => item.id === template.category)!;
-    const initial: Record<string, string> = { title: category.defaultTitle, host: category.defaultHost, ...(demoByCategory[template.category] || {}) };
+    const initial: Record<string, string> = { title: category.defaultTitle, host: category.defaultHost };
     category.fields.forEach((field) => { initial[field.key] = ""; });
     extras.forEach((field) => { initial[field.key] = ""; });
+    Object.assign(initial, demoByCategory[template.category] || {});
     setValues(initial);
     setPasswordEnabled(false);
     setPassword("");
