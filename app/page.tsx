@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import WeddingEnhancements from "./wedding-enhancements";
 
 type CategoryId =
   | "wedding" | "birthday" | "grand-opening" | "first-birthday"
@@ -31,16 +32,33 @@ const categories: CategoryInfo[] = [
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
+      { key: "brideParents", label: "Đại diện / bố mẹ nhà gái", placeholder: "Ông bà ..." },
+      { key: "groomParents", label: "Đại diện / bố mẹ nhà trai", placeholder: "Ông bà ..." },
+      { key: "brideAddress", label: "Địa chỉ gia đình nhà gái", placeholder: "Địa chỉ nhà gái..." },
+      { key: "groomAddress", label: "Địa chỉ gia đình nhà trai", placeholder: "Địa chỉ nhà trai..." },
       { key: "family", label: "Đại diện gia đình", placeholder: "Gia đình hai bên" },
       { key: "ceremony", label: "Lễ cưới / Tiệc cưới", placeholder: "Lễ thành hôn" },
-      { key: "date", label: "Ngày tổ chức", placeholder: "", type: "date" },
-      { key: "time", label: "Giờ tổ chức", placeholder: "11:00", type: "time" },
+      { key: "date", label: "Ngày tổ chức (dương lịch)", placeholder: "", type: "date" },
+      { key: "lunarDate", label: "Ngày âm lịch", placeholder: "Ví dụ: 15 tháng 8 năm Bính Ngọ" },
+      { key: "time", label: "Giờ tổ chức / khai tiệc", placeholder: "11:00", type: "time" },
       { key: "anniversaryDate", label: "Ngày kỷ niệm / ngày bắt đầu yêu", placeholder: "", type: "date" },
       { key: "story", label: "Câu chuyện tình yêu", placeholder: "Chia sẻ hành trình của hai bạn..." },
+      { key: "photo", label: "Ảnh bìa / ảnh cưới chính (URL)", placeholder: "https://..." },
+      { key: "gallery", label: "Album ảnh cưới (URL, phân cách bằng dấu phẩy)", placeholder: "https://anh-1.jpg, https://anh-2.jpg" },
       { key: "venueName", label: "Tên địa điểm / nhà hàng", placeholder: "Tên nhà hàng, sảnh tiệc..." },
       { key: "venue", label: "Địa chỉ đầy đủ", placeholder: "Số nhà, đường, phường, thành phố..." },
       { key: "mapUrl", label: "Liên kết Google Maps", placeholder: "https://maps.google.com/..." },
+      { key: "dressCode", label: "Dress code / màu trang phục", placeholder: "Xanh navy, trắng kem..." },
+      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "09:00 | Đón khách\\n10:00 | Làm lễ\\n11:00 | Khai tiệc" },
       { key: "guest", label: "Lời ngỏ / Lời mời", placeholder: "Trân trọng kính mời..." },
+      { key: "brideBank", label: "Ngân hàng cô dâu", placeholder: "Tên ngân hàng" },
+      { key: "brideAccount", label: "Số tài khoản cô dâu", placeholder: "Số tài khoản" },
+      { key: "brideAccountName", label: "Chủ tài khoản cô dâu", placeholder: "NGUYEN VAN A" },
+      { key: "brideQr", label: "Ảnh QR cô dâu (URL)", placeholder: "https://..." },
+      { key: "groomBank", label: "Ngân hàng chú rể", placeholder: "Tên ngân hàng" },
+      { key: "groomAccount", label: "Số tài khoản chú rể", placeholder: "Số tài khoản" },
+      { key: "groomAccountName", label: "Chủ tài khoản chú rể", placeholder: "TRAN VAN B" },
+      { key: "groomQr", label: "Ảnh QR chú rể (URL)", placeholder: "https://..." },
     ] },
   { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 22, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
     fields: [
@@ -633,6 +651,7 @@ export default function Home() {
                         <section><span>02 / GALLERY</span><h3>Moments</h3>{values.photo ? <img src={values.photo} alt="Khoảnh khắc của đôi uyên ương" /> : <div className="gallery-placeholder">A COLLECTION OF MEMORIES</div>}</section>
                       </div>
                       <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small>{values.date && <em>{Math.max(0,Math.ceil((new Date(values.date+"T"+(values.time||"00:00")).getTime()-Date.now())/86400000))} ngày nữa</em>}</div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>{rsvpEnabled && <form className="magazine-rsvp-form" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã ghi nhận phản hồi trên trình duyệt này. Để chủ thiệp nhận phản hồi từ khách ở thiết bị khác cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");}}><b>PLEASE RSVP</b><p>Vui lòng xác nhận tham dự</p><input required placeholder="Tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/><select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select><textarea placeholder="Lời nhắn gửi đến cô dâu chú rể (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/><button type="submit">Gửi xác nhận</button></form><div className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
+                      <WeddingEnhancements values={values} templateId={selected.id} />
                     </> : <>
                       <div className="category-inside-heading"><span>YOU ARE INVITED</span><h2>{values.title || selected.name}</h2><p>{personalizedGreeting(previewGuestName)}</p></div>
                       <div className="category-detail-grid">
