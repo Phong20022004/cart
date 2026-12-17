@@ -1589,7 +1589,7 @@ footer .logo span { color:#ff8b83; }
 .graduation-gratitude em { display:block; margin-top:12px; color:#9a7a45; font:italic 15px/1.6 Georgia,serif; }
 .graduation-rsvp { display:flex; flex-direction:column; gap:9px; padding:18px; background:#fff; border:1px solid #dce3eb; border-radius:10px; box-shadow:0 8px 25px #233d5b0c; }
 .graduation-rsvp h3 { margin:0 0 5px; font-size:22px; }
-.graduation-rsvp input,.graduation-rsvp select,.graduation-rsvp textarea { width:100%; min-height:39px; padding:10px 11px; border:1px solid #dce2e9; border-radius:6px; background:#fbfcfe; color:#344b67; font:12px inherit; }
+.graduation-rsvp input,.graduation-rsvp select,.graduation-rsvp textarea { width:100%; min-height:39px; padding:10px 11px; border:1px solid #dce2e9; border-radius:6px; background:#fbfcfe; color:#344b67; font:inherit; font-size:12px; }
 .graduation-rsvp textarea { min-height:66px; resize:vertical; }
 .graduation-rsvp button { min-height:42px; border:0; border-radius:6px; background:#263f60; color:#fff; font-size:11px; font-weight:800; letter-spacing:.3px; cursor:pointer; }
 .graduation-signoff { padding-top:8px; color:#9a7a45; font-size:8px; font-weight:850; letter-spacing:2px; text-align:center; }
