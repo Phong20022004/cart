@@ -57,7 +57,6 @@ const categories = [
       { key: "anniversaryDate", label: "Ngày kỷ niệm / ngày bắt đầu yêu", placeholder: "", type: "date" },
       { key: "story", label: "Câu chuyện tình yêu", placeholder: "Chia sẻ hành trình của hai bạn..." },
       { key: "photo", label: "Ảnh bìa / ảnh cưới chính (URL)", placeholder: "https://..." },
-      { key: "gallery", label: "Album ảnh cưới (URL, phân cách bằng dấu phẩy)", placeholder: "https://anh-1.jpg, https://anh-2.jpg" },
       { key: "venueName", label: "Tên địa điểm / nhà hàng", placeholder: "Tên nhà hàng, sảnh tiệc..." },
       { key: "venue", label: "Địa chỉ đầy đủ", placeholder: "Số nhà, đường, phường, thành phố..." },
       { key: "mapUrl", label: "Liên kết Google Maps", placeholder: "https://maps.google.com/..." },
@@ -103,8 +102,6 @@ const categories = [
       { key: "intro", label: "Thư mời / lời dẫn", placeholder: "Trân trọng kính mời bạn đến chung vui..." },
       { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "08:00 | Check-in\\n08:30 | Khai mạc\\n09:00 | Trao bằng\\n10:00 | Chụp ảnh lưu niệm" },
       { key: "photo", label: "Ảnh chân dung / ảnh bìa (URL)", placeholder: "https://..." },
-      { key: "photo2", label: "Ảnh kỷ niệm 2 (URL)", placeholder: "https://..." },
-      { key: "photo3", label: "Ảnh kỷ niệm 3 (URL)", placeholder: "https://..." },
       { key: "gratitude", label: "Lời tri ân", placeholder: "Cảm ơn gia đình, thầy cô và bạn bè..." },
       { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
@@ -410,9 +407,9 @@ async function chooseGoogleDriveGuestFile():Promise<{name:string;csv:string}> {
 }
 
 const extras: Field[] = [
-  { key: "extraAlbum", label: "Album ảnh bổ sung (tối đa 7 ảnh)", placeholder: "Chọn ảnh từ thiết bị bên dưới" },
+  ...Array.from({ length: 10 }, (_, index) => ({ key: "extraPhoto" + (index + 1), label: "Ảnh " + (index + 1), placeholder: "Chọn ảnh từ thư viện" })),
   { key: "thumbnail", label: "Ảnh đại diện khi chia sẻ (URL)", placeholder: "https://..." },
-  { key: "video", label: "Video giới thiệu (URL)", placeholder: "https://..." },
+  { key: "video", label: "Video giới thiệu (1 video)", placeholder: "Chọn video từ thư viện" },
   { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
   { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Số điện thoại, email..." },
   { key: "guestList", label: "Danh sách khách / nhóm nhận thiệp (nếu cần)", placeholder: "Tên khách hoặc nhóm khách..." },
@@ -589,13 +586,14 @@ export default function Home() {
   }, [selected, previewOpened, scrollRevealEffect, weddingMode, layoutMode, graduationLayout]);
 
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
+  const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "").filter(Boolean);
   async function handleImageSelection(key: string, fileList: FileList | null, multiple = false) {
     if (!fileList?.length) return;
     const files = Array.from(fileList).filter((file) => file.type.startsWith("image/"));
     if (!files.length) { alert("Vui lòng chọn tệp hình ảnh."); return; }
     const existing = multiple ? (values[key] || "").split(/\r?\n/).filter(Boolean) : [];
-    const remaining = multiple ? Math.max(0, 7 - existing.length) : 1;
-    if (multiple && remaining === 0) { alert("Album thông tin bổ sung chỉ được tối đa 7 ảnh."); return; }
+    const remaining = multiple ? Math.max(0, 10 - existing.length) : 1;
+    if (multiple && remaining === 0) { alert("Mỗi thiệp chỉ được tối đa 10 ảnh bổ sung."); return; }
     const limited = files.slice(0, multiple ? remaining : 1);
     const tooLarge = limited.find((file) => file.size > 8 * 1024 * 1024);
     if (tooLarge) { alert("Mỗi ảnh tối đa 8 MB. Vui lòng chọn ảnh nhẹ hơn."); return; }
@@ -606,7 +604,7 @@ export default function Home() {
         reader.onerror = () => reject(new Error("Không đọc được ảnh."));
         reader.readAsDataURL(file);
       })));
-      setField(key, multiple ? [...existing, ...dataUrls].slice(0, 7).join("\n") : dataUrls[0]);
+      setField(key, multiple ? [...existing, ...dataUrls].slice(0, 10).join("\n") : dataUrls[0]);
     } catch {
       alert("Không thể tải ảnh này. Hãy thử lại với định dạng JPG, PNG hoặc WebP.");
     }
