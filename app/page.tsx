@@ -372,6 +372,10 @@ export default function Home() {
     const category = categories.find((item) => item.id === template.category)!;
     const initial: Record<string, string> = { title: category.defaultTitle, host: category.defaultHost };
     category.fields.forEach((field) => { initial[field.key] = ""; });
+    if (template.category === "greeting") {
+      initial.occasion = template.name.startsWith("20/10") ? "Ngày Phụ nữ Việt Nam 20/10" : template.name.startsWith("8/3") ? "Ngày Quốc tế Phụ nữ 8/3" : template.name.startsWith("20/11") ? "Ngày Nhà giáo Việt Nam 20/11" : template.name;
+      initial.title = template.name.startsWith("20/10") ? "Chúc mừng Ngày Phụ nữ Việt Nam" : template.name;
+    }
     extras.forEach((field) => { initial[field.key] = ""; });
     setValues(initial);
     setPasswordEnabled(false);
