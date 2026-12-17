@@ -282,6 +282,11 @@ export default function Home() {
   const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
 
   useEffect(() => {
+    if (!selected) return;
+    setGuestRows((old) => old.map((guest) => guest.templateId === selected.id ? guest : { ...guest, templateId: selected.id }));
+  }, [selected?.id]);
+
+  useEffect(() => {
     if (!selected || selected.category !== "wedding" || weddingMode !== "vertical" || !autoScroll) return;
     const timer = window.setInterval(() => {
       const el = previewScrollRef.current;
@@ -317,9 +322,7 @@ export default function Home() {
 
   function addImportedGuests(rows: Array<{name:string;email:string;phone:string;group:string;template:string}>, source:string) {
     const imported: GuestRecord[] = rows.map((guest,index)=>{
-      const requested=guest.template.trim().toLowerCase();
-      const matched=templates.find(t=>t.id.toLowerCase()===requested||t.name.toLowerCase()===requested);
-      return {id:"guest-"+Date.now()+"-"+index,name:guest.name,email:guest.email,phone:guest.phone,group:guest.group,templateId:matched?.id||selected?.id||templates[0].id,inviteCode:"CART-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"Chưa xuất bản"};
+      return {id:"guest-"+Date.now()+"-"+index,name:guest.name,email:guest.email,phone:guest.phone,group:guest.group,templateId:selected?.id||templates[0].id,inviteCode:"CART-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"Chưa xuất bản"};
     });
     setGuestRows(old=>[...old,...imported]);
     setGuestImportSource(source+" · "+imported.length+" khách");
@@ -340,7 +343,8 @@ export default function Home() {
 
   function exportGuestAssignments() {
     const header=["Tên khách","Email","Điện thoại","Nhóm khách","Mã thiệp","Tên mẫu thiệp","Trạng thái"];
-    const lines=[header,...guestRows.map(g=>{const t=templates.find(x=>x.id===g.templateId);return [g.name,g.email,g.phone,g.group,g.inviteCode,t?.name||g.templateId,g.status];})];
+    const sharedTemplate=selected?.name||templates.find(x=>x.id===guestRows[0]?.templateId)?.name||"";
+    const lines=[header,...guestRows.map(g=>[g.name,g.email,g.phone,g.group,g.inviteCode,sharedTemplate,g.status])];
     const csv="\uFEFF"+lines.map(line=>line.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CART_guest_invitation_mapping.csv";a.click();URL.revokeObjectURL(url);
   }
@@ -448,21 +452,21 @@ export default function Home() {
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
               <section className="guest-manager">
-                <div className="guest-manager-head"><div><span>GUEST MANAGEMENT</span><h3>Danh sách khách mời</h3><p>Nhập từ Google Drive hoặc tải tệp CSV để ghép khách với mẫu thiệp.</p></div><b>{guestRows.length} khách</b></div>
+                <div className="guest-manager-head"><div><span>GUEST MANAGEMENT</span><h3>Danh sách khách mời</h3><p>Nhập danh sách khách. Toàn bộ khách trong sự kiện này sẽ dùng chung mẫu thiệp và mật mã.</p></div><b>{guestRows.length} khách</b></div>
                 <div className="guest-import-actions"><button type="button" className="guest-drive-button" onClick={importGuestsFromDrive} disabled={guestImporting}>{guestImporting?"Đang kết nối...":"↗ Nhập từ Google Drive"}</button><label className="guest-csv-button">Tải CSV<input type="file" accept=".csv,text/csv" onChange={e=>{const file=e.target.files?.[0];if(file) void importGuestsFromCsv(file);e.currentTarget.value="";}} /></label></div>
                 <p className="guest-format-note">Google Sheets hoặc CSV · Cột bắt buộc: Tên khách / Name. Cột tùy chọn: Email, Điện thoại, Nhóm, Mã mẫu thiệp.</p>
                 {guestImportSource&&<p className="guest-import-success">Đã nhập: {guestImportSource}</p>}
                 {guestImportError&&<p className="guest-import-error">{guestImportError}</p>}
                 {guestRows.length>0&&<>
                   <div className="guest-table-toolbar"><b>BẢNG ĐỐI CHIẾU KHÁCH & THIỆP</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất bảng CSV</button></div>
-                  <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp được gán</th><th>Mã khách</th><th>Trạng thái</th><th></th></tr></thead><tbody>
-                    {guestRows.map(guest=><tr key={guest.id}><td><b>{guest.name}</b></td><td>{guest.email||"—"}<small>{guest.phone}</small></td><td>{guest.group||"—"}</td><td><select aria-label={"Mẫu thiệp cho "+guest.name} value={guest.templateId} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,templateId:e.target.value}:item))}>{templates.map(t=><option key={t.id} value={t.id}>{t.name} · {t.id.toUpperCase()}</option>)}</select></td><td><code>{guest.inviteCode}</code></td><td><span className="guest-status">{guest.status}</span></td><td><button type="button" className="guest-remove" aria-label={"Xóa "+guest.name} onClick={()=>setGuestRows(old=>old.filter(item=>item.id!==guest.id))}>×</button></td></tr>)}
+                  <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp dùng chung</th><th>Mã khách</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+                    {guestRows.map(guest=><tr key={guest.id}><td><b>{guest.name}</b></td><td>{guest.email||"—"}<small>{guest.phone}</small></td><td>{guest.group||"—"}</td><td><span className="guest-shared-template">{selected?.name || templates.find(t=>t.id===guest.templateId)?.name || guest.templateId}</span><small>Đồng bộ toàn bộ khách</small></td><td><code>{guest.inviteCode}</code></td><td><span className="guest-status">{guest.status}</span></td><td><button type="button" className="guest-remove" aria-label={"Xóa "+guest.name} onClick={()=>setGuestRows(old=>old.filter(item=>item.id!==guest.id))}>×</button></td></tr>)}
                   </tbody></table></div>
-                  <p className="guest-privacy-note">Bảng này hiện được xử lý trong phiên trình duyệt. Mã khách là mã đối chiếu nội bộ, chưa phải đường dẫn thiệp đã xuất bản. CART cần backend để lưu danh sách an toàn, tạo link riêng và ghi nhận trạng thái gửi/xem/RSVP.</p>
+                  <p className="guest-privacy-note">Mẫu thiệp được đồng bộ cho toàn bộ khách; mật mã cấu hình bên dưới cũng dùng chung. Mã khách hiện chỉ là mã đối chiếu nội bộ, chưa phải đường dẫn thiệp đã xuất bản. CART cần backend để lưu danh sách an toàn, tạo link riêng và ghi nhận trạng thái gửi/xem/RSVP.</p>
                 </>}
               </section>
               <div className="security-toggle"><div><b>Bảo vệ thiệp bằng mật mã</b><p>Khách cần nhập mật mã mới xem được thiệp.</p></div><input aria-label="Bật bảo vệ mật mã" type="checkbox" checked={passwordEnabled} onChange={(e) => setPasswordEnabled(e.target.checked)} /></div>
-              {passwordEnabled && <><label htmlFor="inv-password">Mật mã (số hoặc chữ/ký tự)</label><input id="inv-password" type="password" autoComplete="new-password" placeholder="Nhập mật mã" value={password} onChange={(e) => setPassword(e.target.value)} /><label htmlFor="inv-hint">Gợi ý mật mã (không bắt buộc)</label><input id="inv-hint" placeholder="Ví dụ: ngày kỷ niệm của chúng tôi" value={hint} onChange={(e) => setHint(e.target.value)} /><p className="security-note">Lưu ý: giao diện hiện mới cho phép cấu hình và xem trước. Chưa có máy chủ xác thực nên chưa thể dùng mật mã này để bảo vệ thiệp thật.</p></>}
+              {passwordEnabled && <><label htmlFor="inv-password">Mật mã (số hoặc chữ/ký tự)</label><input id="inv-password" type="password" autoComplete="new-password" placeholder="Nhập mật mã" value={password} onChange={(e) => setPassword(e.target.value)} /><label htmlFor="inv-hint">Gợi ý mật mã (không bắt buộc)</label><input id="inv-hint" placeholder="Ví dụ: ngày kỷ niệm của chúng tôi" value={hint} onChange={(e) => setHint(e.target.value)} /><p className="security-note">Mật mã và gợi ý này là cấu hình chung của sự kiện, áp dụng giống nhau cho toàn bộ khách trong bảng. Lưu ý: hiện mới lưu cấu hình ở bản nháp trên trình duyệt; cần backend để xác thực mật mã khi khách mở thiệp trên thiết bị khác.</p></>}
               <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
