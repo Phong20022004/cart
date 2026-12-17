@@ -7,6 +7,7 @@ A responsive digital invitation web app prototype built with Next.js, React and 
 - Invitation categories for wedding, birthday, graduation, congratulations, grand opening, first birthday, anniversary, engagement, events, longevity and housewarming
 - 109 wedding invitation templates
 - 107 birthday invitation templates
+- 36 anniversary invitation templates for relationship, wedding, family and company milestones
 - 36 congratulations invitation templates
 - 84 special event invitation templates across conferences, galas, festivals, workshops, product launches and networking events
 - Template filtering by category, name, recommendation, package and code
@@ -35,4 +36,4 @@ Password protection is currently a frontend demonstration only. The password is 
 
 ## Project status
 
-This repository contains a frontend prototype with expanded wedding, birthday and congratulations template collections. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes and payments are not implemented yet.
+This repository contains a frontend prototype with expanded wedding, birthday, anniversary and congratulations template collections. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes and payments are not implemented yet.
