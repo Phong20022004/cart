@@ -1512,3 +1512,12 @@ footer .logo span { color:#ff8b83; }
   .birthday-countdown-grid b { font-size: 22px; }
   .birthday-gallery img { height: 120px; }
 }
+
+
+.category-preview-birthday .birthday-section { animation: birthday-rise .65s ease both; }
+.birthday-heart-pop { display: inline-block; color: #df5576; font-size: 30px; line-height: 1; animation: birthday-float-heart 1.15s ease-out both; pointer-events: none; }
+@keyframes birthday-float-heart {
+  0% { opacity: 0; transform: translateY(12px) scale(.5) rotate(-12deg); }
+  18% { opacity: 1; transform: translateY(0) scale(1.2) rotate(8deg); }
+  100% { opacity: 0; transform: translateY(-54px) scale(.8) rotate(18deg); }
+}
