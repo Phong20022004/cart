@@ -144,7 +144,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "09:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
     ] },
-  { id: "event", name: "Special Events", subtitle: "Sự kiện / Hội nghị / Gala", count: 36, defaultTitle: "An Event to Remember", defaultHost: "Ban tổ chức",
+  { id: "event", name: "Special Events", subtitle: "Sự kiện / Hội nghị / Gala", count: 60, defaultTitle: "An Event to Remember", defaultHost: "Ban tổ chức",
     fields: [
       { key: "eventName", label: "Tên sự kiện / chương trình", placeholder: "Tên chương trình" },
       { key: "organizer", label: "Đơn vị / ban tổ chức", placeholder: "Tên công ty, câu lạc bộ..." },
