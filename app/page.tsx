@@ -221,14 +221,14 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     dressCode: "Trang phục thanh lịch · Ưu tiên màu pastel",
     timeline: "09:30 | Đón khách và chụp ảnh\n10:30 | Cử hành lễ thành hôn\n11:30 | Khai tiệc\n13:00 | Giao lưu và chụp ảnh lưu niệm",
     guest: "Sự hiện diện của quý khách là niềm vui và vinh dự của hai gia đình.",
-    // Dữ liệu ngân hàng giả lập để minh họa giao diện; tuyệt đối không dùng để chuyển khoản.
-    brideBank: "Vietcombank · TÀI KHOẢN DEMO",
-    brideAccount: "DEMO-THAO-001",
-    brideAccountName: "DANG PHUONG THAO · DEMO",
+    // Không điền sẵn tài khoản giả; chủ thiệp tự nhập thông tin nhận mừng.
+    brideBank: "",
+    brideAccount: "",
+    brideAccountName: "",
     brideQr: "",
-    groomBank: "BIDV · TÀI KHOẢN DEMO",
-    groomAccount: "DEMO-PHONG-001",
-    groomAccountName: "LE THANH PHONG · DEMO",
+    groomBank: "",
+    groomAccount: "",
+    groomAccountName: "",
     groomQr: ""
   },
   birthday: {
