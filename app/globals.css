@@ -2924,3 +2924,277 @@ export default function Home() {
 .template-art.anniversary-skin-a53{background:radial-gradient(circle at 15% 20%,#fff9,transparent 28%),linear-gradient(145deg,#fffaf1,#dfc9af)!important;color:#9b7958!important}.template-art.anniversary-skin-a53:before{content:"❦";position:absolute;inset:12px;border:1px solid currentColor;border-radius:18px;opacity:.35;display:grid;place-items:start center;padding-top:12px;font-size:24px}.preview-card.anniversary-skin-a53{--paper:#f1e6d9!important;--ink:#9b7958!important;--category-accent:#9b7958!important}.preview-card.anniversary-skin-a53 .cover-face,.preview-card.anniversary-skin-a53 .inside-face{background:radial-gradient(circle at 15% 20%,#fff9,transparent 28%),linear-gradient(145deg,#fffaf1,#dfc9af);color:#9b7958}.preview-card.anniversary-skin-a53 .category-cover-kicker,.preview-card.anniversary-skin-a53 .category-cover-symbol,.preview-card.anniversary-skin-a53 .category-cover-date{color:#9b7958}
 .template-art.anniversary-skin-a54{background:linear-gradient(145deg,#fffafd,#ddc6d1)!important;color:#94717f!important}.template-art.anniversary-skin-a54:before{content:"❦";position:absolute;inset:12px;border:1px solid currentColor;border-radius:8px;opacity:.35;display:grid;place-items:start center;padding-top:12px;font-size:24px}.preview-card.anniversary-skin-a54{--paper:#eee5e8!important;--ink:#94717f!important;--category-accent:#94717f!important}.preview-card.anniversary-skin-a54 .cover-face,.preview-card.anniversary-skin-a54 .inside-face{background:linear-gradient(145deg,#fffafd,#ddc6d1);color:#94717f}.preview-card.anniversary-skin-a54 .category-cover-kicker,.preview-card.anniversary-skin-a54 .category-cover-symbol,.preview-card.anniversary-skin-a54 .category-cover-date{color:#94717f}
 .category-preview-anniversary .cover-face:after{content:"❦  ✧  ❦";position:absolute;bottom:23px;left:0;right:0;text-align:center;letter-spacing:7px;opacity:.45;pointer-events:none}.category-preview-anniversary .category-cover-symbol{font-size:42px;text-shadow:0 5px 18px #0001}.category-preview-anniversary .design-line{width:76px;max-width:36%;height:1px;background:currentColor;opacity:.55;margin:18px auto}.template-art.category-anniversary{transition:transform .25s ease,box-shadow .25s ease}@media(hover:hover){.template-art.category-anniversary:hover{transform:translateY(-5px);box-shadow:0 16px 34px #27213a20}}
+
+/* Anniversary missing theme coverage */
+.template-art.anniversary-skin-a01{background:linear-gradient(145deg,#fffaf1,#dfc39e)!important;color:#8b6845!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a01:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a01{--paper:#f4e6d4!important;--ink:#8b6845!important;--category-accent:#8b6845!important}
+.preview-card.anniversary-skin-a01 .cover-face,.preview-card.anniversary-skin-a01 .inside-face{background:linear-gradient(145deg,#fffaf1,#dfc39e);color:#8b6845}
+.template-art.anniversary-skin-a02{background:linear-gradient(145deg,#fbfbff,#c4c9dc)!important;color:#5d6688!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a02:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a02{--paper:#e7e9f2!important;--ink:#5d6688!important;--category-accent:#5d6688!important}
+.preview-card.anniversary-skin-a02 .cover-face,.preview-card.anniversary-skin-a02 .inside-face{background:linear-gradient(145deg,#fbfbff,#c4c9dc);color:#5d6688}
+.template-art.anniversary-skin-a03{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0)!important;color:#a35f66!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a03:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a03{--paper:#f6e7e5!important;--ink:#a35f66!important;--category-accent:#a35f66!important}
+.preview-card.anniversary-skin-a03 .cover-face,.preview-card.anniversary-skin-a03 .inside-face{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0);color:#a35f66}
+.template-art.anniversary-skin-a04{background:linear-gradient(145deg,#fbfff9,#c2d6c2)!important;color:#587a63!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a04:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a04{--paper:#e7efe7!important;--ink:#587a63!important;--category-accent:#587a63!important}
+.preview-card.anniversary-skin-a04 .cover-face,.preview-card.anniversary-skin-a04 .inside-face{background:linear-gradient(145deg,#fbfff9,#c2d6c2);color:#587a63}
+.template-art.anniversary-skin-a05{background:linear-gradient(145deg,#fffaf0,#cdbda7)!important;color:#79644f!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a05:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a05{--paper:#e9e0d2!important;--ink:#79644f!important;--category-accent:#79644f!important}
+.preview-card.anniversary-skin-a05 .cover-face,.preview-card.anniversary-skin-a05 .inside-face{background:linear-gradient(145deg,#fffaf0,#cdbda7);color:#79644f}
+.template-art.anniversary-skin-a06{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad)!important;color:#a07a4e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a06:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a06{--paper:#f3eadb!important;--ink:#a07a4e!important;--category-accent:#a07a4e!important}
+.preview-card.anniversary-skin-a06 .cover-face,.preview-card.anniversary-skin-a06 .inside-face{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad);color:#a07a4e}
+.template-art.anniversary-skin-a07{background:linear-gradient(145deg,#fff8f6,#dcb6b8)!important;color:#9b626a!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a07:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a07{--paper:#f0dfe0!important;--ink:#9b626a!important;--category-accent:#9b626a!important}
+.preview-card.anniversary-skin-a07 .cover-face,.preview-card.anniversary-skin-a07 .inside-face{background:linear-gradient(145deg,#fff8f6,#dcb6b8);color:#9b626a}
+.template-art.anniversary-skin-a08{background:linear-gradient(145deg,#fbfaf4,#c9c8b8)!important;color:#6f7668!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a08:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a08{--paper:#e8e5dc!important;--ink:#6f7668!important;--category-accent:#6f7668!important}
+.preview-card.anniversary-skin-a08 .cover-face,.preview-card.anniversary-skin-a08 .inside-face{background:linear-gradient(145deg,#fbfaf4,#c9c8b8);color:#6f7668}
+.template-art.anniversary-skin-a09{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2)!important;color:#78678e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a09:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a09{--paper:#e9e4f3!important;--ink:#78678e!important;--category-accent:#78678e!important}
+.preview-card.anniversary-skin-a09 .cover-face,.preview-card.anniversary-skin-a09 .inside-face{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2);color:#78678e}
+.template-art.anniversary-skin-a10{background:linear-gradient(145deg,#f8fbff,#b9cbe0)!important;color:#55729b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a10:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a10{--paper:#e1e9f3!important;--ink:#55729b!important;--category-accent:#55729b!important}
+.preview-card.anniversary-skin-a10 .cover-face,.preview-card.anniversary-skin-a10 .inside-face{background:linear-gradient(145deg,#f8fbff,#b9cbe0);color:#55729b}
+.template-art.anniversary-skin-a11{background:linear-gradient(145deg,#fffaf0,#dfc19a)!important;color:#98704b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a11:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a11{--paper:#f3e6d5!important;--ink:#98704b!important;--category-accent:#98704b!important}
+.preview-card.anniversary-skin-a11 .cover-face,.preview-card.anniversary-skin-a11 .inside-face{background:linear-gradient(145deg,#fffaf0,#dfc19a);color:#98704b}
+.template-art.anniversary-skin-a12{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be)!important;color:#658365!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a12:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a12{--paper:#e6eee4!important;--ink:#658365!important;--category-accent:#658365!important}
+.preview-card.anniversary-skin-a12 .cover-face,.preview-card.anniversary-skin-a12 .inside-face{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be);color:#658365}
+.template-art.anniversary-skin-a13{background:linear-gradient(145deg,#fffaf1,#dfc39e)!important;color:#8b6845!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a13:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a13{--paper:#f4e6d4!important;--ink:#8b6845!important;--category-accent:#8b6845!important}
+.preview-card.anniversary-skin-a13 .cover-face,.preview-card.anniversary-skin-a13 .inside-face{background:linear-gradient(145deg,#fffaf1,#dfc39e);color:#8b6845}
+.template-art.anniversary-skin-a14{background:linear-gradient(145deg,#fbfbff,#c4c9dc)!important;color:#5d6688!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a14:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a14{--paper:#e7e9f2!important;--ink:#5d6688!important;--category-accent:#5d6688!important}
+.preview-card.anniversary-skin-a14 .cover-face,.preview-card.anniversary-skin-a14 .inside-face{background:linear-gradient(145deg,#fbfbff,#c4c9dc);color:#5d6688}
+.template-art.anniversary-skin-a15{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0)!important;color:#a35f66!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a15:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a15{--paper:#f6e7e5!important;--ink:#a35f66!important;--category-accent:#a35f66!important}
+.preview-card.anniversary-skin-a15 .cover-face,.preview-card.anniversary-skin-a15 .inside-face{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0);color:#a35f66}
+.template-art.anniversary-skin-a16{background:linear-gradient(145deg,#fbfff9,#c2d6c2)!important;color:#587a63!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a16:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a16{--paper:#e7efe7!important;--ink:#587a63!important;--category-accent:#587a63!important}
+.preview-card.anniversary-skin-a16 .cover-face,.preview-card.anniversary-skin-a16 .inside-face{background:linear-gradient(145deg,#fbfff9,#c2d6c2);color:#587a63}
+.template-art.anniversary-skin-a17{background:linear-gradient(145deg,#fffaf0,#cdbda7)!important;color:#79644f!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a17:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a17{--paper:#e9e0d2!important;--ink:#79644f!important;--category-accent:#79644f!important}
+.preview-card.anniversary-skin-a17 .cover-face,.preview-card.anniversary-skin-a17 .inside-face{background:linear-gradient(145deg,#fffaf0,#cdbda7);color:#79644f}
+.template-art.anniversary-skin-a18{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad)!important;color:#a07a4e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a18:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a18{--paper:#f3eadb!important;--ink:#a07a4e!important;--category-accent:#a07a4e!important}
+.preview-card.anniversary-skin-a18 .cover-face,.preview-card.anniversary-skin-a18 .inside-face{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad);color:#a07a4e}
+.template-art.anniversary-skin-a19{background:linear-gradient(145deg,#fff8f6,#dcb6b8)!important;color:#9b626a!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a19:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a19{--paper:#f0dfe0!important;--ink:#9b626a!important;--category-accent:#9b626a!important}
+.preview-card.anniversary-skin-a19 .cover-face,.preview-card.anniversary-skin-a19 .inside-face{background:linear-gradient(145deg,#fff8f6,#dcb6b8);color:#9b626a}
+.template-art.anniversary-skin-a20{background:linear-gradient(145deg,#fbfaf4,#c9c8b8)!important;color:#6f7668!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a20:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a20{--paper:#e8e5dc!important;--ink:#6f7668!important;--category-accent:#6f7668!important}
+.preview-card.anniversary-skin-a20 .cover-face,.preview-card.anniversary-skin-a20 .inside-face{background:linear-gradient(145deg,#fbfaf4,#c9c8b8);color:#6f7668}
+.template-art.anniversary-skin-a21{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2)!important;color:#78678e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a21:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a21{--paper:#e9e4f3!important;--ink:#78678e!important;--category-accent:#78678e!important}
+.preview-card.anniversary-skin-a21 .cover-face,.preview-card.anniversary-skin-a21 .inside-face{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2);color:#78678e}
+.template-art.anniversary-skin-a22{background:linear-gradient(145deg,#f8fbff,#b9cbe0)!important;color:#55729b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a22:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a22{--paper:#e1e9f3!important;--ink:#55729b!important;--category-accent:#55729b!important}
+.preview-card.anniversary-skin-a22 .cover-face,.preview-card.anniversary-skin-a22 .inside-face{background:linear-gradient(145deg,#f8fbff,#b9cbe0);color:#55729b}
+.template-art.anniversary-skin-a23{background:linear-gradient(145deg,#fffaf0,#dfc19a)!important;color:#98704b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a23:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a23{--paper:#f3e6d5!important;--ink:#98704b!important;--category-accent:#98704b!important}
+.preview-card.anniversary-skin-a23 .cover-face,.preview-card.anniversary-skin-a23 .inside-face{background:linear-gradient(145deg,#fffaf0,#dfc19a);color:#98704b}
+.template-art.anniversary-skin-a24{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be)!important;color:#658365!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a24:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a24{--paper:#e6eee4!important;--ink:#658365!important;--category-accent:#658365!important}
+.preview-card.anniversary-skin-a24 .cover-face,.preview-card.anniversary-skin-a24 .inside-face{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be);color:#658365}
+.template-art.anniversary-skin-a25{background:linear-gradient(145deg,#fffaf1,#dfc39e)!important;color:#8b6845!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a25:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a25{--paper:#f4e6d4!important;--ink:#8b6845!important;--category-accent:#8b6845!important}
+.preview-card.anniversary-skin-a25 .cover-face,.preview-card.anniversary-skin-a25 .inside-face{background:linear-gradient(145deg,#fffaf1,#dfc39e);color:#8b6845}
+.template-art.anniversary-skin-a26{background:linear-gradient(145deg,#fbfbff,#c4c9dc)!important;color:#5d6688!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a26:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a26{--paper:#e7e9f2!important;--ink:#5d6688!important;--category-accent:#5d6688!important}
+.preview-card.anniversary-skin-a26 .cover-face,.preview-card.anniversary-skin-a26 .inside-face{background:linear-gradient(145deg,#fbfbff,#c4c9dc);color:#5d6688}
+.template-art.anniversary-skin-a27{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0)!important;color:#a35f66!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a27:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a27{--paper:#f6e7e5!important;--ink:#a35f66!important;--category-accent:#a35f66!important}
+.preview-card.anniversary-skin-a27 .cover-face,.preview-card.anniversary-skin-a27 .inside-face{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0);color:#a35f66}
+.template-art.anniversary-skin-a28{background:linear-gradient(145deg,#fbfff9,#c2d6c2)!important;color:#587a63!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a28:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a28{--paper:#e7efe7!important;--ink:#587a63!important;--category-accent:#587a63!important}
+.preview-card.anniversary-skin-a28 .cover-face,.preview-card.anniversary-skin-a28 .inside-face{background:linear-gradient(145deg,#fbfff9,#c2d6c2);color:#587a63}
+.template-art.anniversary-skin-a29{background:linear-gradient(145deg,#fffaf0,#cdbda7)!important;color:#79644f!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a29:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a29{--paper:#e9e0d2!important;--ink:#79644f!important;--category-accent:#79644f!important}
+.preview-card.anniversary-skin-a29 .cover-face,.preview-card.anniversary-skin-a29 .inside-face{background:linear-gradient(145deg,#fffaf0,#cdbda7);color:#79644f}
+.template-art.anniversary-skin-a30{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad)!important;color:#a07a4e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a30:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a30{--paper:#f3eadb!important;--ink:#a07a4e!important;--category-accent:#a07a4e!important}
+.preview-card.anniversary-skin-a30 .cover-face,.preview-card.anniversary-skin-a30 .inside-face{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad);color:#a07a4e}
+.template-art.anniversary-skin-a31{background:linear-gradient(145deg,#fff8f6,#dcb6b8)!important;color:#9b626a!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a31:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a31{--paper:#f0dfe0!important;--ink:#9b626a!important;--category-accent:#9b626a!important}
+.preview-card.anniversary-skin-a31 .cover-face,.preview-card.anniversary-skin-a31 .inside-face{background:linear-gradient(145deg,#fff8f6,#dcb6b8);color:#9b626a}
+.template-art.anniversary-skin-a32{background:linear-gradient(145deg,#fbfaf4,#c9c8b8)!important;color:#6f7668!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a32:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a32{--paper:#e8e5dc!important;--ink:#6f7668!important;--category-accent:#6f7668!important}
+.preview-card.anniversary-skin-a32 .cover-face,.preview-card.anniversary-skin-a32 .inside-face{background:linear-gradient(145deg,#fbfaf4,#c9c8b8);color:#6f7668}
+.template-art.anniversary-skin-a33{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2)!important;color:#78678e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a33:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a33{--paper:#e9e4f3!important;--ink:#78678e!important;--category-accent:#78678e!important}
+.preview-card.anniversary-skin-a33 .cover-face,.preview-card.anniversary-skin-a33 .inside-face{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2);color:#78678e}
+.template-art.anniversary-skin-a34{background:linear-gradient(145deg,#f8fbff,#b9cbe0)!important;color:#55729b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a34:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a34{--paper:#e1e9f3!important;--ink:#55729b!important;--category-accent:#55729b!important}
+.preview-card.anniversary-skin-a34 .cover-face,.preview-card.anniversary-skin-a34 .inside-face{background:linear-gradient(145deg,#f8fbff,#b9cbe0);color:#55729b}
+.template-art.anniversary-skin-a35{background:linear-gradient(145deg,#fffaf0,#dfc19a)!important;color:#98704b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a35:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a35{--paper:#f3e6d5!important;--ink:#98704b!important;--category-accent:#98704b!important}
+.preview-card.anniversary-skin-a35 .cover-face,.preview-card.anniversary-skin-a35 .inside-face{background:linear-gradient(145deg,#fffaf0,#dfc19a);color:#98704b}
+.template-art.anniversary-skin-a36{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be)!important;color:#658365!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a36:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a36{--paper:#e6eee4!important;--ink:#658365!important;--category-accent:#658365!important}
+.preview-card.anniversary-skin-a36 .cover-face,.preview-card.anniversary-skin-a36 .inside-face{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be);color:#658365}
+.template-art.anniversary-skin-a55{background:linear-gradient(145deg,#fff8f6,#dcb6b8)!important;color:#9b626a!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a55:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a55{--paper:#f0dfe0!important;--ink:#9b626a!important;--category-accent:#9b626a!important}
+.preview-card.anniversary-skin-a55 .cover-face,.preview-card.anniversary-skin-a55 .inside-face{background:linear-gradient(145deg,#fff8f6,#dcb6b8);color:#9b626a}
+.template-art.anniversary-skin-a56{background:linear-gradient(145deg,#fbfaf4,#c9c8b8)!important;color:#6f7668!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a56:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a56{--paper:#e8e5dc!important;--ink:#6f7668!important;--category-accent:#6f7668!important}
+.preview-card.anniversary-skin-a56 .cover-face,.preview-card.anniversary-skin-a56 .inside-face{background:linear-gradient(145deg,#fbfaf4,#c9c8b8);color:#6f7668}
+.template-art.anniversary-skin-a57{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2)!important;color:#78678e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a57:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a57{--paper:#e9e4f3!important;--ink:#78678e!important;--category-accent:#78678e!important}
+.preview-card.anniversary-skin-a57 .cover-face,.preview-card.anniversary-skin-a57 .inside-face{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2);color:#78678e}
+.template-art.anniversary-skin-a58{background:linear-gradient(145deg,#f8fbff,#b9cbe0)!important;color:#55729b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a58:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a58{--paper:#e1e9f3!important;--ink:#55729b!important;--category-accent:#55729b!important}
+.preview-card.anniversary-skin-a58 .cover-face,.preview-card.anniversary-skin-a58 .inside-face{background:linear-gradient(145deg,#f8fbff,#b9cbe0);color:#55729b}
+.template-art.anniversary-skin-a59{background:linear-gradient(145deg,#fffaf0,#dfc19a)!important;color:#98704b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a59:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a59{--paper:#f3e6d5!important;--ink:#98704b!important;--category-accent:#98704b!important}
+.preview-card.anniversary-skin-a59 .cover-face,.preview-card.anniversary-skin-a59 .inside-face{background:linear-gradient(145deg,#fffaf0,#dfc19a);color:#98704b}
+.template-art.anniversary-skin-a60{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be)!important;color:#658365!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a60:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a60{--paper:#e6eee4!important;--ink:#658365!important;--category-accent:#658365!important}
+.preview-card.anniversary-skin-a60 .cover-face,.preview-card.anniversary-skin-a60 .inside-face{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be);color:#658365}
+.template-art.anniversary-skin-a61{background:linear-gradient(145deg,#fffaf1,#dfc39e)!important;color:#8b6845!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a61:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a61{--paper:#f4e6d4!important;--ink:#8b6845!important;--category-accent:#8b6845!important}
+.preview-card.anniversary-skin-a61 .cover-face,.preview-card.anniversary-skin-a61 .inside-face{background:linear-gradient(145deg,#fffaf1,#dfc39e);color:#8b6845}
+.template-art.anniversary-skin-a62{background:linear-gradient(145deg,#fbfbff,#c4c9dc)!important;color:#5d6688!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a62:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a62{--paper:#e7e9f2!important;--ink:#5d6688!important;--category-accent:#5d6688!important}
+.preview-card.anniversary-skin-a62 .cover-face,.preview-card.anniversary-skin-a62 .inside-face{background:linear-gradient(145deg,#fbfbff,#c4c9dc);color:#5d6688}
+.template-art.anniversary-skin-a63{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0)!important;color:#a35f66!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a63:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a63{--paper:#f6e7e5!important;--ink:#a35f66!important;--category-accent:#a35f66!important}
+.preview-card.anniversary-skin-a63 .cover-face,.preview-card.anniversary-skin-a63 .inside-face{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0);color:#a35f66}
+.template-art.anniversary-skin-a64{background:linear-gradient(145deg,#fbfff9,#c2d6c2)!important;color:#587a63!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a64:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a64{--paper:#e7efe7!important;--ink:#587a63!important;--category-accent:#587a63!important}
+.preview-card.anniversary-skin-a64 .cover-face,.preview-card.anniversary-skin-a64 .inside-face{background:linear-gradient(145deg,#fbfff9,#c2d6c2);color:#587a63}
+.template-art.anniversary-skin-a65{background:linear-gradient(145deg,#fffaf0,#cdbda7)!important;color:#79644f!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a65:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a65{--paper:#e9e0d2!important;--ink:#79644f!important;--category-accent:#79644f!important}
+.preview-card.anniversary-skin-a65 .cover-face,.preview-card.anniversary-skin-a65 .inside-face{background:linear-gradient(145deg,#fffaf0,#cdbda7);color:#79644f}
+.template-art.anniversary-skin-a66{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad)!important;color:#a07a4e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a66:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a66{--paper:#f3eadb!important;--ink:#a07a4e!important;--category-accent:#a07a4e!important}
+.preview-card.anniversary-skin-a66 .cover-face,.preview-card.anniversary-skin-a66 .inside-face{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad);color:#a07a4e}
+.template-art.anniversary-skin-a67{background:linear-gradient(145deg,#fff8f6,#dcb6b8)!important;color:#9b626a!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a67:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a67{--paper:#f0dfe0!important;--ink:#9b626a!important;--category-accent:#9b626a!important}
+.preview-card.anniversary-skin-a67 .cover-face,.preview-card.anniversary-skin-a67 .inside-face{background:linear-gradient(145deg,#fff8f6,#dcb6b8);color:#9b626a}
+.template-art.anniversary-skin-a68{background:linear-gradient(145deg,#fbfaf4,#c9c8b8)!important;color:#6f7668!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a68:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a68{--paper:#e8e5dc!important;--ink:#6f7668!important;--category-accent:#6f7668!important}
+.preview-card.anniversary-skin-a68 .cover-face,.preview-card.anniversary-skin-a68 .inside-face{background:linear-gradient(145deg,#fbfaf4,#c9c8b8);color:#6f7668}
+.template-art.anniversary-skin-a69{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2)!important;color:#78678e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a69:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a69{--paper:#e9e4f3!important;--ink:#78678e!important;--category-accent:#78678e!important}
+.preview-card.anniversary-skin-a69 .cover-face,.preview-card.anniversary-skin-a69 .inside-face{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2);color:#78678e}
+.template-art.anniversary-skin-a70{background:linear-gradient(145deg,#f8fbff,#b9cbe0)!important;color:#55729b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a70:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a70{--paper:#e1e9f3!important;--ink:#55729b!important;--category-accent:#55729b!important}
+.preview-card.anniversary-skin-a70 .cover-face,.preview-card.anniversary-skin-a70 .inside-face{background:linear-gradient(145deg,#f8fbff,#b9cbe0);color:#55729b}
+.template-art.anniversary-skin-a71{background:linear-gradient(145deg,#fffaf0,#dfc19a)!important;color:#98704b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a71:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a71{--paper:#f3e6d5!important;--ink:#98704b!important;--category-accent:#98704b!important}
+.preview-card.anniversary-skin-a71 .cover-face,.preview-card.anniversary-skin-a71 .inside-face{background:linear-gradient(145deg,#fffaf0,#dfc19a);color:#98704b}
+.template-art.anniversary-skin-a72{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be)!important;color:#658365!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a72:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a72{--paper:#e6eee4!important;--ink:#658365!important;--category-accent:#658365!important}
+.preview-card.anniversary-skin-a72 .cover-face,.preview-card.anniversary-skin-a72 .inside-face{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be);color:#658365}
+.template-art.anniversary-skin-a73{background:linear-gradient(145deg,#fffaf1,#dfc39e)!important;color:#8b6845!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a73:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a73{--paper:#f4e6d4!important;--ink:#8b6845!important;--category-accent:#8b6845!important}
+.preview-card.anniversary-skin-a73 .cover-face,.preview-card.anniversary-skin-a73 .inside-face{background:linear-gradient(145deg,#fffaf1,#dfc39e);color:#8b6845}
+.template-art.anniversary-skin-a74{background:linear-gradient(145deg,#fbfbff,#c4c9dc)!important;color:#5d6688!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a74:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a74{--paper:#e7e9f2!important;--ink:#5d6688!important;--category-accent:#5d6688!important}
+.preview-card.anniversary-skin-a74 .cover-face,.preview-card.anniversary-skin-a74 .inside-face{background:linear-gradient(145deg,#fbfbff,#c4c9dc);color:#5d6688}
+.template-art.anniversary-skin-a75{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0)!important;color:#a35f66!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a75:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a75{--paper:#f6e7e5!important;--ink:#a35f66!important;--category-accent:#a35f66!important}
+.preview-card.anniversary-skin-a75 .cover-face,.preview-card.anniversary-skin-a75 .inside-face{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#fff8f5,#e7bfc0);color:#a35f66}
+.template-art.anniversary-skin-a76{background:linear-gradient(145deg,#fbfff9,#c2d6c2)!important;color:#587a63!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a76:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a76{--paper:#e7efe7!important;--ink:#587a63!important;--category-accent:#587a63!important}
+.preview-card.anniversary-skin-a76 .cover-face,.preview-card.anniversary-skin-a76 .inside-face{background:linear-gradient(145deg,#fbfff9,#c2d6c2);color:#587a63}
+.template-art.anniversary-skin-a77{background:linear-gradient(145deg,#fffaf0,#cdbda7)!important;color:#79644f!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a77:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a77{--paper:#e9e0d2!important;--ink:#79644f!important;--category-accent:#79644f!important}
+.preview-card.anniversary-skin-a77 .cover-face,.preview-card.anniversary-skin-a77 .inside-face{background:linear-gradient(145deg,#fffaf0,#cdbda7);color:#79644f}
+.template-art.anniversary-skin-a78{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad)!important;color:#a07a4e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a78:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a78{--paper:#f3eadb!important;--ink:#a07a4e!important;--category-accent:#a07a4e!important}
+.preview-card.anniversary-skin-a78 .cover-face,.preview-card.anniversary-skin-a78 .inside-face{background:radial-gradient(circle at 50% 0%,#e8c98b66,transparent 40%),linear-gradient(145deg,#fffaf0,#e4d0ad);color:#a07a4e}
+.template-art.anniversary-skin-a79{background:linear-gradient(145deg,#fff8f6,#dcb6b8)!important;color:#9b626a!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a79:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a79{--paper:#f0dfe0!important;--ink:#9b626a!important;--category-accent:#9b626a!important}
+.preview-card.anniversary-skin-a79 .cover-face,.preview-card.anniversary-skin-a79 .inside-face{background:linear-gradient(145deg,#fff8f6,#dcb6b8);color:#9b626a}
+.template-art.anniversary-skin-a80{background:linear-gradient(145deg,#fbfaf4,#c9c8b8)!important;color:#6f7668!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a80:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a80{--paper:#e8e5dc!important;--ink:#6f7668!important;--category-accent:#6f7668!important}
+.preview-card.anniversary-skin-a80 .cover-face,.preview-card.anniversary-skin-a80 .inside-face{background:linear-gradient(145deg,#fbfaf4,#c9c8b8);color:#6f7668}
+.template-art.anniversary-skin-a81{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2)!important;color:#78678e!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a81:before{content:"✧  ·  ✧";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a81{--paper:#e9e4f3!important;--ink:#78678e!important;--category-accent:#78678e!important}
+.preview-card.anniversary-skin-a81 .cover-face,.preview-card.anniversary-skin-a81 .inside-face{background:radial-gradient(circle at 75% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fffaff,#cfc3e2);color:#78678e}
+.template-art.anniversary-skin-a82{background:linear-gradient(145deg,#f8fbff,#b9cbe0)!important;color:#55729b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a82:before{content:"❀";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a82{--paper:#e1e9f3!important;--ink:#55729b!important;--category-accent:#55729b!important}
+.preview-card.anniversary-skin-a82 .cover-face,.preview-card.anniversary-skin-a82 .inside-face{background:linear-gradient(145deg,#f8fbff,#b9cbe0);color:#55729b}
+.template-art.anniversary-skin-a83{background:linear-gradient(145deg,#fffaf0,#dfc19a)!important;color:#98704b!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a83:before{content:"◇  ✦  ◇";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a83{--paper:#f3e6d5!important;--ink:#98704b!important;--category-accent:#98704b!important}
+.preview-card.anniversary-skin-a83 .cover-face,.preview-card.anniversary-skin-a83 .inside-face{background:linear-gradient(145deg,#fffaf0,#dfc19a);color:#98704b}
+.template-art.anniversary-skin-a84{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be)!important;color:#658365!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a84:before{content:"✺";position:absolute;inset:11px;border:1px solid currentColor;border-radius:3px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:22px;pointer-events:none}
+.preview-card.anniversary-skin-a84{--paper:#e6eee4!important;--ink:#658365!important;--category-accent:#658365!important}
+.preview-card.anniversary-skin-a84 .cover-face,.preview-card.anniversary-skin-a84 .inside-face{background:radial-gradient(circle at 18% 20%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff8,#c7d8be);color:#658365}
+.template-art.anniversary-skin-a85{background:linear-gradient(145deg,#fffaf1,#dfc39e)!important;color:#8b6845!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a85:before{content:"✦  ✧  ✦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50% 50% 10px 10px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a85{--paper:#f4e6d4!important;--ink:#8b6845!important;--category-accent:#8b6845!important}
+.preview-card.anniversary-skin-a85 .cover-face,.preview-card.anniversary-skin-a85 .inside-face{background:linear-gradient(145deg,#fffaf1,#dfc39e);color:#8b6845}
+.template-art.anniversary-skin-a86{background:linear-gradient(145deg,#fbfbff,#c4c9dc)!important;color:#5d6688!important;position:relative;overflow:hidden}
+.template-art.anniversary-skin-a86:before{content:"❦";position:absolute;inset:11px;border:1px solid currentColor;border-radius:14px;opacity:.42;display:grid;place-items:start center;padding-top:12px;font-size:17px;pointer-events:none}
+.preview-card.anniversary-skin-a86{--paper:#e7e9f2!important;--ink:#5d6688!important;--category-accent:#5d6688!important}
+.preview-card.anniversary-skin-a86 .cover-face,.preview-card.anniversary-skin-a86 .inside-face{background:linear-gradient(145deg,#fbfbff,#c4c9dc);color:#5d6688}
