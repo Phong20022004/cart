@@ -246,10 +246,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     venue: "Soongsil University, Seoul, South Korea",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Soongsil+University+Seoul",
     intro: "Trân trọng kính mời bạn đến chung vui trong ngày đánh dấu hành trình học tập, nỗ lực và trưởng thành.",
-    timeline: "13:30 | Đón khách và check-in
-14:00 | Bắt đầu buổi lễ
-15:00 | Chụp ảnh cùng gia đình, thầy cô và bạn bè
-16:00 | Tiệc chúc mừng",
+    timeline: "13:30 | Đón khách và check-in\n14:00 | Bắt đầu buổi lễ\n15:00 | Chụp ảnh cùng gia đình, thầy cô và bạn bè\n16:00 | Tiệc chúc mừng",
     photo: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85",
     photo2: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80",
     photo3: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=700&q=80",
