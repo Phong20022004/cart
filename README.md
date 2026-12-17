@@ -40,6 +40,8 @@ This repository contains a frontend prototype with expanded wedding, birthday an
 
 ## Special events collection
 
-- 102 selectable event invitation designs spanning conferences, galas, workshops, technology summits, festivals, networking, awards, launches, exhibitions, charity events, cultural celebrations and corporate gatherings.
+- 122 selectable event invitation designs spanning conferences, galas, workshops, technology summits, festivals, networking, awards, launches, exhibitions, charity events, cultural celebrations and corporate gatherings.
 - Every event design has its own coordinated catalogue-card palette and matching live invitation cover/inside-page theme.
 - Event editor fields support organizer, event type, date and time, venue, map, speaker, dress code, agenda, registration link, contact details, poster and background audio.
+
+- 20 new event styles extend the collection to 122 designs, including gala dinners, art gatherings, summits, festivals, premieres, charity events and rooftop receptions.
