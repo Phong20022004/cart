@@ -329,7 +329,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [sortMode, setSortMode] = useState<"recommended" | "name" | "code">("recommended");
   const [featuredOnly, setFeaturedOnly] = useState(false);
-  const [packageFilter, setPackageFilter] = useState<"all" | "basic" | "premium">("all");
+  const [packageFilter, setPackageFilter] = useState<"all" | "premium">("all");
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
@@ -374,7 +374,7 @@ export default function Home() {
       const categoryMatch = activeCategory === "all" || template.category === activeCategory;
       const textMatch = (template.name + " " + template.description + " " + template.id).toLowerCase().includes(search.trim().toLowerCase());
       const featuredMatch = !featuredOnly || template.featured;
-      const packageMatch = packageFilter === "all" || true;
+      const packageMatch = packageFilter === "all" || packageFilter === "premium";
       return categoryMatch && textMatch && featuredMatch && packageMatch;
     });
     return filtered.sort((a, b) => {
