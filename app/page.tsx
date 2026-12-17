@@ -427,7 +427,7 @@ export default function Home() {
           <h1>Khoảnh khắc đẹp,<br />xứng đáng với một <i>lời mời đẹp.</i></h1>
           <p>Thiết kế thiệp mời trực tuyến mang dấu ấn riêng. Chọn phong cách, thêm câu chuyện của bạn và gửi lời mời chỉ trong vài phút.</p>
           <div className="hero-actions"><a href="#templates" className="primary">Khám phá mẫu thiệp <span>↗</span></a><a href="#features" className="hero-secondary">Khám phá cách hoạt động <span>↓</span></a></div>
-          <div className="hero-stats"><span><b>{templates.length}<span>+</span></b> mẫu thiệp chọn lọc</span><span><b>{categories.length}</b> dịp đặc biệt</span><span><b>3</b> bước để hoàn thành</span></div>
+          <div className="hero-stats"><span><b>{templates.length}</b> mẫu thiệp chọn lọc</span><span><b>{categories.length}</b> dịp đặc biệt</span><span><b>3</b> bước để hoàn thành</span></div>
         </div>
         <div className="hero-art">
           <div className="hero-art-note">A LITTLE MOMENT<br/>A LIFETIME MEMORY</div>
