@@ -2714,7 +2714,7 @@ footer .logo span { color:#ff8b83; }
 
 
 /* Shared particle engine */
-.preview-stage{position:relative;isolation:isolate;overflow:hidden;}
+.preview-stage{position:relative;isolation:isolate;}
 .particle-overlay{position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none;contain:layout paint;}
 .particle-overlay span{position:absolute;top:-8%;opacity:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.12));will-change:transform,opacity;animation-name:cart-particle-fall;animation-timing-function:linear;animation-iteration-count:1;}
 .particle-rise span{top:108%;animation-name:cart-particle-rise;}
