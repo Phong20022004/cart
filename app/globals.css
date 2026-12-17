@@ -1749,3 +1749,101 @@ footer .logo span { color:#ff8b83; }
 .birthday-catalog-b33:before { border:3px double #c5a66b!important; }
 .birthday-catalog-b34 { background:linear-gradient(145deg,#fff8ec,#e9d9c5)!important;color:#9d7655!important; }
 .birthday-catalog-b34:before { border:1px solid #bd9b78!important;outline:1px solid #bd9b78;outline-offset:5px; }
+
+
+/* 12 additional greeting-card visual themes. */
+.preview-card.greeting-skin-g13{--paper:#f5ecd8;--ink:#a77c36;}
+.preview-card.greeting-skin-g13 .cover-face,.preview-card.greeting-skin-g13 .inside-face{background:linear-gradient(145deg,#fffaf0,#ead9b5);color:#a77c36;}
+.preview-card.greeting-skin-g13 .cover-face:before{inset:12px;border:2px double #a77c36;}
+.preview-card.greeting-skin-g13 .greeting-cover-flower:after{content:" ✦ ✦";color:#a77c36;}
+.greeting-catalog-g13{background:linear-gradient(145deg,#fffaf0,#ead9b5)!important;color:#a77c36!important;}
+.greeting-catalog-g13:before{border:1px solid #a77c36!important;}
+.greeting-catalog-g13 .design-ornament:after{content:" ✦";}
+
+.preview-card.greeting-skin-g14{--paper:#f8e6eb;--ink:#b66d83;}
+.preview-card.greeting-skin-g14 .cover-face,.preview-card.greeting-skin-g14 .inside-face{background:radial-gradient(circle at 50% 8%,#fff 0,transparent 36%),linear-gradient(145deg,#fff8fa,#f0d8e1);color:#b66d83;}
+.preview-card.greeting-skin-g14 .cover-face:before{inset:15px;border:1px dashed #b66d83;border-radius:48% 48% 8px 8px;}
+.preview-card.greeting-skin-g14 .greeting-cover-flower:after{content:" ❀ ❀";color:#b66d83;}
+.greeting-catalog-g14{background:radial-gradient(circle at 50% 8%,#fff 0,transparent 36%),linear-gradient(145deg,#fff8fa,#f0d8e1)!important;color:#b66d83!important;}
+.greeting-catalog-g14:before{border:1px dashed #b66d83!important;border-radius:48% 48% 8px 8px;}
+.greeting-catalog-g14 .design-ornament:after{content:" ❀";}
+
+.preview-card.greeting-skin-g15{--paper:#e4eef5;--ink:#527c98;}
+.preview-card.greeting-skin-g15 .cover-face,.preview-card.greeting-skin-g15 .inside-face{background:linear-gradient(145deg,#f7fcff,#d7e7f1);color:#527c98;}
+.preview-card.greeting-skin-g15 .cover-face:before{inset:18px;border:1px solid #527c98;}
+.preview-card.greeting-skin-g15 .greeting-cover-flower:after{content:" 〰 〰";color:#527c98;}
+.greeting-catalog-g15{background:linear-gradient(145deg,#f7fcff,#d7e7f1)!important;color:#527c98!important;}
+.greeting-catalog-g15:before{border:1px solid #527c98!important;}
+.greeting-catalog-g15 .design-ornament:after{content:" 〰";}
+
+.preview-card.greeting-skin-g16{--paper:#e3eee7;--ink:#4e8067;}
+.preview-card.greeting-skin-g16 .cover-face,.preview-card.greeting-skin-g16 .inside-face{background:linear-gradient(145deg,#f7fff9,#d7e8dc);color:#4e8067;}
+.preview-card.greeting-skin-g16 .cover-face:before{inset:21px;border:2px double #4e8067;}
+.preview-card.greeting-skin-g16 .greeting-cover-flower:after{content:" ❧ ❧";color:#4e8067;}
+.greeting-catalog-g16{background:linear-gradient(145deg,#f7fff9,#d7e8dc)!important;color:#4e8067!important;}
+.greeting-catalog-g16:before{border:1px dashed #4e8067!important;}
+.greeting-catalog-g16 .design-ornament:after{content:" ❧";}
+
+.preview-card.greeting-skin-g17{--paper:#ece5f5;--ink:#80649c;}
+.preview-card.greeting-skin-g17 .cover-face,.preview-card.greeting-skin-g17 .inside-face{background:linear-gradient(145deg,#fbf8ff,#e3d9ef);color:#80649c;}
+.preview-card.greeting-skin-g17 .cover-face:before{inset:12px;border:1px dashed #80649c;}
+.preview-card.greeting-skin-g17 .greeting-cover-flower:after{content:" ✧ ✧";color:#80649c;}
+.greeting-catalog-g17{background:linear-gradient(145deg,#fbf8ff,#e3d9ef)!important;color:#80649c!important;}
+.greeting-catalog-g17:before{border:1px solid #80649c!important;}
+.greeting-catalog-g17 .design-ornament:after{content:" ✧";}
+
+.preview-card.greeting-skin-g18{--paper:#f7e5d8;--ink:#b56e50;}
+.preview-card.greeting-skin-g18 .cover-face,.preview-card.greeting-skin-g18 .inside-face{background:linear-gradient(145deg,#fff8ef,#efd5c2);color:#b56e50;}
+.preview-card.greeting-skin-g18 .cover-face:before{inset:15px;border:1px solid #b56e50;border-radius:48% 48% 8px 8px;}
+.preview-card.greeting-skin-g18 .greeting-cover-flower:after{content:" ☼ ☼";color:#b56e50;}
+.greeting-catalog-g18{background:linear-gradient(145deg,#fff8ef,#efd5c2)!important;color:#b56e50!important;}
+.greeting-catalog-g18:before{border:1px dashed #b56e50!important;border-radius:48% 48% 8px 8px;}
+.greeting-catalog-g18 .design-ornament:after{content:" ☼";}
+
+.preview-card.greeting-skin-g19{--paper:#f2efe8;--ink:#817865;}
+.preview-card.greeting-skin-g19 .cover-face,.preview-card.greeting-skin-g19 .inside-face{background:linear-gradient(145deg,#fffefa,#e9e5dc);color:#817865;}
+.preview-card.greeting-skin-g19 .cover-face:before{inset:18px;border:2px double #817865;}
+.preview-card.greeting-skin-g19 .greeting-cover-flower:after{content:" ◇ ◇";color:#817865;}
+.greeting-catalog-g19{background:linear-gradient(145deg,#fffefa,#e9e5dc)!important;color:#817865!important;}
+.greeting-catalog-g19:before{border:1px solid #817865!important;}
+.greeting-catalog-g19 .design-ornament:after{content:" ◇";}
+
+.preview-card.greeting-skin-g20{--paper:#e6eaf7;--ink:#6879a9;}
+.preview-card.greeting-skin-g20 .cover-face,.preview-card.greeting-skin-g20 .inside-face{background:radial-gradient(circle at 20% 18%,#fff 0,transparent 30%),linear-gradient(145deg,#f8f9ff,#dce2f2);color:#6879a9;}
+.preview-card.greeting-skin-g20 .cover-face:before{inset:21px;border:1px dashed #6879a9;}
+.preview-card.greeting-skin-g20 .greeting-cover-flower:after{content:" ✿ ✿";color:#6879a9;}
+.greeting-catalog-g20{background:radial-gradient(circle at 20% 18%,#fff 0,transparent 30%),linear-gradient(145deg,#f8f9ff,#dce2f2)!important;color:#6879a9!important;}
+.greeting-catalog-g20:before{border:1px dashed #6879a9!important;}
+.greeting-catalog-g20 .design-ornament:after{content:" ✿";}
+
+.preview-card.greeting-skin-g21{--paper:#e4f0e2;--ink:#5f8d67;}
+.preview-card.greeting-skin-g21 .cover-face,.preview-card.greeting-skin-g21 .inside-face{background:linear-gradient(145deg,#f8fff2,#d8ead5);color:#5f8d67;}
+.preview-card.greeting-skin-g21 .cover-face:before{inset:12px;border:1px solid #5f8d67;}
+.preview-card.greeting-skin-g21 .greeting-cover-flower:after{content:" ❋ ❋";color:#5f8d67;}
+.greeting-catalog-g21{background:linear-gradient(145deg,#f8fff2,#d8ead5)!important;color:#5f8d67!important;}
+.greeting-catalog-g21:before{border:1px solid #5f8d67!important;}
+.greeting-catalog-g21 .design-ornament:after{content:" ❋";}
+
+.preview-card.greeting-skin-g22{--paper:#29263d;--ink:#d9bb78;}
+.preview-card.greeting-skin-g22 .cover-face,.preview-card.greeting-skin-g22 .inside-face{background:radial-gradient(circle at 50% 15%,#55465c 0,transparent 38%),linear-gradient(145deg,#201d32,#393047);color:#f8edcf;}
+.preview-card.greeting-skin-g22 .cover-face:before{inset:15px;border:2px double #d9bb78;border-radius:48% 48% 8px 8px;}
+.preview-card.greeting-skin-g22 .greeting-cover-flower:after{content:" ✦ ✦";color:#d9bb78;}
+.greeting-catalog-g22{background:radial-gradient(circle at 50% 15%,#55465c 0,transparent 38%),linear-gradient(145deg,#201d32,#393047)!important;color:#d9bb78!important;}
+.greeting-catalog-g22:before{border:1px dashed #d9bb78!important;border-radius:48% 48% 8px 8px;}
+.greeting-catalog-g22 .design-ornament:after{content:" ✦";}
+
+.preview-card.greeting-skin-g23{--paper:#f8e9df;--ink:#bd8068;}
+.preview-card.greeting-skin-g23 .cover-face,.preview-card.greeting-skin-g23 .inside-face{background:linear-gradient(145deg,#fff9f4,#f0d9cb);color:#bd8068;}
+.preview-card.greeting-skin-g23 .cover-face:before{inset:18px;border:1px dashed #bd8068;}
+.preview-card.greeting-skin-g23 .greeting-cover-flower:after{content:" ❀ ❀";color:#bd8068;}
+.greeting-catalog-g23{background:linear-gradient(145deg,#fff9f4,#f0d9cb)!important;color:#bd8068!important;}
+.greeting-catalog-g23:before{border:1px solid #bd8068!important;}
+.greeting-catalog-g23 .design-ornament:after{content:" ❀";}
+
+.preview-card.greeting-skin-g24{--paper:#e9edf1;--ink:#617889;}
+.preview-card.greeting-skin-g24 .cover-face,.preview-card.greeting-skin-g24 .inside-face{background:linear-gradient(145deg,#fbfdff,#dfe6eb);color:#617889;}
+.preview-card.greeting-skin-g24 .cover-face:before{inset:21px;border:1px solid #617889;}
+.preview-card.greeting-skin-g24 .greeting-cover-flower:after{content:" ✧ ✧";color:#617889;}
+.greeting-catalog-g24{background:linear-gradient(145deg,#fbfdff,#dfe6eb)!important;color:#617889!important;}
+.greeting-catalog-g24:before{border:1px dashed #617889!important;}
+.greeting-catalog-g24 .design-ornament:after{content:" ✧";}
