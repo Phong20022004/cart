@@ -1741,3 +1741,19 @@ footer .logo span { color:#ff8b83; }
 .template-art.graduation-style-19,.preview-card.graduation-style-19 .cover-face { background-image:radial-gradient(circle at 50% 20%,#fff9,transparent 38%),linear-gradient(145deg,#e7e1d3,#c9c1af); }
 .preview-card.graduation-style-1 .cover-face,.preview-card.graduation-style-4 .cover-face,.preview-card.graduation-style-8 .cover-face,.preview-card.graduation-style-12 .cover-face,.preview-card.graduation-style-16 .cover-face { color:#fff8e9; }
 .preview-card.graduation-style-1 .cover-face h2,.preview-card.graduation-style-4 .cover-face h2,.preview-card.graduation-style-8 .cover-face h2,.preview-card.graduation-style-12 .cover-face h2,.preview-card.graduation-style-16 .cover-face h2 { color:#fff8e9; }
+
+
+/* Graduation collection expansion: 12 additional editorial directions (37–48) */
+.template-art.graduation-style-20,.preview-card.graduation-style-20 .cover-face {background:radial-gradient(ellipse at 50% 18%,#fff9,transparent 38%),linear-gradient(145deg,#101b35,#293d68 65%,#8a79a9);color:#f8f0dc}
+.template-art.graduation-style-21,.preview-card.graduation-style-21 .cover-face {background:linear-gradient(135deg,#f5f3ee 0 48%,#d7d2c8 48% 50%,#fbfaf7 50%);color:#353a42}
+.template-art.graduation-style-22,.preview-card.graduation-style-22 .cover-face {background:linear-gradient(145deg,#edf3e9,#cbd9c8 62%,#8ba58e);color:#3e604b}
+.template-art.graduation-style-23,.preview-card.graduation-style-23 .cover-face {background:linear-gradient(145deg,#f3e5df,#d9b6a8 60%,#8e625b);color:#69483f}
+.template-art.graduation-style-24,.preview-card.graduation-style-24 .cover-face {background:linear-gradient(145deg,#f7f8fa,#dce2e9 58%,#9caaba);color:#42546a}
+.template-art.graduation-style-25,.preview-card.graduation-style-25 .cover-face {background:radial-gradient(ellipse at 80% 15%,#fff9,transparent 36%),linear-gradient(145deg,#f8e8d8,#e8b99a 62%,#bd8068);color:#754c3f}
+.template-art.graduation-style-26,.preview-card.graduation-style-26 .cover-face {background:linear-gradient(145deg,#f1eee7,#d8d1c2);color:#4d514e}
+.template-art.graduation-style-27,.preview-card.graduation-style-27 .cover-face {background:linear-gradient(145deg,#f4e8dc,#d9a98b 58%,#9b634e);color:#704532}
+.template-art.graduation-style-28,.preview-card.graduation-style-28 .cover-face {background:linear-gradient(145deg,#172c3a,#2c5962 65%,#b49a69);color:#f4ead5}
+.template-art.graduation-style-29,.preview-card.graduation-style-29 .cover-face {background:linear-gradient(145deg,#f4f0e5,#d9c9a8 62%,#a18b62);color:#65543a}
+.template-art.graduation-style-30,.preview-card.graduation-style-30 .cover-face {background:linear-gradient(145deg,#e5eff4,#b8d1dc 58%,#648da0);color:#31586b}
+.template-art.graduation-style-31,.preview-card.graduation-style-31 .cover-face {background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#f0e8f5,#cbb6df 65%,#8e79b0);color:#5c4778}
+.preview-card.graduation-style-20 .cover-face h2,.preview-card.graduation-style-28 .cover-face h2 {color:#fff8e9}
