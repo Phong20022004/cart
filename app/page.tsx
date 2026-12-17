@@ -27,7 +27,7 @@ type Template = {
   style: number; palette: string; featured: boolean; premium: boolean; weddingMode?: WeddingMode;
 };
 
-const categories: CategoryInfo[] = [
+const categories = [
   { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
@@ -176,7 +176,7 @@ const palettes = [
   ["#eee9d9", "#a18a55"], ["#e7e3f0", "#7b719d"],
   ["#e9e1d5", "#74634f"], ["#f4e8dc", "#a36f52"], ["#e5e9ef", "#52657d"],
   ["#e9eee6", "#617a64"], ["#f2e4e7", "#a05f70"],
-];
+] satisfies CategoryInfo[];
 
 const names: Record<CategoryId, string[]> = {
   wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Amalfi Vows", "French Château", "Pearl Garden", "Velvet Burgundy", "Cloud Nine Wedding", "Botanical Heirloom", "Modern Monogram", "Champagne Atelier", "Japanese Sakura", "Ocean Serenade", "Art Deco Promise", "Golden Hour Vows", "Rosewater Vows", "Tuscan Olive", "Celestial Ballroom", "Midnight Pearl", "Sakura Moon", "The Heirloom", "Gardenia White", "Emerald Palace", "Royal Thai Silk", "Korean Hanbok", "Vietnamese Đông Dương", "Blue Hydrangea", "Lavender Provence", "Cottagecore Romance", "Crystal Ballroom", "Minimal Line Art"],
