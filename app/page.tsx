@@ -27,7 +27,7 @@ type Template = {
 };
 
 const categories: CategoryInfo[] = [
-  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 22, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 34, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
@@ -189,10 +189,14 @@ const palettes = [
   ["#eee9d9", "#a18a55"], ["#e7e3f0", "#7b719d"],
   ["#e9e1d5", "#74634f"], ["#f4e8dc", "#a36f52"], ["#e5e9ef", "#52657d"],
   ["#e9eee6", "#617a64"], ["#f2e4e7", "#a05f70"],
+  ["#e3eee8", "#527c6a"], ["#f7e5eb", "#b56d86"], ["#e4eaf5", "#526d9c"],
+  ["#f5eadb", "#b18b56"], ["#f0e5d5", "#9a443e"], ["#f1f0ec", "#4f5b61"],
+  ["#eee8f7", "#80699e"], ["#e4eee8", "#3f745f"], ["#f4e3d7", "#b66f4c"],
+  ["#f7f1e7", "#aa8c67"], ["#e7e5f0", "#6d668b"], ["#e6eee8", "#648c7c"],
 ];
 
 const names: Record<CategoryId, string[]> = {
-  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love"],
+  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Jade Harmony", "Cherry Blossom", "Royal Sapphire", "Champagne Garden", "Vietnamese Heritage", "Minimalist Editorial", "Lavender Promise", "Emerald Palace", "Sunset Terracotta", "Pearl Lace", "Celestial Night", "Lotus Serenity"],
   birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday"],
   greeting: ["20/10 · Blooming Gratitude", "8/3 · A Day for Her", "20/11 · Thank You, Teacher", "Birthday Wishes", "Christmas Warmth", "New Year Blessings", "Mother's Day", "Father's Day", "Congratulations", "Best Wishes", "Thank You with Love", "Just for You"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
@@ -214,7 +218,7 @@ const templates: Template[] = categories.flatMap((category) =>
     style: index,
     palette: palettes[index % palettes.length][0],
     featured: index === 0 || index === 3 || index === 6,
-    weddingMode: category.id === "wedding" ? (index < 3 ? "vertical" : "flip") : undefined,
+    weddingMode: category.id === "wedding" ? (index < 3 || (index >= 22 && index % 2 === 0) ? "vertical" : "flip") : undefined,
 
   })),
 );
@@ -543,7 +547,7 @@ export default function Home() {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
