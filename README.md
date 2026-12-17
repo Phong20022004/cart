@@ -38,3 +38,5 @@ Password protection is currently a frontend demonstration only. The password is 
 ## Project status
 
 This repository contains the initial frontend prototype. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes, and payments are not implemented yet.
+- 24 event invitation designs with twelve additional visual themes: Aurora Conference, Black Tie Gala, Neon Tech Summit, Botanical Garden, Art Deco Premiere, Summer Festival, Minimal Editorial, Crimson Ceremony, Coastal Meetup, Royal Banquet, Creative Workshop, Midnight After Hours.
+- Dedicated event catalog artwork and live-preview styling for the twelve new event templates.
