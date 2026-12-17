@@ -209,10 +209,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     venue: "TP. Hồ Chí Minh · Địa chỉ sẽ được cập nhật",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=trung+t%C3%A2m+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+TP+H%E1%BB%93+Ch%C3%AD+Minh",
     dressCode: "Trang phục thanh lịch · Ưu tiên màu pastel",
-    timeline: "09:30 | Đón khách và chụp ảnh
-10:30 | Cử hành lễ thành hôn
-11:30 | Khai tiệc
-13:00 | Giao lưu và chụp ảnh lưu niệm",
+    timeline: "09:30 | Đón khách và chụp ảnh\n10:30 | Cử hành lễ thành hôn\n11:30 | Khai tiệc\n13:00 | Giao lưu và chụp ảnh lưu niệm",
     guest: "Sự hiện diện của quý khách là niềm vui và vinh dự của hai gia đình.",
     // Dữ liệu ngân hàng giả lập để minh họa giao diện; tuyệt đối không dùng để chuyển khoản.
     brideBank: "Vietcombank · TÀI KHOẢN DEMO",
