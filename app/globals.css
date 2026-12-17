@@ -5204,3 +5204,19 @@ footer .logo span { color:#ff8b83; }
 .invitation-atmosphere[data-theme="halloween"] .invitation-particle{filter:drop-shadow(0 0 8px #8b6d9b66)}
 @media(max-width:720px){.invitation-particle{font-size:min(var(--particle-size,18px),19px)}}
 @media(prefers-reduced-motion:reduce){.invitation-particle{font-size:var(--particle-size,18px)}}
+
+
+/* Selectable 37-effect library */
+.particle-effects-picker{margin:16px 0;padding:16px;border:1px solid rgba(180,150,110,.22);border-radius:16px;background:rgba(255,255,255,.55)}
+.particle-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.particle-picker-heading span{font-size:12px;color:#8b765c;font-weight:700}
+.particle-effects-picker>p{margin:6px 0 13px;color:#82796f;font-size:12px;line-height:1.5}
+.particle-effects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.particle-effect-option{display:flex;align-items:center;gap:7px;min-width:0;padding:9px 8px;border:1px solid rgba(160,140,115,.2);border-radius:10px;background:#fff;cursor:pointer;font-size:11px;line-height:1.25;transition:border-color .18s,background .18s,transform .18s}
+.particle-effect-option:hover{transform:translateY(-1px);border-color:#c6a56a}
+.particle-effect-option.is-selected{border-color:#b9975b;background:#fbf4e7;box-shadow:inset 0 0 0 1px rgba(185,151,91,.16)}
+.particle-effect-option input{width:14px;height:14px;flex:0 0 auto;accent-color:#a9874e}
+.particle-effect-glyph{font-size:19px;flex:0 0 auto}
+.particle-effect-option>span:last-child{overflow-wrap:anywhere}
+.particle-clear-selection{margin-top:12px;padding:7px 11px;border:1px solid rgba(160,140,115,.3);border-radius:8px;background:transparent;color:#79664b;font-size:11px;cursor:pointer}
+@media(max-width:640px){.particle-effects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.particle-effects-picker{padding:12px}}
