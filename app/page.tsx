@@ -27,7 +27,7 @@ type Template = {
 };
 
 const categories: CategoryInfo[] = [
-  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 17, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 22, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
@@ -52,7 +52,7 @@ const categories: CategoryInfo[] = [
       { key: "theme", label: "Chủ đề / Dress code", placeholder: "Pastel, white party..." },
       { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
     ] },
-  { id: "grand-opening", name: "Grand Opening", subtitle: "Khai trương", count: 7, defaultTitle: "Grand Opening", defaultHost: "Tên cửa hàng / doanh nghiệp",
+  { id: "grand-opening", name: "Grand Opening", subtitle: "Khai trương", count: 12, defaultTitle: "Grand Opening", defaultHost: "Tên cửa hàng / doanh nghiệp",
     fields: [
       { key: "business", label: "Tên thương hiệu / cửa hàng", placeholder: "Tên doanh nghiệp" },
       { key: "owner", label: "Chủ doanh nghiệp", placeholder: "Tên chủ cửa hàng" },
@@ -61,7 +61,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa chỉ", placeholder: "Địa chỉ cửa hàng" },
       { key: "offer", label: "Ưu đãi khai trương", placeholder: "Ưu đãi đặc biệt..." },
     ] },
-  { id: "first-birthday", name: "First Birthday", subtitle: "Thôi nôi / Sinh nhật 1 tuổi", count: 7, defaultTitle: "Our Little One Turns One", defaultHost: "Gia đình bé",
+  { id: "first-birthday", name: "First Birthday", subtitle: "Thôi nôi / Sinh nhật 1 tuổi", count: 12, defaultTitle: "Our Little One Turns One", defaultHost: "Gia đình bé",
     fields: [
       { key: "child", label: "Tên em bé", placeholder: "Tên bé" },
       { key: "parents", label: "Tên ba mẹ", placeholder: "Ba ... & Mẹ ..." },
@@ -70,7 +70,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm", placeholder: "Nhà hàng / địa chỉ" },
       { key: "theme", label: "Chủ đề trang trí", placeholder: "Gấu, mây, pastel..." },
     ] },
-  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 7, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 12, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
     fields: [
       { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
       { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
@@ -79,7 +79,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "17:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
     ] },
-  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 7, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
+  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 12, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
     fields: [
       { key: "couple", label: "Tên người / cặp đôi", placeholder: "Tên hai người" },
       { key: "milestone", label: "Dịp kỷ niệm", placeholder: "10 năm, ngày thành lập..." },
@@ -88,7 +88,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
       { key: "message", label: "Thông điệp", placeholder: "Cùng nhìn lại hành trình..." },
     ] },
-  { id: "engagement", name: "Engagement", subtitle: "Lễ đính hôn", count: 7, defaultTitle: "A Promise of Forever", defaultHost: "Tên hai gia đình",
+  { id: "engagement", name: "Engagement", subtitle: "Lễ đính hôn", count: 12, defaultTitle: "A Promise of Forever", defaultHost: "Tên hai gia đình",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Tên cô dâu" },
       { key: "groom", label: "Tên chú rể", placeholder: "Tên chú rể" },
@@ -97,7 +97,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "09:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
     ] },
-  { id: "event", name: "Event", subtitle: "Sự kiện", count: 7, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
+  { id: "event", name: "Event", subtitle: "Sự kiện", count: 12, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
     fields: [
       { key: "eventName", label: "Tên sự kiện", placeholder: "Tên chương trình" },
       { key: "organizer", label: "Đơn vị tổ chức", placeholder: "Tên đơn vị" },
@@ -106,7 +106,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ / nền tảng online" },
       { key: "agenda", label: "Nội dung / Lịch trình", placeholder: "Các hoạt động chính..." },
     ] },
-  { id: "longevity", name: "Longevity", subtitle: "Mừng thọ", count: 7, defaultTitle: "Mừng Thọ", defaultHost: "Gia đình",
+  { id: "longevity", name: "Longevity", subtitle: "Mừng thọ", count: 12, defaultTitle: "Mừng Thọ", defaultHost: "Gia đình",
     fields: [
       { key: "honoree", label: "Tên người được mừng thọ", placeholder: "Ông / Bà ..." },
       { key: "age", label: "Tuổi mừng thọ", placeholder: "70, 80, 90..." },
@@ -115,7 +115,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "11:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
     ] },
-  { id: "housewarming", name: "Housewarming", subtitle: "Tân gia", count: 7, defaultTitle: "A New Home, A New Beginning", defaultHost: "Gia đình",
+  { id: "housewarming", name: "Housewarming", subtitle: "Tân gia", count: 12, defaultTitle: "A New Home, A New Beginning", defaultHost: "Gia đình",
     fields: [
       { key: "family", label: "Tên gia chủ", placeholder: "Tên gia đình" },
       { key: "address", label: "Địa chỉ nhà mới", placeholder: "Địa chỉ đầy đủ" },
@@ -133,19 +133,21 @@ const palettes = [
   ["#e7e2d7", "#77715f"], ["#e8edf0", "#647d88"], ["#f7e9d8", "#b1844d"],
   ["#e8e3dc", "#92785d"], ["#f1e7ed", "#9c7186"], ["#e3eee9", "#5f8978"],
   ["#eee9d9", "#a18a55"], ["#e7e3f0", "#7b719d"],
+  ["#e9e1d5", "#74634f"], ["#f4e8dc", "#a36f52"], ["#e5e9ef", "#52657d"],
+  ["#e9eee6", "#617a64"], ["#f2e4e7", "#a05f70"],
 ];
 
 const names: Record<CategoryId, string[]> = {
-  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance"],
-  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories"],
-  "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch"],
-  "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends"],
-  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment"],
-  anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us"],
-  engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge"],
-  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception"],
-  longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration"],
-  housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door"],
+  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love"],
+  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday"],
+  "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
+  "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
+  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion"],
+  anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years"],
+  engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge", "Champagne Promise", "Modern Heirloom Ring", "Olive Vows", "Satin Ceremony", "The Engagement Edit"],
+  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours"],
+  longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration", "Jade Pavilion", "Pine & Cloud", "Golden Peony", "Red Seal Blessing", "Evergreen Blessing"],
+  housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door", "Sunday Atelier", "Terracotta Home", "Japandi Welcome", "The New Address", "Olive Housewarming"],
 };
 
 const templates: Template[] = categories.flatMap((category) =>
@@ -491,7 +493,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "wedding" ? layoutMode === "save-date" ? <>
                        <div className="save-date-top"><span className="save-date-play">▶</span><span className="save-date-mark">⌁</span></div>
