@@ -1,21 +1,41 @@
-# Online Invitation
+# CART — Online Invitation
 
 A responsive digital invitation web app prototype built with Next.js, React and TypeScript.
 
-## Features in this prototype
+## Premium invitation collection
 
-- Landing page for digital invitations
-- Wedding, birthday, greeting, graduation, event and other invitation categories
-- 34 wedding invitation designs across Vertical Wedding and Flip Wedding modes
-- 34 birthday invitation designs with twelve new themed art directions: Pearl Balloon, Enchanted Garden, Disco Fever, Pink Champagne, Superhero Bash, Kawaii Dream, Midnight Galaxy, Tropical Fiesta, Vintage Postcard, Lavender Cake, Royal Celebration and Boho Picnic
-- Matching birthday catalog thumbnails and live-preview visual skins for the twelve new birthday designs
-- 34 birthday templates and 24 greeting-card templates
-- Wedding editor fields for both families, lunar/solar dates, ceremony timeline, dress code, gallery, RSVP, guest wishes and gift QR details
-- Twelve additional wedding visual themes: Jade Harmony, Cherry Blossom, Royal Sapphire, Champagne Garden, Vietnamese Heritage, Minimalist Editorial, Lavender Promise, Emerald Palace, Sunset Terracotta, Pearl Lace, Celestial Night and Lotus Serenity
-- Template filtering
-- Invitation editor with live preview and selectable design palettes
-- Responsive wedding preview styles and motion-aware visual effects
-- Optional password-protection settings UI (prototype only)
+The catalog is intentionally limited to six invitation categories and 235 Premium designs:
+
+| Category | Premium templates |
+|---|---:|
+| Wedding / Thiệp cưới | 50 |
+| Graduation / Thiệp tốt nghiệp | 37 |
+| Birthday / Thiệp sinh nhật | 37 |
+| Event / Thiệp sự kiện | 37 |
+| Anniversary / Thiệp kỷ niệm | 37 |
+| Greeting Cards / Thiệp chúc mừng | 37 |
+| **Total** | **235** |
+
+Other invitation categories are excluded from the selectable catalog. All displayed templates are labeled Premium. The collection includes dedicated catalog artwork and live-preview skins for the expanded designs.
+
+## Main features
+
+- Wedding editor with Vertical Wedding and Flip Wedding presentation modes.
+- Wedding details for both families, solar/lunar dates, ceremony and reception times, venue, maps, dress code, timeline, photo gallery, RSVP, guest wishes and gift QR details.
+- Birthday editor with celebrant portrait, milestone message, date/time, venue, map, countdown and optional contact details.
+- Graduation invitation with ceremony details, program and guest confirmation content.
+- Event invitation with personalized guest information, schedule, gallery, RSVP and thank-you message.
+- Anniversary invitation with envelope-style cover, memory gallery, letter, milestone timeline, venue and RSVP.
+- Greeting card with gift/flower cover, recipient and sender, wishes, highlight message, photo gallery and closing note.
+- Search, category filters, Premium filter, sorting, live preview and editable design palettes.
+- Responsive layouts and reduced-motion support.
+
+## Prototype limitations
+
+- RSVP and guest wishes currently use browser-local storage; cross-device collection and owner dashboards require a backend.
+- Password protection is a frontend demonstration only. Do not use it to protect real invitations until server-side verification, rate limiting and expiring sessions are implemented.
+- QR images and gallery media are configured by URL; upload management requires backend storage.
+- Authentication, database persistence, publishing, public guest-facing invitation routes and payments are not fully implemented.
 
 ## Requirements
 
@@ -31,16 +51,6 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Important security note
-
-Password protection is currently a frontend demonstration only. The password is not persisted, hashed, or verified by a server. Do not use this prototype to protect real invitations until a backend password-verification endpoint, rate limiting, and expiring authenticated sessions have been implemented.
-
 ## Project status
 
-This repository contains the initial frontend prototype. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes, and payments are not implemented yet.
-- 24 event invitation designs with twelve additional visual themes: Aurora Conference, Black Tie Gala, Neon Tech Summit, Botanical Garden, Art Deco Premiere, Summer Festival, Minimal Editorial, Crimson Ceremony, Coastal Meetup, Royal Banquet, Creative Workshop, Midnight After Hours.
-- Dedicated event catalog artwork and live-preview styling for the twelve new event templates.
-
-
-- 24 anniversary invitation designs with twelve additional milestone themes: Diamond Jubilee, Ruby Romance, Sapphire Soirée, Pearl Anniversary, Golden Chapter, Silver Elegance, Vintage Memories, Blooming Years, Midnight Toast, Heritage Celebration, Milestone Mosaic and Forever in Bloom.
-- Dedicated anniversary catalog artwork and live-preview skins for all twelve new designs, reusing the existing anniversary editor fields for dates, venue, guest details, timeline, memories, RSVP and thank-you message.
+The six-category, 235-template Premium catalog is implemented on the feature branch. Build and browser QA must still be run before production release.
