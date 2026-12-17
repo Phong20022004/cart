@@ -328,7 +328,7 @@ export default function Home() {
       const categoryMatch = activeCategory === "all" || template.category === activeCategory;
       const textMatch = (template.name + " " + template.description + " " + template.id).toLowerCase().includes(search.trim().toLowerCase());
       const featuredMatch = !featuredOnly || template.featured;
-      const packageMatch = packageFilter === "all" || packageFilter === "premium";
+      const packageMatch = packageFilter === "all" || (packageFilter === "premium" && template.premium);
       return categoryMatch && textMatch && featuredMatch && packageMatch;
     });
     return filtered.sort((a, b) => {
@@ -484,7 +484,7 @@ export default function Home() {
           {visibleTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
-              <span className={"template-tier " + "premium"}>{"♛ PREMIUM"}</span>
+              <span className={"template-tier " + (item.premium ? "premium" : "basic")}>{item.premium ? "♛ PREMIUM" : "BASIC"}</span>
               <button className={"template-art design design-" + (item.category === "event" ? item.style % 60 : item.category === "anniversary" ? item.style % 132 : item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "birthday" ? " birthday-skin-b" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "anniversary" ? " anniversary-skin-a" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "congratulations" ? " congratulations-skin-c" + String(item.style + (item.style >= 24 ? 13 : 1)).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : cat.id === "congratulations" ? "Wishing you every success" : cat.id === "anniversary" ? "Celebrating every moment" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
               </button>
