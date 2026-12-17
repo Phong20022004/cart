@@ -419,7 +419,7 @@ export default function Home() {
         reader.onerror = () => reject(new Error("Không đọc được ảnh."));
         reader.readAsDataURL(file);
       })));
-      setField(key, multiple ? [values[key], ...dataUrls].filter(Boolean).join(",") : dataUrls[0]);
+      setField(key, multiple ? [values[key], ...dataUrls].filter(Boolean).join("\n") : dataUrls[0]);
     } catch {
       alert("Không thể tải ảnh này. Hãy thử lại với định dạng JPG, PNG hoặc WebP.");
     }
@@ -747,7 +747,7 @@ export default function Home() {
                       </section>
                       <section className="birthday-section"><span className="birthday-eyebrow">MEMORIES & MOMENTS</span><h2>Album kỷ niệm</h2>
                         {values.story && <p className="birthday-story">{values.story}</p>}
-                        <div className="birthday-gallery">{(values.gallery || "").split(",").map(url=>url.trim()).filter(Boolean).slice(0,8).map((url,index)=><img key={url+index} src={url} alt={"Ảnh kỷ niệm "+(index+1)}/>)}</div>
+                        <div className="birthday-gallery">{(values.gallery || "").split(/\r?\n|,(?=https?:\/\/)/).map(url=>url.trim()).filter(Boolean).slice(0,8).map((url,index)=><img key={url+index} src={url} alt={"Ảnh kỷ niệm "+(index+1)}/>)}</div>
                       </section>
                       <section className="birthday-section birthday-location"><span className="birthday-eyebrow">PARTY ADDRESS</span><h2>{values.venueName || "Địa điểm tổ chức"}</h2><p>{values.venue || "Địa chỉ sẽ được cập nhật"}</p>
                         {(values.mapUrl || values.venue) && <a className="birthday-action-link" href={values.mapUrl || "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(values.venue)} target="_blank" rel="noreferrer">⌖ Mở bản đồ / Chỉ đường</a>}
