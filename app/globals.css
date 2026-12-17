@@ -5148,3 +5148,7 @@ footer .logo span { color:#ff8b83; }
 .save-date-play.is-playing{animation:cart-play-pulse 1.4s ease-in-out infinite}
 @keyframes cart-play-pulse{50%{transform:scale(1.12);opacity:.72}}
 .birthday-open-hint{border:0;background:transparent;cursor:pointer;font:inherit;letter-spacing:inherit}
+
+.preview-autoscroll-control{position:absolute;z-index:30;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #ffffffa8;border-radius:999px;background:#fffdf0e8;color:#36404a;box-shadow:0 4px 16px #0002;font-size:11px;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(8px)}
+.preview-autoscroll-control.is-playing{background:#263b4a;color:#fff;animation:cart-play-pulse 1.4s ease-in-out infinite}
+.preview-autoscroll-control span{font-size:10px}
