@@ -28,7 +28,7 @@ type Template = {
 };
 
 const categories: CategoryInfo[] = [
-  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 22, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 34, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
@@ -185,7 +185,7 @@ const palettes = [
 ];
 
 const names: Record<CategoryId, string[]> = {
-  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love"],
+  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Amalfi Vows", "French Château", "Pearl Garden", "Velvet Burgundy", "Cloud Nine Wedding", "Botanical Heirloom", "Modern Monogram", "Champagne Atelier", "Japanese Sakura", "Ocean Serenade", "Art Deco Promise", "Golden Hour Vows"],
   birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
@@ -486,7 +486,7 @@ export default function Home() {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 44) : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
               </button>
               <div className="template-info"><div><div className="template-title-row"><h3>{item.name}</h3>{item.featured && <span className="template-featured">ĐỀ XUẤT</span>}</div><p>{cat.name} · Mã {item.id.toUpperCase()}</p></div><button onClick={() => openEditor(item)}>Xem & tùy chỉnh ↗</button></div>
