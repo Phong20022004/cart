@@ -286,8 +286,14 @@ export default function Home() {
   const [birthdayLikes, setBirthdayLikes] = useState(0);
   const [birthdayWish, setBirthdayWish] = useState("");
   const [birthdayWishes, setBirthdayWishes] = useState<string[]>([]);
+  const [anniversaryMusicPlaying, setAnniversaryMusicPlaying] = useState(false);
+  const [anniversaryLikes, setAnniversaryLikes] = useState(0);
+  const [anniversaryWish, setAnniversaryWish] = useState("");
+  const [anniversaryWishes, setAnniversaryWishes] = useState<string[]>([]);
+  const [anniversaryEffect, setAnniversaryEffect] = useState<"petals" | "sparkles" | "fade" | "none">("petals");
   const [countdownNow, setCountdownNow] = useState(Date.now());
   const birthdayAudioRef = useRef<HTMLAudioElement>(null);
+  const anniversaryAudioRef = useRef<HTMLAudioElement>(null);
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
@@ -333,6 +339,16 @@ export default function Home() {
   }, [selected?.id]);
 
   useEffect(() => {
+    setAnniversaryMusicPlaying(false); setAnniversaryLikes(0); setAnniversaryWish(""); setAnniversaryWishes([]); setAnniversaryEffect("petals");
+  }, [selected?.id]);
+
+  useEffect(() => {
+    if (!anniversaryAudioRef.current) return;
+    if (anniversaryMusicPlaying) void anniversaryAudioRef.current.play().catch(() => setAnniversaryMusicPlaying(false));
+    else anniversaryAudioRef.current.pause();
+  }, [anniversaryMusicPlaying, values.audio]);
+
+  useEffect(() => {
     if (!birthdayAudioRef.current) return;
     if (birthdayMusicPlaying) void birthdayAudioRef.current.play().catch(() => setBirthdayMusicPlaying(false));
     else birthdayAudioRef.current.pause();
@@ -369,6 +385,7 @@ export default function Home() {
     setActiveTool("text"); setSettingsTab("general"); setZoom(100);
     setDesignName(template.name + " · " + template.id.toUpperCase()); setVisibility("draft");
     setRsvpEnabled(true); setRsvpEmail(""); setRsvpDeadline(""); setRsvpReply(""); setRsvpGuestName(""); setRsvpGuestMessage("");
+    setAnniversaryMusicPlaying(false); setAnniversaryLikes(0); setAnniversaryWish(""); setAnniversaryWishes([]); setAnniversaryEffect("petals");
     setSelected(template);
   }
 
@@ -530,14 +547,21 @@ export default function Home() {
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
             <div className="preview-column"><div className="studio-settings-box"><div className="studio-settings-head"><span>CẤU HÌNH XUẤT BẢN</span><b>Cài đặt thiệp</b></div><div className="studio-settings-tabs"><button className={settingsTab==="general"?"active":""} onClick={()=>setSettingsTab("general")}>Chung</button><button className={settingsTab==="display"?"active":""} onClick={()=>setSettingsTab("display")}>Hiển thị</button><button className={settingsTab==="interaction"?"active":""} onClick={()=>setSettingsTab("interaction")}>Tương tác</button><button className={settingsTab==="other"?"active":""} onClick={()=>setSettingsTab("other")}>Khác</button></div>{settingsTab==="general"&&<div className="studio-settings-fields"><label>Tên thiết kế</label><input value={designName} onChange={e=>setDesignName(e.target.value)}/><label>Danh mục</label><p>{selectedCategory.subtitle}</p><label>Trạng thái</label><select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="draft">Bản nháp</option><option value="private">Riêng tư</option><option value="public">Công khai (khi có xuất bản)</option></select><div className="studio-check-card"><b>Kiểm tra thiệp</b><span>3 mục cần rà soát</span><small>Ảnh bìa · Thông tin sự kiện · RSVP</small></div></div>}{settingsTab==="display"&&<div className="studio-settings-fields">{selected.category === "wedding" && <><label>Kiểu trình bày thiệp</label><select value={weddingMode} onChange={e=>{setWeddingMode(e.target.value as WeddingMode);setAutoScroll(false);}}><option value="vertical">Vertical Wedding · Cuộn dọc</option><option value="flip">Flip Wedding · Lật trang 3D</option></select></>}<label>Bố cục</label><select value={layoutMode} onChange={e=>setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="save-date">Save the Date · Champagne</option><option value="compact">Tối giản</option></select><label>Căn chữ</label><select value={textAlign} onChange={e=>setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>}{settingsTab==="interaction"&&<div className="studio-settings-fields"><b>Bảo vệ thiệp bằng mật mã</b><label><input type="checkbox" checked={passwordEnabled} onChange={e=>setPasswordEnabled(e.target.checked)}/> Bật mật mã</label>{passwordEnabled&&<><label>Mật mã</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Nhập mật mã"/><label>Gợi ý mật mã</label><input value={hint} onChange={e=>setHint(e.target.value)} placeholder="Gợi ý (không bắt buộc)"/></>}<div className="studio-rsvp-settings"><label><input type="checkbox" checked={rsvpEnabled} onChange={e=>setRsvpEnabled(e.target.checked)}/> Bật xác nhận tham dự (RSVP)</label>{rsvpEnabled&&<><label>Email nhận phản hồi</label><input type="email" value={rsvpEmail} onChange={e=>setRsvpEmail(e.target.value)} placeholder="you@example.com"/><label>Hạn xác nhận</label><input type="date" value={rsvpDeadline} onChange={e=>setRsvpDeadline(e.target.value)}/></>}</div><p className="security-note">Cấu hình RSVP được lưu trong bản nháp. Gửi và tổng hợp phản hồi trực tuyến cần backend.</p></div>}{settingsTab==="other"&&<div className="studio-settings-fields"><label>Liên hệ / RSVP</label><input value={values.contact??""} onChange={e=>setField("contact",e.target.value)} placeholder="Số điện thoại, email..."/><label>Nhóm khách mời</label><input value={values.guestList??""} onChange={e=>setField("guestList",e.target.value)} placeholder="Gia đình, bạn bè..."/></div>}</div>
-              <div className="canvas-toolbar"><span>● Trang thiết kế · {selectedCategory.subtitle}</span><div><button onClick={()=>setZoom(z=>Math.max(60,z-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(z=>Math.min(130,z+10))}>＋</button><button onClick={()=>setZoom(100)}>100%</button></div></div><div className="layout-controls">
+              <div className="canvas-toolbar"><span>● Trang thiết kế · {selectedCategory.subtitle}</span><div><button onClick={()=>setZoom(z=>Math.max(60,z-10))}>−</button><b>{zoom}%</b><button onClick={()=>setZoom(z=>Math.min(130,z+10))}>＋</button><button onClick={()=>setZoom(100)}>100%</button></div></div>{selected.category === "anniversary" && <div className="anniversary-controls">
+                <div className="anniversary-control-heading"><b>TRẢI NGHIỆM THIỆP KỶ NIỆM</b><span>Tùy chỉnh hiệu ứng và tương tác</span></div>
+                <label>Hiệu ứng mở thiệp<select value={anniversaryEffect} onChange={e=>setAnniversaryEffect(e.target.value as typeof anniversaryEffect)}><option value="petals">Cánh hoa rơi</option><option value="sparkles">Ánh sáng lấp lánh</option><option value="fade">Mờ dần nhẹ nhàng</option><option value="none">Không hiệu ứng</option></select></label>
+                <div className="anniversary-control-actions"><button type="button" onClick={()=>setAnniversaryMusicPlaying(v=>!v)}>{anniversaryMusicPlaying?"Ⅱ Tạm dừng nhạc":"♫ Phát nhạc nền"}</button><button type="button" onClick={()=>setPreviewOpened(v=>!v)}>{previewOpened?"Đóng thiệp":"♡ Mở thiệp"}</button></div>
+                <audio ref={anniversaryAudioRef} src={values.audio||undefined} loop preload="none"/>
+                <p>Nhạc nền lấy từ URL audio ở phần nội dung. Hiệu ứng được áp dụng trong bản xem trước.</p>
+              </div>}
+              <div className="layout-controls">
                 {selected.category === "wedding" && <><div className="layout-control"><label htmlFor="wedding-mode">Kiểu thiệp</label><select id="wedding-mode" value={weddingMode} onChange={e=>{setWeddingMode(e.target.value as WeddingMode);setAutoScroll(false);}}><option value="vertical">Cuộn dọc</option><option value="flip">Lật trang 3D</option></select></div><div className="layout-control"><label>Tự động cuộn</label><button type="button" className={"auto-scroll-toggle "+(autoScroll?"active":"")} disabled={weddingMode!=="vertical"} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"Ⅱ Tạm dừng":"▶ Bắt đầu"}</button></div></>}
                 <div className="layout-control"><label htmlFor="layout-mode">Bố cục</label><select id="layout-mode" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="compact">Tối giản</option></select></div>
                 <div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
-              <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+              <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "") + (selected.category === "anniversary" ? " anniversary-effect-" + anniversaryEffect : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "") + (selected.category === "anniversary" ? " anniversary-card anniversary-effect-" + anniversaryEffect : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "birthday" ? <>
                       <span className="birthday-kicker">✦ YOU ARE INVITED ✦</span>
@@ -558,6 +582,11 @@ export default function Home() {
                        <small className="save-date-credit">MADE WITH CART</small>
                      </> : <>
                       <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span><h2>{values.title || selected.name}</h2><h3>{values.host}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small>
+                    </> : selected.category === "anniversary" ? <>
+                      <span className="anniversary-cover-kicker">A CELEBRATION OF TIME & MEMORIES</span><span className="anniversary-cover-symbol">✦</span>
+                      <h2 className="anniversary-cover-title">{values.title || "Celebrating Us"}</h2><h3 className="anniversary-cover-couple">{values.couple || values.host || "Tên người kỷ niệm"}</h3>
+                      <span className="anniversary-cover-milestone">{values.milestone || "A beautiful journey together"}</span><span className="design-line"></span>
+                      <small>{values.anniversaryDate ? "SINCE " + values.anniversaryDate : "EVERY MOMENT, A MEMORY"}</small>
                     </> : <>
                       <span className="category-cover-kicker">{({birthday:"LET'S CELEBRATE", "grand-opening":"YOU'RE CORDIALLY INVITED", "first-birthday":"A LITTLE MIRACLE", graduation:"THE NEXT CHAPTER", anniversary:"A MOMENT TO REMEMBER", engagement:"A PROMISE OF FOREVER", event:"SAVE YOUR SEAT", longevity:"PHÚC THỌ AN KHANG", housewarming:"WELCOME TO OUR NEW HOME"} as Record<string,string>)[selected.category]}</span>
                       <span className="category-cover-symbol">{({birthday:"✺", "grand-opening":"✦", "first-birthday":"☁", graduation:"✧", anniversary:"❦", engagement:"◇", event:"◈", longevity:"松", housewarming:"⌂"} as Record<string,string>)[selected.category]}</span>
@@ -612,6 +641,19 @@ export default function Home() {
                         <section><span>02 / GALLERY</span><h3>Moments</h3>{values.photo ? <img src={values.photo} alt="Khoảnh khắc của đôi uyên ương" /> : <div className="gallery-placeholder">A COLLECTION OF MEMORIES</div>}</section>
                       </div>
                       <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small>{values.date && <em>{Math.max(0,Math.ceil((new Date(values.date+"T"+(values.time||"00:00")).getTime()-Date.now())/86400000))} ngày nữa</em>}</div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>{rsvpEnabled && <form className="magazine-rsvp-form" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã ghi nhận phản hồi trên trình duyệt này. Để chủ thiệp nhận phản hồi từ khách ở thiết bị khác cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");}}><b>PLEASE RSVP</b><p>Vui lòng xác nhận tham dự</p><input required placeholder="Tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/><select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select><textarea placeholder="Lời nhắn gửi đến cô dâu chú rể (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/><button type="submit">Gửi xác nhận</button></form><div className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
+                    </> : selected.category === "anniversary" ? <>
+                      <div className="anniversary-inside-heading"><span>OUR JOURNEY · OUR MEMORIES</span><h2>{values.couple || values.host || "Celebrating Us"}</h2><p>{values.intro || personalizedGreeting(previewGuestName)}</p><b>{values.milestone || "A beautiful journey together"}</b></div>
+                      <div className="anniversary-event-details">
+                        <div><small>THE CELEBRATION</small><b>{values.date || "Ngày tổ chức"}</b><span>{values.time || "Thời gian"}</span></div>
+                        <div><small>THE PLACE</small><b>{values.venueName || "Địa điểm"}</b><span>{values.venue || "Địa chỉ sẽ được cập nhật"}</span>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Chỉ đường ↗</a>}</div>
+                      </div>
+                      <div className="anniversary-story"><span>THE STORY SO FAR</span><p>{values.message || "Cảm ơn vì đã cùng nhau viết nên những ký ức tuyệt đẹp."}</p></div>
+                      <div className="anniversary-gallery">{[values.photo,values.photo2,values.photo3].filter(Boolean).map((src,index)=><img key={index} src={src} alt={"Ảnh kỷ niệm "+(index+1)}/>)}{!values.photo&&!values.photo2&&!values.photo3&&<div className="anniversary-gallery-placeholder">✧　OUR MEMORIES　✧</div>}</div>
+                      {values.timeline && <div className="anniversary-timeline"><span>THE CELEBRATION PROGRAM</span>{values.timeline.split("\n").map((line,index)=><p key={index}>{line}</p>)}</div>}
+                      <div className="anniversary-guest-actions"><button type="button" onClick={()=>setAnniversaryLikes(v=>v+1)}>♡ Gửi yêu thương <b>{anniversaryLikes}</b></button><button type="button" onClick={()=>setAnniversaryMusicPlaying(v=>!v)}>{anniversaryMusicPlaying?"Ⅱ Tạm dừng":"♫ Nhạc kỷ niệm"}</button></div>
+                      <form className="anniversary-wish-form" onSubmit={e=>{e.preventDefault();const message=anniversaryWish.trim();if(!message)return;setAnniversaryWishes(old=>[message,...old]);setAnniversaryWish("");}}><b>GỬI LỜI CHÚC</b><input value={anniversaryWish} onChange={e=>setAnniversaryWish(e.target.value)} placeholder="Viết lời chúc và kỷ niệm của bạn..." maxLength={180}/><button type="submit">Gửi lời chúc ↗</button></form>
+                      {anniversaryWishes.length>0&&<div className="anniversary-wishes">{anniversaryWishes.map((wish,index)=><p key={index}>“{wish}”</p>)}</div>}
+                      <div className="anniversary-thanks">THANK YOU FOR BEING PART OF OUR STORY ✦</div>
                     </> : <>
                       <div className="category-inside-heading"><span>YOU ARE INVITED</span><h2>{values.title || selected.name}</h2><p>{personalizedGreeting(previewGuestName)}</p></div>
                       <div className="category-detail-grid">
