@@ -2012,3 +2012,146 @@ footer .logo span { color:#ff8b83; }
 .template-art.graduation-style-61 .graduation-mini { background:linear-gradient(145deg,#f8f6ef,#e4ddcc 55%,#b7aa91); color:#66573e; }
 .template-art.graduation-style-62 .graduation-mini { background:radial-gradient(ellipse at 80% 15%,#fff9,transparent 35%),linear-gradient(145deg,#e4edf7,#c1d3e8 60%,#778fb4); color:#344d70; }
 .template-art.graduation-style-63 .graduation-mini { background:linear-gradient(145deg,#f6f1e7,#e2d4bd 60%,#b99c72); color:#665039; }
+
+
+/* Wedding collection expansion: 20 new coordinated cover, inside-page and catalogue themes */
+.preview-card.wedding-skin-w41{--paper:#f6e6e8;--ink:#9d6474;}
+.preview-card.wedding-skin-w41 .cover-face,.preview-card.wedding-skin-w41 .inside-face{background:linear-gradient(145deg,#fff8f6,#f1dce2 58%,#d6a9b7);color:#9d6474;}
+.preview-card.wedding-skin-w41 .cover-face:before{content:"";position:absolute;inset 14px;border:1px solid #c99aa8;border-radius:46% 46% 3px 3px;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w41 .save-date-heading,.preview-card.wedding-skin-w41 .magazine-title{color:#9d6474;}
+.template-art.wedding-skin-w41{background:linear-gradient(145deg,#fff8f6,#f1dce2 58%,#d6a9b7)!important;color:#9d6474!important;--paper:#f6e6e8;--ink:#9d6474;}
+.template-art.wedding-skin-w41:before{inset 14px;border:1px solid #c99aa8;border-radius:46% 46% 3px 3px;}
+.template-art.wedding-skin-w41 .design-title{color:#9d6474;}
+.preview-card.wedding-skin-w42{--paper:#f7e9e4;--ink:#a33f48;}
+.preview-card.wedding-skin-w42 .cover-face,.preview-card.wedding-skin-w42 .inside-face{background:linear-gradient(145deg,#fff4ed,#e8b9ae 55%,#a84d53);color:#a33f48;}
+.preview-card.wedding-skin-w42 .cover-face:before{content:"";position:absolute;inset 15px;border:2px double #c28a70;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w42 .save-date-heading,.preview-card.wedding-skin-w42 .magazine-title{color:#a33f48;}
+.template-art.wedding-skin-w42{background:linear-gradient(145deg,#fff4ed,#e8b9ae 55%,#a84d53)!important;color:#a33f48!important;--paper:#f7e9e4;--ink:#a33f48;}
+.template-art.wedding-skin-w42:before{inset 15px;border:2px double #c28a70;}
+.template-art.wedding-skin-w42 .design-title{color:#a33f48;}
+.preview-card.wedding-skin-w43{--paper:#f4eadb;--ink:#a27a4f;}
+.preview-card.wedding-skin-w43 .cover-face,.preview-card.wedding-skin-w43 .inside-face{background:linear-gradient(145deg,#fffaf0,#ead8bd 58%,#c6a477);color:#a27a4f;}
+.preview-card.wedding-skin-w43 .cover-face:before{content:"";position:absolute;inset 13px;border:1px solid #c2a47c;outline:1px solid #c2a47c;outline-offset:-6px;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w43 .save-date-heading,.preview-card.wedding-skin-w43 .magazine-title{color:#a27a4f;}
+.template-art.wedding-skin-w43{background:linear-gradient(145deg,#fffaf0,#ead8bd 58%,#c6a477)!important;color:#a27a4f!important;--paper:#f4eadb;--ink:#a27a4f;}
+.template-art.wedding-skin-w43:before{inset 13px;border:1px solid #c2a47c;outline:1px solid #c2a47c;outline-offset:-6px;}
+.template-art.wedding-skin-w43 .design-title{color:#a27a4f;}
+.preview-card.wedding-skin-w44{--paper:#e7eee5;--ink:#66816b;}
+.preview-card.wedding-skin-w44 .cover-face,.preview-card.wedding-skin-w44 .inside-face{background:linear-gradient(145deg,#f8faf3,#d7e4d3 58%,#a9c0a4);color:#66816b;}
+.preview-card.wedding-skin-w44 .cover-face:before{content:"";position:absolute;inset 16px;border:1px solid #a2b69b;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w44 .save-date-heading,.preview-card.wedding-skin-w44 .magazine-title{color:#66816b;}
+.template-art.wedding-skin-w44{background:linear-gradient(145deg,#f8faf3,#d7e4d3 58%,#a9c0a4)!important;color:#66816b!important;--paper:#e7eee5;--ink:#66816b;}
+.template-art.wedding-skin-w44:before{inset 16px;border:1px solid #a2b69b;}
+.template-art.wedding-skin-w44 .design-title{color:#66816b;}
+.preview-card.wedding-skin-w45{--paper:#e5edf3;--ink:#64849a;}
+.preview-card.wedding-skin-w45 .cover-face,.preview-card.wedding-skin-w45 .inside-face{background:linear-gradient(145deg,#fbfdff,#d6e5ed 58%,#a6c1d0);color:#64849a;}
+.preview-card.wedding-skin-w45 .cover-face:before{content:"";position:absolute;inset 12px;border:2px double #9ab5c5;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w45 .save-date-heading,.preview-card.wedding-skin-w45 .magazine-title{color:#64849a;}
+.template-art.wedding-skin-w45{background:linear-gradient(145deg,#fbfdff,#d6e5ed 58%,#a6c1d0)!important;color:#64849a!important;--paper:#e5edf3;--ink:#64849a;}
+.template-art.wedding-skin-w45:before{inset 12px;border:2px double #9ab5c5;}
+.template-art.wedding-skin-w45 .design-title{color:#64849a;}
+.preview-card.wedding-skin-w46{--paper:#29252d;--ink:#d5b77e;}
+.preview-card.wedding-skin-w46 .cover-face,.preview-card.wedding-skin-w46 .inside-face{background:linear-gradient(145deg,#171821,#3b3340 58%,#725a4d);color:#d5b77e;}
+.preview-card.wedding-skin-w46 .cover-face:before{content:"";position:absolute;inset 12px;border:1px solid #d5b77e;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w46 .save-date-heading,.preview-card.wedding-skin-w46 .magazine-title{color:#d5b77e;}
+.template-art.wedding-skin-w46{background:linear-gradient(145deg,#171821,#3b3340 58%,#725a4d)!important;color:#d5b77e!important;--paper:#29252d;--ink:#d5b77e;}
+.template-art.wedding-skin-w46:before{inset 12px;border:1px solid #d5b77e;}
+.template-art.wedding-skin-w46 .design-title{color:#d5b77e;}
+.preview-card.wedding-skin-w47{--paper:#f5f0e6;--ink:#9b8665;}
+.preview-card.wedding-skin-w47 .cover-face,.preview-card.wedding-skin-w47 .inside-face{background:linear-gradient(145deg,#fffdf7,#e9e0d0 58%,#cbbd9f);color:#9b8665;}
+.preview-card.wedding-skin-w47 .cover-face:before{content:"";position:absolute;inset 16px;border:1px solid #b8a27d;border-radius:48% 48% 2px 2px;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w47 .save-date-heading,.preview-card.wedding-skin-w47 .magazine-title{color:#9b8665;}
+.template-art.wedding-skin-w47{background:linear-gradient(145deg,#fffdf7,#e9e0d0 58%,#cbbd9f)!important;color:#9b8665!important;--paper:#f5f0e6;--ink:#9b8665;}
+.template-art.wedding-skin-w47:before{inset 16px;border:1px solid #b8a27d;border-radius:48% 48% 2px 2px;}
+.template-art.wedding-skin-w47 .design-title{color:#9b8665;}
+.preview-card.wedding-skin-w48{--paper:#eee7f3;--ink:#88739d;}
+.preview-card.wedding-skin-w48 .cover-face,.preview-card.wedding-skin-w48 .inside-face{background:linear-gradient(145deg,#fbf7ff,#e4d9ee 58%,#b8a5cb);color:#88739d;}
+.preview-card.wedding-skin-w48 .cover-face:before{content:"";position:absolute;inset 15px;border:1px dashed #a995bd;border-radius:48% 48% 2px 2px;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w48 .save-date-heading,.preview-card.wedding-skin-w48 .magazine-title{color:#88739d;}
+.template-art.wedding-skin-w48{background:linear-gradient(145deg,#fbf7ff,#e4d9ee 58%,#b8a5cb)!important;color:#88739d!important;--paper:#eee7f3;--ink:#88739d;}
+.template-art.wedding-skin-w48:before{inset 15px;border:1px dashed #a995bd;border-radius:48% 48% 2px 2px;}
+.template-art.wedding-skin-w48 .design-title{color:#88739d;}
+.preview-card.wedding-skin-w49{--paper:#f4e6d8;--ink:#a97850;}
+.preview-card.wedding-skin-w49 .cover-face,.preview-card.wedding-skin-w49 .inside-face{background:linear-gradient(145deg,#fff6e9,#e9c7a5 58%,#bf8b62);color:#a97850;}
+.preview-card.wedding-skin-w49 .cover-face:before{content:"";position:absolute;inset 14px;border:1px solid #c28f66;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w49 .save-date-heading,.preview-card.wedding-skin-w49 .magazine-title{color:#a97850;}
+.template-art.wedding-skin-w49{background:linear-gradient(145deg,#fff6e9,#e9c7a5 58%,#bf8b62)!important;color:#a97850!important;--paper:#f4e6d8;--ink:#a97850;}
+.template-art.wedding-skin-w49:before{inset 14px;border:1px solid #c28f66;}
+.template-art.wedding-skin-w49 .design-title{color:#a97850;}
+.preview-card.wedding-skin-w50{--paper:#f2e8d1;--ink:#a58a50;}
+.preview-card.wedding-skin-w50 .cover-face,.preview-card.wedding-skin-w50 .inside-face{background:linear-gradient(145deg,#fff8e8,#e8d6a8 58%,#b89b5f);color:#a58a50;}
+.preview-card.wedding-skin-w50 .cover-face:before{content:"";position:absolute;inset 13px;border:3px double #b79a5b;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w50 .save-date-heading,.preview-card.wedding-skin-w50 .magazine-title{color:#a58a50;}
+.template-art.wedding-skin-w50{background:linear-gradient(145deg,#fff8e8,#e8d6a8 58%,#b89b5f)!important;color:#a58a50!important;--paper:#f2e8d1;--ink:#a58a50;}
+.template-art.wedding-skin-w50:before{inset 13px;border:3px double #b79a5b;}
+.template-art.wedding-skin-w50 .design-title{color:#a58a50;}
+.preview-card.wedding-skin-w51{--paper:#f7eeee;--ink:#a8787b;}
+.preview-card.wedding-skin-w51 .cover-face,.preview-card.wedding-skin-w51 .inside-face{background:linear-gradient(145deg,#fffafa,#f0dede 58%,#d6b5b1);color:#a8787b;}
+.preview-card.wedding-skin-w51 .cover-face:before{content:"";position:absolute;inset 16px;border:1px solid #c8a2a2;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w51 .save-date-heading,.preview-card.wedding-skin-w51 .magazine-title{color:#a8787b;}
+.template-art.wedding-skin-w51{background:linear-gradient(145deg,#fffafa,#f0dede 58%,#d6b5b1)!important;color:#a8787b!important;--paper:#f7eeee;--ink:#a8787b;}
+.template-art.wedding-skin-w51:before{inset 16px;border:1px solid #c8a2a2;}
+.template-art.wedding-skin-w51 .design-title{color:#a8787b;}
+.preview-card.wedding-skin-w52{--paper:#e1e8dd;--ink:#6e8467;}
+.preview-card.wedding-skin-w52 .cover-face,.preview-card.wedding-skin-w52 .inside-face{background:linear-gradient(145deg,#f5f7ec,#cbd8c1 58%,#849d7a);color:#6e8467;}
+.preview-card.wedding-skin-w52 .cover-face:before{content:"";position:absolute;inset 13px;border:1px solid #a9b99d;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w52 .save-date-heading,.preview-card.wedding-skin-w52 .magazine-title{color:#6e8467;}
+.template-art.wedding-skin-w52{background:linear-gradient(145deg,#f5f7ec,#cbd8c1 58%,#849d7a)!important;color:#6e8467!important;--paper:#e1e8dd;--ink:#6e8467;}
+.template-art.wedding-skin-w52:before{inset 13px;border:1px solid #a9b99d;}
+.template-art.wedding-skin-w52 .design-title{color:#6e8467;}
+.preview-card.wedding-skin-w53{--paper:#eee4d5;--ink:#947b60;}
+.preview-card.wedding-skin-w53 .cover-face,.preview-card.wedding-skin-w53 .inside-face{background:linear-gradient(145deg,#fbf4e8,#e3d1b8 58%,#b79a7b);color:#947b60;}
+.preview-card.wedding-skin-w53 .cover-face:before{content:"";position:absolute;inset 12px;border:1px dashed #a78e6d;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w53 .save-date-heading,.preview-card.wedding-skin-w53 .magazine-title{color:#947b60;}
+.template-art.wedding-skin-w53{background:linear-gradient(145deg,#fbf4e8,#e3d1b8 58%,#b79a7b)!important;color:#947b60!important;--paper:#eee4d5;--ink:#947b60;}
+.template-art.wedding-skin-w53:before{inset 12px;border:1px dashed #a78e6d;}
+.template-art.wedding-skin-w53 .design-title{color:#947b60;}
+.preview-card.wedding-skin-w54{--paper:#e8e9f3;--ink:#777da5;}
+.preview-card.wedding-skin-w54 .cover-face,.preview-card.wedding-skin-w54 .inside-face{background:radial-gradient(ellipse at 50% 10%,#fff9,transparent 40%),linear-gradient(145deg,#f8f7ff,#d7d9ec 58%,#999fc5);color:#777da5;}
+.preview-card.wedding-skin-w54 .cover-face:before{content:"";position:absolute;inset 14px;border:1px solid #a6a9ce;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w54 .save-date-heading,.preview-card.wedding-skin-w54 .magazine-title{color:#777da5;}
+.template-art.wedding-skin-w54{background:radial-gradient(ellipse at 50% 10%,#fff9,transparent 40%),linear-gradient(145deg,#f8f7ff,#d7d9ec 58%,#999fc5)!important;color:#777da5!important;--paper:#e8e9f3;--ink:#777da5;}
+.template-art.wedding-skin-w54:before{inset 14px;border:1px solid #a6a9ce;}
+.template-art.wedding-skin-w54 .design-title{color:#777da5;}
+.preview-card.wedding-skin-w55{--paper:#f4efe5;--ink:#9a8870;}
+.preview-card.wedding-skin-w55 .cover-face,.preview-card.wedding-skin-w55 .inside-face{background:linear-gradient(145deg,#fffdf7,#e9e1d4 58%,#c9bca9);color:#9a8870;}
+.preview-card.wedding-skin-w55 .cover-face:before{content:"";position:absolute;inset 16px;border:1px solid #c1b29c;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w55 .save-date-heading,.preview-card.wedding-skin-w55 .magazine-title{color:#9a8870;}
+.template-art.wedding-skin-w55{background:linear-gradient(145deg,#fffdf7,#e9e1d4 58%,#c9bca9)!important;color:#9a8870!important;--paper:#f4efe5;--ink:#9a8870;}
+.template-art.wedding-skin-w55:before{inset 16px;border:1px solid #c1b29c;}
+.template-art.wedding-skin-w55 .design-title{color:#9a8870;}
+.preview-card.wedding-skin-w56{--paper:#f7e8eb;--ink:#ad7384;}
+.preview-card.wedding-skin-w56 .cover-face,.preview-card.wedding-skin-w56 .inside-face{background:linear-gradient(145deg,#fff7f7,#f0d4df 58%,#d6a6b7);color:#ad7384;}
+.preview-card.wedding-skin-w56 .cover-face:before{content:"";position:absolute;inset 14px;border:1px solid #c994a8;border-radius:48% 48% 2px 2px;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w56 .save-date-heading,.preview-card.wedding-skin-w56 .magazine-title{color:#ad7384;}
+.template-art.wedding-skin-w56{background:linear-gradient(145deg,#fff7f7,#f0d4df 58%,#d6a6b7)!important;color:#ad7384!important;--paper:#f7e8eb;--ink:#ad7384;}
+.template-art.wedding-skin-w56:before{inset 14px;border:1px solid #c994a8;border-radius:48% 48% 2px 2px;}
+.template-art.wedding-skin-w56 .design-title{color:#ad7384;}
+.preview-card.wedding-skin-w57{--paper:#e3edf0;--ink:#658994;}
+.preview-card.wedding-skin-w57 .cover-face,.preview-card.wedding-skin-w57 .inside-face{background:linear-gradient(145deg,#f9ffff,#d2e5e9 58%,#91b4bd);color:#658994;}
+.preview-card.wedding-skin-w57 .cover-face:before{content:"";position:absolute;inset 12px;border:2px double #9cbcc1;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w57 .save-date-heading,.preview-card.wedding-skin-w57 .magazine-title{color:#658994;}
+.template-art.wedding-skin-w57{background:linear-gradient(145deg,#f9ffff,#d2e5e9 58%,#91b4bd)!important;color:#658994!important;--paper:#e3edf0;--ink:#658994;}
+.template-art.wedding-skin-w57:before{inset 12px;border:2px double #9cbcc1;}
+.template-art.wedding-skin-w57 .design-title{color:#658994;}
+.preview-card.wedding-skin-w58{--paper:#e8e2ef;--ink:#79678e;}
+.preview-card.wedding-skin-w58 .cover-face,.preview-card.wedding-skin-w58 .inside-face{background:linear-gradient(145deg,#f9f5ff,#d8cce6 58%,#a08bb8);color:#79678e;}
+.preview-card.wedding-skin-w58 .cover-face:before{content:"";position:absolute;inset 14px;border:1px solid #a48db6;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w58 .save-date-heading,.preview-card.wedding-skin-w58 .magazine-title{color:#79678e;}
+.template-art.wedding-skin-w58{background:linear-gradient(145deg,#f9f5ff,#d8cce6 58%,#a08bb8)!important;color:#79678e!important;--paper:#e8e2ef;--ink:#79678e;}
+.template-art.wedding-skin-w58:before{inset 14px;border:1px solid #a48db6;}
+.template-art.wedding-skin-w58 .design-title{color:#79678e;}
+.preview-card.wedding-skin-w59{--paper:#e7ede4;--ink:#74836b;}
+.preview-card.wedding-skin-w59 .cover-face,.preview-card.wedding-skin-w59 .inside-face{background:linear-gradient(145deg,#f8f9f0,#d5dfce 58%,#a0b08f);color:#74836b;}
+.preview-card.wedding-skin-w59 .cover-face:before{content:"";position:absolute;inset 14px;border:1px solid #a4b296;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w59 .save-date-heading,.preview-card.wedding-skin-w59 .magazine-title{color:#74836b;}
+.template-art.wedding-skin-w59{background:linear-gradient(145deg,#f8f9f0,#d5dfce 58%,#a0b08f)!important;color:#74836b!important;--paper:#e7ede4;--ink:#74836b;}
+.template-art.wedding-skin-w59:before{inset 14px;border:1px solid #a4b296;}
+.template-art.wedding-skin-w59 .design-title{color:#74836b;}
+.preview-card.wedding-skin-w60{--paper:#f3e9df;--ink:#a27c58;}
+.preview-card.wedding-skin-w60 .cover-face,.preview-card.wedding-skin-w60 .inside-face{background:linear-gradient(145deg,#fff9f1,#e8d4c2 58%,#c09a79);color:#a27c58;}
+.preview-card.wedding-skin-w60 .cover-face:before{content:"";position:absolute;inset 13px;border:3px double #b99470;pointer-events:none;opacity:.8}
+.preview-card.wedding-skin-w60 .save-date-heading,.preview-card.wedding-skin-w60 .magazine-title{color:#a27c58;}
+.template-art.wedding-skin-w60{background:linear-gradient(145deg,#fff9f1,#e8d4c2 58%,#c09a79)!important;color:#a27c58!important;--paper:#f3e9df;--ink:#a27c58;}
+.template-art.wedding-skin-w60:before{inset 13px;border:3px double #b99470;}
+.template-art.wedding-skin-w60 .design-title{color:#a27c58;}
