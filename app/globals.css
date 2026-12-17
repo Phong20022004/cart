@@ -2711,3 +2711,22 @@ footer .logo span { color:#ff8b83; }
 .event-catalog-e37:before{inset:12px;border:1px dashed #82735d!important;}
 .event-catalog-e37 .design-ornament:after{content:" ◇";}
 
+
+
+/* Shared particle engine */
+.preview-stage{position:relative;isolation:isolate;overflow:hidden;}
+.particle-overlay{position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none;contain:layout paint;}
+.particle-overlay span{position:absolute;top:-8%;opacity:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.12));will-change:transform,opacity;animation-name:cart-particle-fall;animation-timing-function:linear;animation-iteration-count:1;}
+.particle-rise span{top:108%;animation-name:cart-particle-rise;}
+.particle-drift span{top:12%;animation-name:cart-particle-drift;}
+@keyframes cart-particle-fall{0%{transform:translate3d(0,-3vh,0) rotate(0deg);opacity:0}12%{opacity:.9}85%{opacity:.75}100%{transform:translate3d(var(--particle-drift),110vh,0) rotate(300deg);opacity:0}}
+@keyframes cart-particle-rise{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:.9}88%{opacity:.75}100%{transform:translate3d(var(--particle-drift),-115vh,0) scale(1.2);opacity:0}}
+@keyframes cart-particle-drift{0%{transform:translate3d(-8vw,0,0) rotate(0deg);opacity:0}12%{opacity:.8}88%{opacity:.65}100%{transform:translate3d(110vw,25vh,0) rotate(180deg);opacity:0}}
+.particle-settings{display:grid;gap:8px;padding:12px 14px;margin:12px 0;border:1px solid #e7e1d8;border-radius:14px;background:rgba(255,255,255,.82);color:#51483e;font-size:13px;}
+.particle-settings>span{font-weight:700;letter-spacing:.02em;}
+.particle-level-controls{display:flex;gap:6px;flex-wrap:wrap;}
+.particle-level-controls button{border:1px solid #ddd5ca;border-radius:999px;background:#fff;padding:7px 12px;color:#5d554b;font:inherit;cursor:pointer;}
+.particle-level-controls button.active{background:#29263d;color:#fff;border-color:#29263d;}
+.particle-level-controls button:disabled{opacity:.45;cursor:not-allowed;}
+.particle-settings small{color:#83796d;line-height:1.45;}
+@media(prefers-reduced-motion:reduce){.particle-overlay{display:none!important;}}
