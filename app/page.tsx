@@ -6,7 +6,7 @@ import WeddingEnhancements from "./wedding-enhancements";
 type CategoryId =
   | "wedding" | "birthday" | "grand-opening" | "first-birthday"
   | "graduation" | "anniversary" | "engagement" | "event"
-  | "longevity" | "housewarming";
+  | "longevity" | "housewarming" | "congratulations";
 
 type Field = { key: string; label: string; placeholder: string; type?: string };
 type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--category-accent"?: string; "--font-scale": number };
@@ -162,6 +162,19 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "11:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
     ] },
+  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 36, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
+    fields: [
+      { key: "recipient", label: "Tên người được chúc mừng", placeholder: "Họ và tên / tên tập thể" },
+      { key: "achievement", label: "Thành tựu / dịp chúc mừng", placeholder: "Thăng chức, thành lập, đạt giải..." },
+      { key: "milestone", label: "Cột mốc / danh hiệu", placeholder: "Top 1, 10 năm, xuất sắc..." },
+      { key: "sender", label: "Người gửi lời chúc", placeholder: "Tên cá nhân / tập thể" },
+      { key: "date", label: "Ngày diễn ra", placeholder: "", type: "date" },
+      { key: "time", label: "Thời gian", placeholder: "18:00", type: "time" },
+      { key: "venue", label: "Địa điểm / thông tin buổi lễ", placeholder: "Địa chỉ hoặc nền tảng trực tuyến" },
+      { key: "photo", label: "Ảnh bìa / ảnh người được chúc mừng (URL)", placeholder: "https://..." },
+      { key: "message", label: "Lời chúc / thông điệp", placeholder: "Viết lời chúc chân thành..." },
+      { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
+    ] },
   { id: "housewarming", name: "Housewarming", subtitle: "Tân gia", count: 12, defaultTitle: "A New Home, A New Beginning", defaultHost: "Gia đình",
     fields: [
       { key: "family", label: "Tên gia chủ", placeholder: "Tên gia đình" },
@@ -195,6 +208,7 @@ const names: Record<CategoryId, string[]> = {
   event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours"],
   longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration", "Jade Pavilion", "Pine & Cloud", "Golden Peony", "Red Seal Blessing", "Evergreen Blessing"],
   housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door", "Sunday Atelier", "Terracotta Home", "Japandi Welcome", "The New Address", "Olive Housewarming"],
+  congratulations: ["Golden Achievement", "Elegant Congrats", "Confetti Celebration", "Proud of You", "New Beginnings", "Laurel & Gold", "Champagne Toast", "Modern Milestone", "Blue Ribbon", "Star Performer", "Blooming Success", "Royal Recognition", "Minimal Congratulations", "Black Tie Honors", "Sunrise Success", "Iridescent Wishes", "Emerald Excellence", "Pearl Prestige", "Victory Garden", "Celestial Triumph", "Red Carpet Moment", "Silver Lining", "Pastel Applause", "The Big Achievement", "Golden Horizon", "Botanical Cheers", "Neon Congratulations", "Classic Laurel", "Sapphire Success", "Confetti Atelier", "A Toast to You", "Citrus Celebration", "Marble Milestone", "Velvet Applause", "Aurora Achievement", "The Congratulations Edit"],
 };
 
 const templates: Template[] = categories.flatMap((category) =>
