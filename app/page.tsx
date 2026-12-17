@@ -45,6 +45,7 @@ const categories: CategoryInfo[] = [
       { key: "groomParents", label: "Bố mẹ / đại diện nhà trai", placeholder: "Ông ... và bà ..." },
       { key: "groomAddress", label: "Địa chỉ gia đình nhà trai", placeholder: "Địa chỉ đầy đủ" },
       { key: "lunarDate", label: "Ngày âm lịch", placeholder: "Ngày ... tháng ... năm ..." },
+      { key: "eventTimezone", label: "Múi giờ sự kiện (IANA)", placeholder: "Asia/Ho_Chi_Minh" },
       { key: "receptionTime", label: "Giờ đón khách / khai tiệc", placeholder: "17:30", type: "time" },
       { key: "ceremonyTime", label: "Giờ làm lễ", placeholder: "15:30", type: "time" },
       { key: "dressCode", label: "Dress code / màu trang phục", placeholder: "Pastel, xanh sage, kem..." },
@@ -356,11 +357,17 @@ export default function Home() {
   const personalizedGreeting = (guestName: string) => greetingTemplate.replace(/\{guestName\}/gi, guestName.trim() || "Quý khách");
   const greetingGallery = (values.gallery || "").split(",").map((url) => url.trim()).filter((url) => /^https?:\/\//i.test(url));
   const weddingCalendarUrl = values.date ? (() => {
-    const start = new Date(values.date + "T" + (values.ceremonyTime || values.time || "11:00") + ":00");
-    if (Number.isNaN(start.getTime())) return "";
-    const end = new Date(start.getTime() + 60 * 60 * 1000);
-    const format = (date: Date) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("") + "T" + [String(date.getHours()).padStart(2,"0"),String(date.getMinutes()).padStart(2,"0"),"00"].join("");
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Đám cưới " + (values.bride || "") + " & " + (values.groom || "")) + "&dates=" + format(start) + "/" + format(end) + "&ctz=Asia/Ho_Chi_Minh&details=" + encodeURIComponent(values.weddingMessage || "Trân trọng kính mời bạn đến chung vui.") + "&location=" + encodeURIComponent(values.venue || "");
+    const [year, month, day] = values.date.split("-").map(Number);
+    const [startHour, startMinute] = (values.ceremonyTime || values.time || "11:00").split(":").map(Number);
+    const start = new Date(Date.UTC(year, month - 1, day, startHour || 0, startMinute || 0));
+    let end = new Date(start.getTime() + 60 * 60 * 1000);
+    if (values.receptionTime) {
+      const [endHour, endMinute] = values.receptionTime.split(":").map(Number);
+      const proposedEnd = new Date(Date.UTC(year, month - 1, day, endHour || 0, endMinute || 0));
+      if (proposedEnd.getTime() > start.getTime()) end = proposedEnd;
+    }
+    const format = (date: Date) => [date.getUTCFullYear(),String(date.getUTCMonth()+1).padStart(2,"0"),String(date.getUTCDate()).padStart(2,"0")].join("") + "T" + [String(date.getUTCHours()).padStart(2,"0"),String(date.getUTCMinutes()).padStart(2,"0"),"00"].join("");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Đám cưới " + (values.bride || "") + " & " + (values.groom || "")) + "&dates=" + format(start) + "/" + format(end) + "&ctz=" + encodeURIComponent(values.eventTimezone || "Asia/Ho_Chi_Minh") + "&details=" + encodeURIComponent(values.weddingMessage || "Trân trọng kính mời bạn đến chung vui.") + "&location=" + encodeURIComponent(values.venue || "");
   })() : "";
   const weddingCalendarCells = values.date ? (() => {
     const [year, month, day] = values.date.split("-").map(Number);
