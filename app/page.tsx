@@ -8,7 +8,7 @@ type CategoryId =
   | "longevity" | "housewarming";
 
 type Field = { key: string; label: string; placeholder: string; type?: string };
-type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--font-scale": number };
+type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--category-accent"?: string; "--font-scale": number };
 type CategoryInfo = {
   id: CategoryId; name: string; subtitle: string; count: number;
   fields: Field[]; defaultTitle: string; defaultHost: string;
@@ -42,7 +42,7 @@ const categories: CategoryInfo[] = [
       { key: "mapUrl", label: "Liên kết Google Maps", placeholder: "https://maps.google.com/..." },
       { key: "guest", label: "Lời ngỏ / Lời mời", placeholder: "Trân trọng kính mời..." },
     ] },
-  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 17, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
+  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 22, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
     fields: [
       { key: "celebrant", label: "Tên người tổ chức sinh nhật", placeholder: "Tên chủ tiệc" },
       { key: "age", label: "Tuổi / Cột mốc", placeholder: "18 tuổi" },
