@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Parisienne&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Parisienne&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: #faf9f6; color: #292820; font-family: Arial, sans-serif; }
@@ -5231,3 +5231,43 @@ footer .logo span { color:#ff8b83; }
 .field textarea{display:block;width:100%;min-height:84px;padding:11px 12px;border:1px solid #e4ddd5;border-radius:10px;background:#fff;color:#352f2a;font:inherit;font-size:13px;line-height:1.55;resize:vertical}
 .field textarea:focus{outline:2px solid #c8a77d;outline-offset:1px}
 .field-help{display:block;margin-top:6px}
+
+
+/* CART editorial typography refresh */
+body, button, input, select, textarea { font-family: "DM Sans", "Montserrat", sans-serif; }
+h1, h2, h3, .logo, .design-title, .hero h1, .section-heading h2, .features h2,
+.invitation-card h2, .template-info h3, .editor-header h2 {
+  font-family: "DM Serif Display", "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+.hero-content > p, .section-subtitle, .template-info p, .feature-grid p { font-family: "DM Sans", sans-serif; }
+
+/* Photo-first template tiles: hover slides the photo down to reveal the complete demo design */
+.template-art { isolation: isolate; position: relative; display: block; padding: 0; border: 0; }
+.template-art:before { z-index: 3; }
+.template-cover-photo {
+  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  object-fit: cover; display: block; transition: transform .72s cubic-bezier(.2,.75,.2,1);
+}
+.template-cover-photo:after { content: ""; }
+.template-demo-details {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 13px; padding: 24px 18px; background: var(--paper);
+  color: var(--ink); overflow: hidden;
+}
+.template-demo-details:before {
+  content: ""; position: absolute; inset: 12px; border: 1px solid color-mix(in srgb,var(--ink),transparent 52%);
+  pointer-events: none;
+}
+.template-demo-details > * { position: relative; z-index: 1; }
+.template-art:hover .template-cover-photo,
+.template-art:focus-visible .template-cover-photo { transform: translateY(101%); }
+.template-art:hover .template-demo-details,
+.template-art:focus-visible .template-demo-details { animation: template-demo-reveal .72s both; }
+@keyframes template-demo-reveal { from { opacity: .7; } to { opacity: 1; } }
+.template-art:hover { transform: none; box-shadow: 0 16px 30px #0002; }
+@media (prefers-reduced-motion: reduce) {
+  .template-cover-photo { transition: none; }
+  .template-art:hover .template-demo-details,.template-art:focus-visible .template-demo-details { animation: none; }
+}
