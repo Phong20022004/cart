@@ -574,7 +574,6 @@ export default function Home() {
                     anniversary: [{glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},{glyph:"🌹",kind:"fall",color:"#d77e91"},{glyph:"✧",kind:"sparkle",color:"#e9c77b"},{glyph:"✈",kind:"glide",color:"#d8b5c4"}],
                     congratulations: [{glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"❀",kind:"fall",color:"#f4c2d2"},{glyph:"🌿",kind:"fall",color:"#a9c99c"},{glyph:"💐",kind:"burst",color:"#e9a9bd"},{glyph:"✧",kind:"sparkle",color:"#e7c77a"}],
                     wedding: [{glyph:"❀",kind:"fall",color:"#f4dce5"},{glyph:"🌸",kind:"fall",color:"#efb7ca"},{glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},{glyph:"◇",kind:"glide",color:"#e8dfc9"}],
-                    event: [{glyph:"✦",kind:"sparkle",color:"#e8c36d"}],
                     "grand-opening": [{glyph:"🎊",kind:"burst",color:"#e9c16b"}],
                     "first-birthday": [{glyph:"🎈",kind:"rise",color:"#f28da8"}],
                     engagement: [{glyph:"♡",kind:"rise",color:"#e8a5b9"}],
