@@ -1342,3 +1342,13 @@ footer .logo span { color:#ff8b83; }
 .guest-remove { border:0; background:transparent; color:#b05b55; font-size:18px; }
 .guest-privacy-note { margin-top:12px; padding:10px; background:#f7f4ee; border-radius:6px; }
 @media(max-width:700px) { .guest-manager { padding:14px; margin:20px 0; } .guest-manager-head h3 { font-size:19px; } }
+
+
+/* Invitation delivery and RSVP tracking dashboard */
+.guest-tracking-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:12px 0; }
+.guest-tracking-summary span { display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid #ece5da; border-radius:7px; background:#fff; color:#827967; font-size:10px; }
+.guest-tracking-summary b { color:#554832; font:600 19px Georgia,serif; }
+.guest-link-pending { display:inline-block; padding:5px 7px; border-radius:5px; background:#f4eee3; color:#8b7048; font-size:10px; white-space:nowrap; }
+.guest-table { min-width:1050px; }
+.guest-table td select { max-width:140px; min-width:112px; }
+@media(max-width:600px) { .guest-tracking-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
