@@ -5089,3 +5089,26 @@ footer .logo span { color:#ff8b83; }
     transition: none !important; will-change: auto;
   }
 }
+
+
+/* User-configurable photo framing, tilt and layered gallery layouts */
+.image-design-controls{display:grid;gap:8px;margin:14px 0 18px;padding:14px;border:1px solid #dce5ed;border-radius:14px;background:#f7fafc}
+.image-design-heading{display:grid;gap:3px;margin-bottom:4px}
+.image-design-heading b{font-size:11px;letter-spacing:1px;color:#294b65}
+.image-design-heading small,.image-design-controls p{font-size:11px;color:#6b7c8c;line-height:1.5}
+.image-design-controls label{font-size:12px;font-weight:650;color:#34495e}
+.image-design-controls select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #d7e0e8;border-radius:9px;background:white;color:#243746}
+.preview-card.image-frame-white img:not(.invitation-particle){border:6px solid #fff;box-shadow:0 8px 22px #172b3a26}
+.preview-card.image-frame-polaroid img:not(.invitation-particle){border:9px solid #fff;border-bottom-width:25px;box-shadow:0 10px 24px #172b3a2b}
+.preview-card.image-frame-gold img:not(.invitation-particle){border:5px solid #d5b46a;outline:1px solid #fff8;box-shadow:0 8px 24px #7b5b2033}
+.preview-card.image-tilt-left img:not(.invitation-particle){transform:rotate(-4deg)}
+.preview-card.image-tilt-right img:not(.invitation-particle){transform:rotate(4deg)}
+.preview-card.image-tilt-alternating img:not(.invitation-particle):nth-of-type(odd){transform:rotate(-3deg)}
+.preview-card.image-tilt-alternating img:not(.invitation-particle):nth-of-type(even){transform:rotate(3deg)}
+.preview-card.image-arrangement-stack .birthday-gallery,.preview-card.image-arrangement-stack .anniversary-gallery-stack,.preview-card.image-arrangement-stack .graduation-gallery>div{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.preview-card.image-arrangement-stack .birthday-gallery img,.preview-card.image-arrangement-stack .anniversary-gallery-stack img,.preview-card.image-arrangement-stack .graduation-gallery>div img{position:relative;width:min(38%,180px);margin-left:-18px;transition:transform .25s ease;box-shadow:0 12px 28px #172b3a35}
+.preview-card.image-arrangement-stack .birthday-gallery img:first-child,.preview-card.image-arrangement-stack .anniversary-gallery-stack img:first-child,.preview-card.image-arrangement-stack .graduation-gallery>div img:first-child{margin-left:0}
+.preview-card.image-arrangement-stack .birthday-gallery img:nth-child(odd),.preview-card.image-arrangement-stack .anniversary-gallery-stack img:nth-child(odd),.preview-card.image-arrangement-stack .graduation-gallery>div img:nth-child(odd){transform:translateY(7px) rotate(-5deg)}
+.preview-card.image-arrangement-stack .birthday-gallery img:nth-child(even),.preview-card.image-arrangement-stack .anniversary-gallery-stack img:nth-child(even),.preview-card.image-arrangement-stack .graduation-gallery>div img:nth-child(even){transform:translateY(-7px) rotate(5deg)}
+.preview-card.image-arrangement-stack .birthday-gallery img:hover,.preview-card.image-arrangement-stack .anniversary-gallery-stack img:hover,.preview-card.image-arrangement-stack .graduation-gallery>div img:hover{z-index:3;transform:translateY(-8px) rotate(0) scale(1.06)}
+@media(prefers-reduced-motion:reduce){.preview-card.image-arrangement-stack img{transition:none}}
