@@ -1616,3 +1616,71 @@ footer .logo span { color:#ff8b83; }
 .wedding-gift-overlay{cursor:pointer}.wedding-gift-modal{cursor:default}
 .magazine-rsvp-form{scroll-margin-top:24px}
 @media(max-width:560px){.wedding-mini-calendar{padding:10px}.wedding-calendar-days b,.wedding-calendar-days i{min-height:28px}.wedding-quick-actions{gap:8px}.wedding-quick-actions a{font-size:11px;padding:9px 12px}}
+
+
+/* Wedding collection expansion — twelve additional art directions (W23–W34). */
+.preview-card.wedding-skin-w23 { --paper:#e3eee8; --ink:#527c6a; }
+.preview-card.wedding-skin-w23 .cover-face,.preview-card.wedding-skin-w23 .inside-face { background:radial-gradient(circle at 12% 12%,#fff 0 8%,transparent 28%),linear-gradient(145deg,#f7fbf7,#dcebe2);color:#456b5b; }
+.preview-card.wedding-skin-w23 .cover-face:before { inset:18px;border:1px solid #7eaa91;border-radius:44% 44% 5px 5px; }
+.preview-card.wedding-skin-w24 { --paper:#f7e5eb; --ink:#b56d86; }
+.preview-card.wedding-skin-w24 .cover-face,.preview-card.wedding-skin-w24 .inside-face { background:radial-gradient(ellipse at 15% 15%,#fff 0 8%,transparent 32%),linear-gradient(145deg,#fff9fb,#f4dce5);color:#8f5369; }
+.preview-card.wedding-skin-w24 .cover-face:after { content:"❀  ✿  ❀";position:absolute;bottom:26px;color:#c98ba1;font:24px Georgia,serif;letter-spacing:9px; }
+.preview-card.wedding-skin-w25 { --paper:#e4eaf5; --ink:#526d9c; }
+.preview-card.wedding-skin-w25 .cover-face,.preview-card.wedding-skin-w25 .inside-face { background:linear-gradient(145deg,#f9fbff,#dce5f4);color:#425a85; }
+.preview-card.wedding-skin-w25 .cover-face:before { inset:15px;border:3px double #8094bc; }
+.preview-card.wedding-skin-w26 { --paper:#f5eadb; --ink:#b18b56; }
+.preview-card.wedding-skin-w26 .cover-face,.preview-card.wedding-skin-w26 .inside-face { background:linear-gradient(135deg,#fffaf0,#f1e2c9);color:#8d7048; }
+.preview-card.wedding-skin-w26 .cover-face:before { inset:20px;border:1px solid #c6a66c;outline:1px solid #c6a66c;outline-offset:5px; }
+.preview-card.wedding-skin-w27 { --paper:#f0e5d5; --ink:#9a443e; }
+.preview-card.wedding-skin-w27 .cover-face,.preview-card.wedding-skin-w27 .inside-face { background:linear-gradient(145deg,#fbf5e9,#ead9c2);color:#763c38; }
+.preview-card.wedding-skin-w27 .cover-face:after { content:"囍";position:absolute;top:24px;right:28px;color:#b44b43;font:38px Georgia,serif;opacity:.8; }
+.preview-card.wedding-skin-w28 { --paper:#f1f0ec; --ink:#4f5b61; }
+.preview-card.wedding-skin-w28 .cover-face,.preview-card.wedding-skin-w28 .inside-face { background:linear-gradient(135deg,#fff,#eceeec);color:#35434a; }
+.preview-card.wedding-skin-w28 .cover-face:before { inset:0;border:0;border-left:8px solid #c4c9c5;border-right:1px solid #c4c9c5; }
+.preview-card.wedding-skin-w29 { --paper:#eee8f7; --ink:#80699e; }
+.preview-card.wedding-skin-w29 .cover-face,.preview-card.wedding-skin-w29 .inside-face { background:radial-gradient(ellipse at 50% 0,#fff 0,transparent 45%),linear-gradient(145deg,#faf7ff,#e9e0f3);color:#6d588a; }
+.preview-card.wedding-skin-w29 .cover-face:before { inset:18px;border:1px solid #b9a7d0;border-radius:48% 48% 4px 4px; }
+.preview-card.wedding-skin-w30 { --paper:#e4eee8; --ink:#3f745f; }
+.preview-card.wedding-skin-w30 .cover-face,.preview-card.wedding-skin-w30 .inside-face { background:linear-gradient(150deg,#f8fcf8,#d8e8dd);color:#355f4e; }
+.preview-card.wedding-skin-w30 .cover-face:before { inset:16px;border:2px solid #8eae98; }
+.preview-card.wedding-skin-w31 { --paper:#f4e3d7; --ink:#b66f4c; }
+.preview-card.wedding-skin-w31 .cover-face,.preview-card.wedding-skin-w31 .inside-face { background:radial-gradient(circle at 90% 12%,#fff 0,transparent 24%),linear-gradient(145deg,#fff8f0,#efd8c9);color:#96583e; }
+.preview-card.wedding-skin-w31 .cover-face:after { content:"☼";position:absolute;bottom:30px;right:34px;color:#c58a65;font-size:42px; }
+.preview-card.wedding-skin-w32 { --paper:#f7f1e7; --ink:#aa8c67; }
+.preview-card.wedding-skin-w32 .cover-face,.preview-card.wedding-skin-w32 .inside-face { background:linear-gradient(145deg,#fffdf8,#eee5d6);color:#806b53; }
+.preview-card.wedding-skin-w32 .cover-face:before { inset:13px;border:1px solid #c8b79b;outline:1px dashed #c8b79b;outline-offset:4px; }
+.preview-card.wedding-skin-w33 { --paper:#e7e5f0; --ink:#6d668b; }
+.preview-card.wedding-skin-w33 .cover-face,.preview-card.wedding-skin-w33 .inside-face { background:radial-gradient(ellipse at 50% 0,#fff 0,transparent 38%),linear-gradient(145deg,#f7f6fc,#e2e0ee);color:#565276; }
+.preview-card.wedding-skin-w33 .cover-face:after { content:"✦  ·  ✧  ·  ✦";position:absolute;bottom:26px;color:#8e88b2;letter-spacing:8px; }
+.preview-card.wedding-skin-w34 { --paper:#e6eee8; --ink:#648c7c; }
+.preview-card.wedding-skin-w34 .cover-face,.preview-card.wedding-skin-w34 .inside-face { background:radial-gradient(ellipse at 10% 12%,#fff 0,transparent 30%),linear-gradient(145deg,#f8fcf8,#dcebe2);color:#4c7565; }
+.preview-card.wedding-skin-w34 .cover-face:before { inset:18px;border:1px solid #91b4a4;border-radius:8px; }
+.preview-card.wedding-skin-w34 .save-date-heading:after { content:"蓮 · LOTUS · 蓮";display:block;margin-top:14px;color:#7fa795;font:12px Georgia,serif;letter-spacing:4px; }
+
+/* Catalog thumbnails mirror the selected invitation's palette and motif. */
+.wedding-catalog-w23 { background:linear-gradient(145deg,#f7fbf7,#dcebe2)!important;color:#527c6a!important; }
+.wedding-catalog-w23:before { border:1px solid #7eaa91!important;border-radius:45% 45% 4px 4px; }
+.wedding-catalog-w24 { background:radial-gradient(circle at 20% 18%,#fff 0 9%,transparent 30%),linear-gradient(145deg,#fff9fb,#f4dce5)!important;color:#b56d86!important; }
+.wedding-catalog-w24 .design-ornament,.wedding-catalog-w24 .design-bottom { color:#b56d86; }
+.wedding-catalog-w25 { background:linear-gradient(145deg,#f9fbff,#dce5f4)!important;color:#526d9c!important; }
+.wedding-catalog-w25:before { border:3px double #8094bc!important; }
+.wedding-catalog-w26 { background:linear-gradient(135deg,#fffaf0,#f1e2c9)!important;color:#b18b56!important; }
+.wedding-catalog-w26:before { border:3px double #c6a66c!important; }
+.wedding-catalog-w27 { background:linear-gradient(145deg,#fbf5e9,#ead9c2)!important;color:#9a443e!important; }
+.wedding-catalog-w27 .design-ornament:after { content:" 囍"; }
+.wedding-catalog-w28 { background:linear-gradient(135deg,#fff,#eceeec)!important;color:#4f5b61!important; }
+.wedding-catalog-w28:before { border:0!important;border-left:8px solid #c4c9c5!important; }
+.wedding-catalog-w29 { background:linear-gradient(145deg,#faf7ff,#e9e0f3)!important;color:#80699e!important; }
+.wedding-catalog-w29:before { border-radius:45% 45% 4px 4px; }
+.wedding-catalog-w30 { background:linear-gradient(150deg,#f8fcf8,#d8e8dd)!important;color:#3f745f!important; }
+.wedding-catalog-w30:before { border:2px solid #8eae98!important; }
+.wedding-catalog-w31 { background:linear-gradient(145deg,#fff8f0,#efd8c9)!important;color:#b66f4c!important; }
+.wedding-catalog-w31 .design-ornament:after { content:" ☼"; }
+.wedding-catalog-w32 { background:linear-gradient(145deg,#fffdf8,#eee5d6)!important;color:#aa8c67!important; }
+.wedding-catalog-w32:before { border:1px dashed #c8b79b!important;outline:1px solid #c8b79b;outline-offset:4px; }
+.wedding-catalog-w33 { background:linear-gradient(145deg,#f7f6fc,#e2e0ee)!important;color:#6d668b!important; }
+.wedding-catalog-w33 .design-ornament:after { content:" ✦"; }
+.wedding-catalog-w34 { background:linear-gradient(145deg,#f8fcf8,#dcebe2)!important;color:#648c7c!important; }
+.wedding-catalog-w34:before { border:1px solid #91b4a4!important;border-radius:8px; }
+.wedding-catalog-wedding .design-title { font-family:Georgia,serif; }
+@media(max-width:720px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
