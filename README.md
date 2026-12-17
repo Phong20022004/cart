@@ -35,3 +35,10 @@ Password protection is currently a frontend demonstration only. The password is 
 ## Project status
 
 This repository contains a frontend prototype with expanded wedding, birthday and congratulations template collections. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes and payments are not implemented yet.
+
+
+## Special events collection
+
+- 36 selectable event invitation designs covering conferences, galas, workshops, technology summits, festivals, networking, awards, launches, exhibitions, charity events and cultural celebrations.
+- 24 additional event themes have coordinated catalogue cards and live cover/inside-page palettes.
+- Event editor fields support organizer, event type, date and time, venue, map, speaker, dress code, agenda, registration link, contact details, poster and background audio.
