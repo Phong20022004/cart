@@ -1762,327 +1762,254 @@ export default function Home() {
 .preview-card.birthday-skin-b89 .birthday-action-link,.preview-card.birthday-skin-b89 .birthday-interactions form button{background:#7e659b!important;color:#fff!important}
 
 
-/* Congratulations collection C01-C24: distinct celebratory palettes */
-.template-art.congratulations-skin-c01{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fff3d8,#ffffff)!important;color:#a87928!important;border:1px solid #a8792866;box-shadow:0 14px 30px #a8792822}
+/* Congratulations collection C01-C48: coordinated but distinct celebratory identities */
+.template-art.congratulations-skin-c01{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff3d8,#ffffff)!important;color:#a87928!important;border:1px solid #a8792866;box-shadow:0 14px 30px #a8792822}
 .template-art.congratulations-skin-c01 .design-top,.template-art.congratulations-skin-c01 .design-title,.template-art.congratulations-skin-c01 .design-script,.template-art.congratulations-skin-c01 .design-bottom,.template-art.congratulations-skin-c01 .design-ornament{color:#a87928!important}
 .preview-card.congratulations-skin-c01{--paper:#fff3d8!important;--ink:#a87928!important}
-.preview-card.congratulations-skin-c01 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fff3d8,#ffffff)!important;color:#a87928!important}
+.preview-card.congratulations-skin-c01 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff3d8,#ffffff)!important;color:#a87928!important}
 .preview-card.congratulations-skin-c01 .inside-face{background:linear-gradient(145deg,#fff3d8,#fff)!important;color:#a87928!important;border-color:#a8792866}
-.template-art.congratulations-skin-c02{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e9efff,#d8dce8)!important;color:#526ca7!important;border:1px solid #526ca766;box-shadow:0 14px 30px #526ca722}
+.template-art.congratulations-skin-c02{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9efff,#d8dce8)!important;color:#526ca7!important;border:1px solid #526ca766;box-shadow:0 14px 30px #526ca722}
 .template-art.congratulations-skin-c02 .design-top,.template-art.congratulations-skin-c02 .design-title,.template-art.congratulations-skin-c02 .design-script,.template-art.congratulations-skin-c02 .design-bottom,.template-art.congratulations-skin-c02 .design-ornament{color:#526ca7!important}
 .preview-card.congratulations-skin-c02{--paper:#e9efff!important;--ink:#526ca7!important}
-.preview-card.congratulations-skin-c02 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e9efff,#d8dce8)!important;color:#526ca7!important}
+.preview-card.congratulations-skin-c02 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9efff,#d8dce8)!important;color:#526ca7!important}
 .preview-card.congratulations-skin-c02 .inside-face{background:linear-gradient(145deg,#e9efff,#fff)!important;color:#526ca7!important;border-color:#526ca766}
-.template-art.congratulations-skin-c03{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f8e5e8,#ffffff)!important;color:#a65368!important;border:1px solid #a6536866;box-shadow:0 14px 30px #a6536822}
+.template-art.congratulations-skin-c03{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e5e8,#ffffff)!important;color:#a65368!important;border:1px solid #a6536866;box-shadow:0 14px 30px #a6536822}
 .template-art.congratulations-skin-c03 .design-top,.template-art.congratulations-skin-c03 .design-title,.template-art.congratulations-skin-c03 .design-script,.template-art.congratulations-skin-c03 .design-bottom,.template-art.congratulations-skin-c03 .design-ornament{color:#a65368!important}
 .preview-card.congratulations-skin-c03{--paper:#f8e5e8!important;--ink:#a65368!important}
-.preview-card.congratulations-skin-c03 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f8e5e8,#ffffff)!important;color:#a65368!important}
+.preview-card.congratulations-skin-c03 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e5e8,#ffffff)!important;color:#a65368!important}
 .preview-card.congratulations-skin-c03 .inside-face{background:linear-gradient(145deg,#f8e5e8,#fff)!important;color:#a65368!important;border-color:#a6536866}
-.template-art.congratulations-skin-c04{background:radial-gradient(circle at 50% 0,#ffffff35,transparent 42%),linear-gradient(145deg,#242438,#414158)!important;color:#e8c77e!important;border:1px solid #e8c77e66;box-shadow:0 14px 30px #e8c77e22}
+.template-art.congratulations-skin-c04{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#242438,#414158)!important;color:#e8c77e!important;border:1px solid #e8c77e66;box-shadow:0 14px 30px #e8c77e22}
 .template-art.congratulations-skin-c04 .design-top,.template-art.congratulations-skin-c04 .design-title,.template-art.congratulations-skin-c04 .design-script,.template-art.congratulations-skin-c04 .design-bottom,.template-art.congratulations-skin-c04 .design-ornament{color:#e8c77e!important}
 .preview-card.congratulations-skin-c04{--paper:#242438!important;--ink:#e8c77e!important}
-.preview-card.congratulations-skin-c04 .cover-face{background:radial-gradient(circle at 50% 0,#ffffff35,transparent 42%),linear-gradient(145deg,#242438,#414158)!important;color:#e8c77e!important}
+.preview-card.congratulations-skin-c04 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#242438,#414158)!important;color:#e8c77e!important}
 .preview-card.congratulations-skin-c04 .inside-face{background:linear-gradient(145deg,#242438,#fff)!important;color:#e8c77e!important;border-color:#e8c77e66}
-.template-art.congratulations-skin-c05{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e4f1e8,#ffffff)!important;color:#4e8061!important;border:1px solid #4e806166;box-shadow:0 14px 30px #4e806122}
+.template-art.congratulations-skin-c05{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e4f1e8,#ffffff)!important;color:#4e8061!important;border:1px solid #4e806166;box-shadow:0 14px 30px #4e806122}
 .template-art.congratulations-skin-c05 .design-top,.template-art.congratulations-skin-c05 .design-title,.template-art.congratulations-skin-c05 .design-script,.template-art.congratulations-skin-c05 .design-bottom,.template-art.congratulations-skin-c05 .design-ornament{color:#4e8061!important}
 .preview-card.congratulations-skin-c05{--paper:#e4f1e8!important;--ink:#4e8061!important}
-.preview-card.congratulations-skin-c05 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e4f1e8,#ffffff)!important;color:#4e8061!important}
+.preview-card.congratulations-skin-c05 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e4f1e8,#ffffff)!important;color:#4e8061!important}
 .preview-card.congratulations-skin-c05 .inside-face{background:linear-gradient(145deg,#e4f1e8,#fff)!important;color:#4e8061!important;border-color:#4e806166}
-.template-art.congratulations-skin-c06{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fff0d9,#d8dce8)!important;color:#b97832!important;border:1px solid #b9783266;box-shadow:0 14px 30px #b9783222}
+.template-art.congratulations-skin-c06{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff0d9,#d8dce8)!important;color:#b97832!important;border:1px solid #b9783266;box-shadow:0 14px 30px #b9783222}
 .template-art.congratulations-skin-c06 .design-top,.template-art.congratulations-skin-c06 .design-title,.template-art.congratulations-skin-c06 .design-script,.template-art.congratulations-skin-c06 .design-bottom,.template-art.congratulations-skin-c06 .design-ornament{color:#b97832!important}
 .preview-card.congratulations-skin-c06{--paper:#fff0d9!important;--ink:#b97832!important}
-.preview-card.congratulations-skin-c06 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fff0d9,#d8dce8)!important;color:#b97832!important}
+.preview-card.congratulations-skin-c06 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff0d9,#d8dce8)!important;color:#b97832!important}
 .preview-card.congratulations-skin-c06 .inside-face{background:linear-gradient(145deg,#fff0d9,#fff)!important;color:#b97832!important;border-color:#b9783266}
-.template-art.congratulations-skin-c07{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f2e9d8,#ffffff)!important;color:#92713d!important;border:1px solid #92713d66;box-shadow:0 14px 30px #92713d22}
+.template-art.congratulations-skin-c07{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f2e9d8,#ffffff)!important;color:#92713d!important;border:1px solid #92713d66;box-shadow:0 14px 30px #92713d22}
 .template-art.congratulations-skin-c07 .design-top,.template-art.congratulations-skin-c07 .design-title,.template-art.congratulations-skin-c07 .design-script,.template-art.congratulations-skin-c07 .design-bottom,.template-art.congratulations-skin-c07 .design-ornament{color:#92713d!important}
 .preview-card.congratulations-skin-c07{--paper:#f2e9d8!important;--ink:#92713d!important}
-.preview-card.congratulations-skin-c07 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f2e9d8,#ffffff)!important;color:#92713d!important}
+.preview-card.congratulations-skin-c07 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f2e9d8,#ffffff)!important;color:#92713d!important}
 .preview-card.congratulations-skin-c07 .inside-face{background:linear-gradient(145deg,#f2e9d8,#fff)!important;color:#92713d!important;border-color:#92713d66}
-.template-art.congratulations-skin-c08{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fce6ef,#d8dce8)!important;color:#b34f7c!important;border:1px solid #b34f7c66;box-shadow:0 14px 30px #b34f7c22}
+.template-art.congratulations-skin-c08{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fce6ef,#d8dce8)!important;color:#b34f7c!important;border:1px solid #b34f7c66;box-shadow:0 14px 30px #b34f7c22}
 .template-art.congratulations-skin-c08 .design-top,.template-art.congratulations-skin-c08 .design-title,.template-art.congratulations-skin-c08 .design-script,.template-art.congratulations-skin-c08 .design-bottom,.template-art.congratulations-skin-c08 .design-ornament{color:#b34f7c!important}
 .preview-card.congratulations-skin-c08{--paper:#fce6ef!important;--ink:#b34f7c!important}
-.preview-card.congratulations-skin-c08 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fce6ef,#d8dce8)!important;color:#b34f7c!important}
+.preview-card.congratulations-skin-c08 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fce6ef,#d8dce8)!important;color:#b34f7c!important}
 .preview-card.congratulations-skin-c08 .inside-face{background:linear-gradient(145deg,#fce6ef,#fff)!important;color:#b34f7c!important;border-color:#b34f7c66}
-.template-art.congratulations-skin-c09{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e2eee7,#ffffff)!important;color:#39745b!important;border:1px solid #39745b66;box-shadow:0 14px 30px #39745b22}
+.template-art.congratulations-skin-c09{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e2eee7,#ffffff)!important;color:#39745b!important;border:1px solid #39745b66;box-shadow:0 14px 30px #39745b22}
 .template-art.congratulations-skin-c09 .design-top,.template-art.congratulations-skin-c09 .design-title,.template-art.congratulations-skin-c09 .design-script,.template-art.congratulations-skin-c09 .design-bottom,.template-art.congratulations-skin-c09 .design-ornament{color:#39745b!important}
 .preview-card.congratulations-skin-c09{--paper:#e2eee7!important;--ink:#39745b!important}
-.preview-card.congratulations-skin-c09 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e2eee7,#ffffff)!important;color:#39745b!important}
+.preview-card.congratulations-skin-c09 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e2eee7,#ffffff)!important;color:#39745b!important}
 .preview-card.congratulations-skin-c09 .inside-face{background:linear-gradient(145deg,#e2eee7,#fff)!important;color:#39745b!important;border-color:#39745b66}
-.template-art.congratulations-skin-c10{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e5f0f6,#d8dce8)!important;color:#47758e!important;border:1px solid #47758e66;box-shadow:0 14px 30px #47758e22}
+.template-art.congratulations-skin-c10{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5f0f6,#d8dce8)!important;color:#47758e!important;border:1px solid #47758e66;box-shadow:0 14px 30px #47758e22}
 .template-art.congratulations-skin-c10 .design-top,.template-art.congratulations-skin-c10 .design-title,.template-art.congratulations-skin-c10 .design-script,.template-art.congratulations-skin-c10 .design-bottom,.template-art.congratulations-skin-c10 .design-ornament{color:#47758e!important}
 .preview-card.congratulations-skin-c10{--paper:#e5f0f6!important;--ink:#47758e!important}
-.preview-card.congratulations-skin-c10 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e5f0f6,#d8dce8)!important;color:#47758e!important}
+.preview-card.congratulations-skin-c10 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5f0f6,#d8dce8)!important;color:#47758e!important}
 .preview-card.congratulations-skin-c10 .inside-face{background:linear-gradient(145deg,#e5f0f6,#fff)!important;color:#47758e!important;border-color:#47758e66}
-.template-art.congratulations-skin-c11{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f5eee4,#ffffff)!important;color:#9b7652!important;border:1px solid #9b765266;box-shadow:0 14px 30px #9b765222}
+.template-art.congratulations-skin-c11{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f5eee4,#ffffff)!important;color:#9b7652!important;border:1px solid #9b765266;box-shadow:0 14px 30px #9b765222}
 .template-art.congratulations-skin-c11 .design-top,.template-art.congratulations-skin-c11 .design-title,.template-art.congratulations-skin-c11 .design-script,.template-art.congratulations-skin-c11 .design-bottom,.template-art.congratulations-skin-c11 .design-ornament{color:#9b7652!important}
 .preview-card.congratulations-skin-c11{--paper:#f5eee4!important;--ink:#9b7652!important}
-.preview-card.congratulations-skin-c11 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f5eee4,#ffffff)!important;color:#9b7652!important}
+.preview-card.congratulations-skin-c11 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f5eee4,#ffffff)!important;color:#9b7652!important}
 .preview-card.congratulations-skin-c11 .inside-face{background:linear-gradient(145deg,#f5eee4,#fff)!important;color:#9b7652!important;border-color:#9b765266}
-.template-art.congratulations-skin-c12{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e8e8ec,#d8dce8)!important;color:#555b6b!important;border:1px solid #555b6b66;box-shadow:0 14px 30px #555b6b22}
+.template-art.congratulations-skin-c12{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8e8ec,#d8dce8)!important;color:#555b6b!important;border:1px solid #555b6b66;box-shadow:0 14px 30px #555b6b22}
 .template-art.congratulations-skin-c12 .design-top,.template-art.congratulations-skin-c12 .design-title,.template-art.congratulations-skin-c12 .design-script,.template-art.congratulations-skin-c12 .design-bottom,.template-art.congratulations-skin-c12 .design-ornament{color:#555b6b!important}
 .preview-card.congratulations-skin-c12{--paper:#e8e8ec!important;--ink:#555b6b!important}
-.preview-card.congratulations-skin-c12 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e8e8ec,#d8dce8)!important;color:#555b6b!important}
+.preview-card.congratulations-skin-c12 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8e8ec,#d8dce8)!important;color:#555b6b!important}
 .preview-card.congratulations-skin-c12 .inside-face{background:linear-gradient(145deg,#e8e8ec,#fff)!important;color:#555b6b!important;border-color:#555b6b66}
-.template-art.congratulations-skin-c13{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e8eafa,#ffffff)!important;color:#686da8!important;border:1px solid #686da866;box-shadow:0 14px 30px #686da822}
+.template-art.congratulations-skin-c13{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8eafa,#ffffff)!important;color:#686da8!important;border:1px solid #686da866;box-shadow:0 14px 30px #686da822}
 .template-art.congratulations-skin-c13 .design-top,.template-art.congratulations-skin-c13 .design-title,.template-art.congratulations-skin-c13 .design-script,.template-art.congratulations-skin-c13 .design-bottom,.template-art.congratulations-skin-c13 .design-ornament{color:#686da8!important}
 .preview-card.congratulations-skin-c13{--paper:#e8eafa!important;--ink:#686da8!important}
-.preview-card.congratulations-skin-c13 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e8eafa,#ffffff)!important;color:#686da8!important}
+.preview-card.congratulations-skin-c13 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8eafa,#ffffff)!important;color:#686da8!important}
 .preview-card.congratulations-skin-c13 .inside-face{background:linear-gradient(145deg,#e8eafa,#fff)!important;color:#686da8!important;border-color:#686da866}
-.template-art.congratulations-skin-c14{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f7e9e1,#d8dce8)!important;color:#b66e59!important;border:1px solid #b66e5966;box-shadow:0 14px 30px #b66e5922}
+.template-art.congratulations-skin-c14{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7e9e1,#d8dce8)!important;color:#b66e59!important;border:1px solid #b66e5966;box-shadow:0 14px 30px #b66e5922}
 .template-art.congratulations-skin-c14 .design-top,.template-art.congratulations-skin-c14 .design-title,.template-art.congratulations-skin-c14 .design-script,.template-art.congratulations-skin-c14 .design-bottom,.template-art.congratulations-skin-c14 .design-ornament{color:#b66e59!important}
 .preview-card.congratulations-skin-c14{--paper:#f7e9e1!important;--ink:#b66e59!important}
-.preview-card.congratulations-skin-c14 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f7e9e1,#d8dce8)!important;color:#b66e59!important}
+.preview-card.congratulations-skin-c14 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7e9e1,#d8dce8)!important;color:#b66e59!important}
 .preview-card.congratulations-skin-c14 .inside-face{background:linear-gradient(145deg,#f7e9e1,#fff)!important;color:#b66e59!important;border-color:#b66e5966}
-.template-art.congratulations-skin-c15{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f8e7c9,#ffffff)!important;color:#b27b28!important;border:1px solid #b27b2866;box-shadow:0 14px 30px #b27b2822}
+.template-art.congratulations-skin-c15{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e7c9,#ffffff)!important;color:#b27b28!important;border:1px solid #b27b2866;box-shadow:0 14px 30px #b27b2822}
 .template-art.congratulations-skin-c15 .design-top,.template-art.congratulations-skin-c15 .design-title,.template-art.congratulations-skin-c15 .design-script,.template-art.congratulations-skin-c15 .design-bottom,.template-art.congratulations-skin-c15 .design-ornament{color:#b27b28!important}
 .preview-card.congratulations-skin-c15{--paper:#f8e7c9!important;--ink:#b27b28!important}
-.preview-card.congratulations-skin-c15 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f8e7c9,#ffffff)!important;color:#b27b28!important}
+.preview-card.congratulations-skin-c15 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e7c9,#ffffff)!important;color:#b27b28!important}
 .preview-card.congratulations-skin-c15 .inside-face{background:linear-gradient(145deg,#f8e7c9,#fff)!important;color:#b27b28!important;border-color:#b27b2866}
-.template-art.congratulations-skin-c16{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e7e8ee,#d8dce8)!important;color:#737b91!important;border:1px solid #737b9166;box-shadow:0 14px 30px #737b9122}
+.template-art.congratulations-skin-c16{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#e7e8ee,#414158)!important;color:#737b91!important;border:1px solid #737b9166;box-shadow:0 14px 30px #737b9122}
 .template-art.congratulations-skin-c16 .design-top,.template-art.congratulations-skin-c16 .design-title,.template-art.congratulations-skin-c16 .design-script,.template-art.congratulations-skin-c16 .design-bottom,.template-art.congratulations-skin-c16 .design-ornament{color:#737b91!important}
 .preview-card.congratulations-skin-c16{--paper:#e7e8ee!important;--ink:#737b91!important}
-.preview-card.congratulations-skin-c16 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e7e8ee,#d8dce8)!important;color:#737b91!important}
+.preview-card.congratulations-skin-c16 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#e7e8ee,#414158)!important;color:#737b91!important}
 .preview-card.congratulations-skin-c16 .inside-face{background:linear-gradient(145deg,#e7e8ee,#fff)!important;color:#737b91!important;border-color:#737b9166}
-.template-art.congratulations-skin-c17{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fff1dc,#ffffff)!important;color:#c18a42!important;border:1px solid #c18a4266;box-shadow:0 14px 30px #c18a4222}
+.template-art.congratulations-skin-c17{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff1dc,#ffffff)!important;color:#c18a42!important;border:1px solid #c18a4266;box-shadow:0 14px 30px #c18a4222}
 .template-art.congratulations-skin-c17 .design-top,.template-art.congratulations-skin-c17 .design-title,.template-art.congratulations-skin-c17 .design-script,.template-art.congratulations-skin-c17 .design-bottom,.template-art.congratulations-skin-c17 .design-ornament{color:#c18a42!important}
 .preview-card.congratulations-skin-c17{--paper:#fff1dc!important;--ink:#c18a42!important}
-.preview-card.congratulations-skin-c17 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#fff1dc,#ffffff)!important;color:#c18a42!important}
+.preview-card.congratulations-skin-c17 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff1dc,#ffffff)!important;color:#c18a42!important}
 .preview-card.congratulations-skin-c17 .inside-face{background:linear-gradient(145deg,#fff1dc,#fff)!important;color:#c18a42!important;border-color:#c18a4266}
-.template-art.congratulations-skin-c18{background:radial-gradient(circle at 50% 0,#ffffff35,transparent 42%),linear-gradient(145deg,#272b3c,#414158)!important;color:#edc77e!important;border:1px solid #edc77e66;box-shadow:0 14px 30px #edc77e22}
+.template-art.congratulations-skin-c18{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#272b3c,#d8dce8)!important;color:#edc77e!important;border:1px solid #edc77e66;box-shadow:0 14px 30px #edc77e22}
 .template-art.congratulations-skin-c18 .design-top,.template-art.congratulations-skin-c18 .design-title,.template-art.congratulations-skin-c18 .design-script,.template-art.congratulations-skin-c18 .design-bottom,.template-art.congratulations-skin-c18 .design-ornament{color:#edc77e!important}
 .preview-card.congratulations-skin-c18{--paper:#272b3c!important;--ink:#edc77e!important}
-.preview-card.congratulations-skin-c18 .cover-face{background:radial-gradient(circle at 50% 0,#ffffff35,transparent 42%),linear-gradient(145deg,#272b3c,#414158)!important;color:#edc77e!important}
+.preview-card.congratulations-skin-c18 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#272b3c,#d8dce8)!important;color:#edc77e!important}
 .preview-card.congratulations-skin-c18 .inside-face{background:linear-gradient(145deg,#272b3c,#fff)!important;color:#edc77e!important;border-color:#edc77e66}
-.template-art.congratulations-skin-c19{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f3e9ef,#ffffff)!important;color:#986c86!important;border:1px solid #986c8666;box-shadow:0 14px 30px #986c8622}
+.template-art.congratulations-skin-c19{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f3e9ef,#ffffff)!important;color:#986c86!important;border:1px solid #986c8666;box-shadow:0 14px 30px #986c8622}
 .template-art.congratulations-skin-c19 .design-top,.template-art.congratulations-skin-c19 .design-title,.template-art.congratulations-skin-c19 .design-script,.template-art.congratulations-skin-c19 .design-bottom,.template-art.congratulations-skin-c19 .design-ornament{color:#986c86!important}
 .preview-card.congratulations-skin-c19{--paper:#f3e9ef!important;--ink:#986c86!important}
-.preview-card.congratulations-skin-c19 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f3e9ef,#ffffff)!important;color:#986c86!important}
+.preview-card.congratulations-skin-c19 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f3e9ef,#ffffff)!important;color:#986c86!important}
 .preview-card.congratulations-skin-c19 .inside-face{background:linear-gradient(145deg,#f3e9ef,#fff)!important;color:#986c86!important;border-color:#986c8666}
-.template-art.congratulations-skin-c20{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e8edf5,#d8dce8)!important;color:#60799b!important;border:1px solid #60799b66;box-shadow:0 14px 30px #60799b22}
+.template-art.congratulations-skin-c20{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8edf5,#d8dce8)!important;color:#60799b!important;border:1px solid #60799b66;box-shadow:0 14px 30px #60799b22}
 .template-art.congratulations-skin-c20 .design-top,.template-art.congratulations-skin-c20 .design-title,.template-art.congratulations-skin-c20 .design-script,.template-art.congratulations-skin-c20 .design-bottom,.template-art.congratulations-skin-c20 .design-ornament{color:#60799b!important}
 .preview-card.congratulations-skin-c20{--paper:#e8edf5!important;--ink:#60799b!important}
-.preview-card.congratulations-skin-c20 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e8edf5,#d8dce8)!important;color:#60799b!important}
+.preview-card.congratulations-skin-c20 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8edf5,#d8dce8)!important;color:#60799b!important}
 .preview-card.congratulations-skin-c20 .inside-face{background:linear-gradient(145deg,#e8edf5,#fff)!important;color:#60799b!important;border-color:#60799b66}
-.template-art.congratulations-skin-c21{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e5efe8,#ffffff)!important;color:#5b7f65!important;border:1px solid #5b7f6566;box-shadow:0 14px 30px #5b7f6522}
+.template-art.congratulations-skin-c21{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5efe8,#ffffff)!important;color:#5b7f65!important;border:1px solid #5b7f6566;box-shadow:0 14px 30px #5b7f6522}
 .template-art.congratulations-skin-c21 .design-top,.template-art.congratulations-skin-c21 .design-title,.template-art.congratulations-skin-c21 .design-script,.template-art.congratulations-skin-c21 .design-bottom,.template-art.congratulations-skin-c21 .design-ornament{color:#5b7f65!important}
 .preview-card.congratulations-skin-c21{--paper:#e5efe8!important;--ink:#5b7f65!important}
-.preview-card.congratulations-skin-c21 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#e5efe8,#ffffff)!important;color:#5b7f65!important}
+.preview-card.congratulations-skin-c21 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5efe8,#ffffff)!important;color:#5b7f65!important}
 .preview-card.congratulations-skin-c21 .inside-face{background:linear-gradient(145deg,#e5efe8,#fff)!important;color:#5b7f65!important;border-color:#5b7f6566}
-.template-art.congratulations-skin-c22{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f6e6d9,#d8dce8)!important;color:#a76e4e!important;border:1px solid #a76e4e66;box-shadow:0 14px 30px #a76e4e22}
+.template-art.congratulations-skin-c22{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f6e6d9,#d8dce8)!important;color:#a76e4e!important;border:1px solid #a76e4e66;box-shadow:0 14px 30px #a76e4e22}
 .template-art.congratulations-skin-c22 .design-top,.template-art.congratulations-skin-c22 .design-title,.template-art.congratulations-skin-c22 .design-script,.template-art.congratulations-skin-c22 .design-bottom,.template-art.congratulations-skin-c22 .design-ornament{color:#a76e4e!important}
 .preview-card.congratulations-skin-c22{--paper:#f6e6d9!important;--ink:#a76e4e!important}
-.preview-card.congratulations-skin-c22 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f6e6d9,#d8dce8)!important;color:#a76e4e!important}
+.preview-card.congratulations-skin-c22 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f6e6d9,#d8dce8)!important;color:#a76e4e!important}
 .preview-card.congratulations-skin-c22 .inside-face{background:linear-gradient(145deg,#f6e6d9,#fff)!important;color:#a76e4e!important;border-color:#a76e4e66}
-.template-art.congratulations-skin-c23{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#eee9f8,#ffffff)!important;color:#77659c!important;border:1px solid #77659c66;box-shadow:0 14px 30px #77659c22}
+.template-art.congratulations-skin-c23{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#eee9f8,#ffffff)!important;color:#77659c!important;border:1px solid #77659c66;box-shadow:0 14px 30px #77659c22}
 .template-art.congratulations-skin-c23 .design-top,.template-art.congratulations-skin-c23 .design-title,.template-art.congratulations-skin-c23 .design-script,.template-art.congratulations-skin-c23 .design-bottom,.template-art.congratulations-skin-c23 .design-ornament{color:#77659c!important}
 .preview-card.congratulations-skin-c23{--paper:#eee9f8!important;--ink:#77659c!important}
-.preview-card.congratulations-skin-c23 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#eee9f8,#ffffff)!important;color:#77659c!important}
+.preview-card.congratulations-skin-c23 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#eee9f8,#ffffff)!important;color:#77659c!important}
 .preview-card.congratulations-skin-c23 .inside-face{background:linear-gradient(145deg,#eee9f8,#fff)!important;color:#77659c!important;border-color:#77659c66}
-.template-art.congratulations-skin-c24{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f1e8dd,#d8dce8)!important;color:#91785d!important;border:1px solid #91785d66;box-shadow:0 14px 30px #91785d22}
+.template-art.congratulations-skin-c24{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f1e8dd,#d8dce8)!important;color:#91785d!important;border:1px solid #91785d66;box-shadow:0 14px 30px #91785d22}
 .template-art.congratulations-skin-c24 .design-top,.template-art.congratulations-skin-c24 .design-title,.template-art.congratulations-skin-c24 .design-script,.template-art.congratulations-skin-c24 .design-bottom,.template-art.congratulations-skin-c24 .design-ornament{color:#91785d!important}
 .preview-card.congratulations-skin-c24{--paper:#f1e8dd!important;--ink:#91785d!important}
-.preview-card.congratulations-skin-c24 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 30%),linear-gradient(145deg,#f1e8dd,#d8dce8)!important;color:#91785d!important}
+.preview-card.congratulations-skin-c24 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f1e8dd,#d8dce8)!important;color:#91785d!important}
 .preview-card.congratulations-skin-c24 .inside-face{background:linear-gradient(145deg,#f1e8dd,#fff)!important;color:#91785d!important;border-color:#91785d66}
+.template-art.congratulations-skin-c25{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff3d8,#ffffff)!important;color:#a87928!important;border:1px solid #a8792866;box-shadow:0 14px 30px #a8792822}
+.template-art.congratulations-skin-c25 .design-top,.template-art.congratulations-skin-c25 .design-title,.template-art.congratulations-skin-c25 .design-script,.template-art.congratulations-skin-c25 .design-bottom,.template-art.congratulations-skin-c25 .design-ornament{color:#a87928!important}
+.preview-card.congratulations-skin-c25{--paper:#fff3d8!important;--ink:#a87928!important}
+.preview-card.congratulations-skin-c25 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff3d8,#ffffff)!important;color:#a87928!important}
+.preview-card.congratulations-skin-c25 .inside-face{background:linear-gradient(145deg,#fff3d8,#fff)!important;color:#a87928!important;border-color:#a8792866}
+.template-art.congratulations-skin-c26{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9efff,#d8dce8)!important;color:#526ca7!important;border:1px solid #526ca766;box-shadow:0 14px 30px #526ca722}
+.template-art.congratulations-skin-c26 .design-top,.template-art.congratulations-skin-c26 .design-title,.template-art.congratulations-skin-c26 .design-script,.template-art.congratulations-skin-c26 .design-bottom,.template-art.congratulations-skin-c26 .design-ornament{color:#526ca7!important}
+.preview-card.congratulations-skin-c26{--paper:#e9efff!important;--ink:#526ca7!important}
+.preview-card.congratulations-skin-c26 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9efff,#d8dce8)!important;color:#526ca7!important}
+.preview-card.congratulations-skin-c26 .inside-face{background:linear-gradient(145deg,#e9efff,#fff)!important;color:#526ca7!important;border-color:#526ca766}
+.template-art.congratulations-skin-c27{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e5e8,#ffffff)!important;color:#a65368!important;border:1px solid #a6536866;box-shadow:0 14px 30px #a6536822}
+.template-art.congratulations-skin-c27 .design-top,.template-art.congratulations-skin-c27 .design-title,.template-art.congratulations-skin-c27 .design-script,.template-art.congratulations-skin-c27 .design-bottom,.template-art.congratulations-skin-c27 .design-ornament{color:#a65368!important}
+.preview-card.congratulations-skin-c27{--paper:#f8e5e8!important;--ink:#a65368!important}
+.preview-card.congratulations-skin-c27 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e5e8,#ffffff)!important;color:#a65368!important}
+.preview-card.congratulations-skin-c27 .inside-face{background:linear-gradient(145deg,#f8e5e8,#fff)!important;color:#a65368!important;border-color:#a6536866}
+.template-art.congratulations-skin-c28{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#242438,#414158)!important;color:#e8c77e!important;border:1px solid #e8c77e66;box-shadow:0 14px 30px #e8c77e22}
+.template-art.congratulations-skin-c28 .design-top,.template-art.congratulations-skin-c28 .design-title,.template-art.congratulations-skin-c28 .design-script,.template-art.congratulations-skin-c28 .design-bottom,.template-art.congratulations-skin-c28 .design-ornament{color:#e8c77e!important}
+.preview-card.congratulations-skin-c28{--paper:#242438!important;--ink:#e8c77e!important}
+.preview-card.congratulations-skin-c28 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#242438,#414158)!important;color:#e8c77e!important}
+.preview-card.congratulations-skin-c28 .inside-face{background:linear-gradient(145deg,#242438,#fff)!important;color:#e8c77e!important;border-color:#e8c77e66}
+.template-art.congratulations-skin-c29{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e4f1e8,#ffffff)!important;color:#4e8061!important;border:1px solid #4e806166;box-shadow:0 14px 30px #4e806122}
+.template-art.congratulations-skin-c29 .design-top,.template-art.congratulations-skin-c29 .design-title,.template-art.congratulations-skin-c29 .design-script,.template-art.congratulations-skin-c29 .design-bottom,.template-art.congratulations-skin-c29 .design-ornament{color:#4e8061!important}
+.preview-card.congratulations-skin-c29{--paper:#e4f1e8!important;--ink:#4e8061!important}
+.preview-card.congratulations-skin-c29 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e4f1e8,#ffffff)!important;color:#4e8061!important}
+.preview-card.congratulations-skin-c29 .inside-face{background:linear-gradient(145deg,#e4f1e8,#fff)!important;color:#4e8061!important;border-color:#4e806166}
+.template-art.congratulations-skin-c30{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff0d9,#d8dce8)!important;color:#b97832!important;border:1px solid #b9783266;box-shadow:0 14px 30px #b9783222}
+.template-art.congratulations-skin-c30 .design-top,.template-art.congratulations-skin-c30 .design-title,.template-art.congratulations-skin-c30 .design-script,.template-art.congratulations-skin-c30 .design-bottom,.template-art.congratulations-skin-c30 .design-ornament{color:#b97832!important}
+.preview-card.congratulations-skin-c30{--paper:#fff0d9!important;--ink:#b97832!important}
+.preview-card.congratulations-skin-c30 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff0d9,#d8dce8)!important;color:#b97832!important}
+.preview-card.congratulations-skin-c30 .inside-face{background:linear-gradient(145deg,#fff0d9,#fff)!important;color:#b97832!important;border-color:#b9783266}
+.template-art.congratulations-skin-c31{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f2e9d8,#ffffff)!important;color:#92713d!important;border:1px solid #92713d66;box-shadow:0 14px 30px #92713d22}
+.template-art.congratulations-skin-c31 .design-top,.template-art.congratulations-skin-c31 .design-title,.template-art.congratulations-skin-c31 .design-script,.template-art.congratulations-skin-c31 .design-bottom,.template-art.congratulations-skin-c31 .design-ornament{color:#92713d!important}
+.preview-card.congratulations-skin-c31{--paper:#f2e9d8!important;--ink:#92713d!important}
+.preview-card.congratulations-skin-c31 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f2e9d8,#ffffff)!important;color:#92713d!important}
+.preview-card.congratulations-skin-c31 .inside-face{background:linear-gradient(145deg,#f2e9d8,#fff)!important;color:#92713d!important;border-color:#92713d66}
+.template-art.congratulations-skin-c32{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fce6ef,#d8dce8)!important;color:#b34f7c!important;border:1px solid #b34f7c66;box-shadow:0 14px 30px #b34f7c22}
+.template-art.congratulations-skin-c32 .design-top,.template-art.congratulations-skin-c32 .design-title,.template-art.congratulations-skin-c32 .design-script,.template-art.congratulations-skin-c32 .design-bottom,.template-art.congratulations-skin-c32 .design-ornament{color:#b34f7c!important}
+.preview-card.congratulations-skin-c32{--paper:#fce6ef!important;--ink:#b34f7c!important}
+.preview-card.congratulations-skin-c32 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fce6ef,#d8dce8)!important;color:#b34f7c!important}
+.preview-card.congratulations-skin-c32 .inside-face{background:linear-gradient(145deg,#fce6ef,#fff)!important;color:#b34f7c!important;border-color:#b34f7c66}
+.template-art.congratulations-skin-c33{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e2eee7,#ffffff)!important;color:#39745b!important;border:1px solid #39745b66;box-shadow:0 14px 30px #39745b22}
+.template-art.congratulations-skin-c33 .design-top,.template-art.congratulations-skin-c33 .design-title,.template-art.congratulations-skin-c33 .design-script,.template-art.congratulations-skin-c33 .design-bottom,.template-art.congratulations-skin-c33 .design-ornament{color:#39745b!important}
+.preview-card.congratulations-skin-c33{--paper:#e2eee7!important;--ink:#39745b!important}
+.preview-card.congratulations-skin-c33 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e2eee7,#ffffff)!important;color:#39745b!important}
+.preview-card.congratulations-skin-c33 .inside-face{background:linear-gradient(145deg,#e2eee7,#fff)!important;color:#39745b!important;border-color:#39745b66}
+.template-art.congratulations-skin-c34{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5f0f6,#d8dce8)!important;color:#47758e!important;border:1px solid #47758e66;box-shadow:0 14px 30px #47758e22}
+.template-art.congratulations-skin-c34 .design-top,.template-art.congratulations-skin-c34 .design-title,.template-art.congratulations-skin-c34 .design-script,.template-art.congratulations-skin-c34 .design-bottom,.template-art.congratulations-skin-c34 .design-ornament{color:#47758e!important}
+.preview-card.congratulations-skin-c34{--paper:#e5f0f6!important;--ink:#47758e!important}
+.preview-card.congratulations-skin-c34 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5f0f6,#d8dce8)!important;color:#47758e!important}
+.preview-card.congratulations-skin-c34 .inside-face{background:linear-gradient(145deg,#e5f0f6,#fff)!important;color:#47758e!important;border-color:#47758e66}
+.template-art.congratulations-skin-c35{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f5eee4,#ffffff)!important;color:#9b7652!important;border:1px solid #9b765266;box-shadow:0 14px 30px #9b765222}
+.template-art.congratulations-skin-c35 .design-top,.template-art.congratulations-skin-c35 .design-title,.template-art.congratulations-skin-c35 .design-script,.template-art.congratulations-skin-c35 .design-bottom,.template-art.congratulations-skin-c35 .design-ornament{color:#9b7652!important}
+.preview-card.congratulations-skin-c35{--paper:#f5eee4!important;--ink:#9b7652!important}
+.preview-card.congratulations-skin-c35 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f5eee4,#ffffff)!important;color:#9b7652!important}
+.preview-card.congratulations-skin-c35 .inside-face{background:linear-gradient(145deg,#f5eee4,#fff)!important;color:#9b7652!important;border-color:#9b765266}
+.template-art.congratulations-skin-c36{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8e8ec,#d8dce8)!important;color:#555b6b!important;border:1px solid #555b6b66;box-shadow:0 14px 30px #555b6b22}
+.template-art.congratulations-skin-c36 .design-top,.template-art.congratulations-skin-c36 .design-title,.template-art.congratulations-skin-c36 .design-script,.template-art.congratulations-skin-c36 .design-bottom,.template-art.congratulations-skin-c36 .design-ornament{color:#555b6b!important}
+.preview-card.congratulations-skin-c36{--paper:#e8e8ec!important;--ink:#555b6b!important}
+.preview-card.congratulations-skin-c36 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8e8ec,#d8dce8)!important;color:#555b6b!important}
+.preview-card.congratulations-skin-c36 .inside-face{background:linear-gradient(145deg,#e8e8ec,#fff)!important;color:#555b6b!important;border-color:#555b6b66}
+.template-art.congratulations-skin-c37{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8eafa,#ffffff)!important;color:#686da8!important;border:1px solid #686da866;box-shadow:0 14px 30px #686da822}
+.template-art.congratulations-skin-c37 .design-top,.template-art.congratulations-skin-c37 .design-title,.template-art.congratulations-skin-c37 .design-script,.template-art.congratulations-skin-c37 .design-bottom,.template-art.congratulations-skin-c37 .design-ornament{color:#686da8!important}
+.preview-card.congratulations-skin-c37{--paper:#e8eafa!important;--ink:#686da8!important}
+.preview-card.congratulations-skin-c37 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8eafa,#ffffff)!important;color:#686da8!important}
+.preview-card.congratulations-skin-c37 .inside-face{background:linear-gradient(145deg,#e8eafa,#fff)!important;color:#686da8!important;border-color:#686da866}
+.template-art.congratulations-skin-c38{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7e9e1,#d8dce8)!important;color:#b66e59!important;border:1px solid #b66e5966;box-shadow:0 14px 30px #b66e5922}
+.template-art.congratulations-skin-c38 .design-top,.template-art.congratulations-skin-c38 .design-title,.template-art.congratulations-skin-c38 .design-script,.template-art.congratulations-skin-c38 .design-bottom,.template-art.congratulations-skin-c38 .design-ornament{color:#b66e59!important}
+.preview-card.congratulations-skin-c38{--paper:#f7e9e1!important;--ink:#b66e59!important}
+.preview-card.congratulations-skin-c38 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7e9e1,#d8dce8)!important;color:#b66e59!important}
+.preview-card.congratulations-skin-c38 .inside-face{background:linear-gradient(145deg,#f7e9e1,#fff)!important;color:#b66e59!important;border-color:#b66e5966}
+.template-art.congratulations-skin-c39{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e7c9,#ffffff)!important;color:#b27b28!important;border:1px solid #b27b2866;box-shadow:0 14px 30px #b27b2822}
+.template-art.congratulations-skin-c39 .design-top,.template-art.congratulations-skin-c39 .design-title,.template-art.congratulations-skin-c39 .design-script,.template-art.congratulations-skin-c39 .design-bottom,.template-art.congratulations-skin-c39 .design-ornament{color:#b27b28!important}
+.preview-card.congratulations-skin-c39{--paper:#f8e7c9!important;--ink:#b27b28!important}
+.preview-card.congratulations-skin-c39 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8e7c9,#ffffff)!important;color:#b27b28!important}
+.preview-card.congratulations-skin-c39 .inside-face{background:linear-gradient(145deg,#f8e7c9,#fff)!important;color:#b27b28!important;border-color:#b27b2866}
+.template-art.congratulations-skin-c40{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#e7e8ee,#414158)!important;color:#737b91!important;border:1px solid #737b9166;box-shadow:0 14px 30px #737b9122}
+.template-art.congratulations-skin-c40 .design-top,.template-art.congratulations-skin-c40 .design-title,.template-art.congratulations-skin-c40 .design-script,.template-art.congratulations-skin-c40 .design-bottom,.template-art.congratulations-skin-c40 .design-ornament{color:#737b91!important}
+.preview-card.congratulations-skin-c40{--paper:#e7e8ee!important;--ink:#737b91!important}
+.preview-card.congratulations-skin-c40 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffff35,transparent 44%),linear-gradient(145deg,#e7e8ee,#414158)!important;color:#737b91!important}
+.preview-card.congratulations-skin-c40 .inside-face{background:linear-gradient(145deg,#e7e8ee,#fff)!important;color:#737b91!important;border-color:#737b9166}
+.template-art.congratulations-skin-c41{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff1dc,#ffffff)!important;color:#c18a42!important;border:1px solid #c18a4266;box-shadow:0 14px 30px #c18a4222}
+.template-art.congratulations-skin-c41 .design-top,.template-art.congratulations-skin-c41 .design-title,.template-art.congratulations-skin-c41 .design-script,.template-art.congratulations-skin-c41 .design-bottom,.template-art.congratulations-skin-c41 .design-ornament{color:#c18a42!important}
+.preview-card.congratulations-skin-c41{--paper:#fff1dc!important;--ink:#c18a42!important}
+.preview-card.congratulations-skin-c41 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff1dc,#ffffff)!important;color:#c18a42!important}
+.preview-card.congratulations-skin-c41 .inside-face{background:linear-gradient(145deg,#fff1dc,#fff)!important;color:#c18a42!important;border-color:#c18a4266}
+.template-art.congratulations-skin-c42{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#272b3c,#d8dce8)!important;color:#edc77e!important;border:1px solid #edc77e66;box-shadow:0 14px 30px #edc77e22}
+.template-art.congratulations-skin-c42 .design-top,.template-art.congratulations-skin-c42 .design-title,.template-art.congratulations-skin-c42 .design-script,.template-art.congratulations-skin-c42 .design-bottom,.template-art.congratulations-skin-c42 .design-ornament{color:#edc77e!important}
+.preview-card.congratulations-skin-c42{--paper:#272b3c!important;--ink:#edc77e!important}
+.preview-card.congratulations-skin-c42 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#272b3c,#d8dce8)!important;color:#edc77e!important}
+.preview-card.congratulations-skin-c42 .inside-face{background:linear-gradient(145deg,#272b3c,#fff)!important;color:#edc77e!important;border-color:#edc77e66}
+.template-art.congratulations-skin-c43{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f3e9ef,#ffffff)!important;color:#986c86!important;border:1px solid #986c8666;box-shadow:0 14px 30px #986c8622}
+.template-art.congratulations-skin-c43 .design-top,.template-art.congratulations-skin-c43 .design-title,.template-art.congratulations-skin-c43 .design-script,.template-art.congratulations-skin-c43 .design-bottom,.template-art.congratulations-skin-c43 .design-ornament{color:#986c86!important}
+.preview-card.congratulations-skin-c43{--paper:#f3e9ef!important;--ink:#986c86!important}
+.preview-card.congratulations-skin-c43 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#f3e9ef,#ffffff)!important;color:#986c86!important}
+.preview-card.congratulations-skin-c43 .inside-face{background:linear-gradient(145deg,#f3e9ef,#fff)!important;color:#986c86!important;border-color:#986c8666}
+.template-art.congratulations-skin-c44{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8edf5,#d8dce8)!important;color:#60799b!important;border:1px solid #60799b66;box-shadow:0 14px 30px #60799b22}
+.template-art.congratulations-skin-c44 .design-top,.template-art.congratulations-skin-c44 .design-title,.template-art.congratulations-skin-c44 .design-script,.template-art.congratulations-skin-c44 .design-bottom,.template-art.congratulations-skin-c44 .design-ornament{color:#60799b!important}
+.preview-card.congratulations-skin-c44{--paper:#e8edf5!important;--ink:#60799b!important}
+.preview-card.congratulations-skin-c44 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8edf5,#d8dce8)!important;color:#60799b!important}
+.preview-card.congratulations-skin-c44 .inside-face{background:linear-gradient(145deg,#e8edf5,#fff)!important;color:#60799b!important;border-color:#60799b66}
+.template-art.congratulations-skin-c45{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5efe8,#ffffff)!important;color:#5b7f65!important;border:1px solid #5b7f6566;box-shadow:0 14px 30px #5b7f6522}
+.template-art.congratulations-skin-c45 .design-top,.template-art.congratulations-skin-c45 .design-title,.template-art.congratulations-skin-c45 .design-script,.template-art.congratulations-skin-c45 .design-bottom,.template-art.congratulations-skin-c45 .design-ornament{color:#5b7f65!important}
+.preview-card.congratulations-skin-c45{--paper:#e5efe8!important;--ink:#5b7f65!important}
+.preview-card.congratulations-skin-c45 .cover-face{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e5efe8,#ffffff)!important;color:#5b7f65!important}
+.preview-card.congratulations-skin-c45 .inside-face{background:linear-gradient(145deg,#e5efe8,#fff)!important;color:#5b7f65!important;border-color:#5b7f6566}
+.template-art.congratulations-skin-c46{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f6e6d9,#d8dce8)!important;color:#a76e4e!important;border:1px solid #a76e4e66;box-shadow:0 14px 30px #a76e4e22}
+.template-art.congratulations-skin-c46 .design-top,.template-art.congratulations-skin-c46 .design-title,.template-art.congratulations-skin-c46 .design-script,.template-art.congratulations-skin-c46 .design-bottom,.template-art.congratulations-skin-c46 .design-ornament{color:#a76e4e!important}
+.preview-card.congratulations-skin-c46{--paper:#f6e6d9!important;--ink:#a76e4e!important}
+.preview-card.congratulations-skin-c46 .cover-face{background:radial-gradient(circle at 85% 12%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f6e6d9,#d8dce8)!important;color:#a76e4e!important}
+.preview-card.congratulations-skin-c46 .inside-face{background:linear-gradient(145deg,#f6e6d9,#fff)!important;color:#a76e4e!important;border-color:#a76e4e66}
+.template-art.congratulations-skin-c47{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#eee9f8,#ffffff)!important;color:#77659c!important;border:1px solid #77659c66;box-shadow:0 14px 30px #77659c22}
+.template-art.congratulations-skin-c47 .design-top,.template-art.congratulations-skin-c47 .design-title,.template-art.congratulations-skin-c47 .design-script,.template-art.congratulations-skin-c47 .design-bottom,.template-art.congratulations-skin-c47 .design-ornament{color:#77659c!important}
+.preview-card.congratulations-skin-c47{--paper:#eee9f8!important;--ink:#77659c!important}
+.preview-card.congratulations-skin-c47 .cover-face{background:radial-gradient(ellipse at 50% 0,#ffffffaa,transparent 32%),linear-gradient(145deg,#eee9f8,#ffffff)!important;color:#77659c!important}
+.preview-card.congratulations-skin-c47 .inside-face{background:linear-gradient(145deg,#eee9f8,#fff)!important;color:#77659c!important;border-color:#77659c66}
+.template-art.congratulations-skin-c48{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f1e8dd,#d8dce8)!important;color:#91785d!important;border:1px solid #91785d66;box-shadow:0 14px 30px #91785d22}
+.template-art.congratulations-skin-c48 .design-top,.template-art.congratulations-skin-c48 .design-title,.template-art.congratulations-skin-c48 .design-script,.template-art.congratulations-skin-c48 .design-bottom,.template-art.congratulations-skin-c48 .design-ornament{color:#91785d!important}
+.preview-card.congratulations-skin-c48{--paper:#f1e8dd!important;--ink:#91785d!important}
+.preview-card.congratulations-skin-c48 .cover-face{background:radial-gradient(circle at 50% 50%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f1e8dd,#d8dce8)!important;color:#91785d!important}
+.preview-card.congratulations-skin-c48 .inside-face{background:linear-gradient(145deg,#f1e8dd,#fff)!important;color:#91785d!important;border-color:#91785d66}
 .template-art[class*="congratulations-skin-c"]{transition:transform .28s ease,box-shadow .28s ease,filter .28s ease}
 .template-art[class*="congratulations-skin-c"]:hover{transform:translateY(-6px) scale(1.025);filter:saturate(1.08);box-shadow:0 20px 38px #25324a24}
 .preview-card.category-preview-congratulations .cover-face:before{content:"✦  ✧  ✦";position:absolute;inset:15px;border:1px solid currentColor;display:grid;place-items:start center;padding-top:16px;letter-spacing:8px;font-size:20px;opacity:.48;pointer-events:none}
 .preview-card.category-preview-congratulations .cover-face h2{letter-spacing:.02em;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.template-art[class*="congratulations-skin-c"]{transition:none}.template-art[class*="congratulations-skin-c"]:hover{transform:none}}
-
-
-/* Congratulations collection — twelve distinct cover treatments */
-.preview-card.category-preview-congratulations .cover-face,.preview-card.category-preview-congratulations .inside-face{position:relative;overflow:hidden}
-.preview-card.category-preview-congratulations .cover-face h2{font-family:Georgia,serif;letter-spacing:.02em}
-.preview-card.category-preview-congratulations .cover-face:after{content:"";position:absolute;inset:14px;border:1px solid currentColor;opacity:.22;pointer-events:none}
-.preview-card.congratulations-skin-0{--paper:#f7edcf!important;--ink:#987331!important}.preview-card.congratulations-skin-0 .cover-face,.preview-card.congratulations-skin-0 .inside-face{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 48%),linear-gradient(145deg,#fff9e8,#ead59c);color:#987331}
-.preview-card.congratulations-skin-1{--paper:#f6e8ec!important;--ink:#a45e72!important}.preview-card.congratulations-skin-1 .cover-face,.preview-card.congratulations-skin-1 .inside-face{background:radial-gradient(circle at 15% 18%,#fff 0 3%,transparent 4%),linear-gradient(145deg,#fff9fa,#eacbd5);color:#a45e72}
-.preview-card.congratulations-skin-2{--paper:#f5e7d8!important;--ink:#ad7046!important}.preview-card.congratulations-skin-2 .cover-face,.preview-card.congratulations-skin-2 .inside-face{background:radial-gradient(circle at 80% 20%,#fff9,transparent 28%),linear-gradient(145deg,#fff8ed,#e8c7a5);color:#ad7046}
-.preview-card.congratulations-skin-3{--paper:#e5edf5!important;--ink:#536f91!important}.preview-card.congratulations-skin-3 .cover-face,.preview-card.congratulations-skin-3 .inside-face{background:linear-gradient(145deg,#f8fbff,#c5d5e8);color:#536f91}
-.preview-card.congratulations-skin-4{--paper:#e7eee4!important;--ink:#5f7c62!important}.preview-card.congratulations-skin-4 .cover-face,.preview-card.congratulations-skin-4 .inside-face{background:radial-gradient(circle at 18% 18%,#fff9,transparent 30%),linear-gradient(145deg,#fbfff7,#cbdcc8);color:#5f7c62}
-.preview-card.congratulations-skin-5{--paper:#252638!important;--ink:#e1c58a!important}.preview-card.congratulations-skin-5 .cover-face,.preview-card.congratulations-skin-5 .inside-face{background:radial-gradient(ellipse at 50% 0,#68617b,transparent 55%),linear-gradient(145deg,#202131,#40364b);color:#e1c58a}
-.preview-card.congratulations-skin-6{--paper:#eee8f4!important;--ink:#80658f!important}.preview-card.congratulations-skin-6 .cover-face,.preview-card.congratulations-skin-6 .inside-face{background:radial-gradient(circle at 80% 15%,#fff 0 2%,transparent 3%),linear-gradient(145deg,#fbf8ff,#d8cbe8);color:#80658f}
-.preview-card.congratulations-skin-7{--paper:#f0e3dc!important;--ink:#956b59!important}.preview-card.congratulations-skin-7 .cover-face,.preview-card.congratulations-skin-7 .inside-face{background:linear-gradient(135deg,#fffaf4,#dfc4b5);color:#956b59}
-.preview-card.congratulations-skin-8{--paper:#e0edf0!important;--ink:#557b87!important}.preview-card.congratulations-skin-8 .cover-face,.preview-card.congratulations-skin-8 .inside-face{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 48%),linear-gradient(145deg,#f8ffff,#c1dce1);color:#557b87}
-.preview-card.congratulations-skin-9{--paper:#f3e3d0!important;--ink:#9e6845!important}.preview-card.congratulations-skin-9 .cover-face,.preview-card.congratulations-skin-9 .inside-face{background:linear-gradient(145deg,#fff8eb,#e8c49e);color:#9e6845}
-.preview-card.congratulations-skin-10{--paper:#eee9d9!important;--ink:#81764f!important}.preview-card.congratulations-skin-10 .cover-face,.preview-card.congratulations-skin-10 .inside-face{background:linear-gradient(145deg,#fffef5,#e1d8b9);color:#81764f}
-.preview-card.congratulations-skin-11{--paper:#f2e4e7!important;--ink:#9c6476!important}.preview-card.congratulations-skin-11 .cover-face,.preview-card.congratulations-skin-11 .inside-face{background:radial-gradient(circle at 20% 20%,#fff 0 2%,transparent 3%),linear-gradient(145deg,#fff9fb,#e4c6d0);color:#9c6476}
-.preview-card.category-preview-congratulations .design-ornament{font-size:34px;filter:drop-shadow(0 2px 2px #0002)}
-
-/* Congratulations collection C37-C48: twelve new visual themes */
-
-.preview-card.congratulations-skin-c37{--paper:#e7eee5!important;--ink:#58735c!important}
-.preview-card.congratulations-skin-c37 .cover-face,.preview-card.congratulations-skin-c37 .inside-face{background:linear-gradient(145deg,#fbfcf7,#ceddce);color:#58735c}
-.template-art.congratulations-skin-c37{background:linear-gradient(145deg,#fbfcf7,#ceddce)!important;color:#58735c!important}
-.template-art.congratulations-skin-c37 .design-ornament{color:#58735c}
-
-.preview-card.congratulations-skin-c38{--paper:#f2e6d7!important;--ink:#9a7951!important}
-.preview-card.congratulations-skin-c38 .cover-face,.preview-card.congratulations-skin-c38 .inside-face{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#fff8eb,#e6d2b2);color:#9a7951}
-.template-art.congratulations-skin-c38{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#fff8eb,#e6d2b2)!important;color:#9a7951!important}
-.template-art.congratulations-skin-c38 .design-ornament{color:#9a7951}
-
-.preview-card.congratulations-skin-c39{--paper:#e7eaf2!important;--ink:#596b92!important}
-.preview-card.congratulations-skin-c39 .cover-face,.preview-card.congratulations-skin-c39 .inside-face{background:linear-gradient(135deg,#f8f9ff,#cbd3e8);color:#596b92}
-.template-art.congratulations-skin-c39{background:linear-gradient(135deg,#f8f9ff,#cbd3e8)!important;color:#596b92!important}
-.template-art.congratulations-skin-c39 .design-ornament{color:#596b92}
-
-.preview-card.congratulations-skin-c40{--paper:#f5e5e9!important;--ink:#a66f7e!important}
-.preview-card.congratulations-skin-c40 .cover-face,.preview-card.congratulations-skin-c40 .inside-face{background:radial-gradient(circle at 20% 18%,#fff 0 4%,transparent 5%),linear-gradient(145deg,#fff8f7,#eacbd4);color:#a66f7e}
-.template-art.congratulations-skin-c40{background:radial-gradient(circle at 20% 18%,#fff 0 4%,transparent 5%),linear-gradient(145deg,#fff8f7,#eacbd4)!important;color:#a66f7e!important}
-.template-art.congratulations-skin-c40 .design-ornament{color:#a66f7e}
-
-.preview-card.congratulations-skin-c41{--paper:#dfeaf0!important;--ink:#4f7089!important}
-.preview-card.congratulations-skin-c41 .cover-face,.preview-card.congratulations-skin-c41 .inside-face{background:linear-gradient(145deg,#f6fbff,#c3d9e5);color:#4f7089}
-.template-art.congratulations-skin-c41{background:linear-gradient(145deg,#f6fbff,#c3d9e5)!important;color:#4f7089!important}
-.template-art.congratulations-skin-c41 .design-ornament{color:#4f7089}
-
-.preview-card.congratulations-skin-c42{--paper:#f0e7dd!important;--ink:#9a735d!important}
-.preview-card.congratulations-skin-c42 .cover-face,.preview-card.congratulations-skin-c42 .inside-face{background:linear-gradient(145deg,#fffaf4,#e7d3c3);color:#9a735d}
-.template-art.congratulations-skin-c42{background:linear-gradient(145deg,#fffaf4,#e7d3c3)!important;color:#9a735d!important}
-.template-art.congratulations-skin-c42 .design-ornament{color:#9a735d}
-
-.preview-card.congratulations-skin-c43{--paper:#292735!important;--ink:#e5c995!important}
-.preview-card.congratulations-skin-c43 .cover-face,.preview-card.congratulations-skin-c43 .inside-face{background:radial-gradient(ellipse at 50% 0,#65536b,transparent 52%),linear-gradient(145deg,#211f2e,#403346);color:#e5c995}
-.template-art.congratulations-skin-c43{background:radial-gradient(ellipse at 50% 0,#65536b,transparent 52%),linear-gradient(145deg,#211f2e,#403346)!important;color:#e5c995!important}
-.template-art.congratulations-skin-c43 .design-ornament{color:#e5c995}
-
-.preview-card.congratulations-skin-c44{--paper:#ecebe4!important;--ink:#77766a!important}
-.preview-card.congratulations-skin-c44 .cover-face,.preview-card.congratulations-skin-c44 .inside-face{background:linear-gradient(145deg,#fffefa,#deded3);color:#77766a}
-.template-art.congratulations-skin-c44{background:linear-gradient(145deg,#fffefa,#deded3)!important;color:#77766a!important}
-.template-art.congratulations-skin-c44 .design-ornament{color:#77766a}
-
-.preview-card.congratulations-skin-c45{--paper:#eee3d4!important;--ink:#86694f!important}
-.preview-card.congratulations-skin-c45 .cover-face,.preview-card.congratulations-skin-c45 .inside-face{background:repeating-linear-gradient(0deg,#ffffff18 0 1px,transparent 1px 7px),linear-gradient(145deg,#faf3e8,#dfcbb3);color:#86694f}
-.template-art.congratulations-skin-c45{background:repeating-linear-gradient(0deg,#ffffff18 0 1px,transparent 1px 7px),linear-gradient(145deg,#faf3e8,#dfcbb3)!important;color:#86694f!important}
-.template-art.congratulations-skin-c45 .design-ornament{color:#86694f}
-
-.preview-card.congratulations-skin-c46{--paper:#202c49!important;--ink:#d9e0ff!important}
-.preview-card.congratulations-skin-c46 .cover-face,.preview-card.congratulations-skin-c46 .inside-face{background:radial-gradient(circle at 22% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,#fff8 0 1px,transparent 2px),linear-gradient(145deg,#17213b,#394b72);color:#d9e0ff}
-.template-art.congratulations-skin-c46{background:radial-gradient(circle at 22% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,#fff8 0 1px,transparent 2px),linear-gradient(145deg,#17213b,#394b72)!important;color:#d9e0ff!important}
-.template-art.congratulations-skin-c46 .design-ornament{color:#d9e0ff}
-
-.preview-card.congratulations-skin-c47{--paper:#f0e8dc!important;--ink:#927a59!important}
-.preview-card.congratulations-skin-c47 .cover-face,.preview-card.congratulations-skin-c47 .inside-face{background:linear-gradient(145deg,#fffaf0,#e3d5bf);color:#927a59}
-.template-art.congratulations-skin-c47{background:linear-gradient(145deg,#fffaf0,#e3d5bf)!important;color:#927a59!important}
-.template-art.congratulations-skin-c47 .design-ornament{color:#927a59}
-
-.preview-card.congratulations-skin-c48{--paper:#eee6dc!important;--ink:#786353!important}
-.preview-card.congratulations-skin-c48 .cover-face,.preview-card.congratulations-skin-c48 .inside-face{background:linear-gradient(90deg,#ffffff25 1px,transparent 1px),linear-gradient(#ffffff25 1px,transparent 1px),linear-gradient(145deg,#faf6ef,#dfd0c1);color:#786353}
-.template-art.congratulations-skin-c48{background:linear-gradient(90deg,#ffffff25 1px,transparent 1px),linear-gradient(#ffffff25 1px,transparent 1px),linear-gradient(145deg,#faf6ef,#dfd0c1)!important;color:#786353!important}
-.template-art.congratulations-skin-c48 .design-ornament{color:#786353}
-
-.preview-card.congratulations-skin-c37 .cover-face:before,.preview-card.congratulations-skin-c42 .cover-face:before{content:"❧  ✿  ❧";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:21px;letter-spacing:7px;opacity:.65}
-.preview-card.congratulations-skin-c38 .cover-face:before,.preview-card.congratulations-skin-c43 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:9px;opacity:.8}
-.preview-card.congratulations-skin-c39 .cover-face:before{content:"✧  ◈  ✧";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:21px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c40 .cover-face:before,.preview-card.congratulations-skin-c47 .cover-face:before{content:"♡  ✧  ♡";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c41 .cover-face:before{content:"〰  ✦  〰";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c44 .cover-face:before{content:"";position:absolute;inset:16px;border:1px solid currentColor;opacity:.35;pointer-events:none}
-.preview-card.congratulations-skin-c45 .cover-face:before{content:"A LITTLE NOTE OF CONGRATULATIONS";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:2px;opacity:.7}
-.preview-card.congratulations-skin-c46 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:10px;opacity:.85}
-.preview-card.congratulations-skin-c48 .cover-face:before{content:"THE GOOD NEWS EDITION";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:3px;opacity:.65}
-.preview-card.category-preview-congratulations.layout-editorial .cover-face{align-items:flex-start;text-align:left;padding:34px 28px;background-image:linear-gradient(90deg,#ffffff70 0 5px,transparent 5px)}
-.preview-card.category-preview-congratulations.layout-editorial .cover-face h2,.preview-card.category-preview-congratulations.layout-editorial .cover-face h3{align-self:flex-start;text-align:left}
-.preview-card.category-preview-congratulations.layout-compact .cover-face{justify-content:center;gap:7px;padding:22px 18px}
-.preview-card.category-preview-congratulations.layout-compact .cover-face h2{font-size:24px}
-.preview-card.category-preview-congratulations.layout-classic .cover-face:after{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.22;pointer-events:none}
-
 .congratulations-message{position:relative;margin:24px auto;padding:30px 24px;max-width:520px;text-align:center;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 72%,white),#fff9);border-radius:18px;box-shadow:0 14px 34px #1f293710}
 .congratulations-message>span{display:block;font-size:10px;letter-spacing:.24em;font-weight:800;color:var(--ink);opacity:.72}
 .congratulations-message h2{margin:14px 0 10px;color:var(--ink);font-family:Georgia,serif;font-size:clamp(24px,4vw,38px)}
 .congratulations-message p{max-width:44ch;margin:0 auto 18px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
 .congratulations-message b{display:block;color:var(--ink);letter-spacing:.08em}
-
-
-/* Congratulations collection expansion: C49–C66 */
-.template-art.category-congratulations.design-0{background:linear-gradient(145deg,#fffaf0,#e8d4aa)!important;color:#a17a3e!important}.template-art.category-congratulations.design-0:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-0{--paper:#f7edda!important;--ink:#a17a3e!important;--category-accent:#a17a3e!important}.preview-card.category-preview-congratulations.design-0 .cover-face,.preview-card.category-preview-congratulations.design-0 .inside-face{background:linear-gradient(145deg,#fffaf0,#e8d4aa);color:#a17a3e}
-.template-art.category-congratulations.design-1{background:linear-gradient(145deg,#f8fbff,#c5d3e8)!important;color:#526a92!important}.template-art.category-congratulations.design-1:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-1{--paper:#e4eaf4!important;--ink:#526a92!important;--category-accent:#526a92!important}.preview-card.category-preview-congratulations.design-1 .cover-face,.preview-card.category-preview-congratulations.design-1 .inside-face{background:linear-gradient(145deg,#f8fbff,#c5d3e8);color:#526a92}
-.template-art.category-congratulations.design-2{background:linear-gradient(145deg,#fff9fa,#eccbd3)!important;color:#a96e7d!important}.template-art.category-congratulations.design-2:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-2{--paper:#f7e5e8!important;--ink:#a96e7d!important;--category-accent:#a96e7d!important}.preview-card.category-preview-congratulations.design-2 .cover-face,.preview-card.category-preview-congratulations.design-2 .inside-face{background:linear-gradient(145deg,#fff9fa,#eccbd3);color:#a96e7d}
-.template-art.category-congratulations.design-3{background:linear-gradient(145deg,#fbfff7,#cbdcc4)!important;color:#66805f!important}.template-art.category-congratulations.design-3:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-3{--paper:#e6eee2!important;--ink:#66805f!important;--category-accent:#66805f!important}.preview-card.category-preview-congratulations.design-3 .cover-face,.preview-card.category-preview-congratulations.design-3 .inside-face{background:linear-gradient(145deg,#fbfff7,#cbdcc4);color:#66805f}
-.template-art.category-congratulations.design-4{background:linear-gradient(145deg,#fffaf2,#ded0bf)!important;color:#92775e!important}.template-art.category-congratulations.design-4:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-4{--paper:#eee8df!important;--ink:#92775e!important;--category-accent:#92775e!important}.preview-card.category-preview-congratulations.design-4 .cover-face,.preview-card.category-preview-congratulations.design-4 .inside-face{background:linear-gradient(145deg,#fffaf2,#ded0bf);color:#92775e}
-.template-art.category-congratulations.design-5{background:radial-gradient(circle at 50% 15%,#555b7b,transparent 42%),linear-gradient(145deg,#171a2c,#45435b)!important;color:#dfc48a!important}.template-art.category-congratulations.design-5:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-5{--paper:#25283c!important;--ink:#dfc48a!important;--category-accent:#dfc48a!important}.preview-card.category-preview-congratulations.design-5 .cover-face,.preview-card.category-preview-congratulations.design-5 .inside-face{background:radial-gradient(circle at 50% 15%,#555b7b,transparent 42%),linear-gradient(145deg,#171a2c,#45435b);color:#dfc48a}
-.template-art.category-congratulations.design-6{background:linear-gradient(145deg,#fffaf0,#e8d1aa)!important;color:#a77d4a!important}.template-art.category-congratulations.design-6:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-6{--paper:#f5e9d7!important;--ink:#a77d4a!important;--category-accent:#a77d4a!important}.preview-card.category-preview-congratulations.design-6 .cover-face,.preview-card.category-preview-congratulations.design-6 .inside-face{background:linear-gradient(145deg,#fffaf0,#e8d1aa);color:#a77d4a}
-.template-art.category-congratulations.design-7{background:linear-gradient(145deg,#fffaff,#d9cddd)!important;color:#88758f!important}.template-art.category-congratulations.design-7:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-7{--paper:#eee9f1!important;--ink:#88758f!important;--category-accent:#88758f!important}.preview-card.category-preview-congratulations.design-7 .cover-face,.preview-card.category-preview-congratulations.design-7 .inside-face{background:linear-gradient(145deg,#fffaff,#d9cddd);color:#88758f}
-.template-art.category-congratulations.design-8{background:linear-gradient(145deg,#fffaf2,#e7cfad)!important;color:#a27a4c!important}.template-art.category-congratulations.design-8:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-8{--paper:#f5e8d8!important;--ink:#a27a4c!important;--category-accent:#a27a4c!important}.preview-card.category-preview-congratulations.design-8 .cover-face,.preview-card.category-preview-congratulations.design-8 .inside-face{background:linear-gradient(145deg,#fffaf2,#e7cfad);color:#a27a4c}
-.template-art.category-congratulations.design-9{background:linear-gradient(145deg,#f8fff7,#c2d5c2)!important;color:#5d7962!important}.template-art.category-congratulations.design-9:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-9{--paper:#e0e9df!important;--ink:#5d7962!important;--category-accent:#5d7962!important}.preview-card.category-preview-congratulations.design-9 .cover-face,.preview-card.category-preview-congratulations.design-9 .inside-face{background:linear-gradient(145deg,#f8fff7,#c2d5c2);color:#5d7962}
-.template-art.category-congratulations.design-10{background:linear-gradient(145deg,#fff9fb,#e9c9d6)!important;color:#a86f86!important}.template-art.category-congratulations.design-10:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-10{--paper:#f3e5e9!important;--ink:#a86f86!important;--category-accent:#a86f86!important}.preview-card.category-preview-congratulations.design-10 .cover-face,.preview-card.category-preview-congratulations.design-10 .inside-face{background:linear-gradient(145deg,#fff9fb,#e9c9d6);color:#a86f86}
-.template-art.category-congratulations.design-11{background:linear-gradient(145deg,#fbfcff,#cbd4e4)!important;color:#697c9c!important}.template-art.category-congratulations.design-11:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-11{--paper:#e8ebf2!important;--ink:#697c9c!important;--category-accent:#697c9c!important}.preview-card.category-preview-congratulations.design-11 .cover-face,.preview-card.category-preview-congratulations.design-11 .inside-face{background:linear-gradient(145deg,#fbfcff,#cbd4e4);color:#697c9c}
-.template-art.category-congratulations.design-12{background:linear-gradient(145deg,#fff8f0,#dfc0aa)!important;color:#a67459!important}.template-art.category-congratulations.design-12:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-12{--paper:#f0e2d6!important;--ink:#a67459!important;--category-accent:#a67459!important}.preview-card.category-preview-congratulations.design-12 .cover-face,.preview-card.category-preview-congratulations.design-12 .inside-face{background:linear-gradient(145deg,#fff8f0,#dfc0aa);color:#a67459}
-.template-art.category-congratulations.design-13{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#faf8ff,#d0c8e8)!important;color:#766a9c!important}.template-art.category-congratulations.design-13:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-13{--paper:#e9e5f4!important;--ink:#766a9c!important;--category-accent:#766a9c!important}.preview-card.category-preview-congratulations.design-13 .cover-face,.preview-card.category-preview-congratulations.design-13 .inside-face{background:radial-gradient(circle at 80% 15%,#fff9,transparent 30%),linear-gradient(145deg,#faf8ff,#d0c8e8);color:#766a9c}
-.template-art.category-congratulations.design-14{background:linear-gradient(145deg,#fffefa,#e5dfd1)!important;color:#8c806a!important}.template-art.category-congratulations.design-14:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-14{--paper:#f4f0e7!important;--ink:#8c806a!important;--category-accent:#8c806a!important}.preview-card.category-preview-congratulations.design-14 .cover-face,.preview-card.category-preview-congratulations.design-14 .inside-face{background:linear-gradient(145deg,#fffefa,#e5dfd1);color:#8c806a}
-.template-art.category-congratulations.design-15{background:linear-gradient(145deg,#fffaff,#d8c8e7)!important;color:#806a96!important}.template-art.category-congratulations.design-15:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-15{--paper:#eee5f3!important;--ink:#806a96!important;--category-accent:#806a96!important}.preview-card.category-preview-congratulations.design-15 .cover-face,.preview-card.category-preview-congratulations.design-15 .inside-face{background:linear-gradient(145deg,#fffaff,#d8c8e7);color:#806a96}
-.template-art.category-congratulations.design-16{background:radial-gradient(circle at 20% 20%,#fff9,transparent 28%),linear-gradient(145deg,#fff9e9,#e8cf9c)!important;color:#a77a3c!important}.template-art.category-congratulations.design-16:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:48% 48% 10px 10px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-16{--paper:#f5e7c9!important;--ink:#a77a3c!important;--category-accent:#a77a3c!important}.preview-card.category-preview-congratulations.design-16 .cover-face,.preview-card.category-preview-congratulations.design-16 .inside-face{background:radial-gradient(circle at 20% 20%,#fff9,transparent 28%),linear-gradient(145deg,#fff9e9,#e8cf9c);color:#a77a3c}
-.template-art.category-congratulations.design-17{background:linear-gradient(145deg,#fff,#d9d2c6)!important;color:#837965!important}.template-art.category-congratulations.design-17:before{content:"✧";position:absolute;inset:12px;border:1px solid currentColor;border-radius:12px;opacity:.3;display:grid;place-items:start center;padding-top:12px;font-size:22px}.preview-card.category-preview-congratulations.design-17{--paper:#e8e5df!important;--ink:#837965!important;--category-accent:#837965!important}.preview-card.category-preview-congratulations.design-17 .cover-face,.preview-card.category-preview-congratulations.design-17 .inside-face{background:linear-gradient(145deg,#fff,#d9d2c6);color:#837965}
-.category-preview-congratulations .cover-face:after{content:"✦  ✧  ✦";position:absolute;bottom:24px;left:0;right:0;text-align:center;letter-spacing:8px;opacity:.42;pointer-events:none}.category-preview-congratulations .category-cover-symbol{font-size:42px;text-shadow:0 5px 18px #0001}.template-art.category-congratulations{transition:transform .25s ease,box-shadow .25s ease}@media(hover:hover){.template-art.category-congratulations:hover{transform:translateY(-5px);box-shadow:0 16px 34px #27213a20}}
-/* Congratulations collection C49-C60: additional twelve visual themes */
-
-.preview-card.congratulations-skin-c49{--paper:#e7eee5!important;--ink:#58735c!important}
-.preview-card.congratulations-skin-c49 .cover-face,.preview-card.congratulations-skin-c49 .inside-face{background:linear-gradient(145deg,#fbfcf7,#ceddce);color:#58735c}
-.template-art.congratulations-skin-c49{background:linear-gradient(145deg,#fbfcf7,#ceddce)!important;color:#58735c!important}
-.template-art.congratulations-skin-c49 .design-ornament{color:#58735c}
-
-.preview-card.congratulations-skin-c50{--paper:#f2e6d7!important;--ink:#9a7951!important}
-.preview-card.congratulations-skin-c50 .cover-face,.preview-card.congratulations-skin-c50 .inside-face{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#fff8eb,#e6d2b2);color:#9a7951}
-.template-art.congratulations-skin-c50{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#fff8eb,#e6d2b2)!important;color:#9a7951!important}
-.template-art.congratulations-skin-c50 .design-ornament{color:#9a7951}
-
-.preview-card.congratulations-skin-c51{--paper:#e7eaf2!important;--ink:#596b92!important}
-.preview-card.congratulations-skin-c51 .cover-face,.preview-card.congratulations-skin-c51 .inside-face{background:linear-gradient(135deg,#f8f9ff,#cbd3e8);color:#596b92}
-.template-art.congratulations-skin-c51{background:linear-gradient(135deg,#f8f9ff,#cbd3e8)!important;color:#596b92!important}
-.template-art.congratulations-skin-c51 .design-ornament{color:#596b92}
-
-.preview-card.congratulations-skin-c52{--paper:#f5e5e9!important;--ink:#a66f7e!important}
-.preview-card.congratulations-skin-c52 .cover-face,.preview-card.congratulations-skin-c52 .inside-face{background:radial-gradient(circle at 20% 18%,#fff 0 4%,transparent 5%),linear-gradient(145deg,#fff8f7,#eacbd4);color:#a66f7e}
-.template-art.congratulations-skin-c52{background:radial-gradient(circle at 20% 18%,#fff 0 4%,transparent 5%),linear-gradient(145deg,#fff8f7,#eacbd4)!important;color:#a66f7e!important}
-.template-art.congratulations-skin-c52 .design-ornament{color:#a66f7e}
-
-.preview-card.congratulations-skin-c53{--paper:#dfeaf0!important;--ink:#4f7089!important}
-.preview-card.congratulations-skin-c53 .cover-face,.preview-card.congratulations-skin-c53 .inside-face{background:linear-gradient(145deg,#f6fbff,#c3d9e5);color:#4f7089}
-.template-art.congratulations-skin-c53{background:linear-gradient(145deg,#f6fbff,#c3d9e5)!important;color:#4f7089!important}
-.template-art.congratulations-skin-c53 .design-ornament{color:#4f7089}
-
-.preview-card.congratulations-skin-c54{--paper:#f0e7dd!important;--ink:#9a735d!important}
-.preview-card.congratulations-skin-c54 .cover-face,.preview-card.congratulations-skin-c54 .inside-face{background:linear-gradient(145deg,#fffaf4,#e7d3c3);color:#9a735d}
-.template-art.congratulations-skin-c54{background:linear-gradient(145deg,#fffaf4,#e7d3c3)!important;color:#9a735d!important}
-.template-art.congratulations-skin-c54 .design-ornament{color:#9a735d}
-
-.preview-card.congratulations-skin-c55{--paper:#292735!important;--ink:#e5c995!important}
-.preview-card.congratulations-skin-c55 .cover-face,.preview-card.congratulations-skin-c55 .inside-face{background:radial-gradient(ellipse at 50% 0,#65536b,transparent 52%),linear-gradient(145deg,#211f2e,#403346);color:#e5c995}
-.template-art.congratulations-skin-c55{background:radial-gradient(ellipse at 50% 0,#65536b,transparent 52%),linear-gradient(145deg,#211f2e,#403346)!important;color:#e5c995!important}
-.template-art.congratulations-skin-c55 .design-ornament{color:#e5c995}
-
-.preview-card.congratulations-skin-c56{--paper:#ecebe4!important;--ink:#77766a!important}
-.preview-card.congratulations-skin-c56 .cover-face,.preview-card.congratulations-skin-c56 .inside-face{background:linear-gradient(145deg,#fffefa,#deded3);color:#77766a}
-.template-art.congratulations-skin-c56{background:linear-gradient(145deg,#fffefa,#deded3)!important;color:#77766a!important}
-.template-art.congratulations-skin-c56 .design-ornament{color:#77766a}
-
-.preview-card.congratulations-skin-c57{--paper:#eee3d4!important;--ink:#86694f!important}
-.preview-card.congratulations-skin-c57 .cover-face,.preview-card.congratulations-skin-c57 .inside-face{background:repeating-linear-gradient(0deg,#ffffff18 0 1px,transparent 1px 7px),linear-gradient(145deg,#faf3e8,#dfcbb3);color:#86694f}
-.template-art.congratulations-skin-c57{background:repeating-linear-gradient(0deg,#ffffff18 0 1px,transparent 1px 7px),linear-gradient(145deg,#faf3e8,#dfcbb3)!important;color:#86694f!important}
-.template-art.congratulations-skin-c57 .design-ornament{color:#86694f}
-
-.preview-card.congratulations-skin-c58{--paper:#202c49!important;--ink:#d9e0ff!important}
-.preview-card.congratulations-skin-c58 .cover-face,.preview-card.congratulations-skin-c58 .inside-face{background:radial-gradient(circle at 22% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,#fff8 0 1px,transparent 2px),linear-gradient(145deg,#17213b,#394b72);color:#d9e0ff}
-.template-art.congratulations-skin-c58{background:radial-gradient(circle at 22% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,#fff8 0 1px,transparent 2px),linear-gradient(145deg,#17213b,#394b72)!important;color:#d9e0ff!important}
-.template-art.congratulations-skin-c58 .design-ornament{color:#d9e0ff}
-
-.preview-card.congratulations-skin-c59{--paper:#f0e8dc!important;--ink:#927a59!important}
-.preview-card.congratulations-skin-c59 .cover-face,.preview-card.congratulations-skin-c59 .inside-face{background:linear-gradient(145deg,#fffaf0,#e3d5bf);color:#927a59}
-.template-art.congratulations-skin-c59{background:linear-gradient(145deg,#fffaf0,#e3d5bf)!important;color:#927a59!important}
-.template-art.congratulations-skin-c59 .design-ornament{color:#927a59}
-
-.preview-card.congratulations-skin-c60{--paper:#eee6dc!important;--ink:#786353!important}
-.preview-card.congratulations-skin-c60 .cover-face,.preview-card.congratulations-skin-c60 .inside-face{background:linear-gradient(90deg,#ffffff25 1px,transparent 1px),linear-gradient(#ffffff25 1px,transparent 1px),linear-gradient(145deg,#faf6ef,#dfd0c1);color:#786353}
-.template-art.congratulations-skin-c60{background:linear-gradient(90deg,#ffffff25 1px,transparent 1px),linear-gradient(#ffffff25 1px,transparent 1px),linear-gradient(145deg,#faf6ef,#dfd0c1)!important;color:#786353!important}
-.template-art.congratulations-skin-c60 .design-ornament{color:#786353}
-
-.preview-card.congratulations-skin-c49 .cover-face:before{content:"❧  ✿  ❧";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:21px;letter-spacing:7px;opacity:.65}
-.preview-card.congratulations-skin-c50 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:9px;opacity:.8}
-.preview-card.congratulations-skin-c51 .cover-face:before{content:"✧  ◈  ✧";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:21px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c52 .cover-face:before{content:"♡  ✧  ♡";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c53 .cover-face:before{content:"〰  ✦  〰";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c54 .cover-face:before{content:"❀  ❧  ❀";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:21px;letter-spacing:7px;opacity:.65}
-.preview-card.congratulations-skin-c55 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:10px;opacity:.85}
-.preview-card.congratulations-skin-c56 .cover-face:before{content:"";position:absolute;inset:16px;border:1px solid currentColor;opacity:.35;pointer-events:none}
-.preview-card.congratulations-skin-c57 .cover-face:before{content:"A LITTLE NOTE OF CONGRATULATIONS";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:2px;opacity:.7}
-.preview-card.congratulations-skin-c58 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:10px;opacity:.85}
-.preview-card.congratulations-skin-c59 .cover-face:before{content:"♡  ✧  ♡";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:8px;opacity:.65}
-.preview-card.congratulations-skin-c60 .cover-face:before{content:"THE GOOD NEWS EDITION";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:3px;opacity:.65}
+@media(prefers-reduced-motion:reduce){.template-art[class*="congratulations-skin-c"]{transition:none}.template-art[class*="congratulations-skin-c"]:hover{transform:none}}
