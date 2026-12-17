@@ -182,7 +182,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
   wedding: {
     title: "Lễ thành hôn · Phong & Thảo",
     host: "Phong & Thảo",
-    bride: "Nguyễn Thị Thảo", groom: "Lê Thanh Phong",
+    bride: "Đặng Phương Thảo", groom: "Lê Thanh Phong",
     brideFather: "Ông Nguyễn Văn Minh", brideMother: "Bà Trần Thị Hoa",
     groomFather: "Ông Lê Văn Thành", groomMother: "Bà Phạm Thị Lan",
     brideAddress: "Gia đình nhà gái · TP. Hồ Chí Minh",
@@ -206,7 +206,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     // Dữ liệu ngân hàng giả lập để minh họa giao diện; tuyệt đối không dùng để chuyển khoản.
     brideBank: "Vietcombank · TÀI KHOẢN DEMO",
     brideAccount: "DEMO-THAO-001",
-    brideAccountName: "NGUYEN THI THAO · DEMO",
+    brideAccountName: "DANG PHUONG THAO · DEMO",
     brideQr: "",
     groomBank: "BIDV · TÀI KHOẢN DEMO",
     groomAccount: "DEMO-PHONG-001",
