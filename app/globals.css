@@ -1363,3 +1363,57 @@ footer .logo span { color:#ff8b83; }
 .guest-greeting-preview { margin:0; padding:10px 12px; border-left:2px solid #a98c63; background:#f8f4ed; color:#514638; font:italic 13px/1.6 Georgia,serif; }
 .guest-greeting-cell { min-width:210px; max-width:270px; color:#76634c !important; font:italic 11px/1.5 Georgia,serif; }
 .guest-table { min-width:1250px; }
+
+
+/* ─── CART modern invitation collection: refined card geometry & art direction ─── */
+.template {
+  border:1px solid #e9e5e1; border-radius:16px; background:#fff;
+  box-shadow:0 8px 26px #25213a08; transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.template:hover { transform:translateY(-4px); border-color:#d8c8c0; box-shadow:0 18px 38px #25213a13; }
+.template-art {
+  min-height:250px; border:0; border-radius:13px; isolation:isolate;
+  box-shadow:inset 0 0 0 1px #ffffff8c; overflow:hidden;
+  transition:filter .25s ease,transform .25s ease;
+}
+.template:hover .template-art { filter:saturate(1.06); }
+.template-art::before {
+  content:""; position:absolute; z-index:0; inset:12px;
+  border:1px solid color-mix(in srgb,var(--ink),transparent 48%);
+  border-radius:2px; pointer-events:none; opacity:.8;
+}
+.template-art::after {
+  content:""; position:absolute; z-index:0; width:150px; height:150px;
+  right:-68px; bottom:-78px; border:1px solid color-mix(in srgb,var(--ink),transparent 68%);
+  border-radius:50%; box-shadow:0 0 0 12px color-mix(in srgb,var(--ink),transparent 92%),0 0 0 25px color-mix(in srgb,var(--ink),transparent 95%);
+  pointer-events:none;
+}
+.template-art > span { position:relative; z-index:1; }
+.template-art.variant-0 { background-image:linear-gradient(145deg,#ffffffb8,transparent 48%),linear-gradient(35deg,color-mix(in srgb,var(--paper),#fff 10%),var(--paper)); }
+.template-art.variant-1 { background-image:radial-gradient(ellipse at 50% 0%,#ffffffd9,transparent 58%),linear-gradient(150deg,var(--paper),color-mix(in srgb,var(--paper),var(--ink) 17%)); }
+.template-art.variant-2 { background-image:linear-gradient(115deg,#ffffff80 0 1px,transparent 1px 100%),linear-gradient(160deg,color-mix(in srgb,var(--paper),#fff 22%),var(--paper) 68%,color-mix(in srgb,var(--paper),var(--ink) 16%)); background-size:18px 18px,auto; }
+.template-art.variant-3 { background-image:radial-gradient(circle at 50% 42%,#ffffffa8 0 1px,transparent 2px),linear-gradient(135deg,color-mix(in srgb,var(--paper),#fff 28%),var(--paper)); background-size:24px 24px,auto; }
+.template-art .design-top { letter-spacing:2.2px; font-size:9px; font-weight:800; }
+.template-art .design-ornament { font-size:34px; margin:14px 0; filter:drop-shadow(0 5px 8px #00000012); }
+.template-art .design-title { max-width:82%; font:clamp(21px,2.4vw,29px)/1.14 Georgia,serif; letter-spacing:-.5px; }
+.template-art .design-script { margin-top:8px; font:italic 13px Georgia,serif; opacity:.78; }
+.template-art .design-line { width:48px; height:1px; margin:14px 0; opacity:.6; }
+.template-art .design-bottom { font-size:8px; letter-spacing:2px; }
+.template-info { padding:13px 14px 15px; }
+.template-info h3 { font-size:13px; letter-spacing:-.15px; }
+.template-info p { color:#89838a; }
+.template-info>button { border-radius:8px; padding:8px 10px; background:#f8f5f4; color:#65515a; }
+.template-tier { border-radius:999px; backdrop-filter:blur(10px); }
+.category-cover-kicker { color:var(--category-accent); }
+.category-inside-heading { border-bottom-style:solid; }
+.category-detail { border-radius:9px; box-shadow:0 5px 15px #29213a08; }
+.category-message { border-radius:0 10px 10px 0; }
+.category-inside-footer { letter-spacing:.3px; }
+@media(max-width:640px) {
+  .template-art { min-height:205px; }
+  .template-art::before { inset:9px; }
+  .template-info { padding:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .template,.template-art { transition:none; }
+}
