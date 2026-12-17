@@ -62,7 +62,7 @@ const categories = [
       { key: "groomAccountName", label: "Chủ tài khoản chú rể", placeholder: "TRAN VAN B" },
       { key: "groomQr", label: "Ảnh QR chú rể (URL)", placeholder: "https://..." },
     ] },
-{ id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 37, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
+{ id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 37, defaultTitle: "A Day to Celebrate", defaultHost: "Thảo",
     fields: [
       { key: "celebrant", label: "Tên người tổ chức sinh nhật", placeholder: "Tên chủ tiệc" },
       { key: "age", label: "Tuổi / Cột mốc", placeholder: "18 tuổi" },
@@ -79,7 +79,7 @@ const categories = [
       { key: "contactPhone", label: "Số điện thoại liên hệ", placeholder: "090..." },
       { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
     ] },
-{ id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 37, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+{ id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 37, defaultTitle: "The Next Chapter Begins", defaultHost: "Lê Thanh Phong",
     fields: [
       { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
       { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
@@ -98,7 +98,7 @@ const categories = [
       { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
-{ id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 37, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
+{ id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 37, defaultTitle: "Our Story, Our Years", defaultHost: "Phong & Thảo",
     fields: [
       { key: "couple", label: "Tên cá nhân / cặp đôi / đơn vị", placeholder: "Tên hai người hoặc tổ chức" },
       { key: "milestone", label: "Dịp kỷ niệm / số năm", placeholder: "10 năm yêu nhau, 20 năm thành lập..." },
@@ -128,7 +128,7 @@ const categories = [
       { key: "rsvpDeadline", label: "Hạn xác nhận tham dự", placeholder: "", type: "date" },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
-{ id: "event", name: "Special Events", subtitle: "Sự kiện / Hội nghị / Gala", count: 37, defaultTitle: "An Event to Remember", defaultHost: "Ban tổ chức",
+{ id: "event", name: "Special Events", subtitle: "Sự kiện / Hội nghị / Gala", count: 37, defaultTitle: "You Are Invited", defaultHost: "CART Community",
     fields: [
       { key: "eventName", label: "Tên sự kiện / chương trình", placeholder: "Tên chương trình" },
       { key: "organizer", label: "Đơn vị / ban tổ chức", placeholder: "Tên công ty, câu lạc bộ..." },
@@ -152,7 +152,7 @@ const categories = [
       { key: "rsvpDeadline", label: "Hạn xác nhận tham dự", placeholder: "", type: "date" },
       { key: "socialLink", label: "Trang sự kiện / mạng xã hội", placeholder: "https://..." },
     ] },
-{ id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 37, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
+{ id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 37, defaultTitle: "A Moment Worth Celebrating", defaultHost: "Gia đình & bạn bè",
     fields: [
       { key: "recipient", label: "Tên người được chúc mừng", placeholder: "Họ và tên / tên tập thể" },
       { key: "achievement", label: "Thành tựu / dịp chúc mừng", placeholder: "Thăng chức, thành lập, đạt giải..." },
@@ -180,76 +180,140 @@ const categoryHeroImages: Partial<Record<CategoryId, string>> = {
 
 const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
   wedding: {
-    bride: "Thảo", groom: "Phong", brideFather: "Nguyễn Văn Minh", brideMother: "Trần Thị Hoa",
-    groomFather: "Lê Văn Thành", groomMother: "Phạm Thị Lan", brideAddress: "Quận 3, TP. Hồ Chí Minh",
-    groomAddress: "Quận 1, TP. Hồ Chí Minh", family: "Gia đình hai bên trân trọng kính mời",
-    ceremony: "Lễ thành hôn", date: "2027-06-19", lunarDate: "Ngày 15 tháng 5 năm Đinh Mùi",
-    time: "10:30", anniversaryDate: "2022-06-19", story: "Từ một lần gặp gỡ tình cờ, Phong và Thảo đã cùng viết nên câu chuyện của riêng mình.",
+    title: "Lễ thành hôn · Phong & Thảo",
+    host: "Phong & Thảo",
+    bride: "Thảo", groom: "Phong",
+    brideFather: "Ông Nguyễn Văn Minh", brideMother: "Bà Trần Thị Hoa",
+    groomFather: "Ông Lê Văn Thành", groomMother: "Bà Phạm Thị Lan",
+    brideAddress: "Gia đình nhà gái · TP. Hồ Chí Minh",
+    groomAddress: "Gia đình nhà trai · TP. Hồ Chí Minh",
+    family: "Hai gia đình trân trọng kính mời quý khách đến chung vui.",
+    ceremony: "Lễ thành hôn",
+    date: "2027-06-19", lunarDate: "Ngày âm lịch (vui lòng cập nhật theo lịch gia đình)",
+    time: "10:30", anniversaryDate: "2022-06-19",
+    story: "Từ một lần gặp gỡ tình cờ, Phong và Thảo đã cùng nhau vun đắp một tình yêu chân thành. Hôm nay, hai bạn mong được chia sẻ khoảnh khắc đáng nhớ này cùng gia đình và bạn bè.",
     photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
     gallery: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80, https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=80",
-    venueName: "The Garden Wedding & Convention", venue: "12 Nguyễn Văn Bảo, TP. Hồ Chí Minh",
-    mapUrl: "https://maps.google.com/?q=The+Garden+Wedding+Convention", dressCode: "Trang phục thanh lịch · Trắng, be và xanh navy",
-    timeline: "09:30 | Đón khách\n10:30 | Làm lễ thành hôn\n11:30 | Khai tiệc\n13:00 | Chụp ảnh lưu niệm",
-    guest: "Sự hiện diện của bạn là niềm vui và vinh dự của gia đình chúng tôi."
+    venueName: "Trung tâm tiệc cưới · Thiệp mẫu",
+    venue: "TP. Hồ Chí Minh · Địa chỉ sẽ được cập nhật",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=trung+t%C3%A2m+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+TP+H%E1%BB%93+Ch%C3%AD+Minh",
+    dressCode: "Trang phục thanh lịch · Ưu tiên màu pastel",
+    timeline: "09:30 | Đón khách và chụp ảnh
+10:30 | Cử hành lễ thành hôn
+11:30 | Khai tiệc
+13:00 | Giao lưu và chụp ảnh lưu niệm",
+    guest: "Sự hiện diện của quý khách là niềm vui và vinh dự của hai gia đình.",
+    brideBank: "", brideAccount: "", brideAccountName: "", brideQr: "",
+    groomBank: "", groomAccount: "", groomAccountName: "", groomQr: ""
   },
   birthday: {
-    celebrant: "Thảo", age: "23 tuổi", date: "2027-08-12", time: "18:00",
-    venue: "Sky Lounge, Quận 1, TP. Hồ Chí Minh", theme: "Pastel Garden Party",
+    title: "A Day to Celebrate", host: "Thảo",
+    celebrant: "Thảo", age: "23 tuổi",
+    date: "2027-08-12", time: "18:00",
+    venueName: "The Garden Café · Thiệp mẫu",
+    venue: "Không gian tổ chức tại TP. Hồ Chí Minh",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=cafe+TP+Ho+Chi+Minh",
+    theme: "Pastel Garden Party · Trang phục sáng màu",
     photo: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85",
     gallery: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80",
-    story: "Một tuổi mới, thêm nhiều trải nghiệm mới và thật nhiều khoảnh khắc đáng nhớ.",
-    venueName: "Sky Lounge", mapUrl: "https://maps.google.com/?q=Sky+Lounge+District+1",
-    contactName: "Phong", contactPhone: "090 123 4567", guest: "Mời bạn đến chung vui và lưu lại những khoảnh khắc thật đẹp!"
+    story: "Thêm một tuổi mới, thêm những trải nghiệm mới. Thảo mong được đón ngày đặc biệt này bên những người thân yêu.",
+    contactName: "Người tổ chức",
+    contactPhone: "",
+    guest: "Mời bạn đến chung vui, cùng thổi nến, thưởng thức bánh và lưu lại những khoảnh khắc thật đẹp!"
   },
   graduation: {
-    graduate: "Lê Thanh Phong", school: "Đại học Soongsil · Khoa Công nghệ thông tin",
-    degree: "Class of 2027", slogan: "The best is yet to come.", date: "2027-02-20", time: "14:00",
-    venue: "Soongsil University, Seoul, Korea", mapUrl: "https://maps.google.com/?q=Soongsil+University",
-    intro: "Trân trọng kính mời bạn đến chung vui trong ngày đánh dấu một hành trình nỗ lực và trưởng thành.",
-    timeline: "13:30 | Đón khách\n14:00 | Lễ tốt nghiệp\n15:30 | Chụp ảnh kỷ niệm\n16:00 | Tiệc chúc mừng",
+    title: "The Next Chapter Begins", host: "Lê Thanh Phong",
+    graduate: "Lê Thanh Phong",
+    school: "Soongsil University · Computer Science",
+    degree: "Class of 2027",
+    slogan: "The best is yet to come.",
+    date: "2027-02-20", time: "14:00",
+    venue: "Soongsil University, Seoul, South Korea",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Soongsil+University+Seoul",
+    intro: "Trân trọng kính mời bạn đến chung vui trong ngày đánh dấu hành trình học tập, nỗ lực và trưởng thành.",
+    timeline: "13:30 | Đón khách và check-in
+14:00 | Bắt đầu buổi lễ
+15:00 | Chụp ảnh cùng gia đình, thầy cô và bạn bè
+16:00 | Tiệc chúc mừng",
     photo: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85",
     photo2: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80",
     photo3: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=700&q=80",
-    gratitude: "Cảm ơn gia đình, thầy cô và bạn bè đã luôn đồng hành.",
-    futureMessage: "Một chương khép lại, một hành trình mới bắt đầu."
+    gratitude: "Xin cảm ơn gia đình, thầy cô và bạn bè đã luôn động viên, hỗ trợ và đồng hành trên chặng đường vừa qua.",
+    futureMessage: "Một cánh cửa khép lại, một hành trình mới mở ra. Mong rằng chúng ta sẽ luôn giữ vững sự tò mò, lòng can đảm và khát vọng học hỏi.",
+    audio: ""
   },
   anniversary: {
-    couple: "Phong & Thảo", milestone: "5 năm đồng hành", storyHighlight: "Từ ngày đầu gặp gỡ đến những chuyến đi đáng nhớ",
-    yearsTogether: "5 năm", celebrationType: "Kỷ niệm ngày yêu", anniversaryDate: "2022-06-19",
-    date: "2027-06-19", time: "18:30", venueName: "The Moon Garden", venue: "Quận 1, TP. Hồ Chí Minh",
-    mapUrl: "https://maps.google.com/?q=The+Moon+Garden+Ho+Chi+Minh",
-    guestRole: "Gia đình và những người bạn thân thiết", tableNumber: "Bàn thân mật · 01",
-    dressCode: "Elegant · Pastel", intro: "Cùng chúng tôi nhìn lại hành trình 5 năm với thật nhiều yêu thương.",
-    timeline: "18:00 | Đón khách\n18:30 | Nhìn lại hành trình\n19:00 | Dùng tiệc\n20:00 | Chụp ảnh lưu niệm",
+    title: "Our Story, Our Years", host: "Phong & Thảo",
+    couple: "Phong & Thảo",
+    milestone: "5 năm bên nhau",
+    storyHighlight: "Từ lần đầu gặp gỡ đến những chuyến đi, những thử thách và niềm vui cùng chia sẻ.",
+    yearsTogether: "5 năm",
+    celebrationType: "Kỷ niệm ngày yêu",
+    anniversaryDate: "2022-06-19",
+    date: "2027-06-19", time: "18:30",
+    venueName: "The Moon Garden · Thiệp mẫu",
+    venue: "TP. Hồ Chí Minh · Địa chỉ sẽ được cập nhật",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=nh%C3%A0+h%C3%A0ng+TP+H%E1%BB%93+Ch%C3%AD+Minh",
+    guestRole: "Gia đình và những người bạn thân thiết",
+    tableNumber: "Khu vực thân mật",
+    dressCode: "Elegant · Pastel",
+    intro: "Thân mời những người thân yêu cùng chúng tôi nhìn lại hành trình 5 năm với thật nhiều kỷ niệm.",
+    timeline: "18:00 | Đón khách
+18:30 | Nhìn lại hành trình 5 năm
+19:00 | Dùng tiệc và nâng ly
+20:00 | Chụp ảnh lưu niệm",
     photo: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85",
     photo2: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80",
     photo3: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80",
     gallery: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
-    memoryHighlights: "2022 | Ngày đầu gặp nhau\n2024 | Chuyến đi đầu tiên\n2027 | Kỷ niệm 5 năm",
-    quote: "Together is our favorite place to be.", message: "Cảm ơn vì đã cùng nhau tạo nên những ký ức tuyệt vời.",
-    contact: "RSVP: hello@cart.example", rsvpDeadline: "2027-06-01"
+    memoryHighlights: "2022 | Ngày đầu gặp nhau
+2024 | Chuyến đi đáng nhớ
+2027 | Cùng nhìn lại chặng đường 5 năm",
+    quote: "Together is our favorite place to be.",
+    message: "Cảm ơn vì đã cùng nhau tạo nên những ký ức đáng trân trọng. Mong chặng đường phía trước vẫn luôn đầy ắp tiếng cười.",
+    contact: "Vui lòng xác nhận tham dự với người tổ chức.",
+    rsvpDeadline: "2027-06-01", audio: ""
   },
   event: {
-    eventName: "CART Creative Connect 2027", organizer: "CART Community",
-    eventType: "Hội thảo công nghệ & sáng tạo", date: "2027-09-18", time: "08:30", endTime: "17:00",
-    venueName: "Innovation Convention Center", venue: "Seoul, South Korea",
-    mapUrl: "https://maps.google.com/?q=Seoul+Convention+Center",
-    speaker: "Lê Thanh Phong · Product & Technology", dressCode: "Smart casual",
-    agenda: "08:30 | Check-in & networking\n09:30 | Khai mạc\n10:00 | Keynote\n13:30 | Workshop\n16:00 | Giao lưu",
-    registrationUrl: "https://cart.example/register", contact: "hello@cart.example",
-    guest: "Trân trọng kính mời bạn tham gia ngày hội kết nối sáng tạo.",
+    title: "You Are Invited", host: "CART Community",
+    eventName: "CART Creative Connect 2027",
+    organizer: "CART Community",
+    eventType: "Ngày hội công nghệ, thiết kế và sáng tạo",
+    date: "2027-09-18", time: "08:30", endTime: "17:00",
+    venueName: "Innovation Hall · Thiệp mẫu",
+    venue: "Seoul, South Korea · Địa chỉ chi tiết sẽ được cập nhật",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=convention+center+Seoul",
+    speaker: "Khách mời và diễn giả sẽ được ban tổ chức công bố",
+    dressCode: "Smart casual",
+    agenda: "08:30 | Check-in và networking
+09:30 | Khai mạc
+10:00 | Chia sẻ chủ đề chính
+13:30 | Workshop thực hành
+15:30 | Kết nối cộng đồng
+16:30 | Tổng kết",
+    registrationUrl: "",
+    contact: "Liên hệ ban tổ chức CART Community để được hỗ trợ.",
+    guest: "Trân trọng kính mời bạn tham gia ngày hội kết nối, học hỏi và chia sẻ ý tưởng.",
     photo: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85",
-    ticketType: "Standard · Free entry", capacity: "200 khách", rsvpDeadline: "2027-09-10",
-    socialLink: "https://cart.example/community"
+    audio: "",
+    ticketType: "Vé tham dự tiêu chuẩn · Thông tin mẫu",
+    capacity: "Giới hạn chỗ theo sức chứa địa điểm",
+    rsvpDeadline: "2027-09-10",
+    socialLink: ""
   },
   congratulations: {
-    recipient: "Lê Thanh Phong", achievement: "Hoàn thành cột mốc mới",
-    milestone: "A New Achievement", sender: "Gia đình & bạn bè",
-    date: "2027-06-19", time: "18:00", venue: "The Celebration Hall",
+    title: "A Moment Worth Celebrating", host: "Gia đình & bạn bè",
+    recipient: "Lê Thanh Phong",
+    achievement: "Chúc mừng cột mốc mới trong học tập và sự nghiệp",
+    milestone: "A New Achievement",
+    sender: "Gia đình và bạn bè",
+    date: "2027-06-19", time: "18:00",
+    venue: "Buổi gặp mặt thân mật · Địa điểm sẽ được cập nhật",
     photo: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=85",
     gallery: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
-    message: "Chúc mừng bạn với thành quả xứng đáng! Chúc bạn tiếp tục tự tin, bền bỉ và tỏa sáng trên hành trình phía trước.",
-    contact: "Gửi lời chúc: hello@cart.example"
+    message: "Chúc mừng bạn với thành quả xứng đáng! Mong bạn luôn giữ vững đam mê, tự tin đón nhận thử thách mới và tiếp tục tỏa sáng trên hành trình phía trước.",
+    contact: "Gửi lời chúc đến nhân vật chính qua gia đình hoặc người tổ chức.",
+    audio: ""
   }
 };
 
