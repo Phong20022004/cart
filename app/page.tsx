@@ -396,6 +396,34 @@ export default function Home() {
     }
   }
 
+  async function handleAudioSelection(key: string, fileList: FileList | null) {
+    const file = fileList?.[0];
+    if (!file) return;
+    if (!(file.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(file.name))) {
+      alert("Vui lòng chọn tệp nhạc MP3, M4A, WAV, OGG, AAC hoặc FLAC."); return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      alert("Tệp nhạc tối đa 15 MB. Hãy chọn tệp nhẹ hơn."); return;
+    }
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Không đọc được nhạc."));
+        reader.onerror = () => reject(new Error("Không đọc được nhạc."));
+        reader.readAsDataURL(file);
+      });
+      setField(key, dataUrl);
+    } catch {
+      alert("Không thể đọc tệp nhạc này. Vui lòng thử lại.");
+    }
+  }
+
+  function openGoogleMapsSearch() {
+    const query = [values.venueName, values.venue].filter(Boolean).join(" ").trim();
+    const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query || "nhà hàng địa điểm tổ chức");
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
 
   function openEditor(template: Template) {
     const category = categories.find((item) => item.id === template.category)!;
@@ -547,7 +575,7 @@ export default function Home() {
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
               <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
               <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
-              {selectedCategory.fields.map((field) => { const imageField = /photo|gallery|qr/i.test(field.key); const multipleImages = /gallery/i.test(field.key); return <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} />{imageField && <div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-" + field.key}>▧ {multipleImages ? "Chọn nhiều ảnh từ thiết bị" : "Chọn ảnh từ thiết bị"}</label><input className="image-upload-input" id={"upload-" + field.key} type="file" accept="image/*" multiple={multipleImages} onChange={(e) => { void handleImageSelection(field.key, e.currentTarget.files, multipleImages); e.currentTarget.value = ""; }} /><small>{multipleImages ? "Có thể chọn tối đa 12 ảnh · JPG, PNG, WebP · tối đa 8 MB/ảnh" : "Chọn từ thư viện ảnh trên điện thoại hoặc máy tính · tối đa 8 MB"}</small></div>}</div>; })}
+              {selectedCategory.fields.map((field) => { const imageField = /photo|gallery|qr/i.test(field.key); const multipleImages = /gallery/i.test(field.key); const audioField = /audio|music/i.test(field.key); const mapField = /mapUrl/i.test(field.key); return <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} />{imageField && <div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-" + field.key}>▧ {multipleImages ? "Chọn nhiều ảnh từ thiết bị" : "Chọn ảnh từ thiết bị"}</label><input className="image-upload-input" id={"upload-" + field.key} type="file" accept="image/*" multiple={multipleImages} onChange={(e) => { void handleImageSelection(field.key, e.currentTarget.files, multipleImages); e.currentTarget.value = ""; }} /><small>{multipleImages ? "Có thể chọn tối đa 12 ảnh · JPG, PNG, WebP · tối đa 8 MB/ảnh" : "Chọn từ thư viện ảnh trên điện thoại hoặc máy tính · tối đa 8 MB"}</small></div>}{audioField && <div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-" + field.key}>♫ Chọn nhạc từ thiết bị</label><input className="image-upload-input" id={"upload-" + field.key} type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" onChange={(e) => { void handleAudioSelection(field.key, e.currentTarget.files); e.currentTarget.value = ""; }} /><small>MP3, M4A, WAV, OGG, AAC hoặc FLAC · tối đa 15 MB</small>{values[field.key]?.startsWith("data:audio/") && <small>✓ Đã chọn tệp nhạc từ thiết bị</small>}</div>}{mapField && <div className="image-upload-control"><button type="button" className="image-upload-button" onClick={openGoogleMapsSearch}>⌖ Tìm địa điểm trên Google Maps</button><small>Nhập tên nhà hàng/địa chỉ ở các ô phía trên, mở Google Maps để chọn địa điểm, sau đó dán liên kết Chia sẻ vào ô này.</small></div>}</div>; })}
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
               <section className="guest-manager">
