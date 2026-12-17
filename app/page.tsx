@@ -576,21 +576,59 @@ export default function Home() {
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
                 {(() => {
                   const presets: Record<CategoryId, Array<{ glyph: string; kind: string; color: string }>> = {
-                    graduation: [{glyph:"🎓",kind:"rise",color:"#d9b45e"},{glyph:"📜",kind:"fall",color:"#e9d9b3"},{glyph:"✦",kind:"sparkle",color:"#f1d47b"},{glyph:"🎊",kind:"burst",color:"#e8a6b8"}],
-                    birthday: [{glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🕯️",kind:"rise",color:"#f4c66c"},{glyph:"⭐",kind:"sparkle",color:"#f6d66f"},{glyph:"🍬",kind:"fall",color:"#ed9fc4"},{glyph:"🎆",kind:"burst",color:"#f3b96d"}],
-                    event: [{glyph:"✦",kind:"sparkle",color:"#e8c36d"},{glyph:"✧",kind:"sparkle",color:"#f7e8b1"},{glyph:"🎇",kind:"burst",color:"#e9c16b"},{glyph:"◆",kind:"fall",color:"#d8b56a"}],
-                    anniversary: [{glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},{glyph:"🌹",kind:"fall",color:"#d77e91"},{glyph:"✧",kind:"sparkle",color:"#e9c77b"},{glyph:"✈",kind:"glide",color:"#d8b5c4"}],
-                    congratulations: [{glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"❀",kind:"fall",color:"#f4c2d2"},{glyph:"🌿",kind:"fall",color:"#a9c99c"},{glyph:"💐",kind:"burst",color:"#e9a9bd"},{glyph:"✧",kind:"sparkle",color:"#e7c77a"}],
-                    wedding: [{glyph:"❀",kind:"fall",color:"#f4dce5"},{glyph:"🌸",kind:"fall",color:"#efb7ca"},{glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},{glyph:"◇",kind:"glide",color:"#e8dfc9"}],
-                    "grand-opening": [{glyph:"🎊",kind:"burst",color:"#e9c16b"}],
-                    "first-birthday": [{glyph:"🎈",kind:"rise",color:"#f28da8"}],
-                    engagement: [{glyph:"♡",kind:"rise",color:"#e8a5b9"}],
-                    longevity: [{glyph:"🌸",kind:"fall",color:"#efabc2"}],
-                    housewarming: [{glyph:"✧",kind:"sparkle",color:"#e7c77a"}]
+                    graduation: [
+                      {glyph:"🎓",kind:"rise",color:"#d9b45e"},{glyph:"📜",kind:"fall",color:"#e9d9b3"},
+                      {glyph:"✦",kind:"sparkle",color:"#f1d47b"},{glyph:"🎊",kind:"burst",color:"#e8a6b8"},
+                      {glyph:"🏅",kind:"glide",color:"#d9b45e"},{glyph:"⭐",kind:"sparkle",color:"#f4d982"},
+                      {glyph:"🎓",kind:"glide",color:"#d9b45e"},{glyph:"✨",kind:"burst",color:"#f5d88d"}
+                    ],
+                    birthday: [
+                      {glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🕯️",kind:"rise",color:"#f4c66c"},
+                      {glyph:"⭐",kind:"sparkle",color:"#f6d66f"},{glyph:"🍬",kind:"fall",color:"#ed9fc4"},
+                      {glyph:"🎆",kind:"burst",color:"#f3b96d"},{glyph:"🎂",kind:"glide",color:"#f0a5b8"},
+                      {glyph:"🎉",kind:"fall",color:"#eebc72"},{glyph:"🫧",kind:"rise",color:"#a9dbe5"}
+                    ],
+                    event: [
+                      {glyph:"✦",kind:"sparkle",color:"#e8c36d"},{glyph:"✧",kind:"sparkle",color:"#f7e8b1"},
+                      {glyph:"🎇",kind:"burst",color:"#e9c16b"},{glyph:"◆",kind:"fall",color:"#d8b56a"},
+                      {glyph:"🎟️",kind:"glide",color:"#d8b56a"},{glyph:"🥂",kind:"rise",color:"#e9d5a0"},
+                      {glyph:"🎊",kind:"fall",color:"#dca7a7"},{glyph:"✨",kind:"burst",color:"#f4d98a"}
+                    ],
+                    anniversary: [
+                      {glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},
+                      {glyph:"🌹",kind:"fall",color:"#d77e91"},{glyph:"✧",kind:"sparkle",color:"#e9c77b"},
+                      {glyph:"💌",kind:"glide",color:"#d8b5c4"},{glyph:"💍",kind:"burst",color:"#e5c77e"},
+                      {glyph:"🌷",kind:"fall",color:"#e7a4b4"},{glyph:"✨",kind:"sparkle",color:"#f0d88f"}
+                    ],
+                    congratulations: [
+                      {glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"❀",kind:"fall",color:"#f4c2d2"},
+                      {glyph:"🌿",kind:"fall",color:"#a9c99c"},{glyph:"💐",kind:"burst",color:"#e9a9bd"},
+                      {glyph:"✧",kind:"sparkle",color:"#e7c77a"},{glyph:"🏆",kind:"rise",color:"#e3bd69"},
+                      {glyph:"🎊",kind:"glide",color:"#e6a6b7"},{glyph:"⭐",kind:"sparkle",color:"#f2d98b"}
+                    ],
+                    wedding: [
+                      {glyph:"❀",kind:"fall",color:"#f4dce5"},{glyph:"🌸",kind:"fall",color:"#efb7ca"},
+                      {glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},
+                      {glyph:"◇",kind:"glide",color:"#e8dfc9"},{glyph:"💍",kind:"burst",color:"#e7c77e"},
+                      {glyph:"🕊️",kind:"rise",color:"#eee9df"},{glyph:"💌",kind:"glide",color:"#e8b6c6"}
+                    ],
+                    "grand-opening": [{glyph:"🎊",kind:"burst",color:"#e9c16b"},{glyph:"✨",kind:"sparkle",color:"#f3d98b"},{glyph:"🎈",kind:"rise",color:"#d99a72"}],
+                    "first-birthday": [{glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🧸",kind:"glide",color:"#d7b18b"},{glyph:"⭐",kind:"sparkle",color:"#f6d66f"}],
+                    engagement: [{glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"💍",kind:"burst",color:"#e7c77e"},{glyph:"🌹",kind:"fall",color:"#d77e91"}],
+                    longevity: [{glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"🪷",kind:"rise",color:"#e8b5a4"},{glyph:"✨",kind:"sparkle",color:"#e7c77a"}],
+                    housewarming: [{glyph:"✧",kind:"sparkle",color:"#e7c77a"},{glyph:"🔑",kind:"rise",color:"#d8b56a"},{glyph:"🌿",kind:"fall",color:"#a9c99c"}]
                   };
-                  const preset = presets[selected.category] || presets.wedding;
+                  const lunarNewYear = selected.category === "event" && /(tết|tet|xuân|spring|new year|lunar|tất niên|giao thừa)/i.test(selected.name);
+                  const seasonalPreset = lunarNewYear ? [
+                    {glyph:"🧧",kind:"fall",color:"#d94b4b"},{glyph:"🌸",kind:"fall",color:"#f0a7b9"},
+                    {glyph:"🌼",kind:"fall",color:"#f1c85b"},{glyph:"🎆",kind:"burst",color:"#f1bd61"},
+                    {glyph:"✨",kind:"sparkle",color:"#f6dc8d"},{glyph:"🧧",kind:"glide",color:"#d94b4b"},
+                    {glyph:"🏮",kind:"rise",color:"#e88c56"},{glyph:"🌺",kind:"fall",color:"#e77e83"}
+                  ] : null;
+                  const preset = seasonalPreset || presets[selected.category] || presets.wedding;
+                  const rotatedPreset = preset.map((_, index) => preset[(index + selected.style) % preset.length]);
                   return Array.from({length:18}, (_, index) => {
-                    const item = preset[index % preset.length];
+                    const item = rotatedPreset[index % rotatedPreset.length];
                     const x = (index * 37 + 9) % 96;
                     const delay = -((index * 1.7) % 13);
                     const duration = 9 + (index % 7) * 1.8;
