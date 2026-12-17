@@ -318,6 +318,56 @@ const extras: Field[] = [
   { key: "giftUrl", label: "Liên kết quà mừng", placeholder: "https://..." },
 ];
 
+
+type ParticleLevel = "off" | "light" | "medium" | "high";
+const particlePresets: Record<string, { symbols: string[]; direction: "fall" | "rise" | "drift" }> = {
+  graduation: { symbols: ["🎓", "📜", "✨", "🎉"], direction: "fall" },
+  birthday: { symbols: ["🎈", "🕯️", "⭐", "🎊"], direction: "rise" },
+  event: { symbols: ["✦", "✧", "❖", "✨"], direction: "drift" },
+  anniversary: { symbols: ["♥", "♡", "🌹", "✧"], direction: "rise" },
+  greeting: { symbols: ["🌸", "🌼", "🍃", "✿"], direction: "fall" },
+  wedding: { symbols: ["🤍", "🌸", "✧", "🫧"], direction: "fall" },
+};
+
+function ParticleOverlay({ category, level, trigger }: { category: string; level: ParticleLevel; trigger: number }) {
+  const [particles, setParticles] = useState<Array<{ id: number; symbol: string; left: number; delay: number; duration: number; size: number; drift: number }>>([]);
+  const serial = useRef(0);
+  const preset = particlePresets[category] || particlePresets.event;
+  const amount = level === "high" ? 20 : level === "medium" ? 12 : level === "light" ? 6 : 0;
+  useEffect(() => {
+    if (!amount) { setParticles([]); return; }
+    const make = (count: number) => Array.from({ length: count }, () => ({
+      id: ++serial.current,
+      symbol: preset.symbols[Math.floor(Math.random() * preset.symbols.length)],
+      left: Math.random() * 94 + 3,
+      delay: Math.random() * 1.8,
+      duration: 5 + Math.random() * 5,
+      size: 12 + Math.random() * 13,
+      drift: (Math.random() - 0.5) * 100,
+    }));
+    setParticles(make(Math.min(amount, 20)));
+    const timer = window.setInterval(() => setParticles(old => [...old.slice(-Math.max(0, amount - 1)), ...make(1)]), 950);
+    return () => window.clearInterval(timer);
+  }, [category, level, amount, preset]);
+  useEffect(() => {
+    if (!amount || !trigger) return;
+    const burst = Array.from({ length: Math.min(amount + 8, 24) }, (_, index) => ({
+      id: ++serial.current,
+      symbol: preset.symbols[index % preset.symbols.length],
+      left: 8 + Math.random() * 84,
+      delay: Math.random() * 0.35,
+      duration: 3.5 + Math.random() * 2.5,
+      size: 14 + Math.random() * 14,
+      drift: (Math.random() - 0.5) * 150,
+    }));
+    setParticles(old => [...old.slice(-8), ...burst]);
+  }, [trigger, amount, preset]);
+  if (!amount) return null;
+  return <div className={"particle-overlay particle-" + preset.direction} aria-hidden="true">
+    {particles.map(p => <span key={p.id} style={{ left: p.left + "%", animationDelay: p.delay + "s", animationDuration: p.duration + "s", fontSize: p.size + "px", "--particle-drift": p.drift + "px" } as CSSProperties}>{p.symbol}</span>)}
+  </div>;
+}
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<CategoryId | "all">("all");
   const [selected, setSelected] = useState<Template | null>(null);
@@ -333,6 +383,8 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
+  const [particleLevel, setParticleLevel] = useState<ParticleLevel>("medium");
+  const [particleTrigger, setParticleTrigger] = useState(0);
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact" | "save-date">("save-date");
   const [weddingMode, setWeddingMode] = useState<WeddingMode>("vertical");
@@ -407,6 +459,17 @@ export default function Home() {
     const daysInMonth = new Date(year, month, 0).getDate();
     return [...Array(firstWeekday).fill(0), ...Array.from({length:daysInMonth},(_,index)=>index+1)];
   })() : [];
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("cart-particle-level");
+      if (saved === "off" || saved === "light" || saved === "medium" || saved === "high") setParticleLevel(saved);
+    } catch { /* local storage may be unavailable */ }
+  }, []);
+
+  useEffect(() => {
+    try { window.localStorage.setItem("cart-particle-level", particleLevel); } catch { /* ignore storage errors */ }
+  }, [particleLevel]);
 
   useEffect(() => {
     if (!selected) return;
@@ -655,6 +718,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
+                <ParticleOverlay category={selected.category} level={particleLevel} trigger={particleTrigger} />
                 <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "graduation" ? " graduation-skin-g" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : selected.category === "greeting" ? " greeting-skin-g" + String(selected.style + 1).padStart(2,"0") : selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : selected.category === "anniversary" ? " anniversary-skin-a" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "greeting" ? <>
@@ -811,6 +875,14 @@ export default function Home() {
                     </>}
                   </div>
                 </div>
+              </div>
+              <div className="particle-settings" aria-label="Cài đặt hiệu ứng hạt">
+                <span>✦ Hiệu ứng chuyển động</span>
+                <div className="particle-level-controls">
+                  {([{value:"off",label:"Tắt"},{value:"light",label:"Nhẹ"},{value:"medium",label:"Vừa"},{value:"high",label:"Nhiều"}] as const).map(option=><button key={option.value} type="button" className={particleLevel===option.value?"active":""} aria-pressed={particleLevel===option.value} onClick={()=>setParticleLevel(option.value)}>{option.label}</button>)}
+                  <button type="button" className="particle-trigger-button" onClick={()=>setParticleTrigger(value=>value+1)} disabled={particleLevel==="off"}>✧ Thử hiệu ứng</button>
+                </div>
+                <small>{particleLevel==="off"?"Hiệu ứng đang tắt để tiết kiệm pin.":"Preset "+(particlePresets[selected.category]?.symbols.join(" ")||"✦")+" · Có thể đổi mức bất cứ lúc nào."}</small>
               </div>
               <div className="preview-actions">{(selected.category === "birthday" || selected.category === "greeting") && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className={selected.category === "greeting" ? "greeting-music-toggle" : "birthday-music-toggle"} disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền thiệp chúc mừng" : "Thêm URL nhạc nền trong phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
