@@ -5659,3 +5659,60 @@ footer .logo span { color:#b7a5ff; }
 }
 
 .font-vietnamese-note{display:block;margin-top:9px;color:#777b8d;font-size:11px;line-height:1.6;}
+
+/* Independent studio panes: design, settings and live preview */
+@media (min-width: 901px) {
+  .editor-workspace {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 36px);
+    max-height: calc(100dvh - 36px);
+    overflow: hidden;
+  }
+  .studio-topbar,
+  .studio-toolrail { flex: 0 0 auto; }
+  .editor-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(250px, .88fr) minmax(220px, .68fr) minmax(390px, 1.24fr);
+    align-items: stretch;
+  }
+  .editor-form,
+  .settings-column,
+  .preview-column {
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .settings-column {
+    padding: 20px;
+    border: 1px solid #e8eaf1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 18px #252b4308;
+  }
+  .settings-column .studio-settings-box { position: static; width: 100%; }
+  .preview-column { display: flex; flex-direction: column; }
+}
+@media (max-width: 900px) {
+  .editor-body { overflow-y: auto; min-height: 0; }
+  .editor-form,
+  .settings-column,
+  .preview-column {
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  .settings-column {
+    padding: 13px;
+    border: 1px solid #e8eaf1;
+    border-radius: 13px;
+    background: #fff;
+  }
+}
