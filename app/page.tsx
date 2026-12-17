@@ -284,6 +284,8 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
+  const [particleEffectsEnabled, setParticleEffectsEnabled] = useState(true);
+  const [particleIntensity, setParticleIntensity] = useState<"low" | "medium" | "high">("medium");
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact" | "save-date">("save-date");
   const [weddingMode, setWeddingMode] = useState<WeddingMode>("vertical");
@@ -381,6 +383,8 @@ export default function Home() {
     setHint("");
     setShowExtra(false);
     setPreviewOpened(false);
+    setParticleEffectsEnabled(true);
+    setParticleIntensity("medium");
     setLayoutMode(template.category === "wedding" ? "save-date" : "classic");
     setWeddingMode(template.weddingMode ?? "vertical");
     setAutoScroll(false);
@@ -512,7 +516,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setSettingsTab(settingsTab==="general"?"display":"general")}>⚙</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
+          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,particleEffectsEnabled,particleIntensity,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setSettingsTab(settingsTab==="general"?"display":"general")}>⚙</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
           <div className="studio-toolrail">{[["text","T","Chữ"],["image","▧","Ảnh"],["graphics","✿","Đồ họa"],["shape","◇","Hình"],["background","▤","Nền"],["music","♫","Nhạc"],["widgets","⊞","Tiện ích"],["blocks","▦","Khối"],["templates","▧","Mẫu"],["effects","✧","Hiệu ứng"],["layers","☷","Lớp"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
@@ -555,16 +559,37 @@ export default function Home() {
                 <div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
+              <div className="particle-settings" aria-label="Cài đặt hiệu ứng chuyển động">
+                <div className="particle-settings-copy"><span>LIVE ATMOSPHERE</span><b>Hiệu ứng hạt theo chủ đề</b><small>{({wedding:"Cánh hoa trắng, ánh ngọc trai và trái tim",birthday:"Bóng bay, nến, pháo hoa mini và sao",graduation:"Mũ cử nhân, bằng tốt nghiệp và confetti",event:"Bụi vàng, bokeh và pháo hoa sang trọng",anniversary:"Trái tim, hoa hồng và sao băng",congratulations:"Hoa nở, lá nhỏ và ánh sáng pastel"} as Record<string,string>)[selected.category] || "Hạt sáng trang trí"}</small></div>
+                <label className="particle-toggle"><input type="checkbox" checked={particleEffectsEnabled} onChange={e=>setParticleEffectsEnabled(e.target.checked)}/><span>{particleEffectsEnabled?"Đang bật":"Đã tắt"}</span></label>
+                <label className="particle-intensity">Mật độ<select value={particleIntensity} onChange={e=>setParticleIntensity(e.target.value as typeof particleIntensity)} disabled={!particleEffectsEnabled}><option value="low">Nhẹ</option><option value="medium">Vừa</option><option value="high">Nhiều</option></select></label>
+              </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className="invitation-atmosphere" aria-hidden="true">
-                <span className="invitation-particle petal petal-1">✿</span><span className="invitation-particle heart heart-1">♥</span>
-                <span className="invitation-particle petal petal-2">❀</span><span className="invitation-particle heart heart-2">♡</span>
-                <span className="invitation-particle petal petal-3">✾</span><span className="invitation-particle heart heart-3">♥</span>
-                <span className="invitation-particle petal petal-4">❁</span><span className="invitation-particle heart heart-4">♡</span>
-                <span className="invitation-particle petal petal-5">✿</span><span className="invitation-particle heart heart-5">♥</span>
-                <span className="invitation-particle petal petal-6">❀</span><span className="invitation-particle heart heart-6">♡</span>
-                <span className="invitation-particle sparkle sparkle-1">✧</span><span className="invitation-particle sparkle sparkle-2">✦</span>
-                <span className="invitation-particle sparkle sparkle-3">✧</span><span className="invitation-particle sparkle sparkle-4">✦</span>
+                <div className={"invitation-atmosphere " + (particleEffectsEnabled ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-intensity={particleIntensity} aria-hidden="true">
+                {(() => {
+                  const presets: Record<CategoryId, Array<{ glyph: string; kind: string; color: string }>> = {
+                    graduation: [{glyph:"🎓",kind:"rise",color:"#d9b45e"},{glyph:"📜",kind:"fall",color:"#e9d9b3"},{glyph:"✦",kind:"sparkle",color:"#f1d47b"},{glyph:"🎊",kind:"burst",color:"#e8a6b8"}],
+                    birthday: [{glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🕯️",kind:"rise",color:"#f4c66c"},{glyph:"⭐",kind:"sparkle",color:"#f6d66f"},{glyph:"🍬",kind:"fall",color:"#ed9fc4"},{glyph:"🎆",kind:"burst",color:"#f3b96d"}],
+                    event: [{glyph:"✦",kind:"sparkle",color:"#e8c36d"},{glyph:"✧",kind:"sparkle",color:"#f7e8b1"},{glyph:"🎇",kind:"burst",color:"#e9c16b"},{glyph:"◆",kind:"fall",color:"#d8b56a"}],
+                    anniversary: [{glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},{glyph:"🌹",kind:"fall",color:"#d77e91"},{glyph:"✧",kind:"sparkle",color:"#e9c77b"},{glyph:"✈",kind:"glide",color:"#d8b5c4"}],
+                    congratulations: [{glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"❀",kind:"fall",color:"#f4c2d2"},{glyph:"🌿",kind:"fall",color:"#a9c99c"},{glyph:"💐",kind:"burst",color:"#e9a9bd"},{glyph:"✧",kind:"sparkle",color:"#e7c77a"}],
+                    wedding: [{glyph:"❀",kind:"fall",color:"#f4dce5"},{glyph:"🌸",kind:"fall",color:"#efb7ca"},{glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},{glyph:"◇",kind:"glide",color:"#e8dfc9"}],
+                    event: [{glyph:"✦",kind:"sparkle",color:"#e8c36d"}],
+                    "grand-opening": [{glyph:"🎊",kind:"burst",color:"#e9c16b"}],
+                    "first-birthday": [{glyph:"🎈",kind:"rise",color:"#f28da8"}],
+                    engagement: [{glyph:"♡",kind:"rise",color:"#e8a5b9"}],
+                    longevity: [{glyph:"🌸",kind:"fall",color:"#efabc2"}],
+                    housewarming: [{glyph:"✧",kind:"sparkle",color:"#e7c77a"}]
+                  };
+                  const preset = presets[selected.category] || presets.wedding;
+                  return Array.from({length:18}, (_, index) => {
+                    const item = preset[index % preset.length];
+                    const x = (index * 37 + 9) % 96;
+                    const delay = -((index * 1.7) % 13);
+                    const duration = 9 + (index % 7) * 1.8;
+                    return <span key={index} className={"invitation-particle particle-" + item.kind} style={{"--x":x+"%","--delay":delay+"s","--duration":duration+"s","--particle-color":item.color} as CSSProperties}>{item.glyph}</span>;
+                  });
+                })()}
               </div>
               <div className={"preview-card design design-" + (selected.category === "event" ? selected.style % 60 : selected.category === "anniversary" ? selected.style % 132 : selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + (selected.style % 48) + " graduation-layout-" + graduationLayout : "") + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "anniversary" ? " anniversary-skin-a" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "congratulations" ? " congratulations-skin-c" + String(selected.style + (selected.style >= 24 ? 13 : 1)).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
