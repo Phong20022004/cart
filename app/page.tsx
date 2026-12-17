@@ -271,6 +271,8 @@ const extras: Field[] = [
   { key: "giftUrl", label: "Liên kết quà mừng", placeholder: "https://..." },
 ];
 
+const INVITATION_EFFECTS = [{"id":"petals","name":"Cánh hoa rơi","glyph":"🌸","kind":"fall"},{"id":"rose","name":"Hoa hồng nở","glyph":"🌹","kind":"fall"},{"id":"leaves","name":"Lá mùa thu","glyph":"🍂","kind":"fall"},{"id":"butterfly","name":"Bướm bay","glyph":"🦋","kind":"glide"},{"id":"birds","name":"Chim én bay","glyph":"🐦","kind":"glide"},{"id":"doves","name":"Chim bồ câu","glyph":"🕊️","kind":"glide"},{"id":"hearts","name":"Trái tim bay","glyph":"♡","kind":"rise"},{"id":"kiss","name":"Dấu son môi","glyph":"💋","kind":"sparkle"},{"id":"rings","name":"Nhẫn cưới","glyph":"💍","kind":"sparkle"},{"id":"gold-dust","name":"Bụi vàng","glyph":"✨","kind":"sparkle"},{"id":"ribbons","name":"Ruy-băng","glyph":"🎀","kind":"fall"},{"id":"envelope","name":"Phong thư","glyph":"💌","kind":"glide"},{"id":"coins","name":"Đồng xu","glyph":"🪙","kind":"fall"},{"id":"ingots","name":"Thỏi vàng","glyph":"金","kind":"rise"},{"id":"lanterns","name":"Đèn lồng","glyph":"🏮","kind":"glide"},{"id":"red-envelopes","name":"Bao lì xì","glyph":"🧧","kind":"fall"},{"id":"peach","name":"Hoa đào","glyph":"🌸","kind":"fall"},{"id":"apricot","name":"Hoa mai","glyph":"🌼","kind":"fall"},{"id":"firecrackers","name":"Pháo Tết","glyph":"🧨","kind":"burst"},{"id":"zodiac","name":"Linh vật con giáp","glyph":"🐉","kind":"glide"},{"id":"confetti","name":"Pháo giấy","glyph":"🎊","kind":"burst"},{"id":"balloons","name":"Bóng bay","glyph":"🎈","kind":"rise"},{"id":"party","name":"Kèn tiệc","glyph":"🥳","kind":"burst"},{"id":"cake","name":"Bánh sinh nhật","glyph":"🎂","kind":"rise"},{"id":"candles","name":"Nến lung linh","glyph":"🕯️","kind":"sparkle"},{"id":"teddy","name":"Gấu bông","glyph":"🧸","kind":"glide"},{"id":"bubbles","name":"Bong bóng","glyph":"🫧","kind":"rise"},{"id":"plane","name":"Máy bay giấy","glyph":"🛩️","kind":"glide"},{"id":"cap","name":"Mũ tốt nghiệp","glyph":"🎓","kind":"rise"},{"id":"diploma","name":"Bằng tốt nghiệp","glyph":"📜","kind":"fall"},{"id":"books","name":"Trang sách","glyph":"📖","kind":"glide"},{"id":"champagne","name":"Champagne","glyph":"🥂","kind":"glide"},{"id":"keys","name":"Chùm chìa khóa","glyph":"🔑","kind":"rise"},{"id":"snow","name":"Bông tuyết","glyph":"❄️","kind":"fall"},{"id":"reindeer","name":"Tuần lộc","glyph":"🦌","kind":"glide"},{"id":"bats","name":"Dơi Halloween","glyph":"🦇","kind":"glide"},{"id":"pumpkin","name":"Bí ngô","glyph":"🎃","kind":"sparkle"}] as const;
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<CategoryId | "all">("all");
   const [selected, setSelected] = useState<Template | null>(null);
@@ -299,6 +301,7 @@ export default function Home() {
   const [particleSpeed, setParticleSpeed] = useState(1);
   const [particleTheme, setParticleTheme] = useState<"auto" | "petals" | "love" | "gold" | "celebration" | "snow" | "tet" | "nature" | "ocean" | "halloween">("auto");
   const [tapBurst, setTapBurst] = useState<{ x: number; y: number; id: number } | null>(null);
+  const [selectedEffects, setSelectedEffects] = useState<string[]>([]);
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact" | "save-date">("save-date");
   const [weddingMode, setWeddingMode] = useState<WeddingMode>("vertical");
@@ -671,7 +674,18 @@ export default function Home() {
                   <label className="particle-control"><span>Mật độ hạt <b>{({low:"Nhẹ",medium:"Vừa",high:"Nhiều"} as Record<string,string>)[particleIntensity]}</b></span><select value={particleIntensity} onChange={e=>setParticleIntensity(e.target.value as typeof particleIntensity)} disabled={!particleEffectsEnabled}><option value="low">Nhẹ · tiết kiệm pin</option><option value="medium">Vừa · cân bằng</option><option value="high">Nhiều · nổi bật</option></select></label>
                   <label className="particle-control particle-speed-control"><span>Tốc độ <b>{particleSpeed.toFixed(1)}×</b></span><input type="range" min="0.5" max="2" step="0.1" value={particleSpeed} onChange={e=>setParticleSpeed(Number(e.target.value))} disabled={!particleEffectsEnabled}/><small>Chậm rãi ← → Nhanh</small></label>
                 </div>
-                <div className="particle-studio-foot"><span><i></i> Xem trước trực tiếp trên thiệp</span><button type="button" onClick={()=>{setParticleMotion("auto");setParticleTheme("auto");setParticleTrigger("always");setParticleIntensity("medium");setParticleSpeed(1);setParticleEffectsEnabled(true);}}>↺ Đặt lại hiệu ứng</button></div>
+                <div className="particle-effects-picker">
+                  <div className="particle-picker-heading"><b>Thư viện 37 hiệu ứng</b><span>{selectedEffects.length}/37 đã chọn</span></div>
+                  <p>Chọn nhiều hiệu ứng để phối hợp trên cùng một thiệp. Bỏ trống để dùng hiệu ứng tự động.</p>
+                  <div className="particle-effects-grid">
+                    {INVITATION_EFFECTS.map(effect=><label key={effect.id} className={"particle-effect-option "+(selectedEffects.includes(effect.id)?"is-selected":"")}>
+                      <input type="checkbox" checked={selectedEffects.includes(effect.id)} disabled={!particleEffectsEnabled} onChange={e=>setSelectedEffects(current=>e.target.checked?[...current,effect.id]:current.filter(id=>id!==effect.id))}/>
+                      <span className="particle-effect-glyph">{effect.glyph}</span><span>{effect.name}</span>
+                    </label>)}
+                  </div>
+                  <button type="button" className="particle-clear-selection" onClick={()=>setSelectedEffects([])}>Xóa lựa chọn riêng</button>
+                </div>
+                <div className="particle-studio-foot"><span><i></i> Xem trước trực tiếp trên thiệp</span><button type="button" onClick={()=>{setParticleMotion("auto");setParticleTheme("auto");setParticleTrigger("always");setParticleIntensity("medium");setParticleSpeed(1);setParticleEffectsEnabled(true);setSelectedEffects([]);}}>↺ Đặt lại hiệu ứng</button></div>
               </section>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onPointerDown={event=>{if(!particleEffectsEnabled||!event.isPrimary)return;const rect=event.currentTarget.getBoundingClientRect();setTapBurst({x:Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100)),y:Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100)),id:Date.now()});}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-theme={particleTheme === "auto" ? selected.category : particleTheme} data-style={selected.style} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
@@ -717,9 +731,10 @@ export default function Home() {
                   const lunarNewYear = selected.category === "event" && /(tết|tet|xuân|spring|new year|lunar|tất niên|giao thừa)/i.test(selected.name);
                   const activeTheme = particleTheme === "auto" ? (lunarNewYear ? "tet" : autoTheme[selected.category]) : particleTheme;
                   const preset = themePresets[activeTheme] || presets[selected.category] || presets.wedding;
-                  const rotation = selected.style % preset.length;
-                  const stride = 1 + (selected.style % Math.max(1,preset.length - 1));
-                  const rotatedPreset = preset.map((_, index) => preset[(rotation + index * stride) % preset.length]);
+                  const selectedPreset = selectedEffects.length ? INVITATION_EFFECTS.filter(effect=>selectedEffects.includes(effect.id)).map(effect=>({glyph:effect.glyph,kind:effect.kind,color:"#e8c6a0"})) : preset;
+                  const rotation = selected.style % selectedPreset.length;
+                  const stride = 1 + (selected.style % Math.max(1,selectedPreset.length - 1));
+                  const rotatedPreset = selectedPreset.map((_, index) => selectedPreset[(rotation + index * stride) % selectedPreset.length]);
                   return Array.from({length:24}, (_, index) => {
                     const item = rotatedPreset[index % rotatedPreset.length];
                     const x = (index * 41 + selected.style * 13 + 7) % 94 + 2;
