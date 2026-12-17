@@ -151,7 +151,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "09:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
     ] },
-  { id: "event", name: "Event", subtitle: "Sự kiện", count: 12, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
+  { id: "event", name: "Event", subtitle: "Sự kiện", count: 24, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
     fields: [
       { key: "eventName", label: "Tên sự kiện", placeholder: "Tên chương trình" },
       { key: "organizer", label: "Đơn vị tổ chức", placeholder: "Tên đơn vị" },
@@ -209,6 +209,18 @@ const palettes = [
   ["#29263d", "#d9bb78"],
   ["#f8e9df", "#bd8068"],
   ["#e9edf1", "#617889"],
+  ["#e4edf5", "#416a91"],
+  ["#242331", "#d8bd86"],
+  ["#182a3d", "#54d6d0"],
+  ["#e7efe4", "#5e8060"],
+  ["#f3e7d1", "#9c713a"],
+  ["#f6e5d8", "#bd684e"],
+  ["#edf0f1", "#526875"],
+  ["#f4e3e2", "#a34f52"],
+  ["#e2eff0", "#4d8991"],
+  ["#eee7f3", "#80638f"],
+  ["#f4ebd9", "#a47d4c"],
+  ["#28263c", "#d9a7c4"],
 ];
 
 const names: Record<CategoryId, string[]> = {
@@ -220,7 +232,7 @@ const names: Record<CategoryId, string[]> = {
   graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion"],
   anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years"],
   engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge", "Champagne Promise", "Modern Heirloom Ring", "Olive Vows", "Satin Ceremony", "The Engagement Edit"],
-  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours"],
+  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours", "Aurora Conference", "Black Tie Gala", "Neon Tech Summit", "Botanical Garden", "Art Deco Premiere", "Summer Festival", "Minimal Editorial", "Crimson Ceremony", "Coastal Meetup", "Royal Banquet", "Creative Workshop", "Midnight After Hours"],
   longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration", "Jade Pavilion", "Pine & Cloud", "Golden Peony", "Red Seal Blessing", "Evergreen Blessing"],
   housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door", "Sunday Atelier", "Terracotta Home", "Japandi Welcome", "The New Address", "Olive Housewarming"],
 };
@@ -563,7 +575,7 @@ export default function Home() {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : item.category === "birthday" ? " birthday-catalog-b" + String(item.style + 1).padStart(2,"0") : item.category === "greeting" ? " greeting-catalog-g" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : item.category === "birthday" ? " birthday-catalog-b" + String(item.style + 1).padStart(2,"0") : item.category === "greeting" ? " greeting-catalog-g" + String(item.style + 1).padStart(2,"0") : item.category === "event" ? " event-catalog-e" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
@@ -643,7 +655,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : selected.category === "greeting" ? " greeting-skin-g" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : selected.category === "greeting" ? " greeting-skin-g" + String(selected.style + 1).padStart(2,"0") : selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "greeting" ? <>
                       <div className="greeting-petals" aria-hidden="true"><i>✿</i><i>❀</i><i>✾</i><i>❁</i><i>✿</i><i>❀</i><i>✾</i><i>❁</i></div>
