@@ -5761,3 +5761,84 @@ footer .logo span { color:#b7a5ff; }
     transition: none !important;
   }
 }
+
+
+/* CART invitation fixes: true two-sided 3D page turn, compact countdown, maps and gift details */
+.preview-card.wedding-flip {
+  width:min(100%,390px);
+  height:560px;
+  min-height:560px;
+  padding:0;
+  transform-style:preserve-3d;
+  transform-origin:center center;
+  transition:transform .9s cubic-bezier(.2,.72,.2,1),box-shadow .6s;
+  overflow:visible;
+}
+.preview-card.wedding-flip.is-opened {
+  transform:rotateY(180deg);
+}
+.preview-card.wedding-flip .cover-face,
+.preview-card.wedding-flip .inside-face {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:560px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  border-radius:8px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transform-style:preserve-3d;
+}
+.preview-card.wedding-flip .cover-face {
+  z-index:2;
+  transform:rotateY(0deg);
+  transform-origin:center center;
+}
+.preview-card.wedding-flip .inside-face {
+  z-index:1;
+  transform:rotateY(180deg);
+  background:#fffaf1;
+}
+.preview-card.wedding-flip.is-opened .cover-face {
+  transform:rotateY(0deg);
+}
+.preview-card.wedding-flip.is-opened .inside-face {
+  transform:rotateY(180deg);
+}
+.event-countdown-card {
+  width:100%;
+  margin:18px 0;
+  padding:18px 14px;
+  border:1px solid color-mix(in srgb,var(--category-accent,#ad8b5b),transparent 65%);
+  border-radius:16px;
+  background:linear-gradient(135deg,#fffdf8,#f6eee4);
+  text-align:center;
+}
+.event-countdown-card > span,.generic-invitation-map > span {font-size:9px;letter-spacing:2px;font-weight:700}
+.event-countdown-card h3 {margin:7px 0 12px;font:italic 20px Georgia,serif}
+.event-countdown-units {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.event-countdown-units > div {padding:10px 3px;border-radius:10px;background:#fff;box-shadow:0 3px 12px #4b35200d}
+.event-countdown-units b {display:block;font:700 clamp(18px,4vw,25px) Georgia,serif;font-variant-numeric:tabular-nums}
+.event-countdown-units small {display:block;margin-top:4px;font-size:10px}
+.magazine-map iframe,.invitation-map-embed {display:block;width:100%;height:190px;margin:12px 0;border:0;border-radius:12px}
+.generic-invitation-map {width:100%;margin:18px 0;padding:16px;border:1px solid #d9cbb8;border-radius:14px;background:#fffaf3}
+.generic-invitation-map h3 {margin:6px 0;font:italic 20px Georgia,serif}
+.generic-invitation-map p {margin:4px 0 10px}
+.wedding-gift-section {width:100%;margin:18px 0}
+.wedding-gift-toggle {display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 15px;border:1px solid #d8c39e;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#f2e6d1);color:#765c39;font-weight:700;font-size:13px;cursor:pointer}
+.wedding-gift-toggle span {font-size:18px}
+.wedding-gift-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.wedding-gift-details > div {min-width:0;padding:12px;border:1px solid #e7dccb;border-radius:12px;background:#fffdf9;text-align:center;overflow-wrap:anywhere}
+.wedding-gift-details b {font-size:12px}
+.wedding-gift-details p {margin:5px 0;font-size:11px}
+.wedding-gift-details strong {display:block;font-size:12px;letter-spacing:.3px}
+.wedding-gift-details img {display:block;width:min(100%,112px);height:auto;aspect-ratio:1;object-fit:contain;margin:9px auto 0}
+.preview-actions audio {display:none}
+@media(max-width:420px) {
+ .preview-card.wedding-flip {width:min(100%,340px);height:540px;min-height:540px}
+ .preview-card.wedding-flip .cover-face,.preview-card.wedding-flip .inside-face {min-height:540px}
+ .wedding-gift-details {grid-template-columns:1fr}
+ .magazine-map iframe,.invitation-map-embed {height:165px}
+}
