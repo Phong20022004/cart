@@ -284,6 +284,7 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
+  const [scrollRevealEffect, setScrollRevealEffect] = useState<"off" | "fade-up" | "from-left" | "from-right" | "zoom" | "split">("split");
   const [particleEffectsEnabled, setParticleEffectsEnabled] = useState(true);
   const [particleIntensity, setParticleIntensity] = useState<"low" | "medium" | "high">("medium");
   const [particleMotion, setParticleMotion] = useState<"auto" | "fall" | "rise" | "burst" | "glide" | "sparkle">("auto");
@@ -375,6 +376,26 @@ export default function Home() {
     }, 45);
     return () => window.clearInterval(timer);
   }, [selected, weddingMode, autoScroll]);
+  useEffect(() => {
+    if (scrollRevealEffect === "off" || !selected) return;
+    const stage = previewScrollRef.current;
+    const card = stage?.querySelector(".preview-card");
+    if (!stage || !card) return;
+    const targets = Array.from(card.querySelectorAll(".inside-face > *, .inside-face section, .inside-face img, .inside-face .wedding-extra-panel"));
+    if (!("IntersectionObserver" in window)) { targets.forEach((el) => el.classList.add("scroll-revealed")); return; }
+    targets.forEach((el) => el.classList.add("scroll-reveal-item"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("scroll-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { root: stage, threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [selected, previewOpened, scrollRevealEffect, weddingMode, layoutMode, graduationLayout]);
+
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
   async function handleImageSelection(key: string, fileList: FileList | null, multiple = false) {
     if (!fileList?.length) return;
@@ -609,7 +630,7 @@ export default function Home() {
                 {selected.category === "wedding" && <><div className="layout-control"><label htmlFor="wedding-mode">Kiểu thiệp</label><select id="wedding-mode" value={weddingMode} onChange={e=>{setWeddingMode(e.target.value as WeddingMode);setAutoScroll(false);}}><option value="vertical">Cuộn dọc</option><option value="flip">Lật trang 3D</option></select></div><div className="layout-control"><label>Tự động cuộn</label><button type="button" className={"auto-scroll-toggle "+(autoScroll?"active":"")} disabled={weddingMode!=="vertical"} onClick={()=>setAutoScroll(v=>!v)}>{autoScroll?"Ⅱ Tạm dừng":"▶ Bắt đầu"}</button></div></>}
                 <div className="layout-control"><label htmlFor="layout-mode">Bố cục</label><select id="layout-mode" value={layoutMode} onChange={(e) => setLayoutMode(e.target.value as typeof layoutMode)}><option value="classic">Cổ điển</option><option value="editorial">Tạp chí</option><option value="compact">Tối giản</option></select></div>
                 {selected.category === "graduation" && <div className="layout-control graduation-layout-picker"><label htmlFor="graduation-layout">Kiểu trình bày tốt nghiệp</label><select id="graduation-layout" value={graduationLayout} onChange={e=>setGraduationLayout(e.target.value as typeof graduationLayout)}><option value="classic">Thiệp trang trọng</option><option value="yearbook">Kỷ yếu ảnh</option><option value="ticket">Vé tham dự lễ</option><option value="cinematic">Điện ảnh</option><option value="editorial">Tạp chí tốt nghiệp</option></select></div>}
-                <div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
+                <div className="layout-control"><label htmlFor="scroll-reveal-effect">Hiệu ứng khi cuộn đến nội dung</label><select id="scroll-reveal-effect" value={scrollRevealEffect} onChange={e=>setScrollRevealEffect(e.target.value as typeof scrollRevealEffect)}><option value="off">Tắt hiệu ứng</option><option value="fade-up">Mờ dần + trượt lên</option><option value="from-left">Trượt từ trái vào</option><option value="from-right">Trượt từ phải vào</option><option value="zoom">Thu nhỏ → phóng lớn</option><option value="split">Hai bên chạy vào</option></select></div><div className="layout-control"><label htmlFor="text-align">Căn chữ</label><select id="text-align" value={textAlign} onChange={(e) => setTextAlign(e.target.value as typeof textAlign)}><option value="center">Ở giữa</option><option value="left">Bên trái</option><option value="right">Bên phải</option></select></div>
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <section className="particle-studio" aria-label="Bảng điều khiển hiệu ứng chuyển động">
