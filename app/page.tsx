@@ -175,7 +175,7 @@ function parseGuestCsv(text: string): Array<{name:string;email:string;phone:stri
   }
   row.push(cell.trim()); if (row.some(Boolean)) rows.push(row);
   if (rows.length < 2) throw new Error("Tệp không có dữ liệu khách mời hoặc chỉ có dòng tiêu đề.");
-  const normalize = (v:string) => v.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]/g,"");
+  const normalize = (v:string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]/g,"");
   const headers = rows[0].map(normalize);
   const find = (aliases:string[]) => headers.findIndex(h => aliases.includes(h));
   const nameI=find(["name","fullname","guest","guestname","ten","tenkhach","hoten","hovaten","nguoinhan"]);
