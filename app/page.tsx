@@ -355,6 +355,13 @@ export default function Home() {
   const previewGuestName = guestRows.find((guest) => guest.id === previewGuestId)?.name || guestRows[0]?.name || "Quý khách";
   const personalizedGreeting = (guestName: string) => greetingTemplate.replace(/\{guestName\}/gi, guestName.trim() || "Quý khách");
   const greetingGallery = (values.gallery || "").split(",").map((url) => url.trim()).filter((url) => /^https?:\/\//i.test(url));
+  const weddingCalendarUrl = values.date ? (() => {
+    const start = new Date(values.date + "T" + (values.ceremonyTime || values.time || "11:00") + ":00");
+    if (Number.isNaN(start.getTime())) return "";
+    const end = new Date(start.getTime() + 60 * 60 * 1000);
+    const format = (date: Date) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("") + "T" + [String(date.getHours()).padStart(2,"0"),String(date.getMinutes()).padStart(2,"0"),"00"].join("");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Đám cưới " + (values.bride || "") + " & " + (values.groom || "")) + "&dates=" + format(start) + "/" + format(end) + "&ctz=Asia/Ho_Chi_Minh&details=" + encodeURIComponent(values.weddingMessage || "Trân trọng kính mời bạn đến chung vui.") + "&location=" + encodeURIComponent(values.venue || "");
+  })() : "";
 
   useEffect(() => {
     if (!selected) return;
@@ -373,6 +380,25 @@ export default function Home() {
     setBirthdayWish("");
     setBirthdayWishes([]);
     setShowGreetingAlbum(false);
+    setWeddingGalleryIndex(0);
+    setWeddingWishName("");
+    setWeddingWishText("");
+    setShowWeddingGift(false);
+    if (selected?.category === "wedding") {
+      try {
+        const saved = window.localStorage.getItem("cart-wedding-wishes-" + selected.id);
+        setWeddingWishes(saved ? JSON.parse(saved) : []);
+      } catch { setWeddingWishes([]); }
+    } else setWeddingWishes([]);
+  }, [selected?.id]);
+
+  useEffect(() => {
+    if (!selected || selected.category !== "wedding") return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowWeddingGift(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selected?.id]);
 
   useEffect(() => {
@@ -694,7 +720,7 @@ export default function Home() {
                         <section><span>01 / OUR STORY</span><h3>Our story</h3><p>{values.story || values.ceremony || "Một hành trình yêu thương, một lời hẹn ước và một ngày chúng tôi muốn sẻ chia cùng bạn."}</p>{values.anniversaryDate && <small className="story-anniversary">OUR JOURNEY BEGAN · {values.anniversaryDate}</small>}</section>
                         <section><span>02 / GALLERY</span><h3>Moments</h3>{values.photo ? <img src={values.photo} alt="Khoảnh khắc của đôi uyên ương" /> : <div className="gallery-placeholder">A COLLECTION OF MEMORIES</div>}</section>
                       </div>
-                      <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small>{values.date && <em>{Math.max(0,Math.ceil((new Date(values.date+"T"+(values.time||"00:00")).getTime()-Date.now())/86400000))} ngày nữa</em>}</div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>
+                      <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small>{values.date && <em>{Math.max(0,Math.ceil((new Date(values.date+"T"+(values.time||"00:00")).getTime()-Date.now())/86400000))} ngày nữa</em>}</div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{(values.mapUrl || values.venue) && <a href={values.mapUrl || "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(values.venue)} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>
                       <section className="wedding-family-grid">
                         <article><span>NHÀ GÁI</span><h3>{values.brideParents || "Gia đình nhà gái"}</h3><p>{values.brideAddress || "Địa chỉ gia đình"}</p></article>
                         <article><span>NHÀ TRAI</span><h3>{values.groomParents || "Gia đình nhà trai"}</h3><p>{values.groomAddress || "Địa chỉ gia đình"}</p></article>
@@ -703,13 +729,13 @@ export default function Home() {
                         <span> SAVE OUR DATE </span><h3>{values.date || "Ngày trọng đại"}</h3>
                         <p>{values.lunarDate || "Ngày âm lịch sẽ được cập nhật"}</p>
                         <div><b>Làm lễ: {values.ceremonyTime || values.time || "--:--"}</b><b>Khai tiệc: {values.receptionTime || values.time || "--:--"}</b></div>
-                        {values.date && <a className="wedding-action-button" target="_blank" rel="noreferrer" href={"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Đám cưới "+(values.bride||"")+" & "+(values.groom||""))+"&dates="+values.date.replace(/-/g,"")+"T"+(values.time||"11:00").replace(":","")+"00/"+values.date.replace(/-/g,"")+"T"+(values.time||"11:00").replace(":","")+"00&details="+encodeURIComponent(values.venue||"")+"&location="+encodeURIComponent(values.venue||"")}>＋ Thêm vào Google Calendar</a>}
+                        {values.date && <a className="wedding-action-button" target="_blank" rel="noreferrer" href={weddingCalendarUrl}>＋ Thêm vào Google Calendar</a>}
                       </section>
                       {values.dressCode && <section className="wedding-dresscode"><span>DRESS CODE</span><h3>Trang phục dự tiệc</h3><p>{values.dressCode}</p><div>{(values.dressColors||"#dce8df,#f3e8d7,#9bb8ad").split(",").map((color,index)=><i key={index} style={{background:color.trim()}} title={color.trim()}/>)}</div></section>}
                       {values.timeline && <section className="wedding-timeline"><span>THE WEDDING DAY</span><h3>Lịch trình ngày cưới</h3><ol>{values.timeline.split(/\r?\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{parts[0]?.trim()}</b><span>{parts.slice(1).join("|").trim()}</span></li>;})}</ol></section>}
                       {(values.gallery||values.photo) && <section className="wedding-gallery"><span>OUR MOMENTS</span><h3>Album ảnh cưới</h3><div className="wedding-gallery-stage">{(values.gallery||values.photo||"").split(",").map(v=>v.trim()).filter(Boolean).map((url,index)=><img key={url+index} src={url} alt={"Ảnh cưới "+(index+1)} className={index===weddingGalleryIndex?"active":""}/>)}</div><div className="wedding-gallery-controls"><button type="button" onClick={()=>setWeddingGalleryIndex(v=>Math.max(0,v-1))} disabled={weddingGalleryIndex===0}>←</button><span>{weddingGalleryIndex+1} / {(values.gallery||values.photo||"").split(",").map(v=>v.trim()).filter(Boolean).length}</span><button type="button" onClick={()=>setWeddingGalleryIndex(v=>Math.min((values.gallery||values.photo||"").split(",").map(x=>x.trim()).filter(Boolean).length-1,v+1))} disabled={weddingGalleryIndex >= (values.gallery||values.photo||"").split(",").map(x=>x.trim()).filter(Boolean).length-1}>→</button></div></section>}
                       {values.weddingMessage && <section className="wedding-thankyou"><p>{values.weddingMessage}</p></section>}
-                      <section className="wedding-wishes"><span>WISHES FOR THE COUPLE</span><h3>Gửi lời chúc đến cô dâu chú rể</h3><form onSubmit={e=>{e.preventDefault();if(!weddingWishName.trim()||!weddingWishText.trim())return;setWeddingWishes(old=>[{name:weddingWishName.trim(),text:weddingWishText.trim(),createdAt:new Date().toLocaleString("vi-VN")},...old].slice(0,30));setWeddingWishName("");setWeddingWishText("");}}><input required placeholder="Tên của bạn" value={weddingWishName} onChange={e=>setWeddingWishName(e.target.value)}/><textarea required placeholder="Lời chúc..." value={weddingWishText} onChange={e=>setWeddingWishText(e.target.value)}/><button type="submit">Gửi lời chúc ✨</button></form><div>{weddingWishes.map((wish,index)=><article key={index}><b>{wish.name}</b><small>{wish.createdAt}</small><p>{wish.text}</p></article>)}</div></section>
+                      <section className="wedding-wishes"><span>WISHES FOR THE COUPLE</span><h3>Gửi lời chúc đến cô dâu chú rể</h3><form onSubmit={e=>{e.preventDefault();if(!weddingWishName.trim()||!weddingWishText.trim())return;setWeddingWishes(old=>{const next=[{name:weddingWishName.trim(),text:weddingWishText.trim(),createdAt:new Date().toLocaleString("vi-VN")},...old].slice(0,30);try{window.localStorage.setItem("cart-wedding-wishes-"+selected.id,JSON.stringify(next));}catch{alert("Không thể lưu lời chúc trên trình duyệt này.");}return next;});setWeddingWishName("");setWeddingWishText("");}}><input required placeholder="Tên của bạn" value={weddingWishName} onChange={e=>setWeddingWishName(e.target.value)}/><textarea required placeholder="Lời chúc..." value={weddingWishText} onChange={e=>setWeddingWishText(e.target.value)}/><button type="submit">Gửi lời chúc ✨</button></form><div>{weddingWishes.map((wish,index)=><article key={index}><b>{wish.name}</b><small>{wish.createdAt}</small><p>{wish.text}</p></article>)}</div></section>
                       <section className="wedding-gift-teaser"><span>WEDDING GIFT</span><h3>Mừng cưới online</h3><p>Một lời chúc chân thành đã là món quà quý giá.</p><button type="button" onClick={()=>setShowWeddingGift(true)}>🎁 Mở hộp quà mừng</button></section>
                       {showWeddingGift && <div className="wedding-gift-overlay" role="dialog" aria-modal="true" aria-label="Hộp quà mừng"><div className="wedding-gift-modal"><button type="button" className="wedding-gift-close" onClick={()=>setShowWeddingGift(false)}>×</button><span>WITH GRATITUDE</span><h3>Gửi quà mừng hạnh phúc</h3><div className="wedding-gift-accounts">{(["bride","groom"] as const).map(person=>{const isBride=person==="bride";const qr=isBride?values.brideQr:values.groomQr;const bank=isBride?values.brideBank:values.groomBank;const account=isBride?values.brideAccount:values.groomAccount;const owner=isBride?values.brideAccountName:values.groomAccountName;return <article key={person}><b>{isBride?"Cô dâu":"Chú rể"}</b><p>{bank||"Ngân hàng"}</p><strong>{account||"Số tài khoản"}</strong><small>{owner||"Chủ tài khoản"}</small>{qr&&<><img src={qr} alt={"Mã QR "+person}/><a href={qr} download>↓ Lưu ảnh QR</a></>}</article>;})}</div><p className="wedding-gift-thanks">Chân thành cảm ơn tình cảm và lời chúc phúc của bạn!</p></div></div>}{rsvpEnabled && <form className="magazine-rsvp-form" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã ghi nhận phản hồi trên trình duyệt này. Để chủ thiệp nhận phản hồi từ khách ở thiết bị khác cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");}}><b>PLEASE RSVP</b><p>Vui lòng xác nhận tham dự</p><input required placeholder="Tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/><select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select><textarea placeholder="Lời nhắn gửi đến cô dâu chú rể (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/><button type="submit">Gửi xác nhận</button></form><div className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
                     </> : <>
