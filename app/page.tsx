@@ -647,6 +647,13 @@ export default function Home() {
                           <textarea placeholder="Gửi lời chúc (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/>
                           <button type="submit">Gửi xác nhận & lời chúc</button>
                         </form>}
+                        <section className="graduation-guestbook">
+                          <div className="graduation-reaction"><div><span>CELEBRATE THIS MOMENT</span><b>{birthdayLikes} lời chúc mừng</b></div><button type="button" onClick={()=>setBirthdayLikes(count=>count+1)}>👏 Chúc mừng</button></div>
+                          <form onSubmit={(e)=>{e.preventDefault();const data=new FormData(e.currentTarget);const name=String(data.get("wishName")||"Khách mời").trim();const message=String(data.get("wishMessage")||"").trim();if(!message)return;const entry=name+": "+message;const next=[...birthdayWishes,entry].slice(-30);setBirthdayWishes(next);window.localStorage.setItem("cart-graduation-wishes-"+selected.id,JSON.stringify(next));e.currentTarget.reset();}}>
+                            <label>Gửi lời chúc đến tân cử nhân</label><input name="wishName" placeholder="Tên của bạn" required/><textarea name="wishMessage" placeholder="Chúc mừng bạn trên hành trình mới..." required/><button type="submit">Gửi lời chúc ✦</button>
+                          </form>
+                          {birthdayWishes.length>0 && <div className="graduation-wish-list">{birthdayWishes.slice(-3).reverse().map((wish,index)=><p key={index}>“{wish}”</p>)}</div>}
+                        </section>
                         <div className="graduation-signoff">CONGRATULATIONS · MADE WITH CART</div>
                       </>}
                       {selected.category === "anniversary" && <>
