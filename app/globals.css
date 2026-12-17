@@ -5152,3 +5152,35 @@ footer .logo span { color:#ff8b83; }
 .preview-autoscroll-control{position:absolute;z-index:30;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #ffffffa8;border-radius:999px;background:#fffdf0e8;color:#36404a;box-shadow:0 4px 16px #0002;font-size:11px;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(8px)}
 .preview-autoscroll-control.is-playing{background:#263b4a;color:#fff;animation:cart-play-pulse 1.4s ease-in-out infinite}
 .preview-autoscroll-control span{font-size:10px}
+
+
+/* CART: shared typography and reveal behavior across every invitation category/template */
+.preview-card,
+.preview-card .cover-face,
+.preview-card .inside-face {
+  font-family: var(--editor-font-family, inherit);
+  font-weight: var(--editor-font-weight, 400);
+}
+.preview-card :is(.couple-names, .bride-name, .groom-name, .host-name, .birthday-name, .graduate-name, .event-title, .anniversary-title, .congratulations-title, .save-date-greeting > b, .birthday-cover h2, .graduation-cover h2, h1, h2, h3) {
+  font-family: var(--editor-display-font, Georgia, serif) !important;
+  font-weight: var(--editor-font-weight, 400) !important;
+}
+.preview-card :is(p, li, small, label, figcaption, blockquote, .info-panel, .wedding-extra-panel, .event-detail, .date-detail, .venue-detail) {
+  font-family: var(--editor-font-family, inherit);
+  font-weight: var(--editor-font-weight, 400);
+}
+.preview-card :is(.inside-face, .cover-face) :is(h1, h2, h3, p, small, li, figure, blockquote, article, .wedding-extra-panel) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.preview-card.scroll-reveal-fade-up .scroll-reveal-item { opacity: 0; transform: translateY(28px); }
+.preview-card.scroll-reveal-from-left .scroll-reveal-item { opacity: 0; transform: translateX(-42px); }
+.preview-card.scroll-reveal-from-right .scroll-reveal-item { opacity: 0; transform: translateX(42px); }
+.preview-card.scroll-reveal-zoom .scroll-reveal-item { opacity: 0; transform: scale(.86); }
+.preview-card.scroll-reveal-split .scroll-reveal-item:nth-child(odd) { opacity: 0; transform: translateX(-34px); }
+.preview-card.scroll-reveal-split .scroll-reveal-item:nth-child(even) { opacity: 0; transform: translateX(34px); }
+.preview-card .scroll-reveal-item { transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1), filter .75s ease; }
+.preview-card .scroll-reveal-item.scroll-revealed { opacity: 1 !important; transform: none !important; filter: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .preview-card .scroll-reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
