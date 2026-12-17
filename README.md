@@ -5,10 +5,14 @@ A responsive digital invitation web app prototype built with Next.js, React and 
 ## Features in this prototype
 
 - Landing page for digital invitations
-- Wedding and birthday categories
-- 34 demo template cards (17 wedding + 17 birthday)
+- Wedding, birthday, greeting, graduation, event and other invitation categories
+- 34 wedding invitation designs across Vertical Wedding and Flip Wedding modes
+- 22 birthday templates and 12 greeting-card templates
+- Wedding editor fields for both families, lunar/solar dates, ceremony timeline, dress code, gallery, RSVP, guest wishes and gift QR details
+- Twelve additional wedding visual themes: Jade Harmony, Cherry Blossom, Royal Sapphire, Champagne Garden, Vietnamese Heritage, Minimalist Editorial, Lavender Promise, Emerald Palace, Sunset Terracotta, Pearl Lace, Celestial Night and Lotus Serenity
 - Template filtering
-- Basic invitation editor with live preview
+- Invitation editor with live preview and selectable design palettes
+- Responsive wedding preview styles and motion-aware visual effects
 - Optional password-protection settings UI (prototype only)
 
 ## Requirements
