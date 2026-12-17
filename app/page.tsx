@@ -32,8 +32,10 @@ const categories = [
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
-      { key: "brideParents", label: "Đại diện / bố mẹ nhà gái", placeholder: "Ông bà ..." },
-      { key: "groomParents", label: "Đại diện / bố mẹ nhà trai", placeholder: "Ông bà ..." },
+      { key: "brideFather", label: "Bố cô dâu", placeholder: "Họ và tên bố cô dâu" },
+      { key: "brideMother", label: "Mẹ cô dâu", placeholder: "Họ và tên mẹ cô dâu" },
+      { key: "groomFather", label: "Bố chú rể", placeholder: "Họ và tên bố chú rể" },
+      { key: "groomMother", label: "Mẹ chú rể", placeholder: "Họ và tên mẹ chú rể" },
       { key: "brideAddress", label: "Địa chỉ gia đình nhà gái", placeholder: "Địa chỉ nhà gái..." },
       { key: "groomAddress", label: "Địa chỉ gia đình nhà trai", placeholder: "Địa chỉ nhà trai..." },
       { key: "family", label: "Đại diện gia đình", placeholder: "Gia đình hai bên" },
@@ -790,6 +792,7 @@ export default function Home() {
                     </> : selected.category === "wedding" ? <>
                       <div className="magazine-inside-head"><span>OUR LOVE BEGINS</span><span>THE WEDDING JOURNAL · 2027</span></div>
                       <h2 className="inside-couple">{values.bride || "Tên cô dâu"} <i>&</i> {values.groom || "Tên chú rể"}</h2>
+                       {(values.brideFather || values.brideMother || values.groomFather || values.groomMother) && <div className="wedding-parents-grid"><section><small>NHÀ GÁI</small>{values.brideFather && <p><b>Bố cô dâu:</b> {values.brideFather}</p>}{values.brideMother && <p><b>Mẹ cô dâu:</b> {values.brideMother}</p>}</section><section><small>NHÀ TRAI</small>{values.groomFather && <p><b>Bố chú rể:</b> {values.groomFather}</p>}{values.groomMother && <p><b>Mẹ chú rể:</b> {values.groomMother}</p>}</section></div>}
                       <p className="magazine-intro">{personalizedGreeting(previewGuestName)}</p>
                       <div className="magazine-event-grid">
                         <div><small>THE DATE</small><b>{values.date || "Ngày cưới"}</b></div>
