@@ -1496,3 +1496,267 @@ export default function Home() {
 .preview-card.birthday-skin-b72 .inside-face{background:linear-gradient(145deg,#e7e3f0,#fff)!important;color:#77658e!important;border-color:#77658e66}
 .preview-card.birthday-skin-b72 .cover-face:before{content:"✧";position:absolute;inset:12px;display:grid;place-items:start end;padding:12px;font-size:30px;color:#77658e;opacity:.7;pointer-events:none;border:1px solid #77658e66}
 .preview-card.birthday-skin-b72 .birthday-kicker,.preview-card.birthday-skin-b72 .birthday-age,.preview-card.birthday-skin-b72 .birthday-cover-date,.preview-card.birthday-skin-b72 .birthday-section h2,.preview-card.birthday-skin-b72 .birthday-eyebrow{color:#77658e!important}
+
+
+/* Birthday collection: additional bespoke skins for templates 61–89 */
+
+.template-art.birthday-skin-b61{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fceef3,#fffdf9)!important;color:#a95375!important}
+.template-art.birthday-skin-b61:before{content:"♡";inset:13px;border:1px dashed #f0ccdc;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b61{--paper:#fceef3!important;--ink:#a95375!important;--category-accent:#f0ccdc!important}
+.preview-card.birthday-skin-b61 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#fceef3,#fffdf9)!important;color:#a95375!important}
+.preview-card.birthday-skin-b61 .inside-face{background:linear-gradient(155deg,#fceef3,#fff)!important;color:#a95375!important;border-color:#f0ccdc88}
+.preview-card.birthday-skin-b61 .birthday-kicker,.preview-card.birthday-skin-b61 .birthday-age,.preview-card.birthday-skin-b61 .birthday-cover-date,.preview-card.birthday-skin-b61 .birthday-section h2,.preview-card.birthday-skin-b61 .birthday-eyebrow{color:#a95375!important}
+.preview-card.birthday-skin-b61 .birthday-countdown-grid b{background:#a95375!important;color:#fff!important}
+.preview-card.birthday-skin-b61 .birthday-action-link,.preview-card.birthday-skin-b61 .birthday-interactions form button{background:#a95375!important;color:#fff!important}
+
+.template-art.birthday-skin-b62{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#eaf5ed,#fffdf9)!important;color:#527b5c!important}
+.template-art.birthday-skin-b62:before{content:"❀";inset:13px;border:1px double #cce3d0;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b62{--paper:#eaf5ed!important;--ink:#527b5c!important;--category-accent:#cce3d0!important}
+.preview-card.birthday-skin-b62 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#eaf5ed,#fffdf9)!important;color:#527b5c!important}
+.preview-card.birthday-skin-b62 .inside-face{background:linear-gradient(155deg,#eaf5ed,#fff)!important;color:#527b5c!important;border-color:#cce3d088}
+.preview-card.birthday-skin-b62 .birthday-kicker,.preview-card.birthday-skin-b62 .birthday-age,.preview-card.birthday-skin-b62 .birthday-cover-date,.preview-card.birthday-skin-b62 .birthday-section h2,.preview-card.birthday-skin-b62 .birthday-eyebrow{color:#527b5c!important}
+.preview-card.birthday-skin-b62 .birthday-countdown-grid b{background:#527b5c!important;color:#fff!important}
+.preview-card.birthday-skin-b62 .birthday-action-link,.preview-card.birthday-skin-b62 .birthday-interactions form button{background:#527b5c!important;color:#fff!important}
+
+.template-art.birthday-skin-b63{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff1df,#fffdf9)!important;color:#a86b39!important}
+.template-art.birthday-skin-b63:before{content:"✦";inset:13px;border:1px solid #f0d0a8;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b63{--paper:#fff1df!important;--ink:#a86b39!important;--category-accent:#f0d0a8!important}
+.preview-card.birthday-skin-b63 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#fff1df,#fffdf9)!important;color:#a86b39!important}
+.preview-card.birthday-skin-b63 .inside-face{background:linear-gradient(155deg,#fff1df,#fff)!important;color:#a86b39!important;border-color:#f0d0a888}
+.preview-card.birthday-skin-b63 .birthday-kicker,.preview-card.birthday-skin-b63 .birthday-age,.preview-card.birthday-skin-b63 .birthday-cover-date,.preview-card.birthday-skin-b63 .birthday-section h2,.preview-card.birthday-skin-b63 .birthday-eyebrow{color:#a86b39!important}
+.preview-card.birthday-skin-b63 .birthday-countdown-grid b{background:#a86b39!important;color:#fff!important}
+.preview-card.birthday-skin-b63 .birthday-action-link,.preview-card.birthday-skin-b63 .birthday-interactions form button{background:#a86b39!important;color:#fff!important}
+
+.template-art.birthday-skin-b64{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9efff,#fffdf9)!important;color:#566da5!important}
+.template-art.birthday-skin-b64:before{content:"◇";inset:13px;border:1px dashed #cbd7f2;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b64{--paper:#e9efff!important;--ink:#566da5!important;--category-accent:#cbd7f2!important}
+.preview-card.birthday-skin-b64 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e9efff,#fffdf9)!important;color:#566da5!important}
+.preview-card.birthday-skin-b64 .inside-face{background:linear-gradient(155deg,#e9efff,#fff)!important;color:#566da5!important;border-color:#cbd7f288}
+.preview-card.birthday-skin-b64 .birthday-kicker,.preview-card.birthday-skin-b64 .birthday-age,.preview-card.birthday-skin-b64 .birthday-cover-date,.preview-card.birthday-skin-b64 .birthday-section h2,.preview-card.birthday-skin-b64 .birthday-eyebrow{color:#566da5!important}
+.preview-card.birthday-skin-b64 .birthday-countdown-grid b{background:#566da5!important;color:#fff!important}
+.preview-card.birthday-skin-b64 .birthday-action-link,.preview-card.birthday-skin-b64 .birthday-interactions form button{background:#566da5!important;color:#fff!important}
+
+.template-art.birthday-skin-b65{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7e9ee,#fffdf9)!important;color:#a45f78!important}
+.template-art.birthday-skin-b65:before{content:"✿";inset:13px;border:1px double #eacbd8;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b65{--paper:#f7e9ee!important;--ink:#a45f78!important;--category-accent:#eacbd8!important}
+.preview-card.birthday-skin-b65 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f7e9ee,#fffdf9)!important;color:#a45f78!important}
+.preview-card.birthday-skin-b65 .inside-face{background:linear-gradient(155deg,#f7e9ee,#fff)!important;color:#a45f78!important;border-color:#eacbd888}
+.preview-card.birthday-skin-b65 .birthday-kicker,.preview-card.birthday-skin-b65 .birthday-age,.preview-card.birthday-skin-b65 .birthday-cover-date,.preview-card.birthday-skin-b65 .birthday-section h2,.preview-card.birthday-skin-b65 .birthday-eyebrow{color:#a45f78!important}
+.preview-card.birthday-skin-b65 .birthday-countdown-grid b{background:#a45f78!important;color:#fff!important}
+.preview-card.birthday-skin-b65 .birthday-action-link,.preview-card.birthday-skin-b65 .birthday-interactions form button{background:#a45f78!important;color:#fff!important}
+
+.template-art.birthday-skin-b66{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#20243b,#fffdf9)!important;color:#e8c77f!important}
+.template-art.birthday-skin-b66:before{content:"★";inset:13px;border:1px solid #424765;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b66{--paper:#20243b!important;--ink:#e8c77f!important;--category-accent:#424765!important}
+.preview-card.birthday-skin-b66 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#20243b,#fffdf9)!important;color:#e8c77f!important}
+.preview-card.birthday-skin-b66 .inside-face{background:linear-gradient(155deg,#20243b,#fff)!important;color:#e8c77f!important;border-color:#42476588}
+.preview-card.birthday-skin-b66 .birthday-kicker,.preview-card.birthday-skin-b66 .birthday-age,.preview-card.birthday-skin-b66 .birthday-cover-date,.preview-card.birthday-skin-b66 .birthday-section h2,.preview-card.birthday-skin-b66 .birthday-eyebrow{color:#e8c77f!important}
+.preview-card.birthday-skin-b66 .birthday-countdown-grid b{background:#e8c77f!important;color:#fff!important}
+.preview-card.birthday-skin-b66 .birthday-action-link,.preview-card.birthday-skin-b66 .birthday-interactions form button{background:#e8c77f!important;color:#fff!important}
+
+.template-art.birthday-skin-b67{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f4f0e6,#fffdf9)!important;color:#89734f!important}
+.template-art.birthday-skin-b67:before{content:"♛";inset:13px;border:1px dashed #dfd1b4;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b67{--paper:#f4f0e6!important;--ink:#89734f!important;--category-accent:#dfd1b4!important}
+.preview-card.birthday-skin-b67 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f4f0e6,#fffdf9)!important;color:#89734f!important}
+.preview-card.birthday-skin-b67 .inside-face{background:linear-gradient(155deg,#f4f0e6,#fff)!important;color:#89734f!important;border-color:#dfd1b488}
+.preview-card.birthday-skin-b67 .birthday-kicker,.preview-card.birthday-skin-b67 .birthday-age,.preview-card.birthday-skin-b67 .birthday-cover-date,.preview-card.birthday-skin-b67 .birthday-section h2,.preview-card.birthday-skin-b67 .birthday-eyebrow{color:#89734f!important}
+.preview-card.birthday-skin-b67 .birthday-countdown-grid b{background:#89734f!important;color:#fff!important}
+.preview-card.birthday-skin-b67 .birthday-action-link,.preview-card.birthday-skin-b67 .birthday-interactions form button{background:#89734f!important;color:#fff!important}
+
+.template-art.birthday-skin-b68{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e7f5f3,#fffdf9)!important;color:#4b8982!important}
+.template-art.birthday-skin-b68:before{content:"❋";inset:13px;border:1px double #c7e5df;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b68{--paper:#e7f5f3!important;--ink:#4b8982!important;--category-accent:#c7e5df!important}
+.preview-card.birthday-skin-b68 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e7f5f3,#fffdf9)!important;color:#4b8982!important}
+.preview-card.birthday-skin-b68 .inside-face{background:linear-gradient(155deg,#e7f5f3,#fff)!important;color:#4b8982!important;border-color:#c7e5df88}
+.preview-card.birthday-skin-b68 .birthday-kicker,.preview-card.birthday-skin-b68 .birthday-age,.preview-card.birthday-skin-b68 .birthday-cover-date,.preview-card.birthday-skin-b68 .birthday-section h2,.preview-card.birthday-skin-b68 .birthday-eyebrow{color:#4b8982!important}
+.preview-card.birthday-skin-b68 .birthday-countdown-grid b{background:#4b8982!important;color:#fff!important}
+.preview-card.birthday-skin-b68 .birthday-action-link,.preview-card.birthday-skin-b68 .birthday-interactions form button{background:#4b8982!important;color:#fff!important}
+
+.template-art.birthday-skin-b69{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7edff,#fffdf9)!important;color:#8062a1!important}
+.template-art.birthday-skin-b69:before{content:"✧";inset:13px;border:1px solid #ddc9f0;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b69{--paper:#f7edff!important;--ink:#8062a1!important;--category-accent:#ddc9f0!important}
+.preview-card.birthday-skin-b69 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f7edff,#fffdf9)!important;color:#8062a1!important}
+.preview-card.birthday-skin-b69 .inside-face{background:linear-gradient(155deg,#f7edff,#fff)!important;color:#8062a1!important;border-color:#ddc9f088}
+.preview-card.birthday-skin-b69 .birthday-kicker,.preview-card.birthday-skin-b69 .birthday-age,.preview-card.birthday-skin-b69 .birthday-cover-date,.preview-card.birthday-skin-b69 .birthday-section h2,.preview-card.birthday-skin-b69 .birthday-eyebrow{color:#8062a1!important}
+.preview-card.birthday-skin-b69 .birthday-countdown-grid b{background:#8062a1!important;color:#fff!important}
+.preview-card.birthday-skin-b69 .birthday-action-link,.preview-card.birthday-skin-b69 .birthday-interactions form button{background:#8062a1!important;color:#fff!important}
+
+.template-art.birthday-skin-b70{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff3e8,#fffdf9)!important;color:#bd704f!important}
+.template-art.birthday-skin-b70:before{content:"♥";inset:13px;border:1px dashed #f3d1bc;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b70{--paper:#fff3e8!important;--ink:#bd704f!important;--category-accent:#f3d1bc!important}
+.preview-card.birthday-skin-b70 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#fff3e8,#fffdf9)!important;color:#bd704f!important}
+.preview-card.birthday-skin-b70 .inside-face{background:linear-gradient(155deg,#fff3e8,#fff)!important;color:#bd704f!important;border-color:#f3d1bc88}
+.preview-card.birthday-skin-b70 .birthday-kicker,.preview-card.birthday-skin-b70 .birthday-age,.preview-card.birthday-skin-b70 .birthday-cover-date,.preview-card.birthday-skin-b70 .birthday-section h2,.preview-card.birthday-skin-b70 .birthday-eyebrow{color:#bd704f!important}
+.preview-card.birthday-skin-b70 .birthday-countdown-grid b{background:#bd704f!important;color:#fff!important}
+.preview-card.birthday-skin-b70 .birthday-action-link,.preview-card.birthday-skin-b70 .birthday-interactions form button{background:#bd704f!important;color:#fff!important}
+
+.template-art.birthday-skin-b71{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9f0f7,#fffdf9)!important;color:#52728e!important}
+.template-art.birthday-skin-b71:before{content:"☼";inset:13px;border:1px double #c9d9e8;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b71{--paper:#e9f0f7!important;--ink:#52728e!important;--category-accent:#c9d9e8!important}
+.preview-card.birthday-skin-b71 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e9f0f7,#fffdf9)!important;color:#52728e!important}
+.preview-card.birthday-skin-b71 .inside-face{background:linear-gradient(155deg,#e9f0f7,#fff)!important;color:#52728e!important;border-color:#c9d9e888}
+.preview-card.birthday-skin-b71 .birthday-kicker,.preview-card.birthday-skin-b71 .birthday-age,.preview-card.birthday-skin-b71 .birthday-cover-date,.preview-card.birthday-skin-b71 .birthday-section h2,.preview-card.birthday-skin-b71 .birthday-eyebrow{color:#52728e!important}
+.preview-card.birthday-skin-b71 .birthday-countdown-grid b{background:#52728e!important;color:#fff!important}
+.preview-card.birthday-skin-b71 .birthday-action-link,.preview-card.birthday-skin-b71 .birthday-interactions form button{background:#52728e!important;color:#fff!important}
+
+.template-art.birthday-skin-b72{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f4e8e1,#fffdf9)!important;color:#9b6d57!important}
+.template-art.birthday-skin-b72:before{content:"✺";inset:13px;border:1px solid #e4c8b9;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b72{--paper:#f4e8e1!important;--ink:#9b6d57!important;--category-accent:#e4c8b9!important}
+.preview-card.birthday-skin-b72 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f4e8e1,#fffdf9)!important;color:#9b6d57!important}
+.preview-card.birthday-skin-b72 .inside-face{background:linear-gradient(155deg,#f4e8e1,#fff)!important;color:#9b6d57!important;border-color:#e4c8b988}
+.preview-card.birthday-skin-b72 .birthday-kicker,.preview-card.birthday-skin-b72 .birthday-age,.preview-card.birthday-skin-b72 .birthday-cover-date,.preview-card.birthday-skin-b72 .birthday-section h2,.preview-card.birthday-skin-b72 .birthday-eyebrow{color:#9b6d57!important}
+.preview-card.birthday-skin-b72 .birthday-countdown-grid b{background:#9b6d57!important;color:#fff!important}
+.preview-card.birthday-skin-b72 .birthday-action-link,.preview-card.birthday-skin-b72 .birthday-interactions form button{background:#9b6d57!important;color:#fff!important}
+
+.template-art.birthday-skin-b73{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#eff3e8,#fffdf9)!important;color:#667b51!important}
+.template-art.birthday-skin-b73:before{content:"❦";inset:13px;border:1px dashed #d6e1c7;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b73{--paper:#eff3e8!important;--ink:#667b51!important;--category-accent:#d6e1c7!important}
+.preview-card.birthday-skin-b73 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#eff3e8,#fffdf9)!important;color:#667b51!important}
+.preview-card.birthday-skin-b73 .inside-face{background:linear-gradient(155deg,#eff3e8,#fff)!important;color:#667b51!important;border-color:#d6e1c788}
+.preview-card.birthday-skin-b73 .birthday-kicker,.preview-card.birthday-skin-b73 .birthday-age,.preview-card.birthday-skin-b73 .birthday-cover-date,.preview-card.birthday-skin-b73 .birthday-section h2,.preview-card.birthday-skin-b73 .birthday-eyebrow{color:#667b51!important}
+.preview-card.birthday-skin-b73 .birthday-countdown-grid b{background:#667b51!important;color:#fff!important}
+.preview-card.birthday-skin-b73 .birthday-action-link,.preview-card.birthday-skin-b73 .birthday-interactions form button{background:#667b51!important;color:#fff!important}
+
+.template-art.birthday-skin-b74{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f8eaf2,#fffdf9)!important;color:#a45c8c!important}
+.template-art.birthday-skin-b74:before{content:"♡";inset:13px;border:1px double #e9cbe0;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b74{--paper:#f8eaf2!important;--ink:#a45c8c!important;--category-accent:#e9cbe0!important}
+.preview-card.birthday-skin-b74 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f8eaf2,#fffdf9)!important;color:#a45c8c!important}
+.preview-card.birthday-skin-b74 .inside-face{background:linear-gradient(155deg,#f8eaf2,#fff)!important;color:#a45c8c!important;border-color:#e9cbe088}
+.preview-card.birthday-skin-b74 .birthday-kicker,.preview-card.birthday-skin-b74 .birthday-age,.preview-card.birthday-skin-b74 .birthday-cover-date,.preview-card.birthday-skin-b74 .birthday-section h2,.preview-card.birthday-skin-b74 .birthday-eyebrow{color:#a45c8c!important}
+.preview-card.birthday-skin-b74 .birthday-countdown-grid b{background:#a45c8c!important;color:#fff!important}
+.preview-card.birthday-skin-b74 .birthday-action-link,.preview-card.birthday-skin-b74 .birthday-interactions form button{background:#a45c8c!important;color:#fff!important}
+
+.template-art.birthday-skin-b75{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9f4ff,#fffdf9)!important;color:#4d83ad!important}
+.template-art.birthday-skin-b75:before{content:"✧";inset:13px;border:1px solid #c9e4f5;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b75{--paper:#e9f4ff!important;--ink:#4d83ad!important;--category-accent:#c9e4f5!important}
+.preview-card.birthday-skin-b75 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e9f4ff,#fffdf9)!important;color:#4d83ad!important}
+.preview-card.birthday-skin-b75 .inside-face{background:linear-gradient(155deg,#e9f4ff,#fff)!important;color:#4d83ad!important;border-color:#c9e4f588}
+.preview-card.birthday-skin-b75 .birthday-kicker,.preview-card.birthday-skin-b75 .birthday-age,.preview-card.birthday-skin-b75 .birthday-cover-date,.preview-card.birthday-skin-b75 .birthday-section h2,.preview-card.birthday-skin-b75 .birthday-eyebrow{color:#4d83ad!important}
+.preview-card.birthday-skin-b75 .birthday-countdown-grid b{background:#4d83ad!important;color:#fff!important}
+.preview-card.birthday-skin-b75 .birthday-action-link,.preview-card.birthday-skin-b75 .birthday-interactions form button{background:#4d83ad!important;color:#fff!important}
+
+.template-art.birthday-skin-b76{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff5d9,#fffdf9)!important;color:#a47a32!important}
+.template-art.birthday-skin-b76:before{content:"☀";inset:13px;border:1px dashed #f1dfa3;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b76{--paper:#fff5d9!important;--ink:#a47a32!important;--category-accent:#f1dfa3!important}
+.preview-card.birthday-skin-b76 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#fff5d9,#fffdf9)!important;color:#a47a32!important}
+.preview-card.birthday-skin-b76 .inside-face{background:linear-gradient(155deg,#fff5d9,#fff)!important;color:#a47a32!important;border-color:#f1dfa388}
+.preview-card.birthday-skin-b76 .birthday-kicker,.preview-card.birthday-skin-b76 .birthday-age,.preview-card.birthday-skin-b76 .birthday-cover-date,.preview-card.birthday-skin-b76 .birthday-section h2,.preview-card.birthday-skin-b76 .birthday-eyebrow{color:#a47a32!important}
+.preview-card.birthday-skin-b76 .birthday-countdown-grid b{background:#a47a32!important;color:#fff!important}
+.preview-card.birthday-skin-b76 .birthday-action-link,.preview-card.birthday-skin-b76 .birthday-interactions form button{background:#a47a32!important;color:#fff!important}
+
+.template-art.birthday-skin-b77{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f1eafa,#fffdf9)!important;color:#7865a7!important}
+.template-art.birthday-skin-b77:before{content:"✦";inset:13px;border:1px double #d9cff0;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b77{--paper:#f1eafa!important;--ink:#7865a7!important;--category-accent:#d9cff0!important}
+.preview-card.birthday-skin-b77 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f1eafa,#fffdf9)!important;color:#7865a7!important}
+.preview-card.birthday-skin-b77 .inside-face{background:linear-gradient(155deg,#f1eafa,#fff)!important;color:#7865a7!important;border-color:#d9cff088}
+.preview-card.birthday-skin-b77 .birthday-kicker,.preview-card.birthday-skin-b77 .birthday-age,.preview-card.birthday-skin-b77 .birthday-cover-date,.preview-card.birthday-skin-b77 .birthday-section h2,.preview-card.birthday-skin-b77 .birthday-eyebrow{color:#7865a7!important}
+.preview-card.birthday-skin-b77 .birthday-countdown-grid b{background:#7865a7!important;color:#fff!important}
+.preview-card.birthday-skin-b77 .birthday-action-link,.preview-card.birthday-skin-b77 .birthday-interactions form button{background:#7865a7!important;color:#fff!important}
+
+.template-art.birthday-skin-b78{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f7eee7,#fffdf9)!important;color:#a77859!important}
+.template-art.birthday-skin-b78:before{content:"❀";inset:13px;border:1px solid #e8d4c2;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b78{--paper:#f7eee7!important;--ink:#a77859!important;--category-accent:#e8d4c2!important}
+.preview-card.birthday-skin-b78 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f7eee7,#fffdf9)!important;color:#a77859!important}
+.preview-card.birthday-skin-b78 .inside-face{background:linear-gradient(155deg,#f7eee7,#fff)!important;color:#a77859!important;border-color:#e8d4c288}
+.preview-card.birthday-skin-b78 .birthday-kicker,.preview-card.birthday-skin-b78 .birthday-age,.preview-card.birthday-skin-b78 .birthday-cover-date,.preview-card.birthday-skin-b78 .birthday-section h2,.preview-card.birthday-skin-b78 .birthday-eyebrow{color:#a77859!important}
+.preview-card.birthday-skin-b78 .birthday-countdown-grid b{background:#a77859!important;color:#fff!important}
+.preview-card.birthday-skin-b78 .birthday-action-link,.preview-card.birthday-skin-b78 .birthday-interactions form button{background:#a77859!important;color:#fff!important}
+
+.template-art.birthday-skin-b79{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e7f2ed,#fffdf9)!important;color:#4e806c!important}
+.template-art.birthday-skin-b79:before{content:"❋";inset:13px;border:1px dashed #c7e2d6;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b79{--paper:#e7f2ed!important;--ink:#4e806c!important;--category-accent:#c7e2d6!important}
+.preview-card.birthday-skin-b79 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e7f2ed,#fffdf9)!important;color:#4e806c!important}
+.preview-card.birthday-skin-b79 .inside-face{background:linear-gradient(155deg,#e7f2ed,#fff)!important;color:#4e806c!important;border-color:#c7e2d688}
+.preview-card.birthday-skin-b79 .birthday-kicker,.preview-card.birthday-skin-b79 .birthday-age,.preview-card.birthday-skin-b79 .birthday-cover-date,.preview-card.birthday-skin-b79 .birthday-section h2,.preview-card.birthday-skin-b79 .birthday-eyebrow{color:#4e806c!important}
+.preview-card.birthday-skin-b79 .birthday-countdown-grid b{background:#4e806c!important;color:#fff!important}
+.preview-card.birthday-skin-b79 .birthday-action-link,.preview-card.birthday-skin-b79 .birthday-interactions form button{background:#4e806c!important;color:#fff!important}
+
+.template-art.birthday-skin-b80{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f5e9f7,#fffdf9)!important;color:#986a9c!important}
+.template-art.birthday-skin-b80:before{content:"♡";inset:13px;border:1px double #e4cde8;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b80{--paper:#f5e9f7!important;--ink:#986a9c!important;--category-accent:#e4cde8!important}
+.preview-card.birthday-skin-b80 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f5e9f7,#fffdf9)!important;color:#986a9c!important}
+.preview-card.birthday-skin-b80 .inside-face{background:linear-gradient(155deg,#f5e9f7,#fff)!important;color:#986a9c!important;border-color:#e4cde888}
+.preview-card.birthday-skin-b80 .birthday-kicker,.preview-card.birthday-skin-b80 .birthday-age,.preview-card.birthday-skin-b80 .birthday-cover-date,.preview-card.birthday-skin-b80 .birthday-section h2,.preview-card.birthday-skin-b80 .birthday-eyebrow{color:#986a9c!important}
+.preview-card.birthday-skin-b80 .birthday-countdown-grid b{background:#986a9c!important;color:#fff!important}
+.preview-card.birthday-skin-b80 .birthday-action-link,.preview-card.birthday-skin-b80 .birthday-interactions form button{background:#986a9c!important;color:#fff!important}
+
+.template-art.birthday-skin-b81{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e8edf8,#fffdf9)!important;color:#536a9c!important}
+.template-art.birthday-skin-b81:before{content:"◇";inset:13px;border:1px solid #cbd5ed;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b81{--paper:#e8edf8!important;--ink:#536a9c!important;--category-accent:#cbd5ed!important}
+.preview-card.birthday-skin-b81 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e8edf8,#fffdf9)!important;color:#536a9c!important}
+.preview-card.birthday-skin-b81 .inside-face{background:linear-gradient(155deg,#e8edf8,#fff)!important;color:#536a9c!important;border-color:#cbd5ed88}
+.preview-card.birthday-skin-b81 .birthday-kicker,.preview-card.birthday-skin-b81 .birthday-age,.preview-card.birthday-skin-b81 .birthday-cover-date,.preview-card.birthday-skin-b81 .birthday-section h2,.preview-card.birthday-skin-b81 .birthday-eyebrow{color:#536a9c!important}
+.preview-card.birthday-skin-b81 .birthday-countdown-grid b{background:#536a9c!important;color:#fff!important}
+.preview-card.birthday-skin-b81 .birthday-action-link,.preview-card.birthday-skin-b81 .birthday-interactions form button{background:#536a9c!important;color:#fff!important}
+
+.template-art.birthday-skin-b82{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f9eee2,#fffdf9)!important;color:#a76e46!important}
+.template-art.birthday-skin-b82:before{content:"✿";inset:13px;border:1px dashed #edd3b8;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b82{--paper:#f9eee2!important;--ink:#a76e46!important;--category-accent:#edd3b8!important}
+.preview-card.birthday-skin-b82 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f9eee2,#fffdf9)!important;color:#a76e46!important}
+.preview-card.birthday-skin-b82 .inside-face{background:linear-gradient(155deg,#f9eee2,#fff)!important;color:#a76e46!important;border-color:#edd3b888}
+.preview-card.birthday-skin-b82 .birthday-kicker,.preview-card.birthday-skin-b82 .birthday-age,.preview-card.birthday-skin-b82 .birthday-cover-date,.preview-card.birthday-skin-b82 .birthday-section h2,.preview-card.birthday-skin-b82 .birthday-eyebrow{color:#a76e46!important}
+.preview-card.birthday-skin-b82 .birthday-countdown-grid b{background:#a76e46!important;color:#fff!important}
+.preview-card.birthday-skin-b82 .birthday-action-link,.preview-card.birthday-skin-b82 .birthday-interactions form button{background:#a76e46!important;color:#fff!important}
+
+.template-art.birthday-skin-b83{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9f5f5,#fffdf9)!important;color:#4d8188!important}
+.template-art.birthday-skin-b83:before{content:"✧";inset:13px;border:1px double #c8e2e4;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b83{--paper:#e9f5f5!important;--ink:#4d8188!important;--category-accent:#c8e2e4!important}
+.preview-card.birthday-skin-b83 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e9f5f5,#fffdf9)!important;color:#4d8188!important}
+.preview-card.birthday-skin-b83 .inside-face{background:linear-gradient(155deg,#e9f5f5,#fff)!important;color:#4d8188!important;border-color:#c8e2e488}
+.preview-card.birthday-skin-b83 .birthday-kicker,.preview-card.birthday-skin-b83 .birthday-age,.preview-card.birthday-skin-b83 .birthday-cover-date,.preview-card.birthday-skin-b83 .birthday-section h2,.preview-card.birthday-skin-b83 .birthday-eyebrow{color:#4d8188!important}
+.preview-card.birthday-skin-b83 .birthday-countdown-grid b{background:#4d8188!important;color:#fff!important}
+.preview-card.birthday-skin-b83 .birthday-action-link,.preview-card.birthday-skin-b83 .birthday-interactions form button{background:#4d8188!important;color:#fff!important}
+
+.template-art.birthday-skin-b84{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f6e9e9,#fffdf9)!important;color:#a45f62!important}
+.template-art.birthday-skin-b84:before{content:"♥";inset:13px;border:1px solid #eacbcb;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b84{--paper:#f6e9e9!important;--ink:#a45f62!important;--category-accent:#eacbcb!important}
+.preview-card.birthday-skin-b84 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f6e9e9,#fffdf9)!important;color:#a45f62!important}
+.preview-card.birthday-skin-b84 .inside-face{background:linear-gradient(155deg,#f6e9e9,#fff)!important;color:#a45f62!important;border-color:#eacbcb88}
+.preview-card.birthday-skin-b84 .birthday-kicker,.preview-card.birthday-skin-b84 .birthday-age,.preview-card.birthday-skin-b84 .birthday-cover-date,.preview-card.birthday-skin-b84 .birthday-section h2,.preview-card.birthday-skin-b84 .birthday-eyebrow{color:#a45f62!important}
+.preview-card.birthday-skin-b84 .birthday-countdown-grid b{background:#a45f62!important;color:#fff!important}
+.preview-card.birthday-skin-b84 .birthday-action-link,.preview-card.birthday-skin-b84 .birthday-interactions form button{background:#a45f62!important;color:#fff!important}
+
+.template-art.birthday-skin-b85{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f3f0e7,#fffdf9)!important;color:#817451!important}
+.template-art.birthday-skin-b85:before{content:"♛";inset:13px;border:1px dashed #ddd4b9;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b85{--paper:#f3f0e7!important;--ink:#817451!important;--category-accent:#ddd4b9!important}
+.preview-card.birthday-skin-b85 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f3f0e7,#fffdf9)!important;color:#817451!important}
+.preview-card.birthday-skin-b85 .inside-face{background:linear-gradient(155deg,#f3f0e7,#fff)!important;color:#817451!important;border-color:#ddd4b988}
+.preview-card.birthday-skin-b85 .birthday-kicker,.preview-card.birthday-skin-b85 .birthday-age,.preview-card.birthday-skin-b85 .birthday-cover-date,.preview-card.birthday-skin-b85 .birthday-section h2,.preview-card.birthday-skin-b85 .birthday-eyebrow{color:#817451!important}
+.preview-card.birthday-skin-b85 .birthday-countdown-grid b{background:#817451!important;color:#fff!important}
+.preview-card.birthday-skin-b85 .birthday-action-link,.preview-card.birthday-skin-b85 .birthday-interactions form button{background:#817451!important;color:#fff!important}
+
+.template-art.birthday-skin-b86{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#e9e8f4,#fffdf9)!important;color:#69658f!important}
+.template-art.birthday-skin-b86:before{content:"★";inset:13px;border:1px double #d1cfe6;border-radius:48% 48% 8px 8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b86{--paper:#e9e8f4!important;--ink:#69658f!important;--category-accent:#d1cfe6!important}
+.preview-card.birthday-skin-b86 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#e9e8f4,#fffdf9)!important;color:#69658f!important}
+.preview-card.birthday-skin-b86 .inside-face{background:linear-gradient(155deg,#e9e8f4,#fff)!important;color:#69658f!important;border-color:#d1cfe688}
+.preview-card.birthday-skin-b86 .birthday-kicker,.preview-card.birthday-skin-b86 .birthday-age,.preview-card.birthday-skin-b86 .birthday-cover-date,.preview-card.birthday-skin-b86 .birthday-section h2,.preview-card.birthday-skin-b86 .birthday-eyebrow{color:#69658f!important}
+.preview-card.birthday-skin-b86 .birthday-countdown-grid b{background:#69658f!important;color:#fff!important}
+.preview-card.birthday-skin-b86 .birthday-action-link,.preview-card.birthday-skin-b86 .birthday-interactions form button{background:#69658f!important;color:#fff!important}
+
+.template-art.birthday-skin-b87{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#fff0e6,#fffdf9)!important;color:#b56f50!important}
+.template-art.birthday-skin-b87:before{content:"✦";inset:13px;border:1px solid #f0d0bd;border-radius:8px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b87{--paper:#fff0e6!important;--ink:#b56f50!important;--category-accent:#f0d0bd!important}
+.preview-card.birthday-skin-b87 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#fff0e6,#fffdf9)!important;color:#b56f50!important}
+.preview-card.birthday-skin-b87 .inside-face{background:linear-gradient(155deg,#fff0e6,#fff)!important;color:#b56f50!important;border-color:#f0d0bd88}
+.preview-card.birthday-skin-b87 .birthday-kicker,.preview-card.birthday-skin-b87 .birthday-age,.preview-card.birthday-skin-b87 .birthday-cover-date,.preview-card.birthday-skin-b87 .birthday-section h2,.preview-card.birthday-skin-b87 .birthday-eyebrow{color:#b56f50!important}
+.preview-card.birthday-skin-b87 .birthday-countdown-grid b{background:#b56f50!important;color:#fff!important}
+.preview-card.birthday-skin-b87 .birthday-action-link,.preview-card.birthday-skin-b87 .birthday-interactions form button{background:#b56f50!important;color:#fff!important}
+
+.template-art.birthday-skin-b88{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#eaf2e7,#fffdf9)!important;color:#5f7b57!important}
+.template-art.birthday-skin-b88:before{content:"❦";inset:13px;border:1px dashed #d1e0c9;border-radius:50%;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b88{--paper:#eaf2e7!important;--ink:#5f7b57!important;--category-accent:#d1e0c9!important}
+.preview-card.birthday-skin-b88 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#eaf2e7,#fffdf9)!important;color:#5f7b57!important}
+.preview-card.birthday-skin-b88 .inside-face{background:linear-gradient(155deg,#eaf2e7,#fff)!important;color:#5f7b57!important;border-color:#d1e0c988}
+.preview-card.birthday-skin-b88 .birthday-kicker,.preview-card.birthday-skin-b88 .birthday-age,.preview-card.birthday-skin-b88 .birthday-cover-date,.preview-card.birthday-skin-b88 .birthday-section h2,.preview-card.birthday-skin-b88 .birthday-eyebrow{color:#5f7b57!important}
+.preview-card.birthday-skin-b88 .birthday-countdown-grid b{background:#5f7b57!important;color:#fff!important}
+.preview-card.birthday-skin-b88 .birthday-action-link,.preview-card.birthday-skin-b88 .birthday-interactions form button{background:#5f7b57!important;color:#fff!important}
+
+.template-art.birthday-skin-b89{background:radial-gradient(circle at 15% 15%,#ffffffaa,transparent 32%),linear-gradient(145deg,#f0eaf7,#fffdf9)!important;color:#7e659b!important}
+.template-art.birthday-skin-b89:before{content:"✧";inset:13px;border:1px double #d9cbea;border-radius:26px;display:grid;place-items:start end;padding:12px;font-size:24px;opacity:.72;pointer-events:none}
+.preview-card.birthday-skin-b89{--paper:#f0eaf7!important;--ink:#7e659b!important;--category-accent:#d9cbea!important}
+.preview-card.birthday-skin-b89 .cover-face{background:radial-gradient(circle at 80% 15%,#ffffffaa,transparent 28%),linear-gradient(145deg,#f0eaf7,#fffdf9)!important;color:#7e659b!important}
+.preview-card.birthday-skin-b89 .inside-face{background:linear-gradient(155deg,#f0eaf7,#fff)!important;color:#7e659b!important;border-color:#d9cbea88}
+.preview-card.birthday-skin-b89 .birthday-kicker,.preview-card.birthday-skin-b89 .birthday-age,.preview-card.birthday-skin-b89 .birthday-cover-date,.preview-card.birthday-skin-b89 .birthday-section h2,.preview-card.birthday-skin-b89 .birthday-eyebrow{color:#7e659b!important}
+.preview-card.birthday-skin-b89 .birthday-countdown-grid b{background:#7e659b!important;color:#fff!important}
+.preview-card.birthday-skin-b89 .birthday-action-link,.preview-card.birthday-skin-b89 .birthday-interactions form button{background:#7e659b!important;color:#fff!important}
