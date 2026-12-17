@@ -40,3 +40,7 @@ Password protection is currently a frontend demonstration only. The password is 
 This repository contains the initial frontend prototype. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes, and payments are not implemented yet.
 - 24 event invitation designs with twelve additional visual themes: Aurora Conference, Black Tie Gala, Neon Tech Summit, Botanical Garden, Art Deco Premiere, Summer Festival, Minimal Editorial, Crimson Ceremony, Coastal Meetup, Royal Banquet, Creative Workshop, Midnight After Hours.
 - Dedicated event catalog artwork and live-preview styling for the twelve new event templates.
+
+
+- 24 anniversary invitation designs with twelve additional milestone themes: Diamond Jubilee, Ruby Romance, Sapphire Soirée, Pearl Anniversary, Golden Chapter, Silver Elegance, Vintage Memories, Blooming Years, Midnight Toast, Heritage Celebration, Milestone Mosaic and Forever in Bloom.
+- Dedicated anniversary catalog artwork and live-preview skins for all twelve new designs, reusing the existing anniversary editor fields for dates, venue, guest details, timeline, memories, RSVP and thank-you message.
