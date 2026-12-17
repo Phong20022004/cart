@@ -285,7 +285,7 @@ export default function Home() {
 
   const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
   const previewGuestName = guestRows.find((guest) => guest.id === previewGuestId)?.name || guestRows[0]?.name || "Quý khách";
-  const personalizedGreeting = (guestName: string) => greetingTemplate.replace(/\\{guestName\\}/gi, guestName.trim() || "Quý khách");
+  const personalizedGreeting = (guestName: string) => greetingTemplate.replace(/\{guestName\}/gi, guestName.trim() || "Quý khách");
 
   useEffect(() => {
     if (!selected) return;
