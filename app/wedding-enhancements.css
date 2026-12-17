@@ -55,3 +55,9 @@
 .wedding-extra-panel.wedding-reveal-ready,.wedding-gift-teaser.wedding-reveal-ready{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
 .wedding-extra-panel.wedding-reveal-ready.is-visible,.wedding-gift-teaser.wedding-reveal-ready.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.wedding-extra-panel.wedding-reveal-ready,.wedding-gift-teaser.wedding-reveal-ready{opacity:1;transform:none;transition:none}}
+
+.wedding-month-title{margin:12px 0;color:#55735b;font-size:12px;font-weight:800;text-transform:capitalize}
+.wedding-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:330px;margin:0 auto 14px}
+.wedding-month-grid span{display:grid;place-items:center;min-height:32px;border-radius:50%;color:#68786b;font-size:11px}
+.wedding-month-grid .weekday{min-height:25px;color:#8a9b8c;font-size:9px;font-weight:800}
+.wedding-month-grid span.active{background:#426b50;color:#fff;font-weight:900;box-shadow:0 4px 12px #426b5040}
