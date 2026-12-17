@@ -586,7 +586,7 @@ export default function Home() {
                     const x = (index * 37 + 9) % 96;
                     const delay = -((index * 1.7) % 13);
                     const duration = 9 + (index % 7) * 1.8;
-                    return <span key={index} className={"invitation-particle particle-" + item.kind} style={{"--x":x+"%","--delay":delay+"s","--duration":duration+"s","--particle-color":item.color} as CSSProperties}>{item.glyph}</span>;
+                    return <span key={index} className={"invitation-particle particle-" + item.kind} style={{"--x":x+"%","--delay":delay+"s","--duration":duration+"s","--particle-color":item.color} as unknown as CSSProperties}>{item.glyph}</span>;
                   });
                 })()}
               </div>
