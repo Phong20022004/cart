@@ -1932,3 +1932,6 @@ footer .logo span { color:#ff8b83; }
 @keyframes grad-confetti-fall{from{transform:translateY(-22px)}to{transform:translateY(52px)}}
 @keyframes grad-sparkle{0%,100%{opacity:.2;transform:translateY(0) scale(.92)}50%{opacity:.9;transform:translateY(8px) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.preview-card.category-preview-graduation.graduation-effect-confetti.is-opened .cover-face:before,.preview-card.category-preview-graduation.graduation-effect-petals.is-opened .cover-face:before,.preview-card.category-preview-graduation.graduation-effect-sparkles.is-opened .cover-face:before,.preview-card.category-preview-graduation.graduation-effect-reveal.is-opened .inside-face>*{animation:none}}
+
+.preview-card.category-preview-graduation .field textarea{width:100%;min-height:82px;padding:11px 12px;border:1px solid #e5e7ef;border-radius:8px;background:#fcfcfe;color:#30364f;font:11px/1.6 Arial,sans-serif;resize:vertical}
+.preview-card.category-preview-graduation .field textarea:focus{border-color:#6c86aa;box-shadow:0 0 0 3px #6c86aa1c;outline:0}
