@@ -63,7 +63,7 @@ const categories: CategoryInfo[] = [
       { key: "groomQr", label: "URL ảnh QR chú rể", placeholder: "https://.../qr-groom.png" },
       { key: "guest", label: "Lời ngỏ / Lời mời", placeholder: "Trân trọng kính mời..." },
     ] },
-  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 22, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
+  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 34, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
     fields: [
       { key: "celebrant", label: "Tên người tổ chức sinh nhật", placeholder: "Tên chủ tiệc" },
       { key: "age", label: "Tuổi / Cột mốc", placeholder: "18 tuổi" },
@@ -201,7 +201,7 @@ const palettes = [
 
 const names: Record<CategoryId, string[]> = {
   wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Jade Harmony", "Cherry Blossom", "Royal Sapphire", "Champagne Garden", "Vietnamese Heritage", "Minimalist Editorial", "Lavender Promise", "Emerald Palace", "Sunset Terracotta", "Pearl Lace", "Celestial Night", "Lotus Serenity"],
-  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Pearl Balloon", "Enchanted Garden", "Disco Fever", "Pink Champagne", "Superhero Bash", "Kawaii Dream", "Midnight Galaxy", "Tropical Fiesta", "Vintage Postcard", "Lavender Cake", "Royal Celebration", "Boho Picnic", "Neon Arcade"],
+  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Pearl Balloon", "Enchanted Garden", "Disco Fever", "Pink Champagne", "Superhero Bash", "Kawaii Dream", "Midnight Galaxy", "Tropical Fiesta", "Vintage Postcard", "Lavender Cake", "Royal Celebration", "Boho Picnic"],
   greeting: ["20/10 · Blooming Gratitude", "8/3 · A Day for Her", "20/11 · Thank You, Teacher", "Birthday Wishes", "Christmas Warmth", "New Year Blessings", "Mother's Day", "Father's Day", "Congratulations", "Best Wishes", "Thank You with Love", "Just for You"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
