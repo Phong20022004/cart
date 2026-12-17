@@ -1757,3 +1757,54 @@ footer .logo span { color:#ff8b83; }
 .template-art.graduation-style-30,.preview-card.graduation-style-30 .cover-face {background:linear-gradient(145deg,#e5eff4,#b8d1dc 58%,#648da0);color:#31586b}
 .template-art.graduation-style-31,.preview-card.graduation-style-31 .cover-face {background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#f0e8f5,#cbb6df 65%,#8e79b0);color:#5c4778}
 .preview-card.graduation-style-20 .cover-face h2,.preview-card.graduation-style-28 .cover-face h2 {color:#fff8e9}
+
+
+/* Graduation interior system: distinct visual treatments across all 44 designs */
+.graduation-letter,.graduation-timeline,.graduation-gallery,.graduation-location,.graduation-gratitude,.graduation-rsvp,.graduation-guestbook { position:relative; overflow:hidden; border-radius:18px; margin:18px 0; padding:22px; }
+.graduation-letter { background:linear-gradient(145deg,#fffdf8,#f1eadc); border:1px solid #d9c8a7; color:#5f503b; }
+.graduation-letter:before { content:"❝"; position:absolute; right:18px; top:0; font:72px Georgia,serif; opacity:.12; }
+.graduation-letter span,.graduation-timeline>span,.graduation-gallery>span,.graduation-location>span,.graduation-gratitude>span,.graduation-rsvp>span { display:block; font-size:9px; letter-spacing:2px; font-weight:700; opacity:.72; }
+.graduation-letter p { position:relative; font:italic 15px/1.8 Georgia,serif; }
+.graduation-timeline { background:#f2f4f7; border:1px solid #dce2e9; }
+.graduation-timeline h3,.graduation-gallery h3,.graduation-location h3,.graduation-rsvp h3 { font:24px Georgia,serif; margin:8px 0 16px; }
+.graduation-timeline ol { list-style:none; padding:0; margin:0; }
+.graduation-timeline li { display:grid; grid-template-columns:75px 1fr; gap:12px; padding:12px 0; border-bottom:1px solid #d8dee7; }
+.graduation-timeline li:last-child { border:0; }
+.graduation-timeline li b { color:var(--category-accent); font-size:12px; }
+.graduation-timeline li span { font-size:13px; }
+.graduation-gallery { background:#fff; border:1px solid #e8e3db; }
+.graduation-gallery>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.graduation-gallery img { width:100%; height:130px; object-fit:cover; border-radius:10px; }
+.graduation-location { background:linear-gradient(135deg,#e8eef5,#d6e1ed); color:#263f5b; }
+.graduation-location a { display:inline-flex; padding:10px 14px; border-radius:30px; background:#263f5b; color:white; text-decoration:none; font-size:12px; }
+.graduation-gratitude { text-align:center; background:linear-gradient(145deg,#f5eee3,#e8ddcb); color:#68543a; }
+.graduation-gratitude p { font:italic 15px/1.8 Georgia,serif; }
+.graduation-gratitude em { display:block; margin-top:14px; font:italic 20px Georgia,serif; }
+.graduation-rsvp { display:grid; gap:11px; background:#f7f8fa; border:1px solid #e1e5eb; }
+.graduation-rsvp input,.graduation-rsvp select,.graduation-rsvp textarea { width:100%; padding:12px 14px; border:1px solid #d9dfe7; border-radius:10px; background:white; color:#263343; font:inherit; }
+.graduation-rsvp button { border:0; border-radius:30px; padding:13px 18px; background:var(--category-accent); color:white; font-weight:700; cursor:pointer; }
+.graduation-guestbook { background:#fffaf2; border:1px solid #e9dcc7; }
+.preview-card.graduation-style-32 .cover-face,.template-art.graduation-style-32 { background:linear-gradient(145deg,#dfe3e7,#9ca8b4 55%,#f2f0eb); color:#354354; }
+.preview-card.graduation-style-33 .cover-face,.template-art.graduation-style-33 { background:linear-gradient(145deg,#f4e2d7,#d59d83 58%,#9e6957); color:#603e34; }
+.preview-card.graduation-style-34 .cover-face,.template-art.graduation-style-34 { background:radial-gradient(ellipse at 85% 10%,#ffffff88,transparent 34%),linear-gradient(145deg,#e3edf8,#9db8d8 62%,#536f9b); color:#233f66; }
+.preview-card.graduation-style-35 .cover-face,.template-art.graduation-style-35 { background:linear-gradient(145deg,#f5e9ec,#e8c5d1 58%,#b17e94); color:#75465c; }
+.preview-card.graduation-style-36 .cover-face,.template-art.graduation-style-36 { background:linear-gradient(145deg,#f0eee5,#c8c3ad 60%,#89866f); color:#484936; }
+.preview-card.graduation-style-37 .cover-face,.template-art.graduation-style-37 { background:radial-gradient(ellipse at 50% 12%,#fff9,transparent 36%),linear-gradient(145deg,#172b49,#3b527a 62%,#8c83b5); color:#f8f0dc; }
+.preview-card.graduation-style-38 .cover-face,.template-art.graduation-style-38 { background:linear-gradient(145deg,#f2eee6,#d7c9b2 55%,#a58e70); color:#574936; }
+.preview-card.graduation-style-39 .cover-face,.template-art.graduation-style-39 { background:linear-gradient(145deg,#eaf0e8,#c3d0bf 55%,#8ba18c); color:#405c49; }
+.preview-card.graduation-style-40 .cover-face,.template-art.graduation-style-40 { background:linear-gradient(145deg,#f5e9d8,#ddc29d 60%,#a98c65); color:#654d32; }
+.preview-card.graduation-style-41 .cover-face,.template-art.graduation-style-41 { background:linear-gradient(145deg,#e9e9f4,#c4c4e2 60%,#8586b8); color:#45466f; }
+.preview-card.graduation-style-42 .cover-face,.template-art.graduation-style-42 { background:linear-gradient(145deg,#202a3b,#4b607d 60%,#c1a16c); color:#fff3d9; }
+.preview-card.graduation-style-43 .cover-face,.template-art.graduation-style-43 { background:linear-gradient(145deg,#faf6ed,#e8dfce 60%,#c3b294); color:#66563e; }
+.preview-card.graduation-style-32 .graduation-letter,.preview-card.graduation-style-40 .graduation-letter { border-radius:2px; border-left:4px solid var(--category-accent); }
+.preview-card.graduation-style-33 .graduation-gallery img,.preview-card.graduation-style-35 .graduation-gallery img { border-radius:50% 50% 8px 8px; }
+.preview-card.graduation-style-34 .graduation-timeline,.preview-card.graduation-style-37 .graduation-timeline { background:#eaf0f7; border-color:#9eb1c8; }
+.preview-card.graduation-style-36 .graduation-letter,.preview-card.graduation-style-43 .graduation-letter { background:#f8f6ef; border:3px double #b4a98f; }
+.preview-card.graduation-style-38 .graduation-gratitude,.preview-card.graduation-style-39 .graduation-gratitude { border-radius:4px 32px 4px 32px; }
+.preview-card.graduation-style-41 .graduation-rsvp { background:#f2eff8; border-color:#d5cde6; }
+.preview-card.graduation-style-42 .graduation-rsvp { background:#f4efe3; border-color:#bda879; }
+@media(max-width:600px) {
+ .graduation-letter,.graduation-timeline,.graduation-gallery,.graduation-location,.graduation-gratitude,.graduation-rsvp,.graduation-guestbook { padding:16px; margin:13px 0; }
+ .graduation-gallery img { height:92px; }
+ .graduation-timeline li { grid-template-columns:62px 1fr; gap:8px; }
+}
