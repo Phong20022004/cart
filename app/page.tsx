@@ -286,6 +286,7 @@ export default function Home() {
   const [previewOpened, setPreviewOpened] = useState(false);
   const [particleEffectsEnabled, setParticleEffectsEnabled] = useState(true);
   const [particleIntensity, setParticleIntensity] = useState<"low" | "medium" | "high">("medium");
+  const [particleReplayKey, setParticleReplayKey] = useState(0);
   const [textAlign, setTextAlign] = useState<"center" | "left" | "right">("center");
   const [layoutMode, setLayoutMode] = useState<"classic" | "editorial" | "compact" | "save-date">("save-date");
   const [weddingMode, setWeddingMode] = useState<WeddingMode>("vertical");
@@ -562,10 +563,10 @@ export default function Home() {
               <div className="particle-settings" aria-label="Cài đặt hiệu ứng chuyển động">
                 <div className="particle-settings-copy"><span>LIVE ATMOSPHERE</span><b>Hiệu ứng hạt theo chủ đề</b><small>{({wedding:"Cánh hoa trắng, ánh ngọc trai và trái tim",birthday:"Bóng bay, nến, pháo hoa mini và sao",graduation:"Mũ cử nhân, bằng tốt nghiệp và confetti",event:"Bụi vàng, bokeh và pháo hoa sang trọng",anniversary:"Trái tim, hoa hồng và sao băng",congratulations:"Hoa nở, lá nhỏ và ánh sáng pastel"} as Record<string,string>)[selected.category] || "Hạt sáng trang trí"}</small></div>
                 <label className="particle-toggle"><input type="checkbox" checked={particleEffectsEnabled} onChange={e=>setParticleEffectsEnabled(e.target.checked)}/><span>{particleEffectsEnabled?"Đang bật":"Đã tắt"}</span></label>
-                <label className="particle-intensity">Mật độ<select value={particleIntensity} onChange={e=>setParticleIntensity(e.target.value as typeof particleIntensity)} disabled={!particleEffectsEnabled}><option value="low">Nhẹ</option><option value="medium">Vừa</option><option value="high">Nhiều</option></select></label>
+                <label className="particle-intensity">Mật độ<select value={particleIntensity} onChange={e=>setParticleIntensity(e.target.value as typeof particleIntensity)} disabled={!particleEffectsEnabled}><option value="low">Nhẹ</option><option value="medium">Vừa</option><option value="high">Nhiều</option></select></label><button type="button" className="particle-replay-button" disabled={!particleEffectsEnabled} onClick={()=>setParticleReplayKey(v=>v+1)}>✦ Phát thử hiệu ứng</button>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"invitation-atmosphere " + (particleEffectsEnabled ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-intensity={particleIntensity} aria-hidden="true">
+                <div key={particleReplayKey} className={"invitation-atmosphere " + (particleEffectsEnabled ? "effects-enabled" : "effects-disabled") + (particleReplayKey ? " effects-replayed" : "")} data-category={selected.category} data-intensity={particleIntensity} aria-hidden="true">
                 {(() => {
                   const presets: Record<CategoryId, Array<{ glyph: string; kind: string; color: string }>> = {
                     graduation: [{glyph:"🎓",kind:"rise",color:"#d9b45e"},{glyph:"📜",kind:"fall",color:"#e9d9b3"},{glyph:"✦",kind:"sparkle",color:"#f1d47b"},{glyph:"🎊",kind:"burst",color:"#e8a6b8"}],
