@@ -554,7 +554,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!birthdayAudioRef.current) return;
-    if (birthdayMusicPlaying) void birthdayAudioRef.current.play().catch(() => setBirthdayMusicPlaying(false));
+    if (birthdayMusicPlaying && values.audio) void birthdayAudioRef.current.play().catch(() => setBirthdayMusicPlaying(false));
     else birthdayAudioRef.current.pause();
   }, [birthdayMusicPlaying, values.audio]);
 
@@ -1059,12 +1059,13 @@ export default function Home() {
                         {values.message && <section className="anniversary-thanks"><span>WITH GRATITUDE</span><p>{values.message}</p><b>{values.host || selectedCategory.defaultHost}</b></section>}
                       </>}
                       {values.photo && selected.category !== "anniversary" && <img className="category-inside-photo" src={values.photo} alt="Ảnh minh họa thiệp mời" />}
+                      {supplementalPhotos.length > 0 && <section className="extra-album-preview"><span>ẢNH BỔ SUNG</span><h3>Những khoảnh khắc đáng nhớ</h3><div className="birthday-gallery">{supplementalPhotos.map((src,index)=><figure key={"extra-photo-"+index}><img src={src} alt={"Ảnh "+(index+1)}/><figcaption>Ảnh {index+1}</figcaption></figure>)}</div></section>}
                       {selected.category !== "anniversary" && <div className="category-inside-footer"><span>WITH JOY & GRATITUDE</span><b>{values.host || selectedCategory.defaultHost}</b><small>MADE WITH CART ✦</small></div>}
                     </>}
                   </div>
                 </div>
               </div>
-              <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+              <div className="preview-actions">{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền · nhấn Play để nghe</span><audio controls loop preload="metadata" src={values.audio} className="preview-audio"/></div>}{values.video && <div className="anniversary-audio-control"><span>▶ Video giới thiệu</span><video controls playsInline preload="metadata" src={values.video} style={{width:"100%",maxHeight:420,borderRadius:14}}/></div>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
         </section>
