@@ -5190,7 +5190,7 @@ footer .logo span { color:#ff8b83; }
 .preview-stage{position:relative;isolation:isolate;scroll-behavior:smooth}
 .shared-scroll-progress{position:sticky;top:0;z-index:45;height:4px;margin:0 0 5px;background:#8d79651c;border-radius:99px;overflow:hidden;pointer-events:none}
 .shared-scroll-progress>span{display:block;height:100%;background:linear-gradient(90deg,#b78a5c,#e9c98b,#d99bb0);border-radius:inherit;transition:width .14s linear}
-.preview-stage .invitation-atmosphere{transform:translate3d(0,var(--shared-parallax,0px),0);will-change:transform}
+.preview-stage .invitation-atmosphere{translate:0 var(--shared-parallax,0px);will-change:translate}
 .preview-card.is-opened .cover-face h1,.preview-card.is-opened .cover-face h2,.preview-card.is-opened .inside-face h1,.preview-card.is-opened .inside-face h2,.preview-card.is-opened .wedding-cover h1,.preview-card.is-opened .wedding-cover h2{animation:cart-shared-title-glow 1.6s ease both}
 @keyframes cart-shared-title-glow{0%{filter:brightness(.96);text-shadow:0 0 0 transparent}45%{filter:brightness(1.12);text-shadow:0 0 18px color-mix(in srgb,var(--category-accent,#c5a16d) 45%,transparent)}100%{filter:brightness(1);text-shadow:0 1px 0 #fff7}}
 .preview-card img{cursor:zoom-in}
