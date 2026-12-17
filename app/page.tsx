@@ -286,6 +286,8 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
+  const [sharedScrollProgress, setSharedScrollProgress] = useState(0);
+  const [sharedLightboxSrc, setSharedLightboxSrc] = useState("");
   const [scrollRevealEffect, setScrollRevealEffect] = useState<"off" | "fade-up" | "from-left" | "from-right" | "zoom" | "split">("split");
   const [imageFrameStyle, setImageFrameStyle] = useState<"none" | "white" | "polaroid" | "gold">("white");
   const [imageTilt, setImageTilt] = useState<"none" | "left" | "right" | "alternating">("alternating");
@@ -881,6 +883,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+              {sharedLightboxSrc && <div className="shared-photo-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" onClick={()=>setSharedLightboxSrc("")}><button type="button" aria-label="Đóng ảnh" onClick={()=>setSharedLightboxSrc("")}>×</button><img src={sharedLightboxSrc} alt="Ảnh xem phóng to" onClick={event=>event.stopPropagation()}/></div>}
               <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
