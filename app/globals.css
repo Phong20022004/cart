@@ -5220,3 +5220,14 @@ footer .logo span { color:#ff8b83; }
 .particle-effect-option>span:last-child{overflow-wrap:anywhere}
 .particle-clear-selection{margin-top:12px;padding:7px 11px;border:1px solid rgba(160,140,115,.3);border-radius:8px;background:transparent;color:#79664b;font-size:11px;cursor:pointer}
 @media(max-width:640px){.particle-effects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.particle-effects-picker{padding:12px}}
+
+/* Category-aware invitation editor */
+.editor-category-intro{margin:12px 0 18px;padding:14px 16px;border:1px solid #e9e1d7;border-radius:14px;background:#faf7f2}
+.editor-category-intro span{display:block;font-size:10px;letter-spacing:.14em;font-weight:800;color:#9b7958}
+.editor-category-intro p{margin:6px 0 0;color:#70665c;font-size:12px;line-height:1.6}
+.field-section-heading{display:flex;flex-direction:column;gap:3px;margin:22px 0 10px;padding:0 0 9px;border-bottom:1px solid #e9e3db}
+.field-section-heading b{font-size:13px;color:#42382f}
+.field-section-heading span,.field-help{font-size:11px;color:#8b8177;line-height:1.5}
+.field textarea{display:block;width:100%;min-height:84px;padding:11px 12px;border:1px solid #e4ddd5;border-radius:10px;background:#fff;color:#352f2a;font:inherit;font-size:13px;line-height:1.55;resize:vertical}
+.field textarea:focus{outline:2px solid #c8a77d;outline-offset:1px}
+.field-help{display:block;margin-top:6px}
