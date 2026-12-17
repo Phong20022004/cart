@@ -270,10 +270,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     tableNumber: "Khu vực thân mật",
     dressCode: "Elegant · Pastel",
     intro: "Thân mời những người thân yêu cùng chúng tôi nhìn lại hành trình 5 năm với thật nhiều kỷ niệm.",
-    timeline: "18:00 | Đón khách
-18:30 | Nhìn lại hành trình 5 năm
-19:00 | Dùng tiệc và nâng ly
-20:00 | Chụp ảnh lưu niệm",
+    timeline: "18:00 | Đón khách\n18:30 | Nhìn lại hành trình 5 năm\n19:00 | Dùng tiệc và nâng ly\n20:00 | Chụp ảnh lưu niệm",
     photo: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85",
     photo2: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80",
     photo3: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80",
