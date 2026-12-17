@@ -88,12 +88,24 @@ const categories: CategoryInfo[] = [
     ] },
   { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 12, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
     fields: [
-      { key: "couple", label: "Tên người / cặp đôi", placeholder: "Tên hai người" },
-      { key: "milestone", label: "Dịp kỷ niệm", placeholder: "10 năm, ngày thành lập..." },
-      { key: "date", label: "Ngày tổ chức", placeholder: "", type: "date" },
+      { key: "couple", label: "Tên cá nhân / cặp đôi / đơn vị", placeholder: "Tên hai người hoặc tổ chức" },
+      { key: "milestone", label: "Dịp kỷ niệm / số năm", placeholder: "10 năm yêu nhau, 20 năm thành lập..." },
+      { key: "anniversaryDate", label: "Ngày kỷ niệm gốc", placeholder: "", type: "date" },
+      { key: "date", label: "Ngày tổ chức buổi tiệc", placeholder: "", type: "date" },
       { key: "time", label: "Thời gian", placeholder: "18:00" },
-      { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
-      { key: "message", label: "Thông điệp", placeholder: "Cùng nhìn lại hành trình..." },
+      { key: "venueName", label: "Tên địa điểm", placeholder: "Nhà hàng / sảnh tiệc" },
+      { key: "venue", label: "Địa chỉ chi tiết", placeholder: "Địa chỉ tổ chức" },
+      { key: "mapUrl", label: "Liên kết bản đồ / chỉ đường", placeholder: "https://maps.google.com/..." },
+      { key: "guestRole", label: "Vai trò / chức danh khách mời", placeholder: "Quý đối tác, thành viên gia đình..." },
+      { key: "tableNumber", label: "Khu vực / số bàn", placeholder: "Bàn VIP 01" },
+      { key: "dressCode", label: "Dress code", placeholder: "Black tie, elegant..." },
+      { key: "intro", label: "Lời dẫn / thư mời", placeholder: "Trân trọng kính mời..." },
+      { key: "timeline", label: "Timeline chương trình (mỗi dòng: giờ | nội dung)", placeholder: "18:00 | Đón khách\\n18:30 | Khai mạc\\n19:00 | Dùng tiệc\\n20:00 | Văn nghệ & giao lưu" },
+      { key: "photo", label: "Ảnh kỷ niệm 1 (URL)", placeholder: "https://..." },
+      { key: "photo2", label: "Ảnh kỷ niệm 2 (URL)", placeholder: "https://..." },
+      { key: "photo3", label: "Ảnh kỷ niệm 3 (URL)", placeholder: "https://..." },
+      { key: "message", label: "Thông điệp / lời cảm ơn", placeholder: "Cùng nhìn lại hành trình và gửi lời tri ân..." },
+      { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
   { id: "engagement", name: "Engagement", subtitle: "Lễ đính hôn", count: 12, defaultTitle: "A Promise of Forever", defaultHost: "Tên hai gia đình",
     fields: [
@@ -605,13 +617,28 @@ export default function Home() {
                         {selectedCategory.fields.filter((field) => values[field.key] && !["guest","message","agenda","story"].includes(field.key)).map((field) => <div className="category-detail" key={field.key}><small>{field.label.toUpperCase()}</small><b>{values[field.key]}</b></div>)}
                       </div>
                       {(values.agenda || values.story || values.message) && <div className="category-message"><small> A NOTE FOR YOU </small><p>{values.agenda || values.story || values.message}</p></div>}
-                      {values.photo && <img className="category-inside-photo" src={values.photo} alt="Ảnh minh họa thiệp mời" />}
-                      <div className="category-inside-footer"><span>WITH JOY & GRATITUDE</span><b>{values.host || selectedCategory.defaultHost}</b><small>MADE WITH CART ✦</small></div>
+                      {selected.category === "anniversary" && <>
+                        {values.intro && <section className="anniversary-letter"><span> A LETTER FROM THE HOST </span><p>{values.intro}</p></section>}
+                        {(values.guestRole || values.tableNumber || values.dressCode) && <section className="anniversary-guest-card"><span>YOUR PERSONAL INVITATION</span><b>{previewGuestName || "Quý khách"}</b><div>{values.guestRole}</div><div>{values.tableNumber && "Khu vực / bàn: " + values.tableNumber}</div><div>{values.dressCode && "Dress code: " + values.dressCode}</div></section>}
+                        {values.timeline && <section className="anniversary-timeline"><span>THE CELEBRATION</span><h3>Chương trình buổi tiệc</h3><ol>{values.timeline.split(/\\r?\\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{(parts[0]||"").trim()}</b><span>{(parts.slice(1).join("|")||parts[0]).trim()}</span></li>;})}</ol></section>}
+                        {(values.photo || values.photo2 || values.photo3) && <section className="anniversary-gallery"><span>OUR MEMORIES</span><h3>Album kỷ niệm</h3><div className="anniversary-gallery-stack">{[values.photo,values.photo2,values.photo3].filter(Boolean).map((src,index)=><img key={index} src={src} alt={"Ảnh kỷ niệm "+(index+1)} />)}</div></section>}
+                        {values.mapUrl && <a className="anniversary-map-button" href={values.mapUrl} target="_blank" rel="noreferrer">↗ Mở bản đồ & chỉ đường</a>}
+                        <form className="anniversary-rsvp" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,message:rsvpGuestMessage,reply:rsvpReply,createdAt:new Date().toISOString()};const key="cart-anniversary-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã lưu phản hồi trên trình duyệt này. Đồng bộ về chủ thiệp cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");setRsvpReply("");}}>
+                          <span>PLEASE REPLY</span><h3>Xác nhận tham dự & gửi lời chúc</h3>
+                          <input required placeholder="Họ và tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/>
+                          <select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select>
+                          <textarea placeholder="Lời chúc / lời nhắn gửi đến chủ tiệc (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/>
+                          <button type="submit">Gửi xác nhận & lời chúc</button>
+                        </form>
+                        {values.message && <section className="anniversary-thanks"><span>WITH GRATITUDE</span><p>{values.message}</p><b>{values.host || selectedCategory.defaultHost}</b></section>}
+                      </>}
+                      {values.photo && selected.category !== "anniversary" && <img className="category-inside-photo" src={values.photo} alt="Ảnh minh họa thiệp mời" />}
+                      {selected.category !== "anniversary" && <div className="category-inside-footer"><span>WITH JOY & GRATITUDE</span><b>{values.host || selectedCategory.defaultHost}</b><small>MADE WITH CART ✦</small></div>}
                     </>}
                   </div>
                 </div>
               </div>
-              <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <audio controls preload="none" src={values.audio} className="preview-audio"/>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+              <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
         </section>
