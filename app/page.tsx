@@ -275,9 +275,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     photo2: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80",
     photo3: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80",
     gallery: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
-    memoryHighlights: "2022 | Ngày đầu gặp nhau
-2024 | Chuyến đi đáng nhớ
-2027 | Cùng nhìn lại chặng đường 5 năm",
+    memoryHighlights: "2022 | Ngày đầu gặp nhau\n2024 | Chuyến đi đáng nhớ\n2027 | Cùng nhìn lại chặng đường 5 năm",
     quote: "Together is our favorite place to be.",
     message: "Cảm ơn vì đã cùng nhau tạo nên những ký ức đáng trân trọng. Mong chặng đường phía trước vẫn luôn đầy ắp tiếng cười.",
     contact: "Vui lòng xác nhận tham dự với người tổ chức.",
@@ -294,11 +292,7 @@ const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
     mapUrl: "https://www.google.com/maps/search/?api=1&query=convention+center+Seoul",
     speaker: "Khách mời và diễn giả sẽ được ban tổ chức công bố",
     dressCode: "Smart casual",
-    agenda: "08:30 | Check-in và networking
-09:30 | Khai mạc
-10:00 | Chia sẻ chủ đề chính
-13:30 | Workshop thực hành
-15:30 | Kết nối cộng đồng
+    agenda: "08:30 | Check-in và networking\n09:30 | Khai mạc\n10:00 | Chia sẻ chủ đề chính\n13:30 | Workshop thực hành\n15:30 | Kết nối cộng đồng"
 16:30 | Tổng kết",
     registrationUrl: "",
     contact: "Liên hệ ban tổ chức CART Community để được hỗ trợ.",
