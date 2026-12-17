@@ -5005,3 +5005,34 @@ footer .logo span { color:#ff8b83; }
 .preview-stage.is-opened .invitation-particle{animation-duration:calc(var(--duration,12s) * .68)}
 @media(max-width:720px){.particle-settings{gap:10px;padding:12px}.particle-settings-copy{flex-basis:100%}.particle-toggle,.particle-intensity{font-size:10px}.invitation-particle{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.invitation-particle{animation:none!important;opacity:.28!important;transform:none!important}.invitation-atmosphere.effects-enabled .invitation-particle{top:12%}.invitation-atmosphere.effects-enabled .invitation-particle:nth-child(3n){top:72%}}
+
+/* CART Motion Studio — polished particle controls */
+.particle-studio{margin:14px 0 18px;padding:18px;border:1px solid #e5e9ed;border-radius:20px;background:radial-gradient(circle at 100% 0,#eaf5f2 0,transparent 36%),linear-gradient(145deg,#fff 0%,#f8fafb 100%);box-shadow:0 12px 32px #233b4b0b;display:grid;gap:16px}
+.particle-studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.particle-studio-head>div{min-width:0}
+.particle-eyebrow{display:block;color:#78918d;font-size:9px;font-weight:900;letter-spacing:1.65px}
+.particle-studio-head h3{margin:5px 0 3px;color:#243b42;font-size:17px;letter-spacing:-.45px}
+.particle-studio-head p{margin:0;color:#7d8a8e;font-size:11px;line-height:1.55}
+.particle-power{display:flex;align-items:center;gap:8px;flex-shrink:0;color:#57756d;font-size:10px;font-weight:800;cursor:pointer}
+.particle-power input{position:absolute;opacity:0;width:1px;height:1px}
+.particle-power-track{width:34px;height:19px;border-radius:20px;background:#d5dcde;position:relative;transition:background .2s}
+.particle-power-track:after{content:"";position:absolute;left:3px;top:3px;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 1px 4px #243b4240;transition:transform .2s}
+.particle-power input:checked+.particle-power-track{background:#648f80}
+.particle-power input:checked+.particle-power-track:after{transform:translateX(15px)}
+.particle-power input:focus-visible+.particle-power-track{outline:3px solid #9ac9b9;outline-offset:3px}
+.particle-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.particle-control{display:grid;gap:7px;min-width:0;padding:11px 12px;border:1px solid #e8edef;border-radius:13px;background:#ffffffd9;color:#52666b;font-size:10px;font-weight:800}
+.particle-control>span{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.particle-control>span b{color:#668b7e;font-size:10px}
+.particle-control select{width:100%;min-width:0;min-height:35px;padding:0 28px 0 9px;border:1px solid #e1e8e8;border-radius:9px;background:#fbfdfc;color:#344c50;font:600 11px system-ui,sans-serif;outline:none}
+.particle-control select:focus,.particle-control input:focus-visible{border-color:#83b6a5;box-shadow:0 0 0 3px #83b6a522}
+.particle-control select:disabled,.particle-control input:disabled{opacity:.48;cursor:not-allowed}
+.particle-speed-control input{width:100%;accent-color:#668f80;margin:5px 0 0}
+.particle-speed-control small{color:#9aa6a8;font-size:9px;font-weight:600}
+.particle-studio-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #edf0f1}
+.particle-studio-foot>span{display:flex;align-items:center;gap:7px;color:#839194;font-size:9px;font-weight:700}
+.particle-studio-foot>span i{width:7px;height:7px;border-radius:50%;background:#68ae91;box-shadow:0 0 0 4px #68ae9120}
+.particle-studio-foot button{border:0;background:transparent;color:#71877f;font-size:10px;font-weight:800;cursor:pointer;padding:5px}
+.particle-studio-foot button:hover{color:#315f50}
+@media(max-width:720px){.particle-studio{padding:14px;border-radius:16px;gap:13px}.particle-studio-head h3{font-size:15px}.particle-control-grid{gap:8px}.particle-control{padding:9px}.particle-control select{font-size:10px}.particle-studio-foot{align-items:flex-start}.particle-studio-foot>span{max-width:55%}}
+@media(max-width:390px){.particle-control-grid{grid-template-columns:1fr}.particle-studio-head{flex-wrap:wrap}}
