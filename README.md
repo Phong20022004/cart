@@ -6,9 +6,9 @@ A responsive digital invitation web app prototype built with Next.js, React and 
 
 - Landing page for digital invitations
 - Wedding and birthday categories
-- 34 demo template cards (17 wedding + 17 birthday)
-- Template filtering
-- Basic invitation editor with live preview
+- 109 wedding invitation templates, plus templates for birthday and other event categories
+- Template filtering by category, name, recommendation, package, and code
+- Invitation editor with live preview, vertical-scroll and page-flip wedding modes
 - Optional password-protection settings UI (prototype only)
 
 ## Requirements
@@ -31,4 +31,4 @@ Password protection is currently a frontend demonstration only. The password is 
 
 ## Project status
 
-This repository contains the initial frontend prototype. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes, and payments are not implemented yet.
+This repository contains a frontend prototype with an expanded 109-design wedding collection. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes, and payments are not implemented yet.
