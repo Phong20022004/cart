@@ -457,7 +457,6 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
-  const [scrollRevealEffect, setScrollRevealEffect] = useState<"off" | "fade-up" | "from-left" | "from-right" | "zoom" | "split">("split");
   const [imageFrameStyle, setImageFrameStyle] = useState<"none" | "white" | "polaroid" | "gold">("white");
   const [imageTilt, setImageTilt] = useState<"none" | "left" | "right" | "alternating">("alternating");
   const [imageOffsetX, setImageOffsetX] = useState(0);
