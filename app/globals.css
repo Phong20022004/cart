@@ -5036,3 +5036,10 @@ footer .logo span { color:#ff8b83; }
 .particle-studio-foot button:hover{color:#315f50}
 @media(max-width:720px){.particle-studio{padding:14px;border-radius:16px;gap:13px}.particle-studio-head h3{font-size:15px}.particle-control-grid{gap:8px}.particle-control{padding:9px}.particle-control select{font-size:10px}.particle-studio-foot{align-items:flex-start}.particle-studio-foot>span{max-width:55%}}
 @media(max-width:390px){.particle-control-grid{grid-template-columns:1fr}.particle-studio-head{flex-wrap:wrap}}
+
+
+/* Per-symbol motion accents: heartbeat hearts and gently rocking envelopes */
+.invitation-particle.particle-pulse{top:var(--x);animation-name:cart-particle-pulse}
+.invitation-particle.particle-wiggle{top:var(--x);animation-name:cart-particle-wiggle}
+@keyframes cart-particle-pulse{0%,100%{transform:scale(.72);opacity:.18}18%{transform:scale(1);opacity:.88}32%{transform:scale(1.18);opacity:1}46%{transform:scale(.96);opacity:.82}62%{transform:scale(1.1);opacity:.94}}
+@keyframes cart-particle-wiggle{0%,100%{transform:rotate(-12deg) translateY(0);opacity:.18}18%{opacity:.86}38%{transform:rotate(12deg) translateY(-9px)}58%{transform:rotate(-8deg) translateY(2px);opacity:.9}78%{transform:rotate(7deg) translateY(-5px)}}
