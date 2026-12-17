@@ -144,7 +144,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "09:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
     ] },
-  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 36, defaultTitle: "Congratulations!", defaultHost: "Tên người gửi lời chúc",
+  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 48, defaultTitle: "Congratulations!", defaultHost: "Tên người gửi lời chúc",
     fields: [
       { key: "recipient", label: "Tên người được chúc mừng", placeholder: "Tên người nhận lời chúc" },
       { key: "occasion", label: "Dịp chúc mừng", placeholder: "Thăng chức, thành công, khai trương, thành tựu..." },
