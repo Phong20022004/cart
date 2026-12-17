@@ -1684,3 +1684,68 @@ footer .logo span { color:#ff8b83; }
 .wedding-catalog-w34:before { border:1px solid #91b4a4!important;border-radius:8px; }
 .wedding-catalog-wedding .design-title { font-family:Georgia,serif; }
 @media(max-width:720px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Birthday collection expansion — B23–B34. Each template gets its own cover mood. */
+.preview-card.birthday-skin-b23 { --paper:#f8e8ee; --ink:#b66c88; }
+.preview-card.birthday-skin-b23 .cover-face,.preview-card.birthday-skin-b23 .inside-face { background:radial-gradient(circle at 50% 8%,#fff 0 12%,transparent 34%),linear-gradient(145deg,#fff9fb,#f4dce6);color:#99566f; }
+.preview-card.birthday-skin-b23 .cover-face:before { inset:17px;border:1px solid #d7a5b7;border-radius:48% 48% 8px 8px; }
+.preview-card.birthday-skin-b24 { --paper:#e9f1df; --ink:#6c8a60; }
+.preview-card.birthday-skin-b24 .cover-face,.preview-card.birthday-skin-b24 .inside-face { background:radial-gradient(ellipse at 12% 12%,#fff 0,transparent 30%),linear-gradient(145deg,#fbfff5,#e0ebd4);color:#58754d; }
+.preview-card.birthday-skin-b24 .cover-face:after { content:"✿  ❀  ✿";position:absolute;bottom:28px;color:#86a878;letter-spacing:10px;font-size:22px; }
+.preview-card.birthday-skin-b25 { --paper:#25213f; --ink:#d5a8ff; }
+.preview-card.birthday-skin-b25 .cover-face,.preview-card.birthday-skin-b25 .inside-face { background:radial-gradient(circle at 50% 20%,#5b3f7b 0,transparent 38%),linear-gradient(145deg,#17152d,#30234b);color:#f1dfff; }
+.preview-card.birthday-skin-b25 .cover-face:before { inset:16px;border:1px solid #a67bd0;box-shadow:inset 0 0 30px #b98ae51c; }
+.preview-card.birthday-skin-b26 { --paper:#f5e5d5; --ink:#ad805a; }
+.preview-card.birthday-skin-b26 .cover-face,.preview-card.birthday-skin-b26 .inside-face { background:linear-gradient(145deg,#fff9f0,#f0ddc9);color:#8f6849; }
+.preview-card.birthday-skin-b26 .cover-face:before { inset:20px;border:2px double #c6a27d; }
+.preview-card.birthday-skin-b27 { --paper:#e7edff; --ink:#566fbd; }
+.preview-card.birthday-skin-b27 .cover-face,.preview-card.birthday-skin-b27 .inside-face { background:linear-gradient(145deg,#f8faff,#dce5ff);color:#455a9b; }
+.preview-card.birthday-skin-b27 .cover-face:before { inset:14px;border:2px solid #9eafe4;border-radius:10px; }
+.preview-card.birthday-skin-b28 { --paper:#f9e9f4; --ink:#b77ca6; }
+.preview-card.birthday-skin-b28 .cover-face,.preview-card.birthday-skin-b28 .inside-face { background:radial-gradient(ellipse at 50% 0,#fff 0,transparent 42%),linear-gradient(145deg,#fff9fd,#f3deed);color:#956184; }
+.preview-card.birthday-skin-b28 .cover-face:after { content:"♡  ✧  ♡";position:absolute;bottom:26px;color:#c18fb4;letter-spacing:9px;font-size:22px; }
+.preview-card.birthday-skin-b29 { --paper:#e4e7f7; --ink:#626da5; }
+.preview-card.birthday-skin-b29 .cover-face,.preview-card.birthday-skin-b29 .inside-face { background:radial-gradient(circle at 80% 12%,#fff 0,transparent 22%),linear-gradient(145deg,#f8f9ff,#dfe3f5);color:#515d91; }
+.preview-card.birthday-skin-b29 .cover-face:before { inset:18px;border:1px dashed #9aa5d0; }
+.preview-card.birthday-skin-b30 { --paper:#e2f1e9; --ink:#438b72; }
+.preview-card.birthday-skin-b30 .cover-face,.preview-card.birthday-skin-b30 .inside-face { background:linear-gradient(145deg,#f7fff9,#d7eee3);color:#34755e; }
+.preview-card.birthday-skin-b30 .cover-face:before { inset:16px;border:1px solid #80b9a2;border-radius:42% 42% 6px 6px; }
+.preview-card.birthday-skin-b31 { --paper:#f2e8da; --ink:#9b7754; }
+.preview-card.birthday-skin-b31 .cover-face,.preview-card.birthday-skin-b31 .inside-face { background:linear-gradient(135deg,#fffaf1,#eadbc8);color:#7f654a; }
+.preview-card.birthday-skin-b31 .cover-face:before { inset:13px;border:1px solid #c8b08f;outline:1px dashed #c8b08f;outline-offset:4px; }
+.preview-card.birthday-skin-b32 { --paper:#eee7fa; --ink:#8870a9; }
+.preview-card.birthday-skin-b32 .cover-face,.preview-card.birthday-skin-b32 .inside-face { background:radial-gradient(ellipse at 50% 8%,#fff 0,transparent 35%),linear-gradient(145deg,#fbf8ff,#e7def4);color:#705b91; }
+.preview-card.birthday-skin-b32 .cover-face:after { content:"✧  ✦  ✧";position:absolute;bottom:25px;color:#a18cbd;letter-spacing:10px;font-size:22px; }
+.preview-card.birthday-skin-b33 { --paper:#f7ebd8; --ink:#b28a4c; }
+.preview-card.birthday-skin-b33 .cover-face,.preview-card.birthday-skin-b33 .inside-face { background:linear-gradient(145deg,#fffaf0,#f0e1c5);color:#8d6b37; }
+.preview-card.birthday-skin-b33 .cover-face:before { inset:19px;border:3px double #c5a66b; }
+.preview-card.birthday-skin-b34 { --paper:#f0e6d8; --ink:#9d7655; }
+.preview-card.birthday-skin-b34 .cover-face,.preview-card.birthday-skin-b34 .inside-face { background:linear-gradient(145deg,#fff8ec,#e9d9c5);color:#805f43; }
+.preview-card.birthday-skin-b34 .cover-face:before { inset:12px;border:1px solid #bd9b78;border-radius:5px;outline:1px solid #bd9b78;outline-offset:5px; }
+
+/* Matching birthday catalog artwork, not just alternate labels. */
+.birthday-catalog-b23 { background:radial-gradient(circle at 50% 18%,#fff 0 12%,transparent 34%),linear-gradient(145deg,#fff9fb,#f4dce6)!important;color:#b66c88!important; }
+.birthday-catalog-b23:before { border:1px solid #d7a5b7!important;border-radius:48% 48% 8px 8px; }
+.birthday-catalog-b24 { background:linear-gradient(145deg,#fbfff5,#e0ebd4)!important;color:#6c8a60!important; }
+.birthday-catalog-b24 .design-ornament:after { content:" ✿"; }
+.birthday-catalog-b25 { background:radial-gradient(circle at 50% 20%,#5b3f7b 0,transparent 38%),linear-gradient(145deg,#17152d,#30234b)!important;color:#f1dfff!important; }
+.birthday-catalog-b25:before { border:1px solid #a67bd0!important; }
+.birthday-catalog-b26 { background:linear-gradient(145deg,#fff9f0,#f0ddc9)!important;color:#ad805a!important; }
+.birthday-catalog-b26:before { border:2px double #c6a27d!important; }
+.birthday-catalog-b27 { background:linear-gradient(145deg,#f8faff,#dce5ff)!important;color:#566fbd!important; }
+.birthday-catalog-b27:before { border:2px solid #9eafe4!important;border-radius:10px; }
+.birthday-catalog-b28 { background:linear-gradient(145deg,#fff9fd,#f3deed)!important;color:#b77ca6!important; }
+.birthday-catalog-b28 .design-ornament:after { content:" ♡"; }
+.birthday-catalog-b29 { background:linear-gradient(145deg,#f8f9ff,#dfe3f5)!important;color:#626da5!important; }
+.birthday-catalog-b29:before { border:1px dashed #9aa5d0!important; }
+.birthday-catalog-b30 { background:linear-gradient(145deg,#f7fff9,#d7eee3)!important;color:#438b72!important; }
+.birthday-catalog-b30:before { border:1px solid #80b9a2!important;border-radius:42% 42% 6px 6px; }
+.birthday-catalog-b31 { background:linear-gradient(135deg,#fffaf1,#eadbc8)!important;color:#9b7754!important; }
+.birthday-catalog-b31:before { border:1px dashed #c8b08f!important; }
+.birthday-catalog-b32 { background:linear-gradient(145deg,#fbf8ff,#e7def4)!important;color:#8870a9!important; }
+.birthday-catalog-b32 .design-ornament:after { content:" ✧"; }
+.birthday-catalog-b33 { background:linear-gradient(145deg,#fffaf0,#f0e1c5)!important;color:#b28a4c!important; }
+.birthday-catalog-b33:before { border:3px double #c5a66b!important; }
+.birthday-catalog-b34 { background:linear-gradient(145deg,#fff8ec,#e9d9c5)!important;color:#9d7655!important; }
+.birthday-catalog-b34:before { border:1px solid #bd9b78!important;outline:1px solid #bd9b78;outline-offset:5px; }
