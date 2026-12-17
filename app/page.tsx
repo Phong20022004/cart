@@ -14,6 +14,10 @@ type CategoryInfo = {
   fields: Field[]; defaultTitle: string; defaultHost: string;
 };
 
+type GuestRecord = {
+  id: string; name: string; email: string; phone: string; group: string;
+  templateId: string; inviteCode: string; status: "Chưa xuất bản";
+};
 type WeddingMode = "vertical" | "flip";
 type Template = {
   id: string; category: CategoryId; name: string; description: string;
@@ -156,6 +160,59 @@ const templates: Template[] = categories.flatMap((category) =>
   })),
 );
 
+function parseGuestCsv(text: string): Array<{name:string;email:string;phone:string;group:string;template:string}> {
+  const rows: string[][] = [];
+  let row: string[] = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"' && quoted && text[i + 1] === '"') { cell += '"'; i++; }
+    else if (ch === '"') quoted = !quoted;
+    else if ((ch === "," || ch === ";" || ch === "\\t") && !quoted) { row.push(cell.trim()); cell = ""; }
+    else if ((ch === "\\n" || ch === "\\r") && !quoted) {
+      if (ch === "\\r" && text[i + 1] === "\\n") i++;
+      row.push(cell.trim()); if (row.some(Boolean)) rows.push(row); row = []; cell = "";
+    } else cell += ch;
+  }
+  row.push(cell.trim()); if (row.some(Boolean)) rows.push(row);
+  if (rows.length < 2) throw new Error("Tệp không có dữ liệu khách mời hoặc chỉ có dòng tiêu đề.");
+  const normalize = (v:string) => v.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]/g,"");
+  const headers = rows[0].map(normalize);
+  const find = (aliases:string[]) => headers.findIndex(h => aliases.includes(h));
+  const nameI=find(["name","fullname","guest","guestname","ten","tenkhach","hoten","hovaten","nguoinhan"]);
+  if(nameI<0) throw new Error("Không tìm thấy cột tên khách. Hãy đặt tên cột là Tên khách hoặc Name.");
+  const emailI=find(["email","mail","emailaddress"]), phoneI=find(["phone","mobile","sodienthoai","dienthoai","sdt"]), groupI=find(["group","nhom","loaikhach","table"]), templateI=find(["template","mauthiep","thiepmau","templateid"]);
+  return rows.slice(1).filter(r=>r[nameI]?.trim()).map(r=>({name:r[nameI].trim(),email:emailI>=0?(r[emailI]||"").trim():"",phone:phoneI>=0?(r[phoneI]||"").trim():"",group:groupI>=0?(r[groupI]||"").trim():"",template:templateI>=0?(r[templateI]||"").trim():""}));
+}
+
+async function loadScript(src:string):Promise<void> {
+  const existing=document.querySelector('script[src="'+src+'"]');
+  if(existing) return;
+  await new Promise<void>((resolve,reject)=>{const script=document.createElement("script");script.src=src;script.async=true;script.onload=()=>resolve();script.onerror=()=>reject(new Error("Không tải được thư viện Google Picker."));document.head.appendChild(script);});
+}
+
+async function chooseGoogleDriveGuestFile():Promise<{name:string;csv:string}> {
+  const apiKey=process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
+  const clientId=process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  const appId=process.env.NEXT_PUBLIC_GOOGLE_APP_ID;
+  if(!apiKey||!clientId||!appId) throw new Error("CART chưa được cấu hình Google Drive. Cần NEXT_PUBLIC_GOOGLE_API_KEY, NEXT_PUBLIC_GOOGLE_CLIENT_ID và NEXT_PUBLIC_GOOGLE_APP_ID.");
+  await loadScript("https://accounts.google.com/gsi/client");
+  await loadScript("https://apis.google.com/js/api.js");
+  const w=window as unknown as {gapi:{load:(name:string,cb:()=>void)=>void};google:{accounts:{oauth2:{initTokenClient:(config:{client_id:string;scope:string;callback:(response:{access_token?:string;error?:string})=>void})=>{requestAccessToken:()=>void}}};picker:{PickerBuilder:new()=>{addView:(view:unknown)=>unknown;setOAuthToken:(token:string)=>unknown;setDeveloperKey:(key:string)=>unknown;setAppId:(id:string)=>unknown;setCallback:(cb:(data:{action:string;docs?:Array<{id:string;name:string;mimeType:string} >})=>void)=>unknown;build:()=>{setVisible:(visible:boolean)=>void}};DocsView:new(mime?:string)=>{setIncludeFolders:(v:boolean)=>unknown;setSelectFolderEnabled:(v:boolean)=>unknown;setMimeTypes:(v:string)=>unknown};Action:{PICKED:string;CANCEL:string}}}};
+  await new Promise<void>(resolve=>w.gapi.load("picker",resolve));
+  const token=await new Promise<string>((resolve,reject)=>{const client=w.google.accounts.oauth2.initTokenClient({client_id:clientId,scope:"https://www.googleapis.com/auth/drive.readonly",callback:(response)=>response.access_token?resolve(response.access_token):reject(new Error(response.error||"Không cấp được quyền đọc Google Drive."))});client.requestAccessToken();});
+  const picked=await new Promise<{id:string;name:string;mimeType:string}>((resolve,reject)=>{
+    const view=new w.google.picker.DocsView();view.setIncludeFolders(false);view.setSelectFolderEnabled(false);view.setMimeTypes("text/csv,application/vnd.google-apps.spreadsheet");
+    const picker=new w.google.picker.PickerBuilder().addView(view).setOAuthToken(token).setDeveloperKey(apiKey).setAppId(appId).setCallback(data=>{if(data.action===w.google.picker.Action.PICKED&&data.docs?.[0]) resolve(data.docs[0]);else if(data.action===w.google.picker.Action.CANCEL) reject(new Error("Bạn đã hủy chọn tệp Google Drive."));}).build();
+    picker.setVisible(true);
+  });
+  const url=picked.mimeType==="application/vnd.google-apps.spreadsheet"
+    ? "https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(picked.id)+"/export?mimeType=text%2Fcsv"
+    : "https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(picked.id)+"?alt=media";
+  const response=await fetch(url,{headers:{Authorization:"Bearer "+token}});
+  if(!response.ok) throw new Error("Không đọc được tệp từ Drive ("+response.status+"). Hãy kiểm tra quyền truy cập và định dạng CSV/Google Sheets.");
+  return {name:picked.name,csv:await response.text()};
+}
+
 const extras: Field[] = [
   { key: "photo", label: "Ảnh cưới / ảnh album (URL)", placeholder: "https://..." },
   { key: "thumbnail", label: "Ảnh đại diện khi chia sẻ (URL)", placeholder: "https://..." },
@@ -200,6 +257,10 @@ export default function Home() {
   const [rsvpReply, setRsvpReply] = useState("");
   const [rsvpGuestName, setRsvpGuestName] = useState("");
   const [rsvpGuestMessage, setRsvpGuestMessage] = useState("");
+  const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
+  const [guestImportSource, setGuestImportSource] = useState("");
+  const [guestImportError, setGuestImportError] = useState("");
+  const [guestImporting, setGuestImporting] = useState(false);
 
   const visibleTemplates = useMemo(() => {
     const filtered = templates.filter((template) => {
@@ -250,6 +311,36 @@ export default function Home() {
     setDesignName(template.name + " · " + template.id.toUpperCase()); setVisibility("draft");
     setRsvpEnabled(true); setRsvpEmail(""); setRsvpDeadline(""); setRsvpReply(""); setRsvpGuestName(""); setRsvpGuestMessage("");
     setSelected(template);
+  }
+
+  function addImportedGuests(rows: Array<{name:string;email:string;phone:string;group:string;template:string}>, source:string) {
+    const imported: GuestRecord[] = rows.map((guest,index)=>{
+      const requested=guest.template.trim().toLowerCase();
+      const matched=templates.find(t=>t.id.toLowerCase()===requested||t.name.toLowerCase()===requested);
+      return {id:"guest-"+Date.now()+"-"+index,name:guest.name,email:guest.email,phone:guest.phone,group:guest.group,templateId:matched?.id||selected?.id||templates[0].id,inviteCode:"CART-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"Chưa xuất bản"};
+    });
+    setGuestRows(old=>[...old,...imported]);
+    setGuestImportSource(source+" · "+imported.length+" khách");
+    setGuestImportError("");
+  }
+
+  async function importGuestsFromDrive() {
+    setGuestImporting(true);setGuestImportError("");
+    try { const file=await chooseGoogleDriveGuestFile();addImportedGuests(parseGuestCsv(file.csv),file.name); }
+    catch(error) { setGuestImportError(error instanceof Error?error.message:"Không thể nhập danh sách từ Google Drive."); }
+    finally { setGuestImporting(false); }
+  }
+
+  async function importGuestsFromCsv(file:File) {
+    try { addImportedGuests(parseGuestCsv(await file.text()),file.name); }
+    catch(error) { setGuestImportError(error instanceof Error?error.message:"Không thể đọc tệp CSV."); }
+  }
+
+  function exportGuestAssignments() {
+    const header=["Tên khách","Email","Điện thoại","Nhóm khách","Mã thiệp","Tên mẫu thiệp","Trạng thái"];
+    const lines=[header,...guestRows.map(g=>{const t=templates.find(x=>x.id===g.templateId);return [g.name,g.email,g.phone,g.group,g.inviteCode,t?.name||g.templateId,g.status];})];
+    const csv="\\uFEFF"+lines.map(line=>line.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CART_guest_invitation_mapping.csv";a.click();URL.revokeObjectURL(url);
   }
 
   function closeEditor() { setSelected(null); }
@@ -345,7 +436,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setSettingsTab(settingsTab==="general"?"display":"general")}>⚙</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
+          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setSettingsTab(settingsTab==="general"?"display":"general")}>⚙</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
           <div className="studio-toolrail">{[["text","T","Chữ"],["image","▧","Ảnh"],["graphics","✿","Đồ họa"],["shape","◇","Hình"],["background","▤","Nền"],["music","♫","Nhạc"],["widgets","⊞","Tiện ích"],["blocks","▦","Khối"],["templates","▧","Mẫu"],["effects","✧","Hiệu ứng"],["layers","☷","Lớp"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
@@ -354,6 +445,20 @@ export default function Home() {
               {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              <section className="guest-manager">
+                <div className="guest-manager-head"><div><span>GUEST MANAGEMENT</span><h3>Danh sách khách mời</h3><p>Nhập từ Google Drive hoặc tải tệp CSV để ghép khách với mẫu thiệp.</p></div><b>{guestRows.length} khách</b></div>
+                <div className="guest-import-actions"><button type="button" className="guest-drive-button" onClick={importGuestsFromDrive} disabled={guestImporting}>{guestImporting?"Đang kết nối...":"↗ Nhập từ Google Drive"}</button><label className="guest-csv-button">Tải CSV<input type="file" accept=".csv,text/csv" onChange={e=>{const file=e.target.files?.[0];if(file) void importGuestsFromCsv(file);e.currentTarget.value="";}} /></label></div>
+                <p className="guest-format-note">Google Sheets hoặc CSV · Cột bắt buộc: Tên khách / Name. Cột tùy chọn: Email, Điện thoại, Nhóm, Mã mẫu thiệp.</p>
+                {guestImportSource&&<p className="guest-import-success">Đã nhập: {guestImportSource}</p>}
+                {guestImportError&&<p className="guest-import-error">{guestImportError}</p>}
+                {guestRows.length>0&&<>
+                  <div className="guest-table-toolbar"><b>BẢNG ĐỐI CHIẾU KHÁCH & THIỆP</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất bảng CSV</button></div>
+                  <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp được gán</th><th>Mã khách</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+                    {guestRows.map(guest=><tr key={guest.id}><td><b>{guest.name}</b></td><td>{guest.email||"—"}<small>{guest.phone}</small></td><td>{guest.group||"—"}</td><td><select aria-label={"Mẫu thiệp cho "+guest.name} value={guest.templateId} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,templateId:e.target.value}:item))}>{templates.map(t=><option key={t.id} value={t.id}>{t.name} · {t.id.toUpperCase()}</option>)}</select></td><td><code>{guest.inviteCode}</code></td><td><span className="guest-status">{guest.status}</span></td><td><button type="button" className="guest-remove" aria-label={"Xóa "+guest.name} onClick={()=>setGuestRows(old=>old.filter(item=>item.id!==guest.id))}>×</button></td></tr>)}
+                  </tbody></table></div>
+                  <p className="guest-privacy-note">Bảng này hiện được xử lý trong phiên trình duyệt. Mã khách là mã đối chiếu nội bộ, chưa phải đường dẫn thiệp đã xuất bản. CART cần backend để lưu danh sách an toàn, tạo link riêng và ghi nhận trạng thái gửi/xem/RSVP.</p>
+                </>}
+              </section>
               <div className="security-toggle"><div><b>Bảo vệ thiệp bằng mật mã</b><p>Khách cần nhập mật mã mới xem được thiệp.</p></div><input aria-label="Bật bảo vệ mật mã" type="checkbox" checked={passwordEnabled} onChange={(e) => setPasswordEnabled(e.target.checked)} /></div>
               {passwordEnabled && <><label htmlFor="inv-password">Mật mã (số hoặc chữ/ký tự)</label><input id="inv-password" type="password" autoComplete="new-password" placeholder="Nhập mật mã" value={password} onChange={(e) => setPassword(e.target.value)} /><label htmlFor="inv-hint">Gợi ý mật mã (không bắt buộc)</label><input id="inv-hint" placeholder="Ví dụ: ngày kỷ niệm của chúng tôi" value={hint} onChange={(e) => setHint(e.target.value)} /><p className="security-note">Lưu ý: giao diện hiện mới cho phép cấu hình và xem trước. Chưa có máy chủ xác thực nên chưa thể dùng mật mã này để bảo vệ thiệp thật.</p></>}
               <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
