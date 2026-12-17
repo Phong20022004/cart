@@ -49,3 +49,9 @@
 .preview-card.is-opened .wedding-extra-panel:nth-child(3){animation-delay:.14s}
 .preview-card.is-opened .wedding-extra-panel:nth-child(4){animation-delay:.2s}
 @media(prefers-reduced-motion:reduce){.preview-card.is-opened .wedding-extra-panel,.preview-card.is-opened .wedding-gift-teaser{animation:none}}
+
+.wedding-dress-swatches span{display:inline-flex;align-items:center;gap:8px}
+.wedding-dress-swatches span:before{content:"";display:inline-block;width:18px;height:18px;flex:none;border-radius:50%;background:var(--swatch-color,#a9b5aa);border:1px solid #0002;box-shadow:inset 0 0 0 2px #ffffff66}
+.wedding-extra-panel.wedding-reveal-ready,.wedding-gift-teaser.wedding-reveal-ready{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.wedding-extra-panel.wedding-reveal-ready.is-visible,.wedding-gift-teaser.wedding-reveal-ready.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.wedding-extra-panel.wedding-reveal-ready,.wedding-gift-teaser.wedding-reveal-ready{opacity:1;transform:none;transition:none}}
