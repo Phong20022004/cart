@@ -114,7 +114,7 @@ const categories: CategoryInfo[] = [
       { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
-  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 86, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
+  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 120, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
     fields: [
       { key: "couple", label: "Tên cá nhân / cặp đôi / đơn vị", placeholder: "Tên hai người hoặc tổ chức" },
       { key: "milestone", label: "Dịp kỷ niệm / số năm", placeholder: "10 năm yêu nhau, 20 năm thành lập..." },
