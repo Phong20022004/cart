@@ -1977,3 +1977,38 @@ footer .logo span { color:#ff8b83; }
 .preview-card.wedding-skin-w39 { --paper:#f5e8e8!important;--ink:#80658e!important; }
 .preview-card.wedding-skin-w40 { --paper:#f1eadb!important;--ink:#79664b!important; }
 @media(max-width:720px) { .template-art[class*="wedding-skin-w"] { min-height:240px; } }
+
+
+/* Graduation collection expansion: 16 new, individually styled invitations */
+.template-art.graduation-style-48 .graduation-mini,.preview-card.graduation-style-48 .cover-face { background:linear-gradient(145deg,#f7e9ec,#e7c5d1 60%,#b17d93); color:#75465c; }
+.template-art.graduation-style-49 .graduation-mini,.preview-card.graduation-style-49 .cover-face { background:radial-gradient(ellipse at 50% 0,#fff9,transparent 40%),linear-gradient(145deg,#18243d,#394b70 65%,#b99b63); color:#fff3d8; }
+.template-art.graduation-style-50 .graduation-mini,.preview-card.graduation-style-50 .cover-face { background:linear-gradient(145deg,#f1edf8,#d9cfea 60%,#a99bc7); color:#594c78; }
+.template-art.graduation-style-51 .graduation-mini,.preview-card.graduation-style-51 .cover-face { background:linear-gradient(145deg,#e7eee5,#c7d8c6 58%,#8ba48e); color:#45624c; }
+.template-art.graduation-style-52 .graduation-mini,.preview-card.graduation-style-52 .cover-face { background:linear-gradient(145deg,#faf7ef,#e8dfd0 60%,#c3ad8d); color:#65543c; }
+.template-art.graduation-style-53 .graduation-mini,.preview-card.graduation-style-53 .cover-face { background:repeating-linear-gradient(135deg,#20232c 0 12px,#292e3b 12px 24px); color:#f1dba9; }
+.template-art.graduation-style-54 .graduation-mini,.preview-card.graduation-style-54 .cover-face { background:linear-gradient(145deg,#e6f0ec,#c1d9d2 58%,#79a99c); color:#315f55; }
+.template-art.graduation-style-55 .graduation-mini,.preview-card.graduation-style-55 .cover-face { background:linear-gradient(145deg,#f5eee3,#dfc8ad 58%,#b38d6d); color:#694c38; }
+.template-art.graduation-style-56 .graduation-mini,.preview-card.graduation-style-56 .cover-face { background:linear-gradient(145deg,#e9f0f8,#c3d6e9 58%,#7699bd); color:#315675; }
+.template-art.graduation-style-57 .graduation-mini,.preview-card.graduation-style-57 .cover-face { background:linear-gradient(145deg,#f9f7ef,#e6dfcf 55%,#c8bda6); color:#655941; }
+.template-art.graduation-style-58 .graduation-mini,.preview-card.graduation-style-58 .cover-face { background:radial-gradient(ellipse at 50% 10%,#fff9,transparent 40%),linear-gradient(145deg,#f0e9f6,#cbb7df 60%,#8978ad); color:#554575; }
+.template-art.graduation-style-59 .graduation-mini,.preview-card.graduation-style-59 .cover-face { background:linear-gradient(145deg,#f1eee5,#d3c8ad 58%,#9d8a65); color:#5c5037; }
+.template-art.graduation-style-60 .graduation-mini,.preview-card.graduation-style-60 .cover-face { background:linear-gradient(145deg,#172b49,#345c85 60%,#c1a36c); color:#fff4df; }
+.template-art.graduation-style-61 .graduation-mini,.preview-card.graduation-style-61 .cover-face { background:linear-gradient(145deg,#f8f6ef,#e4ddcc 55%,#b7aa91); color:#66573e; }
+.template-art.graduation-style-62 .graduation-mini,.preview-card.graduation-style-62 .cover-face { background:radial-gradient(ellipse at 80% 15%,#fff9,transparent 35%),linear-gradient(145deg,#e4edf7,#c1d3e8 60%,#778fb4); color:#344d70; }
+.template-art.graduation-style-63 .graduation-mini,.preview-card.graduation-style-63 .cover-face { background:linear-gradient(145deg,#f6f1e7,#e2d4bd 60%,#b99c72); color:#665039; }
+.template-art.graduation-style-48 .graduation-mini { background:linear-gradient(145deg,#f7e9ec,#e7c5d1 60%,#b17d93); color:#75465c; }
+.template-art.graduation-style-49 .graduation-mini { background:radial-gradient(ellipse at 50% 0,#fff9,transparent 40%),linear-gradient(145deg,#18243d,#394b70 65%,#b99b63); color:#fff3d8; }
+.template-art.graduation-style-50 .graduation-mini { background:linear-gradient(145deg,#f1edf8,#d9cfea 60%,#a99bc7); color:#594c78; }
+.template-art.graduation-style-51 .graduation-mini { background:linear-gradient(145deg,#e7eee5,#c7d8c6 58%,#8ba48e); color:#45624c; }
+.template-art.graduation-style-52 .graduation-mini { background:linear-gradient(145deg,#faf7ef,#e8dfd0 60%,#c3ad8d); color:#65543c; }
+.template-art.graduation-style-53 .graduation-mini { background:repeating-linear-gradient(135deg,#20232c 0 12px,#292e3b 12px 24px); color:#f1dba9; }
+.template-art.graduation-style-54 .graduation-mini { background:linear-gradient(145deg,#e6f0ec,#c1d9d2 58%,#79a99c); color:#315f55; }
+.template-art.graduation-style-55 .graduation-mini { background:linear-gradient(145deg,#f5eee3,#dfc8ad 58%,#b38d6d); color:#694c38; }
+.template-art.graduation-style-56 .graduation-mini { background:linear-gradient(145deg,#e9f0f8,#c3d6e9 58%,#7699bd); color:#315675; }
+.template-art.graduation-style-57 .graduation-mini { background:linear-gradient(145deg,#f9f7ef,#e6dfcf 55%,#c8bda6); color:#655941; }
+.template-art.graduation-style-58 .graduation-mini { background:radial-gradient(ellipse at 50% 10%,#fff9,transparent 40%),linear-gradient(145deg,#f0e9f6,#cbb7df 60%,#8978ad); color:#554575; }
+.template-art.graduation-style-59 .graduation-mini { background:linear-gradient(145deg,#f1eee5,#d3c8ad 58%,#9d8a65); color:#5c5037; }
+.template-art.graduation-style-60 .graduation-mini { background:linear-gradient(145deg,#172b49,#345c85 60%,#c1a36c); color:#fff4df; }
+.template-art.graduation-style-61 .graduation-mini { background:linear-gradient(145deg,#f8f6ef,#e4ddcc 55%,#b7aa91); color:#66573e; }
+.template-art.graduation-style-62 .graduation-mini { background:radial-gradient(ellipse at 80% 15%,#fff9,transparent 35%),linear-gradient(145deg,#e4edf7,#c1d3e8 60%,#778fb4); color:#344d70; }
+.template-art.graduation-style-63 .graduation-mini { background:linear-gradient(145deg,#f6f1e7,#e2d4bd 60%,#b99c72); color:#665039; }
