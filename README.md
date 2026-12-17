@@ -5,10 +5,11 @@ A responsive digital invitation builder built with Next.js, React and TypeScript
 ## Current template collection
 
 - 10 invitation categories: wedding, birthday, grand opening, first birthday, graduation, anniversary, engagement, event, longevity and housewarming.
-- **192 template cards** in total, including **64 graduation invitation designs**.
+- **212 template cards** in total, including **60 wedding invitation designs** and **64 graduation invitation designs**.
+- Wedding styles span floral, royal, minimalist, traditional, cinematic, botanical, vintage and luxury themes, with 20 newly added designs.
 - Graduation styles span classic diploma, editorial, yearbook, cinematic, botanical, modernist, luxury, campus nostalgia and contemporary palettes.
 - Search, category filtering, featured templates, package filtering and sorting.
-- Live invitation editor with cover/inside preview, typography controls and five graduation presentation layouts: classic, yearbook, ticket, cinematic and editorial.
+- Live invitation editor with cover/inside preview, typography controls and five graduation presentation layouts: classic, yearbook, ticket, cinematic and editorial; wedding invitations support vertical-scroll and interactive flip-book modes.
 - Graduation content fields for graduate name, school/major, class, date, venue, map, schedule, portrait/gallery, gratitude, future message and background audio.
 - Guest list CSV import and optional Google Drive Picker integration (requires environment configuration).
 - Local draft saving and browser-side RSVP / guestbook demonstrations.
