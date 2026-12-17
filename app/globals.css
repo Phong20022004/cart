@@ -5040,6 +5040,7 @@ footer .logo span { color:#ff8b83; }
 
 /* Scroll storytelling, layered depth and accessible photo lightbox */
 .preview-stage{position:relative;isolation:isolate}
+.preview-stage .invitation-atmosphere{transform:translate3d(0,var(--parallax-shift,0px),0);will-change:transform}
 .scroll-progress-track{position:sticky;top:0;z-index:30;width:100%;height:4px;margin:-10px 0 8px;background:#9b8b7830;border-radius:99px;overflow:hidden;pointer-events:none}
 .scroll-progress-track>span{display:block;height:100%;background:linear-gradient(90deg,#b88d63,#e9c78e,#d58da5);border-radius:inherit;transition:width .12s linear}
 .wedding-scroll-stage .preview-card.wedding-vertical .cover-face,
