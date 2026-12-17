@@ -405,6 +405,26 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [selected, weddingMode, autoScroll]);
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
+  async function handleImageSelection(key: string, fileList: FileList | null, multiple = false) {
+    if (!fileList?.length) return;
+    const files = Array.from(fileList).filter((file) => file.type.startsWith("image/"));
+    if (!files.length) { alert("Vui lòng chọn tệp hình ảnh."); return; }
+    const limited = files.slice(0, multiple ? 12 : 1);
+    const tooLarge = limited.find((file) => file.size > 8 * 1024 * 1024);
+    if (tooLarge) { alert("Mỗi ảnh tối đa 8 MB. Vui lòng chọn ảnh nhẹ hơn."); return; }
+    try {
+      const dataUrls = await Promise.all(limited.map((file) => new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Không đọc được ảnh."));
+        reader.onerror = () => reject(new Error("Không đọc được ảnh."));
+        reader.readAsDataURL(file);
+      })));
+      setField(key, multiple ? [values[key], ...dataUrls].filter(Boolean).join(",") : dataUrls[0]);
+    } catch {
+      alert("Không thể tải ảnh này. Hãy thử lại với định dạng JPG, PNG hoặc WebP.");
+    }
+  }
+
 
   function openEditor(template: Template) {
     const category = categories.find((item) => item.id === template.category)!;
@@ -556,7 +576,7 @@ export default function Home() {
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
               <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
               <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
-              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              {selectedCategory.fields.map((field) => { const imageField = /photo|gallery|qr/i.test(field.key); const multipleImages = /gallery/i.test(field.key); return <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} />{imageField && <div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-" + field.key}>▧ {multipleImages ? "Chọn nhiều ảnh từ thiết bị" : "Chọn ảnh từ thiết bị"}</label><input className="image-upload-input" id={"upload-" + field.key} type="file" accept="image/*" multiple={multipleImages} onChange={(e) => { void handleImageSelection(field.key, e.currentTarget.files, multipleImages); e.currentTarget.value = ""; }} /><small>{multipleImages ? "Có thể chọn tối đa 12 ảnh · JPG, PNG, WebP · tối đa 8 MB/ảnh" : "Chọn từ thư viện ảnh trên điện thoại hoặc máy tính · tối đa 8 MB"}</small></div>}</div>; })}
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
               <section className="guest-manager">
