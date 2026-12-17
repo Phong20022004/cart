@@ -1535,3 +1535,9 @@ footer .logo span { color:#ff8b83; }
 @keyframes anniversary-petal-drift{from{transform:translateY(-4px) rotate(-4deg);opacity:.35}to{transform:translateY(22px) rotate(8deg);opacity:.85}}@keyframes anniversary-sparkle{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:.9;transform:scale(1.04)}}@keyframes anniversary-soft-fade{from{filter:brightness(.98)}to{filter:brightness(1.045)}}
 @media(prefers-reduced-motion:reduce){.anniversary-effect-petals .cover-face:after,.anniversary-effect-petals .inside-face:after,.anniversary-effect-sparkles .cover-face:after,.anniversary-effect-sparkles .inside-face:after,.anniversary-effect-fade .cover-face,.anniversary-effect-fade .inside-face{animation:none!important}}
 @media(max-width:720px){.anniversary-controls{grid-template-columns:1fr}.anniversary-control-heading,.anniversary-controls>p{grid-column:1}.anniversary-control-actions{align-items:stretch}.anniversary-control-actions button{flex:1}}
+
+
+/* Keep the longer anniversary story readable inside the invitation preview */
+.preview-card.anniversary-card .inside-face { justify-content:flex-start; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#c7b18d transparent; }
+.preview-card.anniversary-card .inside-face::-webkit-scrollbar { width:5px; }
+.preview-card.anniversary-card .inside-face::-webkit-scrollbar-thumb { background:#c7b18d; border-radius:8px; }
