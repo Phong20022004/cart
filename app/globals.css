@@ -1521,3 +1521,98 @@ footer .logo span { color:#ff8b83; }
   18% { opacity: 1; transform: translateY(0) scale(1.2) rotate(8deg); }
   100% { opacity: 0; transform: translateY(-54px) scale(.8) rotate(18deg); }
 }
+
+/* ─── Graduation collection: editorial, academic and celebratory ─── */
+.category-preview-graduation { --category-accent:#526b8a; --category-soft:#edf2f8; }
+.category-graduation { color:#526b8a; }
+.template-art.category-graduation.variant-0 { background-image:radial-gradient(ellipse at 50% 12%,#fff9 0,transparent 52%),linear-gradient(145deg,#f2eee5,#dce4ee); }
+.template-art.category-graduation.variant-1 { background-image:linear-gradient(135deg,#182c49 0%,#304c70 58%,#b79b68 100%); --ink:#f7f0df !important; --paper:#1d3554 !important; }
+.template-art.category-graduation.variant-2 { background-image:radial-gradient(circle at 80% 18%,#c8a86a55 0 2px,transparent 3px),linear-gradient(145deg,#f7f2e8,#e7dcc6); background-size:22px 22px,auto; }
+.template-art.category-graduation.variant-3 { background-image:linear-gradient(120deg,#edf1e9,#d7e2d6 55%,#f8f5ed); --ink:#526c5a !important; }
+.template-art.category-graduation.variant-1 .design-top,
+.template-art.category-graduation.variant-1 .design-title,
+.template-art.category-graduation.variant-1 .design-script,
+.template-art.category-graduation.variant-1 .design-bottom,
+.template-art.category-graduation.variant-1 .design-ornament { color:#fff8e9; }
+.template-art.category-graduation.variant-1 .design-line { background:#d6bd88; }
+.template-art.category-graduation .design-ornament { text-shadow:0 8px 18px #293d5b20; }
+.preview-card.category-preview-graduation .cover-face {
+  background:
+    radial-gradient(ellipse at 50% 12%,#ffffffb8,transparent 55%),
+    linear-gradient(145deg,var(--paper),color-mix(in srgb,var(--paper),var(--category-accent) 13%));
+}
+.preview-card.category-preview-graduation .cover-face:after {
+  content:""; position:absolute; width:190px; height:190px; border:1px solid color-mix(in srgb,var(--category-accent),transparent 65%);
+  border-radius:50%; top:-88px; right:-80px; box-shadow:0 0 0 14px color-mix(in srgb,var(--category-accent),transparent 94%),0 0 0 30px color-mix(in srgb,var(--category-accent),transparent 96%); pointer-events:none;
+}
+.preview-card.category-preview-graduation.design-1 .cover-face,
+.preview-card.category-preview-graduation.design-8 .cover-face,
+.preview-card.category-preview-graduation.design-12 .cover-face,
+.preview-card.category-preview-graduation.design-16 .cover-face {
+  background:linear-gradient(155deg,#142943,#294a70 62%,#a88d60); color:#fff8e9;
+}
+.preview-card.category-preview-graduation.design-1 .cover-face h2,
+.preview-card.category-preview-graduation.design-8 .cover-face h2,
+.preview-card.category-preview-graduation.design-12 .cover-face h2,
+.preview-card.category-preview-graduation.design-16 .cover-face h2 { color:#fff8e9; }
+.preview-card.category-preview-graduation.design-5 .cover-face,
+.preview-card.category-preview-graduation.design-18 .cover-face { background:linear-gradient(145deg,#f5e8e9,#ead4da); }
+.preview-card.category-preview-graduation.design-3 .cover-face,
+.preview-card.category-preview-graduation.design-17 .cover-face { background:linear-gradient(145deg,#eaf0e8,#d7e2d4); }
+.preview-card.category-preview-graduation .inside-face {
+  background:linear-gradient(160deg,#fffefa,var(--category-soft));
+  color:#344b67; gap:17px;
+}
+.graduation-hero,.graduation-letter,.graduation-timeline,.graduation-gallery,.graduation-location,.graduation-gratitude,.graduation-rsvp {
+  width:100%; position:relative; z-index:1;
+}
+.graduation-hero { text-align:center; padding:10px 4px 22px; border-bottom:1px solid #526b8a35; }
+.graduation-eyebrow,.graduation-letter>span,.graduation-timeline>span,.graduation-gallery>span,.graduation-location>span,.graduation-gratitude>span,.graduation-rsvp>span {
+  display:block; color:var(--category-accent); font-size:8px; font-weight:850; letter-spacing:2px; text-transform:uppercase;
+}
+.graduation-hero h2 { margin:13px 0 6px; color:#263d5b; font:clamp(27px,5vw,36px)/1.1 Georgia,serif; }
+.graduation-hero p { margin:0 0 12px; font-size:11px; letter-spacing:.5px; }
+.graduation-hero strong { display:inline-block; padding:7px 13px; border:1px solid #b99d6a88; color:#9a7a45; font:italic 12px Georgia,serif; }
+.graduation-letter { padding:17px; background:#ffffffa8; border-left:2px solid #b99d6a; }
+.graduation-letter p,.graduation-gratitude p { margin:9px 0 0; font:italic 13px/1.8 Georgia,serif; }
+.graduation-timeline h3,.graduation-gallery h3,.graduation-location h3,.graduation-rsvp h3 { margin:8px 0 14px; color:#263d5b; font:23px/1.2 Georgia,serif; }
+.graduation-timeline ol { list-style:none; margin:0; padding:0 0 0 10px; border-left:1px solid #b99d6a88; }
+.graduation-timeline li { position:relative; display:grid; grid-template-columns:58px 1fr; gap:10px; padding:0 0 13px 13px; font-size:11px; line-height:1.5; }
+.graduation-timeline li:before { content:""; position:absolute; left:-14px; top:4px; width:7px; height:7px; border-radius:50%; background:#b99d6a; box-shadow:0 0 0 4px #b99d6a20; }
+.graduation-timeline li b { color:#9a7a45; font-size:10px; }
+.graduation-gallery>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.graduation-gallery img { width:100%; height:95px; object-fit:cover; border-radius:7px; }
+.graduation-location { padding:15px; text-align:center; background:#e8edf4; border-radius:8px; }
+.graduation-location h3 { margin-bottom:8px; font-size:18px; }
+.graduation-location a { color:#526b8a; font-size:11px; font-weight:750; text-decoration:underline; }
+.graduation-gratitude { padding:17px; text-align:center; border-top:1px solid #b99d6a77; border-bottom:1px solid #b99d6a77; }
+.graduation-gratitude em { display:block; margin-top:12px; color:#9a7a45; font:italic 15px/1.6 Georgia,serif; }
+.graduation-rsvp { display:flex; flex-direction:column; gap:9px; padding:18px; background:#fff; border:1px solid #dce3eb; border-radius:10px; box-shadow:0 8px 25px #233d5b0c; }
+.graduation-rsvp h3 { margin:0 0 5px; font-size:22px; }
+.graduation-rsvp input,.graduation-rsvp select,.graduation-rsvp textarea { width:100%; min-height:39px; padding:10px 11px; border:1px solid #dce2e9; border-radius:6px; background:#fbfcfe; color:#344b67; font:12px inherit; }
+.graduation-rsvp textarea { min-height:66px; resize:vertical; }
+.graduation-rsvp button { min-height:42px; border:0; border-radius:6px; background:#263f60; color:#fff; font-size:11px; font-weight:800; letter-spacing:.3px; cursor:pointer; }
+.graduation-signoff { padding-top:8px; color:#9a7a45; font-size:8px; font-weight:850; letter-spacing:2px; text-align:center; }
+@keyframes graduation-rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.preview-card.category-preview-graduation.is-opened .graduation-hero,
+.preview-card.category-preview-graduation.is-opened .graduation-letter,
+.preview-card.category-preview-graduation.is-opened .graduation-timeline,
+.preview-card.category-preview-graduation.is-opened .graduation-gallery,
+.preview-card.category-preview-graduation.is-opened .graduation-location,
+.preview-card.category-preview-graduation.is-opened .graduation-gratitude,
+.preview-card.category-preview-graduation.is-opened .graduation-rsvp { animation:graduation-rise .65s both; }
+.preview-card.category-preview-graduation.is-opened .graduation-timeline { animation-delay:.12s; }
+.preview-card.category-preview-graduation.is-opened .graduation-gallery { animation-delay:.2s; }
+@media(max-width:520px) {
+  .graduation-gallery img { height:76px; }
+  .graduation-rsvp { padding:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .preview-card.category-preview-graduation.is-opened .graduation-hero,
+  .preview-card.category-preview-graduation.is-opened .graduation-letter,
+  .preview-card.category-preview-graduation.is-opened .graduation-timeline,
+  .preview-card.category-preview-graduation.is-opened .graduation-gallery,
+  .preview-card.category-preview-graduation.is-opened .graduation-location,
+  .preview-card.category-preview-graduation.is-opened .graduation-gratitude,
+  .preview-card.category-preview-graduation.is-opened .graduation-rsvp { animation:none; }
+}
