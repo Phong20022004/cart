@@ -95,23 +95,27 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm", placeholder: "Nhà hàng / địa chỉ" },
       { key: "theme", label: "Chủ đề trang trí", placeholder: "Gấu, mây, pastel..." },
     ] },
-  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 48, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 58, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
     fields: [
       { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
       { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
+      { key: "faculty", label: "Khoa / Lớp / Niên khóa", placeholder: "Khoa Công nghệ thông tin · K2023" },
+      { key: "ceremonyName", label: "Tên buổi lễ / buổi tiệc", placeholder: "Lễ tốt nghiệp & tiệc tri ân" },
       { key: "degree", label: "Bậc học / Khóa", placeholder: "Class of 2027" },
       { key: "slogan", label: "Slogan / câu truyền cảm hứng", placeholder: "The best is yet to come..." },
       { key: "date", label: "Ngày buổi lễ / tiệc", placeholder: "", type: "date" },
       { key: "time", label: "Thời gian", placeholder: "17:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
       { key: "mapUrl", label: "Liên kết bản đồ", placeholder: "https://maps.google.com/..." },
-      { key: "intro", label: "Thư mời / lời dẫn", placeholder: "Trân trọng kính mời bạn đến chung vui..." },
-      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "08:00 | Check-in\\n08:30 | Khai mạc\\n09:00 | Trao bằng\\n10:00 | Chụp ảnh lưu niệm" },
+      { key: "intro", label: "Thư mời / lời dẫn", placeholder: "Trân trọng kính mời bạn đến chung vui...", type: "textarea" },
+      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "08:00 | Check-in\\n08:30 | Khai mạc\\n09:00 | Trao bằng\\n10:00 | Chụp ảnh lưu niệm", type: "textarea" },
       { key: "photo", label: "Ảnh chân dung / ảnh bìa (URL)", placeholder: "https://..." },
       { key: "photo2", label: "Ảnh kỷ niệm 2 (URL)", placeholder: "https://..." },
       { key: "photo3", label: "Ảnh kỷ niệm 3 (URL)", placeholder: "https://..." },
-      { key: "gratitude", label: "Lời tri ân", placeholder: "Cảm ơn gia đình, thầy cô và bạn bè..." },
-      { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
+      { key: "gratitude", label: "Lời tri ân", placeholder: "Cảm ơn gia đình, thầy cô và bạn bè...", type: "textarea" },
+      { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins...", type: "textarea" },
+      { key: "hashtag", label: "Hashtag của khóa / sự kiện", placeholder: "#ClassOf2027" },
+      { key: "afterParty", label: "Thông tin tiệc sau lễ", placeholder: "Thời gian, địa điểm và hoạt động...", type: "textarea" },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
   { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 12, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
@@ -189,7 +193,7 @@ const names: Record<CategoryId, string[]> = {
   birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
-  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion", "Midnight Scholar", "Ivory Laureate", "Campus Memories", "Minimal Degree", "Royal Academia", "Sunrise Horizon", "Botanical Graduate", "The Last Bell", "Black Tie Graduate", "Crimson Legacy", "Blue Hour", "Lavender Dreams", "Architecture of Success", "Polaroid Memories", "The Honors Edition", "Emerald Scholar", "Sunset Journey", "Minimal Monogram", "Starlight Future", "Vintage Yearbook", "Pearl & Laurel", "Digital Future", "Garden of Dreams", "The Final Chapter", "Celestial Graduate", "Modernist Portfolio", "Sage Ceremony", "Rosewood Diploma", "Arctic Silver", "Sunset Commencement", "Museum Edition", "Terracotta Scholar", "Digital Nomad", "Laurel Society", "Coastal Graduate", "Aurora Class"],
+  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion", "Midnight Scholar", "Ivory Laureate", "Campus Memories", "Minimal Degree", "Royal Academia", "Sunrise Horizon", "Botanical Graduate", "The Last Bell", "Black Tie Graduate", "Crimson Legacy", "Blue Hour", "Lavender Dreams", "Architecture of Success", "Polaroid Memories", "The Honors Edition", "Emerald Scholar", "Sunset Journey", "Minimal Monogram", "Starlight Future", "Vintage Yearbook", "Pearl & Laurel", "Digital Future", "Garden of Dreams", "The Final Chapter", "Celestial Graduate", "Modernist Portfolio", "Sage Ceremony", "Rosewood Diploma", "Arctic Silver", "Sunset Commencement", "Museum Edition", "Terracotta Scholar", "Digital Nomad", "Laurel Society", "Coastal Graduate", "Aurora Class", "Velvet Commencement", "Cobalt Ceremony", "The Golden Tassel", "Modern Muse", "Laurel & Linen", "Digital Frontier", "The Graduate Society", "Monumental Class", "Pearl Diploma", "Sunset on Campus"],
   anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years"],
   engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge", "Champagne Promise", "Modern Heirloom Ring", "Olive Vows", "Satin Ceremony", "The Engagement Edit"],
   event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours"],
@@ -317,6 +321,9 @@ export default function Home() {
   const [birthdayWishes, setBirthdayWishes] = useState<string[]>([]);
   const [countdownNow, setCountdownNow] = useState(Date.now());
   const birthdayAudioRef = useRef<HTMLAudioElement>(null);
+  const graduationAudioRef = useRef<HTMLAudioElement>(null);
+  const [graduationMusicPlaying, setGraduationMusicPlaying] = useState(false);
+  const [graduationEffect, setGraduationEffect] = useState<"confetti" | "petals" | "sparkles" | "reveal" | "none">("confetti");
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
@@ -366,6 +373,17 @@ export default function Home() {
     if (birthdayMusicPlaying) void birthdayAudioRef.current.play().catch(() => setBirthdayMusicPlaying(false));
     else birthdayAudioRef.current.pause();
   }, [birthdayMusicPlaying, values.audio]);
+
+  useEffect(() => {
+    setGraduationMusicPlaying(false);
+    setGraduationEffect("confetti");
+  }, [selected?.id]);
+
+  useEffect(() => {
+    if (!graduationAudioRef.current) return;
+    if (graduationMusicPlaying && selected?.category === "graduation") void graduationAudioRef.current.play().catch(() => setGraduationMusicPlaying(false));
+    else graduationAudioRef.current.pause();
+  }, [graduationMusicPlaying, values.audio, selected?.category]);
 
   useEffect(() => {
     if (!selected || selected.category !== "wedding" || weddingMode !== "vertical" || !autoScroll) return;
@@ -486,7 +504,7 @@ export default function Home() {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.style % 58) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 58) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
               </button>
               <div className="template-info"><div><div className="template-title-row"><h3>{item.name}</h3>{item.featured && <span className="template-featured">ĐỀ XUẤT</span>}</div><p>{cat.name} · Mã {item.id.toUpperCase()}</p></div><button onClick={() => openEditor(item)}>Xem & tùy chỉnh ↗</button></div>
@@ -527,7 +545,8 @@ export default function Home() {
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
               <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
               <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
-              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label>{field.type === "textarea" ? <textarea id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /> : <input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} />}</div>)}
+              {selected.category === "graduation" && <div className="field graduation-effect-setting"><label htmlFor="graduation-effect">Hiệu ứng khi mở thiệp</label><select id="graduation-effect" value={graduationEffect} onChange={e=>setGraduationEffect(e.target.value as typeof graduationEffect)}><option value="confetti">Pháo giấy tốt nghiệp</option><option value="petals">Cánh hoa bay</option><option value="sparkles">Ánh sáng lấp lánh</option><option value="reveal">Hiện nội dung từng phần</option><option value="none">Không hiệu ứng</option></select><small>Hiệu ứng được áp dụng trực tiếp trong bản xem trước.</small></div>}
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
               <section className="guest-manager">
@@ -565,7 +584,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + (selected.style % 48) + " graduation-layout-" + graduationLayout : "") + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 58) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + selected.style + " graduation-layout-" + graduationLayout + " graduation-effect-" + graduationEffect : "") + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "graduation" ? <>
                       <div className="graduation-cover-top"><span>COMMENCEMENT</span><b>✦</b><span>CLASS OF {values.degree || "2027"}</span></div>
@@ -668,8 +687,8 @@ export default function Home() {
                         {values.intro && <section className="graduation-letter"><span>A PERSONAL INVITATION</span><p>{values.intro}</p></section>}
                         {values.timeline && <section className="graduation-timeline"><span>CELEBRATION SCHEDULE</span><h3>Lịch trình buổi lễ</h3><ol>{values.timeline.split(/\r?\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{(parts[0]||"").trim()}</b><span>{(parts.slice(1).join("|")||"Hoạt động").trim()}</span></li>;})}</ol></section>}
                         {(values.photo || values.photo2 || values.photo3) && <section className="graduation-gallery"><span>THE JOURNEY SO FAR</span><h3>Những khoảnh khắc đáng nhớ</h3><div>{[values.photo,values.photo2,values.photo3].filter(Boolean).map((url,index)=><img key={url} src={url} alt={"Kỷ niệm tốt nghiệp "+(index+1)}/>)}</div></section>}
-                        {(values.venue || values.mapUrl) && <section className="graduation-location"><span>MEET ME THERE</span><h3>{values.venue || "Địa điểm tổ chức"}</h3>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở bản đồ chỉ đường ↗</a>}</section>}
-                        {(values.gratitude || values.futureMessage) && <section className="graduation-gratitude"><span>WITH GRATITUDE & HOPE</span>{values.gratitude && <p>{values.gratitude}</p>}{values.futureMessage && <em>{values.futureMessage}</em>}</section>}
+                        {(values.venue || values.mapUrl || values.afterParty) && <section className="graduation-location"><span>MEET ME THERE</span><h3>{values.venue || "Địa điểm tổ chức"}</h3>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở bản đồ chỉ đường ↗</a>}{values.afterParty && <p className="graduation-afterparty"><b>AFTER PARTY</b><br/>{values.afterParty}</p>}</section>}
+                        {(values.gratitude || values.futureMessage || values.hashtag) && <section className="graduation-gratitude"><span>WITH GRATITUDE & HOPE</span>{values.gratitude && <p>{values.gratitude}</p>}{values.futureMessage && <em>{values.futureMessage}</em>}{values.hashtag && <strong className="graduation-hashtag">{values.hashtag}</strong>}</section>}
                         {rsvpEnabled && <form className="graduation-rsvp" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã lưu xác nhận trên trình duyệt này. Muốn đồng bộ phản hồi của khách trên nhiều thiết bị, CART cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");setRsvpReply("");}}>
                           <span>PLEASE RSVP</span><h3>Bạn sẽ tham dự chứ?</h3>
                           <input required placeholder="Họ tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/>
@@ -707,7 +726,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+              <div className="preview-actions">{selected.category === "graduation" && <><audio ref={graduationAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle graduation-music-toggle" disabled={!values.audio} onClick={()=>setGraduationMusicPlaying(v=>!v)}>{graduationMusicPlaying ? "Ⅱ Tắt nhạc tốt nghiệp" : "♫ Phát nhạc tốt nghiệp"}</button><small>{values.audio ? "Nhạc nền thiệp tốt nghiệp" : "Thêm URL audio trong thông tin thiệp để bật nhạc."}</small></>}{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
         </section>
