@@ -50,6 +50,13 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "18:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
       { key: "theme", label: "Chủ đề / Dress code", placeholder: "Pastel, white party..." },
+      { key: "photo", label: "Ảnh bìa / Ảnh nhân vật chính (URL)", placeholder: "https://..." },
+      { key: "gallery", label: "Album ảnh (các URL, phân cách bằng dấu phẩy)", placeholder: "https://anh-1.jpg, https://anh-2.jpg" },
+      { key: "story", label: "Lời nhắn / Kỷ niệm", placeholder: "Những khoảnh khắc đáng nhớ..." },
+      { key: "venueName", label: "Tên địa điểm tổ chức", placeholder: "Nhà hàng / quán cà phê / tại nhà..." },
+      { key: "mapUrl", label: "Liên kết bản đồ / chỉ đường", placeholder: "https://maps.google.com/..." },
+      { key: "contactName", label: "Tên người liên hệ / phụ huynh", placeholder: "Tên ba mẹ / người tổ chức" },
+      { key: "contactPhone", label: "Số điện thoại liên hệ", placeholder: "090..." },
       { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
     ] },
   { id: "grand-opening", name: "Grand Opening", subtitle: "Khai trương", count: 12, defaultTitle: "Grand Opening", defaultHost: "Tên cửa hàng / doanh nghiệp",
@@ -263,6 +270,12 @@ export default function Home() {
   const [rsvpReply, setRsvpReply] = useState("");
   const [rsvpGuestName, setRsvpGuestName] = useState("");
   const [rsvpGuestMessage, setRsvpGuestMessage] = useState("");
+  const [birthdayMusicPlaying, setBirthdayMusicPlaying] = useState(false);
+  const [birthdayLikes, setBirthdayLikes] = useState(0);
+  const [birthdayWish, setBirthdayWish] = useState("");
+  const [birthdayWishes, setBirthdayWishes] = useState<string[]>([]);
+  const [countdownNow, setCountdownNow] = useState(Date.now());
+  const birthdayAudioRef = useRef<HTMLAudioElement>(null);
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
@@ -293,6 +306,25 @@ export default function Home() {
     if (!selected) return;
     setGuestRows((old) => old.map((guest) => guest.templateId === selected.id ? guest : { ...guest, templateId: selected.id }));
   }, [selected?.id]);
+
+  useEffect(() => {
+    if (!selected || selected.category !== "birthday") return;
+    const timer = window.setInterval(() => setCountdownNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [selected?.id]);
+
+  useEffect(() => {
+    setBirthdayMusicPlaying(false);
+    setBirthdayLikes(0);
+    setBirthdayWish("");
+    setBirthdayWishes([]);
+  }, [selected?.id]);
+
+  useEffect(() => {
+    if (!birthdayAudioRef.current) return;
+    if (birthdayMusicPlaying) void birthdayAudioRef.current.play().catch(() => setBirthdayMusicPlaying(false));
+    else birthdayAudioRef.current.pause();
+  }, [birthdayMusicPlaying, values.audio]);
 
   useEffect(() => {
     if (!selected || selected.category !== "wedding" || weddingMode !== "vertical" || !autoScroll) return;
@@ -495,7 +527,16 @@ export default function Home() {
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
-                    {selected.category === "wedding" ? layoutMode === "save-date" ? <>
+                    {selected.category === "birthday" ? <>
+                      <span className="birthday-kicker">✦ YOU ARE INVITED ✦</span>
+                      <div className="birthday-cover-art">{values.photo ? <img src={values.photo} alt="Ảnh nhân vật chính" /> : <span>🎂</span>}</div>
+                      <span className="birthday-age">{values.age || "A SPECIAL DAY"}</span>
+                      <h2>{values.title || "Happy Birthday"}</h2>
+                      <h3>{values.celebrant || values.host || "Tên nhân vật chính"}</h3>
+                      <p>{values.guest || "Hãy đến chung vui và tạo nên những kỷ niệm thật đẹp cùng chúng mình!"}</p>
+                      <span className="birthday-cover-date">{values.date || "Ngày tổ chức"} {values.time ? " · " + values.time : ""}</span>
+                      <span className="birthday-open-hint">SCROLL TO CELEBRATE ↓</span>
+                    </> : selected.category === "wedding" ? layoutMode === "save-date" ? <>
                        <div className="save-date-top"><span className="save-date-play">▶</span><span className="save-date-mark">⌁</span></div>
                        <div className="save-date-heading"><span className="save-date-script">Save</span><span className="save-date-the">THE</span><span className="save-date-script save-date-date">Date</span></div>
                        <p className="save-date-tagline">{values.coverCaption || "At this moment"}<br/><span>{values.coverSubtitle || "love and being loved happen at the same time"}</span></p>
@@ -515,7 +556,36 @@ export default function Home() {
                     </>}
                   </div>
                   <div className={"inside-face " + (selected.category === "wedding" ? "wedding-inside" : "")}>
-                    {selected.category === "wedding" ? <>
+                    {selected.category === "birthday" ? <>
+                      <section className="birthday-section birthday-countdown">
+                        <span className="birthday-eyebrow">THE PARTY BEGINS IN</span><h2>Đếm ngược đến ngày vui</h2>
+                        {(() => {
+                          const target = values.date ? new Date(values.date + "T" + (values.time || "00:00") + ":00").getTime() : 0;
+                          const total = Math.max(0, Math.floor((target - countdownNow) / 1000));
+                          const parts = [{label:"Ngày",value:Math.floor(total/86400)},{label:"Giờ",value:Math.floor(total%86400/3600)},{label:"Phút",value:Math.floor(total%3600/60)},{label:"Giây",value:total%60}];
+                          return <div className="birthday-countdown-grid">{parts.map(part=><div key={part.label}><b>{String(part.value).padStart(2,"0")}</b><small>{part.label}</small></div>)}</div>;
+                        })()}
+                        {!values.date && <small>Hãy nhập ngày tổ chức để kích hoạt đồng hồ.</small>}
+                      </section>
+                      <section className="birthday-section birthday-calendar"><span className="birthday-eyebrow">SAVE THE DATE</span><h2>Ngày đặc biệt</h2>
+                        <div className="birthday-calendar-card"><b>{values.date ? new Date(values.date + "T12:00:00").toLocaleDateString("vi-VN",{month:"long",year:"numeric"}) : "Lịch sinh nhật"}</b><strong>♡ {values.date ? new Date(values.date + "T12:00:00").getDate() : "♡"}</strong><span>{values.time || "Thời gian sẽ cập nhật"}</span></div>
+                      </section>
+                      <section className="birthday-section"><span className="birthday-eyebrow">MEMORIES & MOMENTS</span><h2>Album kỷ niệm</h2>
+                        {values.story && <p className="birthday-story">{values.story}</p>}
+                        <div className="birthday-gallery">{(values.gallery || "").split(",").map(url=>url.trim()).filter(Boolean).slice(0,8).map((url,index)=><img key={url+index} src={url} alt={"Ảnh kỷ niệm "+(index+1)}/>)}</div>
+                      </section>
+                      <section className="birthday-section birthday-location"><span className="birthday-eyebrow">PARTY ADDRESS</span><h2>{values.venueName || "Địa điểm tổ chức"}</h2><p>{values.venue || "Địa chỉ sẽ được cập nhật"}</p>
+                        {(values.mapUrl || values.venue) && <a className="birthday-action-link" href={values.mapUrl || "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(values.venue)} target="_blank" rel="noreferrer">⌖ Mở bản đồ / Chỉ đường</a>}
+                      </section>
+                      {(values.contactPhone || values.contactName) && <section className="birthday-section birthday-contact"><span className="birthday-eyebrow">NEED HELP?</span><h2>Thông tin liên hệ</h2><p>{values.contactName}</p>{values.contactPhone && <a href={"tel:"+values.contactPhone.replace(/[^+\d]/g,"")}>☎ {values.contactPhone} · Gọi ngay</a>}</section>}
+                      <section className="birthday-section birthday-interactions"><span className="birthday-eyebrow">SEND SOME LOVE</span><h2>Gửi lời chúc sinh nhật</h2>
+                        <button type="button" className="birthday-heart-button" onClick={()=>setBirthdayLikes(v=>v+1)}>♥ Thả tim · {birthdayLikes}</button>
+                        <form onSubmit={e=>{e.preventDefault();const message=birthdayWish.trim();if(!message)return;setBirthdayWishes(old=>[message,...old].slice(0,20));setBirthdayWish("");}}>
+                          <textarea aria-label="Lời chúc sinh nhật" value={birthdayWish} onChange={e=>setBirthdayWish(e.target.value)} placeholder="Viết lời chúc của bạn..."/><button type="submit">Gửi lời chúc ✨</button>
+                        </form>
+                        <div className="birthday-wish-list">{birthdayWishes.map((wish,index)=><p key={index}>💌 {wish}</p>)}</div>
+                      </section>
+                    </> : selected.category === "wedding" ? <>
                       <div className="magazine-inside-head"><span>OUR LOVE BEGINS</span><span>THE WEDDING JOURNAL · 2027</span></div>
                       <h2 className="inside-couple">{values.bride || "Tên cô dâu"} <i>&</i> {values.groom || "Tên chú rể"}</h2>
                       <p className="magazine-intro">{personalizedGreeting(previewGuestName)}</p>
@@ -541,7 +611,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="preview-actions">{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <audio controls preload="none" src={values.audio} className="preview-audio"/>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
+              <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <audio controls preload="none" src={values.audio} className="preview-audio"/>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
         </section>
