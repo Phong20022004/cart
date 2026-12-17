@@ -167,9 +167,9 @@ function parseGuestCsv(text: string): Array<{name:string;email:string;phone:stri
     const ch = text[i];
     if (ch === '"' && quoted && text[i + 1] === '"') { cell += '"'; i++; }
     else if (ch === '"') quoted = !quoted;
-    else if ((ch === "," || ch === ";" || ch === "\\t") && !quoted) { row.push(cell.trim()); cell = ""; }
-    else if ((ch === "\\n" || ch === "\\r") && !quoted) {
-      if (ch === "\\r" && text[i + 1] === "\\n") i++;
+    else if ((ch === "," || ch === ";" || ch === "\t") && !quoted) { row.push(cell.trim()); cell = ""; }
+    else if ((ch === "\n" || ch === "\r") && !quoted) {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
       row.push(cell.trim()); if (row.some(Boolean)) rows.push(row); row = []; cell = "";
     } else cell += ch;
   }
@@ -339,7 +339,7 @@ export default function Home() {
   function exportGuestAssignments() {
     const header=["Tên khách","Email","Điện thoại","Nhóm khách","Mã thiệp","Tên mẫu thiệp","Trạng thái"];
     const lines=[header,...guestRows.map(g=>{const t=templates.find(x=>x.id===g.templateId);return [g.name,g.email,g.phone,g.group,g.inviteCode,t?.name||g.templateId,g.status];})];
-    const csv="\\uFEFF"+lines.map(line=>line.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const csv="\uFEFF"+lines.map(line=>line.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CART_guest_invitation_mapping.csv";a.click();URL.revokeObjectURL(url);
   }
 
