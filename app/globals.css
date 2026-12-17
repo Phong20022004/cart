@@ -761,3 +761,44 @@ export default function Home() {
 .preview-card.category-preview-wedding.layout-compact .cover-face .design-ornament{font-size:28px}
 .preview-card.category-preview-wedding.layout-compact .cover-face h2{font-size:25px}
 .preview-card.category-preview-wedding.layout-classic .cover-face:before{content:"";position:absolute;inset:17px;border:1px solid currentColor;opacity:.28;pointer-events:none}
+
+/* Wedding collection W61-W68: styles mapped to the final eight selectable cards */
+
+.preview-card.wedding-skin-w61{--paper:#e8e1d8!important;--ink:#806a58!important}
+.preview-card.wedding-skin-w61 .cover-face,.preview-card.wedding-skin-w61 .inside-face{background:linear-gradient(145deg,#fbf7f1,#d9c9b9);color:#806a58}
+.template-art.wedding-skin-w61{background:linear-gradient(145deg,#fbf7f1,#d9c9b9)!important;color:#806a58!important}
+
+.preview-card.wedding-skin-w62{--paper:#e7eadf!important;--ink:#667657!important}
+.preview-card.wedding-skin-w62 .cover-face,.preview-card.wedding-skin-w62 .inside-face{background:radial-gradient(circle at 18% 18%,#fff9,transparent 30%),linear-gradient(145deg,#f8f8ef,#d3ddc8);color:#667657}
+.template-art.wedding-skin-w62{background:radial-gradient(circle at 18% 18%,#fff9,transparent 30%),linear-gradient(145deg,#f8f8ef,#d3ddc8)!important;color:#667657!important}
+
+.preview-card.wedding-skin-w63{--paper:#f2e3e5!important;--ink:#9b6875!important}
+.preview-card.wedding-skin-w63 .cover-face,.preview-card.wedding-skin-w63 .inside-face{background:linear-gradient(145deg,#fff7f7,#e8cbd3);color:#9b6875}
+.template-art.wedding-skin-w63{background:linear-gradient(145deg,#fff7f7,#e8cbd3)!important;color:#9b6875!important}
+
+.preview-card.wedding-skin-w64{--paper:#e4e9ef!important;--ink:#52677e!important}
+.preview-card.wedding-skin-w64 .cover-face,.preview-card.wedding-skin-w64 .inside-face{background:linear-gradient(145deg,#f7f9fc,#c7d3e0);color:#52677e}
+.template-art.wedding-skin-w64{background:linear-gradient(145deg,#f7f9fc,#c7d3e0)!important;color:#52677e!important}
+
+.preview-card.wedding-skin-w65{--paper:#f0e7d5!important;--ink:#94784c!important}
+.preview-card.wedding-skin-w65 .cover-face,.preview-card.wedding-skin-w65 .inside-face{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#fff9eb,#e4d2ad);color:#94784c}
+.template-art.wedding-skin-w65{background:radial-gradient(ellipse at 50% 0,#fff9,transparent 45%),linear-gradient(145deg,#fff9eb,#e4d2ad)!important;color:#94784c!important}
+
+.preview-card.wedding-skin-w66{--paper:#e5eee8!important;--ink:#557b69!important}
+.preview-card.wedding-skin-w66 .cover-face,.preview-card.wedding-skin-w66 .inside-face{background:linear-gradient(145deg,#f7fbf7,#c8ddd1);color:#557b69}
+.template-art.wedding-skin-w66{background:linear-gradient(145deg,#f7fbf7,#c8ddd1)!important;color:#557b69!important}
+
+.preview-card.wedding-skin-w67{--paper:#282633!important;--ink:#dfc79b!important}
+.preview-card.wedding-skin-w67 .cover-face,.preview-card.wedding-skin-w67 .inside-face{background:radial-gradient(ellipse at 50% 0,#5a4b61,transparent 55%),linear-gradient(145deg,#211d2b,#403343);color:#dfc79b}
+.template-art.wedding-skin-w67{background:radial-gradient(ellipse at 50% 0,#5a4b61,transparent 55%),linear-gradient(145deg,#211d2b,#403343)!important;color:#dfc79b!important}
+
+.preview-card.wedding-skin-w68{--paper:#eee7df!important;--ink:#8b6c5a!important}
+.preview-card.wedding-skin-w68 .cover-face,.preview-card.wedding-skin-w68 .inside-face{background:linear-gradient(135deg,#fffaf4,#e2d0c0);color:#8b6c5a}
+.template-art.wedding-skin-w68{background:linear-gradient(135deg,#fffaf4,#e2d0c0)!important;color:#8b6c5a!important}
+
+.preview-card.wedding-skin-w61 .cover-face:before,.preview-card.wedding-skin-w65 .cover-face:before{content:"";position:absolute;inset:15px;border:1px solid currentColor;opacity:.4;pointer-events:none}
+.preview-card.wedding-skin-w62 .cover-face:before{content:"❧  ❀  ❧";position:absolute;top:22px;left:0;right:0;text-align:center;font-size:19px;letter-spacing:5px;opacity:.65}
+.preview-card.wedding-skin-w63 .cover-face:before{content:"♡";position:absolute;top:22px;left:0;right:0;text-align:center;font-size:27px;opacity:.5}
+.preview-card.wedding-skin-w64 .cover-face:before{content:"";position:absolute;inset:12px;border:3px double currentColor;opacity:.35;pointer-events:none}
+.preview-card.wedding-skin-w67 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:22px;left:0;right:0;text-align:center;letter-spacing:10px;color:#dfc79b}
+.preview-card.wedding-skin-w68 .cover-face:before{content:"THE WEDDING EDITION";position:absolute;top:20px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:2px;opacity:.6}
