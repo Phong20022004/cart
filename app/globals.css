@@ -1267,6 +1267,14 @@ footer .logo span { color:#ff8b83; }
 }
 .category-cover-kicker { font-size:9px; letter-spacing:2.4px; font-weight:850; text-align:center; }
 .category-cover-symbol { font:52px/1 Georgia,serif; color:var(--category-accent); margin:10px 0; }
+.preview-card .cover-face .category-cover-photo,
+.preview-card .cover-face .wedding-cover-photo {
+  display:block; width:min(100%,280px); max-height:210px; object-fit:cover;
+  aspect-ratio:4/3; border-radius:16px; margin:8px auto 12px;
+  border:5px solid rgba(255,255,255,.88); box-shadow:0 12px 28px rgba(35,25,20,.18);
+}
+.preview-card .cover-face .category-cover-photo { width:min(100%,230px); max-height:170px; }
+
 .preview-card .cover-face .category-cover-date { font-size:11px; letter-spacing:1px; font-weight:700; }
 .preview-card .cover-face h2 { max-width:100%; font:clamp(29px,5vw,43px)/1.12 Georgia,serif; text-align:center; color:var(--category-accent); }
 .preview-card .cover-face h3 { font:italic 17px Georgia,serif; color:color-mix(in srgb,var(--category-accent),#333 20%); }
