@@ -4901,3 +4901,77 @@ footer .logo span { color:#ff8b83; }
 .template-art.anniversary-skin-a132 .design-top,.template-art.anniversary-skin-a132 .design-title,.template-art.anniversary-skin-a132 .design-script,.template-art.anniversary-skin-a132 .design-bottom,.template-art.anniversary-skin-a132 .design-ornament{color:#53796b!important}
 .preview-card.anniversary-skin-a132{--paper:#e3eee9!important;--ink:#53796b!important;--category-accent:#53796b!important}
 .preview-card.anniversary-skin-a132 .cover-face,.preview-card.anniversary-skin-a132 .inside-face{background:radial-gradient(circle at 85% 18%,#ffffffb8,transparent 34%),linear-gradient(145deg,#e3eee9,#e3e5eb)!important;color:#53796b!important;border-color:#53796b66}
+
+
+/* CART invitation atmosphere: floating petals, colorful hearts and soft sparkles */
+.preview-stage { position: relative; isolation: isolate; }
+.invitation-atmosphere {
+  position: absolute; inset: 0; z-index: 5; overflow: hidden;
+  pointer-events: none; contain: layout paint;
+}
+.invitation-particle {
+  position: absolute; left: var(--x); top: 108%;
+  display: block; line-height: 1; opacity: 0;
+  user-select: none; will-change: transform, opacity;
+  filter: drop-shadow(0 3px 5px #8d668522);
+  animation: cart-petal-rise var(--duration, 12s) var(--delay, 0s) infinite ease-in-out;
+}
+.invitation-particle.petal {
+  font-size: clamp(17px, 2.5vw, 27px);
+  color: var(--petal-color, #e9a9bd);
+  text-shadow: 0 1px 8px #fff8;
+}
+.invitation-particle.heart {
+  font-size: clamp(15px, 2vw, 23px);
+  color: var(--heart-color, #ee7897);
+  text-shadow: 0 2px 9px #f8a8c455;
+  animation-name: cart-heart-float;
+}
+.invitation-particle.sparkle {
+  font-size: clamp(13px, 1.8vw, 20px);
+  color: #d7ad58; text-shadow: 0 0 12px #fff4b9;
+  animation-name: cart-sparkle;
+}
+.petal-1{--x:7%;--delay:-1s;--duration:13s;--petal-color:#f2a9c2}
+.petal-2{--x:20%;--delay:-8s;--duration:15s;--petal-color:#e6b7df}
+.petal-3{--x:34%;--delay:-4s;--duration:12s;--petal-color:#f3c2a3}
+.petal-4{--x:52%;--delay:-10s;--duration:16s;--petal-color:#e9a9b5}
+.petal-5{--x:72%;--delay:-6s;--duration:14s;--petal-color:#f2d18c}
+.petal-6{--x:89%;--delay:-3s;--duration:13s;--petal-color:#b8d9c2}
+.heart-1{--x:14%;--delay:-6s;--duration:11s;--heart-color:#fa7898}
+.heart-2{--x:29%;--delay:-2s;--duration:14s;--heart-color:#d98bc4}
+.heart-3{--x:45%;--delay:-9s;--duration:12s;--heart-color:#ed8c8c}
+.heart-4{--x:64%;--delay:-4s;--duration:15s;--heart-color:#e9a8c9}
+.heart-5{--x:80%;--delay:-7s;--duration:12s;--heart-color:#f1a36f}
+.heart-6{--x:95%;--delay:-1s;--duration:14s;--heart-color:#d98fa8}
+.sparkle-1{--x:24%;--delay:-2s;--duration:8s}
+.sparkle-2{--x:43%;--delay:-5s;--duration:10s}
+.sparkle-3{--x:68%;--delay:-7s;--duration:9s}
+.sparkle-4{--x:85%;--delay:-3s;--duration:11s}
+@keyframes cart-petal-rise {
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.65);opacity:0}
+  12%{opacity:.78}
+  50%{transform:translate3d(34px,-55vh,0) rotate(170deg) scale(1);opacity:.72}
+  88%{opacity:.5}
+  100%{transform:translate3d(-24px,-112vh,0) rotate(340deg) scale(.78);opacity:0}
+}
+@keyframes cart-heart-float {
+  0%{transform:translate3d(0,0,0) scale(.55) rotate(-12deg);opacity:0}
+  18%{opacity:.82}
+  52%{transform:translate3d(-25px,-52vh,0) scale(1.12) rotate(12deg);opacity:.85}
+  100%{transform:translate3d(24px,-108vh,0) scale(.72) rotate(-10deg);opacity:0}
+}
+@keyframes cart-sparkle {
+  0%,100%{transform:scale(.35) rotate(0deg);opacity:0}
+  35%,65%{transform:scale(1.15) rotate(80deg);opacity:.9}
+}
+.preview-stage.is-opened .invitation-particle { animation-duration: calc(var(--duration, 12s) * .72); }
+.preview-stage.is-opened .invitation-particle.heart { filter: drop-shadow(0 0 10px #ff9fbd99); }
+.preview-stage.is-opened .invitation-particle.petal { filter: drop-shadow(0 0 9px #ffd8e799); }
+@media (prefers-reduced-motion: reduce) {
+  .invitation-particle { animation: none !important; opacity: .5; top: 12%; }
+  .invitation-particle:nth-child(3n) { top: 76%; }
+}
+@media(max-width:720px) {
+  .invitation-particle { font-size: 16px; }
+}
