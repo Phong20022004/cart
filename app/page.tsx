@@ -396,7 +396,7 @@ export default function Home() {
     const stage = previewScrollRef.current;
     const card = stage?.querySelector(".preview-card");
     if (!stage || !card) return;
-    const targets = Array.from(card.querySelectorAll(".inside-face > *, .inside-face section > h1, .inside-face section > h2, .inside-face section > h3, .inside-face section > p, .inside-face section > small, .inside-face section > li, .inside-face .wedding-extra-panel"));
+    const targets = Array.from(card.querySelectorAll(".cover-face > *, .inside-face > *, .preview-card section > h1, .preview-card section > h2, .preview-card section > h3, .preview-card section > p, .preview-card section > small, .preview-card section > li, .preview-card section > figure, .preview-card section > blockquote, .preview-card section > article, .preview-card .wedding-extra-panel, .preview-card .extra-album-preview > figure"));
     if (!("IntersectionObserver" in window)) { targets.forEach((el) => el.classList.add("scroll-revealed")); return; }
     targets.forEach((el) => el.classList.add("scroll-reveal-item"));
     const observer = new IntersectionObserver((entries) => {
