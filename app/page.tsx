@@ -168,10 +168,12 @@ const categories: CategoryInfo[] = [
       { key: "rsvpDeadline", label: "Hạn xác nhận tham dự", placeholder: "", type: "date" },
       { key: "socialLink", label: "Trang sự kiện / mạng xã hội", placeholder: "https://..." },
     ] },
-  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 66, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
+  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 84, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
     fields: [
       { key: "recipient", label: "Tên người được chúc mừng", placeholder: "Họ và tên / tên tập thể" },
       { key: "achievement", label: "Thành tựu / dịp chúc mừng", placeholder: "Thăng chức, thành lập, đạt giải..." },
+      { key: "recipientRole", label: "Danh xưng / chức danh", placeholder: "Tân giám đốc, quán quân, người đạt giải..." },
+      { key: "headline", label: "Tiêu đề lời chúc", placeholder: "Bạn đã làm được rồi!" },
       { key: "milestone", label: "Cột mốc / danh hiệu", placeholder: "Top 1, 10 năm, xuất sắc..." },
       { key: "sender", label: "Người gửi lời chúc", placeholder: "Tên cá nhân / tập thể" },
       { key: "date", label: "Ngày diễn ra", placeholder: "", type: "date" },
@@ -179,7 +181,10 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm / thông tin buổi lễ", placeholder: "Địa chỉ hoặc nền tảng trực tuyến" },
       { key: "photo", label: "Ảnh bìa / ảnh người được chúc mừng (URL)", placeholder: "https://..." },
       { key: "gallery", label: "Album ảnh kỷ niệm (URL, phân cách bằng dấu phẩy)", placeholder: "https://anh-1.jpg, https://anh-2.jpg" },
-      { key: "message", label: "Lời chúc / thông điệp", placeholder: "Viết lời chúc chân thành..." },
+      { key: "message", label: "Lời chúc / thông điệp", placeholder: "Viết lời chúc chân thành...", type: "textarea" },
+      { key: "achievementStory", label: "Câu chuyện / hành trình", placeholder: "Chia sẻ nỗ lực và khoảnh khắc đáng nhớ...", type: "textarea" },
+      { key: "quote", label: "Trích dẫn truyền cảm hứng", placeholder: "The best is yet to come..." },
+      { key: "hashtag", label: "Hashtag sự kiện", placeholder: "#ProudOfYou" },
       { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Email hoặc số điện thoại..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
@@ -216,7 +221,7 @@ const names: Record<CategoryId, string[]> = {
   event: ["Conference","Gala Night","Creative Meetup","Tech Summit","Workshop","Festival","Formal Reception","Monochrome Forum","Electric Culture","Editorial Summit","Soft Geometry","After Hours","Product Launch","Networking Night","Award Ceremony","Business Forum","Startup Demo Day","Music Showcase","Art Exhibition","Charity Fundraiser","Food & Wine Festival","Corporate Anniversary","Leadership Summit","University Open Day","Hackathon Arena","Panel Discussion","Fashion Runway","Movie Premiere","Sports Banquet","Cultural Night","Community Meetup","Science Symposium","Press Conference","VIP Reception","Outdoor Cinema","Annual Town Hall","Black Tie Summit","Aurora Awards","Neon Networking","The Grand Ballroom","Minimalist Expo","Garden Reception","Future Forward","Midnight Masquerade","Coastal Conference","Artisan Market","Golden Invitation","The Innovation Forum","Jazz & Champagne","Summer Soirée","Celestial Gathering","Urban Culture Night","Botanical Symposium","Pearl Prestige","Retro Rendezvous","Crimson Celebration","Modern Architecture","The Founder’s Table","Starlight Festival","Ivory & Gold Reception","Crystal Ballroom","Rooftop Sunset Gala","Sakura Spring Festival","Nordic Design Forum","Golden Phoenix Awards","Desert Rose Reception","Oceanfront Conference","The Velvet Lounge","Cobalt Innovation Night","White Canvas Exhibition","Lantern Light Festival","The Executive Circle","Moonlight Charity Ball","Wildflower Garden Party","Digital Future Expo","Heritage Hall Ceremony","Copper & Sage Summit","The Grand Opening Night","Starlit Awards","Modernist Assembly","The Winter Gala","Sunrise Leadership Forum","Mosaic Culture Festival","The Signature Reception","Aurora Lights Gala","Executive Roundtable","Creative Industry Mixer","Open-Air Cinema Night","Innovation Showcase","Luxury Garden Dinner","Global Culture Festival","Theatre Opening Night","Digital Creators Meetup","Sustainable Future Forum","Champagne Reception","Summer Rooftop Party","Founders & Investors Night","Museum After Dark","International Student Festival","Ocean Blue Conference","Golden Hour Celebration","The Grand Finale"],
   longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration", "Jade Pavilion", "Pine & Cloud", "Golden Peony", "Red Seal Blessing", "Evergreen Blessing"],
   housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door", "Sunday Atelier", "Terracotta Home", "Japandi Welcome", "The New Address", "Olive Housewarming"],
-  congratulations: ["Golden Achievement", "You Did It!", "Proud of You", "Champagne Success", "Bright Future", "A Star Is Born", "Royal Laurel", "Confetti Celebration", "Emerald Milestone", "Blue Horizon", "Elegant Congratulations", "Modern Success", "New Heights", "Bloom & Shine", "The Big Win", "Silver Prestige", "Sunrise of Success", "Bold & Brilliant", "Pearl Excellence", "Trophy Moment", "Career Milestone", "Grand Applause", "Forever Inspiring", "The Celebration Edit", "Botanical Congratulations", "Champagne Cheers", "Modern Confetti", "Proud Moment", "Blue Horizon", "Floral Applause", "Golden Script", "Minimal Joy", "Retro Celebration", "Starlight Congrats", "Pearl Achievement", "The Good News Gazette", "Sunflower Wishes", "Royal Blue Toast", "Coral Confetti", "Ivory Elegance", "The Congrats Postcard", "Lavender Laurel", "Golden Hour Cheers", "Modern Ribbon", "Sapphire Celebration", "Blush & Bloom", "Midnight Toast", "A New Chapter", "Crystal Achievement", "Royal Blue Honors", "Blush & Gold Wishes", "Laurel Garden", "Modern Champagne", "Midnight Victory", "Sunrise Milestone", "Pearl Congratulations", "Confetti Atelier Luxe", "Emerald Laurel", "Sakura Success", "Silver Star Award", "Terracotta Cheers", "Celestial Celebration", "Classic Ivory Toast", "Violet Applause", "Golden Hour Congrats", "Marble Prestige"],
+  congratulations: ["Golden Achievement", "You Did It!", "Proud of You", "Champagne Success", "Bright Future", "A Star Is Born", "Royal Laurel", "Confetti Celebration", "Emerald Milestone", "Blue Horizon", "Elegant Congratulations", "Modern Success", "New Heights", "Bloom & Shine", "The Big Win", "Silver Prestige", "Sunrise of Success", "Bold & Brilliant", "Pearl Excellence", "Trophy Moment", "Career Milestone", "Grand Applause", "Forever Inspiring", "The Celebration Edit", "Botanical Congratulations", "Champagne Cheers", "Modern Confetti", "Proud Moment", "Blue Horizon", "Floral Applause", "Golden Script", "Minimal Joy", "Retro Celebration", "Starlight Congrats", "Pearl Achievement", "The Good News Gazette", "Sunflower Wishes", "Royal Blue Toast", "Coral Confetti", "Ivory Elegance", "The Congrats Postcard", "Lavender Laurel", "Golden Hour Cheers", "Modern Ribbon", "Sapphire Celebration", "Blush & Bloom", "Midnight Toast", "A New Chapter", "Crystal Achievement", "Royal Blue Honors", "Blush & Gold Wishes", "Laurel Garden", "Modern Champagne", "Midnight Victory", "Sunrise Milestone", "Pearl Congratulations", "Confetti Atelier Luxe", "Emerald Laurel", "Sakura Success", "Silver Star Award", "Terracotta Cheers", "Celestial Celebration", "Classic Ivory Toast", "Violet Applause", "Golden Hour Congrats", "Marble Prestige", "Rose Gold Triumph", "Midnight Achievement", "Iris Celebration", "Modern Trophy", "Sunlit Success", "Opal Congratulations", "The Victory Issue", "Garden of Glory", "Electric Applause", "Royal Blue Honors", "Soft Pink Wishes", "Golden Confetti Luxe", "Satin Success", "Crown & Glory", "The Big Cheers", "Peach Champagne", "Violet Victory", "Diamond Milestone"],
 };
 
 const templates: Template[] = categories.flatMap((category) =>
@@ -334,6 +339,10 @@ export default function Home() {
   const [rsvpGuestName, setRsvpGuestName] = useState("");
   const [rsvpGuestMessage, setRsvpGuestMessage] = useState("");
   const [birthdayMusicPlaying, setBirthdayMusicPlaying] = useState(false);
+  const [congratulationsLikes, setCongratulationsLikes] = useState(0);
+  const [congratulationsWish, setCongratulationsWish] = useState("");
+  const [congratulationsWishes, setCongratulationsWishes] = useState<string[]>([]);
+  const [congratulationsEffect, setCongratulationsEffect] = useState<"confetti" | "sparkles" | "petals" | "none">("confetti");
   const [birthdayLikes, setBirthdayLikes] = useState(0);
   const [birthdayWish, setBirthdayWish] = useState("");
   const [birthdayWishes, setBirthdayWishes] = useState<string[]>([]);
@@ -345,6 +354,13 @@ export default function Home() {
   const [guestImportSource, setGuestImportSource] = useState("");
   const [guestImportError, setGuestImportError] = useState("");
   const [guestImporting, setGuestImporting] = useState(false);
+
+  useEffect(() => {
+    setCongratulationsLikes(0);
+    setCongratulationsWish("");
+    setCongratulationsWishes([]);
+    setCongratulationsEffect("confetti");
+  }, [selected?.id]);
 
   const visibleTemplates = useMemo(() => {
     const filtered = templates.filter((template) => {
@@ -549,7 +565,8 @@ export default function Home() {
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
               <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
               <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
-              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label>{field.type === "textarea" ? <textarea id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /> : <input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} />}</div>)}
+              {selected.category === "congratulations" && <div className="field congratulations-effect-setting"><label htmlFor="congratulations-effect">Hiệu ứng khi mở thiệp</label><select id="congratulations-effect" value={congratulationsEffect} onChange={e=>setCongratulationsEffect(e.target.value as typeof congratulationsEffect)}><option value="confetti">Pháo giấy</option><option value="sparkles">Ánh sáng lấp lánh</option><option value="petals">Cánh hoa bay</option><option value="none">Không hiệu ứng</option></select><small>Chọn phong cách chuyển động cho lời chúc.</small></div>}
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
               <section className="guest-manager">
@@ -587,9 +604,20 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.category === "event" ? selected.style % 60 : selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + (selected.style % 48) + " graduation-layout-" + graduationLayout : "") + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "congratulations" ? " congratulations-skin-c" + String(selected.style + (selected.style >= 24 ? 13 : 1)).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.category === "event" ? selected.style % 60 : selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + (selected.style % 48) + " graduation-layout-" + graduationLayout : "") + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "congratulations" ? " congratulations-skin-c" + String(selected.style + (selected.style >= 24 ? 13 : 1)).padStart(2,"0") + " congratulations-effect-" + congratulationsEffect : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
-                    {selected.category === "graduation" ? <>
+                    {selected.category === "congratulations" ? <>
+                      <div className="congrats-cover-overline">A MOMENT WORTH CELEBRATING</div>
+                      <div className="congrats-cover-symbol">{["✦","✺","❋","★","✧","❀"][selected.style % 6]}</div>
+                      {values.photo ? <img className="congrats-cover-photo" src={values.photo} alt="Ảnh người được chúc mừng"/> : <div className="congrats-cover-photo congrats-photo-placeholder"><span>🏆</span><small>YOUR MOMENT · YOUR STORY</small></div>}
+                      <span className="congrats-cover-kicker">{values.achievement || "A SPECIAL ACHIEVEMENT"}</span>
+                      <h2>{values.recipient || values.host || "Tên người được chúc mừng"}</h2>
+                      <h3>{values.recipientRole || values.milestone || "A NEW MILESTONE"}</h3>
+                      <div className="congrats-cover-rule"></div>
+                      <strong>{values.headline || values.title || "Congratulations!"}</strong>
+                      <span className="congrats-cover-date">{values.date || "TODAY WE CELEBRATE YOU"}</span>
+                      <small className="congrats-cover-hint">OPEN YOUR CELEBRATION ↓</small>
+                    </> : selected.category === "graduation" ? <>
                       <div className="graduation-cover-top"><span>COMMENCEMENT</span><b>✦</b><span>CLASS OF {values.degree || "2027"}</span></div>
                       <div className="graduation-cover-emblem">{["✦","❧","✧","▦","✺","❋","◈","✳"][selected.style % 8]}</div>
                       {values.photo ? <img className="graduation-cover-photo" src={values.photo} alt="Ảnh chân dung tân cử nhân"/> : <div className="graduation-cover-photo graduation-cover-placeholder"><span>🎓</span><small>YOUR GRADUATION PORTRAIT</small></div>}
@@ -629,8 +657,16 @@ export default function Home() {
                     </>}
                   </div>
                   <div className={"inside-face " + (selected.category === "wedding" ? "wedding-inside" : "")}>
-                    {selected.category === "congratulations" && <section className="congratulations-message"><span>WITH PRIDE & JOY</span><h2>{values.recipient || "Bạn"}</h2><p>{values.message || "Chúc mừng bạn với thành tựu tuyệt vời này!"}</p><b>{values.sender || values.host || selectedCategory.defaultHost}</b></section>}
-                    {selected.category === "birthday" ? <>
+                    {selected.category === "congratulations" ? <>
+                      <section className="congrats-hero"><span>✦ {values.achievement || "A SPECIAL ACHIEVEMENT"} ✦</span><h2>{values.recipient || values.host || "Tên người được chúc mừng"}</h2><p>{values.recipientRole || values.milestone || "Một cột mốc đáng tự hào"}</p><strong>{values.headline || "Congratulations!"}</strong></section>
+                      {values.message && <section className="congrats-letter"><span>WITH PRIDE & JOY</span><p>{values.message}</p><small>{values.sender || values.host || selectedCategory.defaultHost}</small></section>}
+                      {values.achievementStory && <section className="congrats-story"><span>THE JOURNEY BEHIND THE MOMENT</span><p>{values.achievementStory}</p></section>}
+                      {values.quote && <blockquote className="congrats-quote">“{values.quote}”</blockquote>}
+                      {(values.date || values.time || values.venue) && <section className="congrats-event-details"><span>THE CELEBRATION</span><b>{values.date || ""} {values.time || ""}</b><p>{values.venue || ""}</p></section>}
+                      {(values.gallery || values.photo) && <section className="congrats-gallery-section"><span>MOMENTS TO REMEMBER</span><h3>Album chúc mừng</h3><div className="congrats-gallery">{[values.photo,...(values.gallery || "").split(",")].map(url=>url?.trim()).filter(Boolean).slice(0,8).map((url,index)=><img key={url+index} src={url} alt={"Khoảnh khắc đáng nhớ "+(index+1)}/>)}</div></section>}
+                      <section className="congrats-interactions"><span>SEND YOUR CHEERS</span><h3>Cùng gửi lời chúc</h3><button type="button" className="congrats-cheer-button" onClick={()=>setCongratulationsLikes(v=>v+1)}>✦ Chúc mừng · {congratulationsLikes}</button><form onSubmit={e=>{e.preventDefault();const message=congratulationsWish.trim();if(!message)return;setCongratulationsWishes(old=>[message,...old].slice(0,30));setCongratulationsWish("");}}><textarea aria-label="Lời chúc mừng" value={congratulationsWish} onChange={e=>setCongratulationsWish(e.target.value)} placeholder="Gửi một lời chúc thật đẹp..."/><button type="submit">Gửi lời chúc ✨</button></form><div className="congrats-wish-list">{congratulationsWishes.map((wish,index)=><p key={index}>💌 {wish}</p>)}</div></section>
+                      {values.hashtag && <div className="congrats-hashtag">{values.hashtag}</div>}
+                    </> : selected.category === "birthday" ? <>
                       <section className="birthday-section birthday-countdown">
                         <span className="birthday-eyebrow">THE PARTY BEGINS IN</span><h2>Đếm ngược đến ngày vui</h2>
                         {(() => {
