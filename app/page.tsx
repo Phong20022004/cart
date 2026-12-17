@@ -49,36 +49,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa chỉ đầy đủ", placeholder: "Số nhà, đường, phường, thành phố..." },
       { key: "mapUrl", label: "Liên kết Google Maps", placeholder: "https://maps.google.com/..." },
       { key: "dressCode", label: "Dress code / màu trang phục", placeholder: "Xanh navy, trắng kem..." },
-      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "09:00 | Đón khách                   type ParticlePreset = { glyph: string; kind: string; color: string };
-                   const presets: Record<string, ParticlePreset[]> = {
-                     graduation: [{glyph:"🎓",kind:"rise",color:"#d9b45e"},{glyph:"📜",kind:"fall",color:"#e9d9b3"},{glyph:"📖",kind:"glide",color:"#c8b48d"},{glyph:"✦",kind:"sparkle",color:"#f1d47b"},{glyph:"🎊",kind:"burst",color:"#e8a6b8"},{glyph:"🎖️",kind:"rise",color:"#d9b45e"}],
-                     birthday: [{glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🕯️",kind:"rise",color:"#f4c66c"},{glyph:"⭐",kind:"sparkle",color:"#f6d66f"},{glyph:"🍬",kind:"fall",color:"#ed9fc4"},{glyph:"🎆",kind:"burst",color:"#f3b96d"},{glyph:"🎉",kind:"burst",color:"#ef9fba"},{glyph:"🧸",kind:"glide",color:"#c99b79"},{glyph:"🫧",kind:"rise",color:"#a9dce8"}],
-                     event: [{glyph:"✦",kind:"sparkle",color:"#e8c36d"},{glyph:"🎇",kind:"burst",color:"#e9c16b"},{glyph:"🥂",kind:"glide",color:"#d8b56a"},{glyph:"🎀",kind:"fall",color:"#d8a5b5"},{glyph:"🔑",kind:"rise",color:"#c6a56a"}],
-                     anniversary: [{glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},{glyph:"🌹",kind:"fall",color:"#d77e91"},{glyph:"✧",kind:"sparkle",color:"#e9c77b"},{glyph:"🕊️",kind:"glide",color:"#d8e3e8"},{glyph:"💌",kind:"fall",color:"#e7a9bd"}],
-                     congratulations: [{glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"🌿",kind:"fall",color:"#a9c99c"},{glyph:"💐",kind:"burst",color:"#e9a9bd"},{glyph:"🦋",kind:"glide",color:"#a9b9d8"}],
-                     wedding: [{glyph:"❀",kind:"fall",color:"#f4dce5"},{glyph:"🌸",kind:"fall",color:"#efb7ca"},{glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},{glyph:"🕊️",kind:"glide",color:"#d8e3e8"},{glyph:"💍",kind:"sparkle",color:"#e6cc83"},{glyph:"🎀",kind:"fall",color:"#e9b2c4"}]
-                   };
-                   const themePresets: Record<string, ParticlePreset[]> = {
-                     petals: [{glyph:"🌸",kind:"fall",color:"#efb7ca"},{glyph:"🌺",kind:"fall",color:"#e99eae"},{glyph:"🌼",kind:"fall",color:"#f2d18c"},{glyph:"🍃",kind:"glide",color:"#a9c99c"}],
-                     love: [{glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},{glyph:"💋",kind:"sparkle",color:"#d77e91"},{glyph:"💍",kind:"sparkle",color:"#e9c77b"},{glyph:"🕊️",kind:"glide",color:"#d8e3e8"}],
-                     gold: [{glyph:"✦",kind:"sparkle",color:"#e8c36d"},{glyph:"✨",kind:"rise",color:"#e9c16b"},{glyph:"🪙",kind:"fall",color:"#d8b56a"}],
-                     celebration: [{glyph:"🎉",kind:"burst",color:"#ef9fba"},{glyph:"🎊",kind:"burst",color:"#e9c16b"},{glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🥂",kind:"glide",color:"#d8b56a"}],
-                     snow: [{glyph:"❄️",kind:"fall",color:"#c8e3f4"},{glyph:"❅",kind:"fall",color:"#e5f3ff"},{glyph:"🔔",kind:"sparkle",color:"#e9c16b"},{glyph:"⛄",kind:"glide",color:"#d6e8f0"},{glyph:"🦌",kind:"glide",color:"#c9a889"}],
-                     tet: [{glyph:"🧧",kind:"fall",color:"#e85b52"},{glyph:"🪙",kind:"fall",color:"#e7bd57"},{glyph:"🏮",kind:"glide",color:"#e85b52"},{glyph:"🌸",kind:"fall",color:"#efabc2"},{glyph:"🍀",kind:"rise",color:"#8fb77e"}],
-                     nature: [{glyph:"🦋",kind:"glide",color:"#a9b9d8"},{glyph:"🐦",kind:"glide",color:"#c6d7df"},{glyph:"🍃",kind:"fall",color:"#a9c99c"},{glyph:"🌼",kind:"fall",color:"#f2d18c"},{glyph:"🌱",kind:"rise",color:"#91b98a"}],
-                     ocean: [{glyph:"🐚",kind:"fall",color:"#e9c6b1"},{glyph:"⭐",kind:"sparkle",color:"#f2d18c"},{glyph:"🫧",kind:"rise",color:"#a9dce8"},{glyph:"🌊",kind:"glide",color:"#91c7d8"},{glyph:"⛵",kind:"glide",color:"#d7e5eb"}],
-                     halloween: [{glyph:"🦇",kind:"glide",color:"#9b8bc2"},{glyph:"👻",kind:"rise",color:"#d9d6e8"},{glyph:"🎃",kind:"sparkle",color:"#e99c55"},{glyph:"🍂",kind:"fall",color:"#d98a4f"}]
-                   };
-                   const preset = particleTheme === "auto" ? (presets[selected.category] || presets.wedding) : themePresets[particleTheme];
-                   const burstGlyphs = ["✦","♥","🌸","✨","🎊","♡","❀","🪙"];
-                   return <>{Array.from({length:24}, (_, index) => {
-                     const item = preset[index % preset.length];
-                     const x = (index * 37 + 9) % 96;
-                     const delay = -((index * 1.7) % 13);
-                     const duration = 9 + (index % 7) * 1.8;
-                     return <span key={index} className={"invitation-particle particle-" + (particleMotion === "auto" ? item.kind : particleMotion)} style={{"--x":x+"%","--delay":delay+"s","--duration":(duration / particleSpeed)+"s","--particle-color":item.color} as unknown as CSSProperties}>{item.glyph}</span>;
-                   })}
-                   {tapBurst && <span key={tapBurst.id} className="tap-burst" style={{"--tap-x":tapBurst.x+"%","--tap-y":tapBurst.y+"%"} as CSSProperties}>{burstGlyphs.map((glyph,index)=><i key={index} style={{"--burst-angle":(index*45)+"deg"}}>{glyph}</i>)}</span>}</>;\n10:00 | Làm lễ\\n11:00 | Khai tiệc" },
+      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "09:00 | Đón khách\\n10:00 | Làm lễ\\n11:00 | Khai tiệc" },
       { key: "guest", label: "Lời ngỏ / Lời mời", placeholder: "Trân trọng kính mời..." },
       { key: "brideBank", label: "Ngân hàng cô dâu", placeholder: "Tên ngân hàng" },
       { key: "brideAccount", label: "Số tài khoản cô dâu", placeholder: "Số tài khoản" },
