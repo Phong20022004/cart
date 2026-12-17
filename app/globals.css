@@ -1521,3 +1521,63 @@ footer .logo span { color:#ff8b83; }
   18% { opacity: 1; transform: translateY(0) scale(1.2) rotate(8deg); }
   100% { opacity: 0; transform: translateY(-54px) scale(.8) rotate(18deg); }
 }
+
+
+/* Greeting Cards — reusable celebration-card experience */
+.category-preview-greeting { width:min(100%,390px); min-height:680px; height:auto; overflow:visible; perspective:1400px; }
+.category-preview-greeting .cover-face { min-height:680px; }
+.category-preview-greeting .inside-face { position:relative; inset:auto; min-height:680px; height:auto; overflow:visible; justify-content:flex-start; padding:48px 28px 36px; gap:26px; }
+.category-preview-greeting .inside-face:before { position:absolute; }
+.category-preview-greeting .cover-face h2 { color:#9b536c; font:clamp(30px,8vw,42px)/1.08 Georgia,serif; text-align:center; }
+.category-preview-greeting .cover-face h3 { color:#805467; font:italic 25px Georgia,serif; text-align:center; }
+.greeting-kicker,.greeting-eyebrow { color:#a35d77; font-size:9px; font-weight:800; letter-spacing:2px; text-align:center; }
+.greeting-cover-flower { font-size:104px; line-height:1.2; filter:drop-shadow(0 12px 15px #a45d7030); animation:greeting-bloom 1.8s ease both; }
+.greeting-dedication { color:#876477; font:italic 15px Georgia,serif; text-align:center; }
+.greeting-open-button,.greeting-music-toggle,.greeting-view-album { border:1px solid #b77b91; border-radius:999px; background:#fffafc; color:#92546d; padding:11px 19px; font:600 12px Georgia,serif; cursor:pointer; }
+.greeting-open-button span { margin-left:8px; }
+.greeting-intro-section,.greeting-message-section,.greeting-gallery-section,.greeting-closing { width:100%; display:flex; flex-direction:column; align-items:center; gap:13px; text-align:center; animation:greeting-rise .8s ease both; }
+.greeting-intro-section h2,.greeting-message-section h2,.greeting-gallery-section h2 { margin:0; color:#87516a; font:27px/1.2 Georgia,serif; text-align:center; }
+.greeting-intro-section p,.greeting-message-section p,.greeting-closing p { margin:0; color:#6e5962; font:14px/1.9 Georgia,serif; white-space:pre-wrap; text-align:center; }
+.greeting-portrait,.greeting-portrait-placeholder { width:190px; height:210px; object-fit:cover; border-radius:48% 48% 8px 8px; border:7px solid #fff; box-shadow:0 10px 30px #a35d7728; }
+.greeting-portrait-placeholder { display:grid; place-items:center; background:#f8e8ee; font-size:76px; }
+.greeting-signature { align-self:flex-end; color:#9b6379; font:italic 14px/1.8 Georgia,serif; text-align:right; }
+.greeting-highlight { width:100%; padding:20px 15px; border-block:1px solid #dcb9c6; color:#89576d; text-align:center; font:italic 15px/1.8 Georgia,serif; background:#fff9fb; }
+.greeting-highlight p { margin:8px 0; }
+.greeting-gallery-grid { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.greeting-gallery-grid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; }
+.greeting-gallery-more { aspect-ratio:1; border:0; border-radius:9px; background:#ead6df; color:#86556b; font:30px Georgia,serif; cursor:pointer; }
+.greeting-gallery-more small { display:block; margin-top:5px; font:10px Arial,sans-serif; }
+.greeting-view-album { margin-top:4px; }
+.greeting-closing { padding:22px 8px 0; border-top:1px solid #dfc4ce; }
+.greeting-closing>span,.greeting-closing>small { color:#a36c81; font-size:9px; letter-spacing:2px; }
+.greeting-closing>b { color:#86556b; font:italic 19px Georgia,serif; }
+.greeting-album-modal { position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:18px; background:#21151dcc; }
+.greeting-album-panel { position:relative; width:min(100%,720px); max-height:85vh; overflow:auto; padding:30px 22px; border-radius:18px; background:#fff9fb; color:#765064; text-align:center; }
+.greeting-album-panel h2 { font:26px Georgia,serif; }
+.greeting-album-close { position:absolute; top:10px; right:14px; border:0; background:transparent; color:#805467; font-size:30px; cursor:pointer; }
+.greeting-album-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.greeting-album-grid img { width:100%; border-radius:9px; object-fit:cover; }
+.greeting-petals { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.greeting-petals i { position:absolute; top:-8%; color:#d98ca8a8; font-style:normal; font-size:18px; animation:greeting-petal-fall 10s linear infinite; }
+.greeting-petals i:nth-child(1) { left:8%; animation-delay:-2s; }
+.greeting-petals i:nth-child(2) { left:22%; animation-delay:-7s; font-size:13px; }
+.greeting-petals i:nth-child(3) { left:43%; animation-delay:-4s; }
+.greeting-petals i:nth-child(4) { left:61%; animation-delay:-9s; font-size:14px; }
+.greeting-petals i:nth-child(5) { left:76%; animation-delay:-1s; }
+.greeting-petals i:nth-child(6) { left:91%; animation-delay:-6s; }
+.greeting-petals i:nth-child(7) { left:34%; animation-delay:-5s; font-size:12px; }
+.greeting-petals i:nth-child(8) { left:84%; animation-delay:-3s; }
+.greeting-petals-inside { position:absolute; height:100%; }
+@keyframes greeting-petal-fall { 0% { transform:translate3d(0,-10px,0) rotate(0); opacity:0; } 12% { opacity:.75; } 100% { transform:translate3d(35px,720px,0) rotate(300deg); opacity:0; } }
+@keyframes greeting-bloom { 0% { transform:scale(.35) rotate(-24deg); opacity:0; } 70% { transform:scale(1.08) rotate(5deg); } 100% { transform:scale(1) rotate(0); opacity:1; } }
+@keyframes greeting-rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@supports (animation-timeline:view()) {
+  .category-preview-greeting .inside-face>section { animation: greeting-rise linear both; animation-timeline:view(); animation-range:entry 0% cover 32%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .greeting-cover-flower,.greeting-petals i,.category-preview-greeting .inside-face>section { animation:none!important; }
+}
+@media(max-width:520px) {
+  .category-preview-greeting { width:100%; }
+  .category-preview-greeting .inside-face { padding:40px 20px 28px; }
+}
