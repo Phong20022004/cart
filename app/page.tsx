@@ -27,7 +27,7 @@ type Template = {
 };
 
 const categories: CategoryInfo[] = [
-  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 34, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
@@ -63,7 +63,7 @@ const categories: CategoryInfo[] = [
       { key: "groomQr", label: "URL ảnh QR chú rể", placeholder: "https://.../qr-groom.png" },
       { key: "guest", label: "Lời ngỏ / Lời mời", placeholder: "Trân trọng kính mời..." },
     ] },
-  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 34, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
+  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 37, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
     fields: [
       { key: "celebrant", label: "Tên người tổ chức sinh nhật", placeholder: "Tên chủ tiệc" },
       { key: "age", label: "Tuổi / Cột mốc", placeholder: "18 tuổi" },
@@ -80,7 +80,7 @@ const categories: CategoryInfo[] = [
       { key: "contactPhone", label: "Số điện thoại liên hệ", placeholder: "090..." },
       { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
     ] },
-  { id: "greeting", name: "Greeting Cards", subtitle: "Thiệp chúc mừng", count: 24, defaultTitle: "With Love & Gratitude", defaultHost: "Người gửi",
+  { id: "greeting", name: "Greeting Cards", subtitle: "Thiệp chúc mừng", count: 37, defaultTitle: "With Love & Gratitude", defaultHost: "Người gửi",
     fields: [
       { key: "occasion", label: "Dịp chúc mừng", placeholder: "Ngày Phụ nữ Việt Nam 20/10" },
       { key: "recipient", label: "Tên người nhận", placeholder: "Tên người được chúc mừng" },
@@ -112,7 +112,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm", placeholder: "Nhà hàng / địa chỉ" },
       { key: "theme", label: "Chủ đề trang trí", placeholder: "Gấu, mây, pastel..." },
     ] },
-  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 12, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 37, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
     fields: [
       { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
       { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
@@ -121,7 +121,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "17:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
     ] },
-  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 24, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
+  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 37, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
     fields: [
       { key: "couple", label: "Tên cá nhân / cặp đôi / đơn vị", placeholder: "Tên hai người hoặc tổ chức" },
       { key: "milestone", label: "Dịp kỷ niệm / số năm", placeholder: "10 năm yêu nhau, 20 năm thành lập..." },
@@ -151,7 +151,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "09:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ tổ chức" },
     ] },
-  { id: "event", name: "Event", subtitle: "Sự kiện", count: 24, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
+  { id: "event", name: "Event", subtitle: "Sự kiện", count: 37, defaultTitle: "You're Invited", defaultHost: "Ban tổ chức",
     fields: [
       { key: "eventName", label: "Tên sự kiện", placeholder: "Tên chương trình" },
       { key: "organizer", label: "Đơn vị tổ chức", placeholder: "Tên đơn vị" },
@@ -178,7 +178,7 @@ const categories: CategoryInfo[] = [
       { key: "venue", label: "Địa điểm đón khách", placeholder: "Địa chỉ / chỉ dẫn" },
       { key: "message", label: "Lời nhắn", placeholder: "Rất mong được đón tiếp..." },
     ] },
-];
+].filter((category) => ["wedding", "graduation", "birthday", "event", "anniversary", "greeting"].includes(category.id));
 
 const palettes = [
   ["#f3e9dc", "#a17b55"], ["#f5e5e8", "#a45d70"], ["#e6edf0", "#5e7887"],
@@ -224,15 +224,15 @@ const palettes = [
 ];
 
 const names: Record<CategoryId, string[]> = {
-  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Jade Harmony", "Cherry Blossom", "Royal Sapphire", "Champagne Garden", "Vietnamese Heritage", "Minimalist Editorial", "Lavender Promise", "Emerald Palace", "Sunset Terracotta", "Pearl Lace", "Celestial Night", "Lotus Serenity"],
-  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Pearl Balloon", "Enchanted Garden", "Disco Fever", "Pink Champagne", "Superhero Bash", "Kawaii Dream", "Midnight Galaxy", "Tropical Fiesta", "Vintage Postcard", "Lavender Cake", "Royal Celebration", "Boho Picnic"],
-  greeting: ["20/10 · Blooming Gratitude", "8/3 · A Day for Her", "20/11 · Thank You, Teacher", "Birthday Wishes", "Christmas Warmth", "New Year Blessings", "Mother's Day", "Father's Day", "Congratulations", "Best Wishes", "Thank You with Love", "Just for You", "Golden Laurel", "Sakura Wishes", "Ocean Blue", "Emerald Thanks", "Royal Purple", "Sunset Celebration", "Minimal Ivory", "Blue Hydrangea", "Tropical Joy", "Midnight Gold", "Peach Blossom", "Modern Confetti"],
+  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Jade Harmony", "Cherry Blossom", "Royal Sapphire", "Champagne Garden", "Vietnamese Heritage", "Minimalist Editorial", "Lavender Promise", "Emerald Palace", "Sunset Terracotta", "Pearl Lace", "Celestial Night", "Lotus Serenity", "Amour Atelier", "The Ivory Chapel", "Garden of Vows", "Celestial Vows", "Royal Renaissance", "Satin & Champagne", "Blue Porcelain", "Monsoon Romance", "Lotus Dynasty", "The Grand Ballroom", "Opal Elegance", "Velvet Vows", "Eternal Garden", "Pearl Symphony", "Golden Pavilion", "The Love Chronicle"],
+  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Pearl Balloon", "Enchanted Garden", "Disco Fever", "Pink Champagne", "Superhero Bash", "Kawaii Dream", "Midnight Galaxy", "Tropical Fiesta", "Vintage Postcard", "Lavender Cake", "Royal Celebration", "Boho Picnic", "Aurora Birthday", "Garden Cake", "Starlight Soirée"],
+  greeting: ["20/10 · Blooming Gratitude", "8/3 · A Day for Her", "20/11 · Thank You, Teacher", "Birthday Wishes", "Christmas Warmth", "New Year Blessings", "Mother's Day", "Father's Day", "Congratulations", "Best Wishes", "Thank You with Love", "Just for You", "Golden Laurel", "Sakura Wishes", "Ocean Blue", "Emerald Thanks", "Royal Purple", "Sunset Celebration", "Minimal Ivory", "Blue Hydrangea", "Tropical Joy", "Midnight Gold", "Peach Blossom", "Modern Confetti", "Golden Magnolia", "Warm Hugs", "Radiant Thanks", "Lily of Grace", "Cobalt Wishes", "Blush Letter", "Sunrise Bloom", "The Gratitude Edit", "Daisy Day", "Velvet Wishes", "Silver Lining", "Kindred Hearts", "Petal Celebration"],
   "grand-opening": ["Luxury Gold", "Modern Business", "Red Celebration", "Minimal Black", "Botanical Store", "Elegant Marble", "Bright Launch", "Architectural Grid", "Emerald Signature", "Cobalt Launch", "Champagne Opening", "Studio Monogram"],
   "first-birthday": ["Little Bear", "Cloud Nine", "Tiny Prince", "Tiny Princess", "Safari Baby", "Pastel Rainbow", "Woodland Friends", "Bunny Meadow", "Little Astronaut", "Storybook Garden", "Peachy Clouds", "Mini Safari Club"],
-  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion"],
-  anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years", "Diamond Jubilee", "Ruby Romance", "Sapphire Soirée", "Pearl Anniversary", "Golden Chapter", "Silver Elegance", "Vintage Memories", "Blooming Years", "Midnight Toast", "Heritage Celebration", "Milestone Mosaic", "Forever in Bloom"],
+  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion", "Ivy Laureate", "Golden Tassel", "Navy Distinction", "The Scholar", "Future Bound", "Laurel & Light", "Modern Diploma", "Champagne Class", "Blue Horizon", "Floral Honors", "The Next Era", "Legacy Graduate", "Midnight Commencement", "Pearl Achievement", "Crimson Scholar", "Sage Success", "The Final Chapter", "Silver Laurels", "Cobalt Future", "Ivory & Ink", "Classical Honors", "Aurora Graduate", "Golden Horizon", "The Graduate Edit", "Evergreen Future"],
+  anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years", "Diamond Jubilee", "Ruby Romance", "Sapphire Soirée", "Pearl Anniversary", "Golden Chapter", "Silver Elegance", "Vintage Memories", "Blooming Years", "Midnight Toast", "Heritage Celebration", "Milestone Mosaic", "Forever in Bloom", "Crystal Years", "Amethyst Memories", "Coral Celebration", "The Love Archive", "Rose Gold Chapter", "Everlasting Vows", "Our Golden Story", "Velvet Anniversary", "Starlit Memories", "The Anniversary Edit", "Garden of Years", "Timeless Portrait", "The Milestone Book"],
   engagement: ["Promise Ring", "Ivory Vows", "Floral Promise", "Classic Red", "Modern Pair", "Golden Knot", "Garden Pledge", "Champagne Promise", "Modern Heirloom Ring", "Olive Vows", "Satin Ceremony", "The Engagement Edit"],
-  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours", "Aurora Conference", "Black Tie Gala", "Neon Tech Summit", "Botanical Garden", "Art Deco Premiere", "Summer Festival", "Minimal Editorial", "Crimson Ceremony", "Coastal Meetup", "Royal Banquet", "Creative Workshop", "Midnight After Hours"],
+  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours", "Aurora Conference", "Black Tie Gala", "Neon Tech Summit", "Botanical Garden", "Art Deco Premiere", "Summer Festival", "Minimal Editorial", "Crimson Ceremony", "Coastal Meetup", "Royal Banquet", "Creative Workshop", "Midnight After Hours", "Aurora Awards", "Corporate Prestige", "Innovation Forum", "The Exhibition Edit", "Product Launch Luxe", "Cultural Night", "Summit in Blue", "Emerald Conference", "The Annual Gathering", "Modern Awards Night", "Festival of Lights", "Ivory Symposium", "Signature Reception"],
   longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration", "Jade Pavilion", "Pine & Cloud", "Golden Peony", "Red Seal Blessing", "Evergreen Blessing"],
   housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door", "Sunday Atelier", "Terracotta Home", "Japandi Welcome", "The New Address", "Olive Housewarming"],
 };
@@ -374,7 +374,7 @@ export default function Home() {
       const categoryMatch = activeCategory === "all" || template.category === activeCategory;
       const textMatch = (template.name + " " + template.description + " " + template.id).toLowerCase().includes(search.trim().toLowerCase());
       const featuredMatch = !featuredOnly || template.featured;
-      const packageMatch = packageFilter === "all" || (packageFilter === "premium" ? template.style % 5 === 0 : template.style % 5 !== 0);
+      const packageMatch = packageFilter === "all" || true;
       return categoryMatch && textMatch && featuredMatch && packageMatch;
     });
     return filtered.sort((a, b) => {
@@ -551,9 +551,9 @@ export default function Home() {
       </section>
 
       <section className="templates" id="templates">
-        <div className="section-heading"><div><span className="eyebrow">THE INVITATION COLLECTION</span><h2>Tìm thiết kế dành riêng cho dịp của bạn</h2><p className="section-subtitle">Từ những buổi tiệc thân mật đến ngày trọng đại — bắt đầu với một mẫu bạn yêu thích.</p></div><div className="catalog-total"><b>{visibleTemplates.length.toString().padStart(2,"0")}</b><span> / 90<br/>MẪU HIỂN THỊ</span></div></div>
+        <div className="section-heading"><div><span className="eyebrow">THE INVITATION COLLECTION</span><h2>Tìm thiết kế dành riêng cho dịp của bạn</h2><p className="section-subtitle">Từ những buổi tiệc thân mật đến ngày trọng đại — bắt đầu với một mẫu bạn yêu thích.</p></div><div className="catalog-total"><b>{visibleTemplates.length.toString().padStart(2,"0")}</b><span> / 235<br/>MẪU PREMIUM</span></div></div>
         <div className="category-pills catalog-tabs">
-          <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>90</small></button>
+          <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>235</small></button>
           {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
         </div>
         <div className="template-tools">
@@ -561,7 +561,7 @@ export default function Home() {
           <div className="catalog-result-note">{search || featuredOnly || activeCategory !== "all" ? `Đang hiển thị ${visibleTemplates.length} mẫu phù hợp` : "Khám phá thiết kế theo từng dịp đặc biệt"}</div><div className="template-filter-controls">
             <label className="featured-filter"><input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} /> Đề xuất</label>
             <label className="sort-filter">Gói
-              <select value={packageFilter} onChange={(event) => setPackageFilter(event.target.value as typeof packageFilter)}><option value="all">Tất cả gói</option><option value="basic">Basic</option><option value="premium">Premium</option></select>
+              <select value={packageFilter} onChange={(event) => setPackageFilter(event.target.value as typeof packageFilter)}><option value="all">Tất cả gói</option><option value="premium">Premium</option></select>
             </label>
             <label className="sort-filter">Sắp xếp
               <select value={sortMode} onChange={(event) => setSortMode(event.target.value as typeof sortMode)}>
@@ -574,8 +574,8 @@ export default function Home() {
           {visibleTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
-              <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{item.style % 5 === 0 ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : item.category === "birthday" ? " birthday-catalog-b" + String(item.style + 1).padStart(2,"0") : item.category === "greeting" ? " greeting-catalog-g" + String(item.style + 1).padStart(2,"0") : item.category === "event" ? " event-catalog-e" + String(item.style + 1).padStart(2,"0") : item.category === "anniversary" ? " anniversary-catalog-a" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <span className={"template-tier " + (item.style % 5 === 0 ? "premium" : "basic")}>{"♛ PREMIUM"}</span>
+              <button className={"template-art design design-" + (item.style % 17) + " category-" + item.category + " variant-" + (item.style % 4) + (item.category === "wedding" ? " wedding-catalog-w" + String(item.style + 1).padStart(2,"0") : item.category === "graduation" ? " graduation-catalog-g" + String(item.style + 1).padStart(2,"0") : item.category === "birthday" ? " birthday-catalog-b" + String(item.style + 1).padStart(2,"0") : item.category === "greeting" ? " greeting-catalog-g" + String(item.style + 1).padStart(2,"0") : item.category === "event" ? " event-catalog-e" + String(item.style + 1).padStart(2,"0") : item.category === "anniversary" ? " anniversary-catalog-a" + String(item.style + 1).padStart(2,"0") : "")} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 <span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span>
                 <span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : "You are invited"}</span>
                 <span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span><span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
@@ -655,7 +655,7 @@ export default function Home() {
                 <div className="layout-control scale-control"><label htmlFor="font-scale">Cỡ chữ <b>{Math.round(fontScale * 100)}%</b></label><input id="font-scale" type="range" min="0.8" max="1.3" step="0.05" value={fontScale} onChange={(e) => setFontScale(Number(e.target.value))} /></div>
               </div>
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
-                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : selected.category === "greeting" ? " greeting-skin-g" + String(selected.style + 1).padStart(2,"0") : selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : selected.category === "anniversary" ? " anniversary-skin-a" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
+                <div className={"preview-card design design-" + (selected.style % 17) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") : selected.category === "graduation" ? " graduation-skin-g" + String(selected.style + 1).padStart(2,"0") : selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : selected.category === "greeting" ? " greeting-skin-g" + String(selected.style + 1).padStart(2,"0") : selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : selected.category === "anniversary" ? " anniversary-skin-a" + String(selected.style + 1).padStart(2,"0") : "") + (previewOpened ? " is-opened" : "")} style={{ "--paper": selected.palette, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, textAlign } as CSSVars}>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     {selected.category === "greeting" ? <>
                       <div className="greeting-petals" aria-hidden="true"><i>✿</i><i>❀</i><i>✾</i><i>❁</i><i>✿</i><i>❀</i><i>✾</i><i>❁</i></div>
