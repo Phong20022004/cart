@@ -176,7 +176,7 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "11:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
     ] },
-  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 36, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
+  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 50, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
     fields: [
       { key: "recipient", label: "Tên người được chúc mừng", placeholder: "Họ và tên / tên tập thể" },
       { key: "achievement", label: "Thành tựu / dịp chúc mừng", placeholder: "Thăng chức, thành lập, đạt giải..." },
@@ -186,7 +186,9 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "18:00", type: "time" },
       { key: "venue", label: "Địa điểm / thông tin buổi lễ", placeholder: "Địa chỉ hoặc nền tảng trực tuyến" },
       { key: "photo", label: "Ảnh bìa / ảnh người được chúc mừng (URL)", placeholder: "https://..." },
+      { key: "gallery", label: "Album ảnh kỷ niệm (URL, phân cách bằng dấu phẩy)", placeholder: "https://anh-1.jpg, https://anh-2.jpg" },
       { key: "message", label: "Lời chúc / thông điệp", placeholder: "Viết lời chúc chân thành..." },
+      { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Email hoặc số điện thoại..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
   { id: "housewarming", name: "Housewarming", subtitle: "Tân gia", count: 12, defaultTitle: "A New Home, A New Beginning", defaultHost: "Gia đình",
@@ -223,7 +225,7 @@ const names: Record<CategoryId, string[]> = {
   longevity: ["Crane & Pine", "Longevity Peach", "Golden Blessing", "Elegant Red", "Jade Harmony", "Classic Calligraphy", "Family Celebration", "Jade Pavilion", "Pine & Cloud", "Golden Peony", "Red Seal Blessing", "Evergreen Blessing"],
   housewarming: ["New Beginnings", "Warm Home", "Modern Keys", "Olive Branch", "Sunday Brunch", "Minimal Nest", "Golden Door", "Sunday Atelier", "Terracotta Home", "Japandi Welcome", "The New Address", "Olive Housewarming"],
   congratulations: ["Golden Achievement", "You Did It!", "Proud of You", "Champagne Success", "Bright Future", "A Star Is Born", "Royal Laurel", "Confetti Celebration", "Emerald Milestone", "Blue Horizon", "Elegant Congratulations", "Modern Success", "New Heights", "Bloom & Shine", "The Big Win", "Silver Prestige", "Sunrise of Success", "Bold & Brilliant", "Pearl Excellence", "Trophy Moment", "Career Milestone", "Grand Applause", "Forever Inspiring", "The Celebration Edit", "Botanical Congratulations", "Champagne Cheers", "Modern Confetti", "Proud Moment", "Blue Horizon", "Floral Applause", "Golden Script", "Minimal Joy", "Retro Celebration", "Starlight Congrats", "Pearl Achievement", "The Good News Gazette"],
-  congratulations: ["Golden Achievement", "Elegant Congrats", "Confetti Celebration", "Proud of You", "New Beginnings", "Laurel & Gold", "Champagne Toast", "Modern Milestone", "Blue Ribbon", "Star Performer", "Blooming Success", "Royal Recognition", "Minimal Congratulations", "Black Tie Honors", "Sunrise Success", "Iridescent Wishes", "Emerald Excellence", "Pearl Prestige", "Victory Garden", "Celestial Triumph", "Red Carpet Moment", "Silver Lining", "Pastel Applause", "The Big Achievement", "Golden Horizon", "Botanical Cheers", "Neon Congratulations", "Classic Laurel", "Sapphire Success", "Confetti Atelier", "A Toast to You", "Citrus Celebration", "Marble Milestone", "Velvet Applause", "Aurora Achievement", "The Congratulations Edit"],
+  congratulations: ["Golden Achievement", "Elegant Congrats", "Confetti Celebration", "Proud of You", "New Beginnings", "Laurel & Gold", "Champagne Toast", "Modern Milestone", "Blue Ribbon", "Star Performer", "Blooming Success", "Royal Recognition", "Minimal Congratulations", "Black Tie Honors", "Sunrise Success", "Iridescent Wishes", "Emerald Excellence", "Pearl Prestige", "Victory Garden", "Celestial Triumph", "Red Carpet Moment", "Silver Lining", "Pastel Applause", "The Big Achievement", "Golden Horizon", "Botanical Cheers", "Neon Congratulations", "Classic Laurel", "Sapphire Success", "Confetti Atelier", "A Toast to You", "Citrus Celebration", "Marble Milestone", "Velvet Applause", "Aurora Achievement", "The Congratulations Edit", "Rose Gold Honors", "Midnight Star Award", "Watercolor Gratitude", "Trophy Moment", "Coral Celebration", "Opal Congratulations", "Modern Gradient Cheers", "Garden of Success", "Crystal Milestone", "The Proud Moment", "Skyline Achievement", "Lavender Applause", "Festival of Joy", "Signature Success"],
 };
 
 const templates: Template[] = categories.flatMap((category) =>
@@ -234,7 +236,7 @@ const templates: Template[] = categories.flatMap((category) =>
     description: category.subtitle + " · " + name,
     style: index,
     palette: palettes[index % palettes.length][0],
-    featured: index === 0 || index === 3 || index === 6 || (category.id === "birthday" && [9, 12, 15, 18, 22, 24, 26, 28, 30, 32, 35, 38, 40, 42, 44, 46, 48].includes(index)),
+    featured: index === 0 || index === 3 || index === 6 || (category.id === "birthday" && [9, 12, 15, 18, 22, 24, 26, 28, 30, 32, 35, 38, 40, 42, 44, 46, 48].includes(index)) || (category.id === "congratulations" && [1, 5, 8, 10, 13, 16, 18, 20, 24, 27, 29, 33, 36, 39, 42, 45, 48].includes(index)),
     weddingMode: category.id === "wedding" ? (index < 3 ? "vertical" : "flip") : undefined,
 
   })),
