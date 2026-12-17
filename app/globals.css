@@ -5120,3 +5120,20 @@ footer .logo span { color:#ff8b83; }
 .wedding-parents-grid p{margin:5px 0;font-size:12px;line-height:1.5}
 .wedding-parents-grid p b{font-weight:750}
 @media(max-width:480px){.wedding-parents-grid{gap:8px}.wedding-parents-grid section{padding:10px}.wedding-parents-grid p{font-size:10px}}
+
+/* CART editor controls now affect the live invitation preview */
+.preview-card{font-size:var(--editor-font-size,18px);color:var(--editor-text-color,var(--ink));font-family:var(--editor-font-family,inherit)}
+.preview-card .inside-face{font-size:var(--editor-font-size,18px);color:var(--editor-text-color,var(--ink));font-family:var(--editor-font-family,inherit)}
+.preview-card .inside-face p,.preview-card .inside-face li{color:var(--editor-text-color,var(--ink))}
+.preview-card.shape-rounded .inside-face section{border-radius:18px}
+.preview-card.shape-circle .inside-face section{border-radius:999px}
+.preview-card.shape-double .inside-face section{border:3px double var(--editor-text-color,var(--category-accent))}
+.preview-card.shape-none .inside-face section{border-color:transparent;box-shadow:none}
+.preview-card .cover-face,.preview-card .inside-face{background-color:var(--editor-background,transparent)}
+.editor-decoration-overlay{position:absolute;z-index:9;top:12px;right:16px;pointer-events:none;font-size:28px;color:var(--category-accent);filter:drop-shadow(0 3px 6px #0002)}
+.extra-album-preview{position:relative;z-index:8;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px;background:#fff9}
+.extra-album-preview figure{width:min(28%,130px);margin:0;padding:5px;background:white;box-shadow:0 5px 18px #172b3a22;transform:rotate(var(--album-tilt,-2deg))}
+.extra-album-preview figure:nth-child(even){--album-tilt:2deg}
+.extra-album-preview img{display:block;width:100%;height:100px;object-fit:cover}
+.extra-album-preview figcaption{padding:5px 2px 1px;text-align:center;font-size:9px;color:#53616a}
+@media(max-width:520px){.extra-album-preview figure{width:42%}.extra-album-preview img{height:82px}}
