@@ -629,7 +629,7 @@ export default function Home() {
                      </> : <>
                       <span className="design-top">{selectedCategory.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][selected.style % 9]}</span>{values.photo && <img className="wedding-cover-photo" src={values.photo} alt="Ảnh cưới cô dâu chú rể" />}<h2>{values.title || selected.name}</h2><h3>{values.bride || "Cô dâu"} & {values.groom || "Chú rể"}</h3><span className="design-line"></span><small>TOUCH TO OPEN</small><div className="wedding-cover-actions"><button type="button" onClick={()=>setPreviewOpened(true)}>✧ Mở thiệp</button><a href="#wedding-rsvp">♡ Xác nhận tham dự</a></div>
                     </> : <>
-                      <span className="category-cover-kicker">{({birthday:"LET'S CELEBRATE", "grand-opening":"YOU'RE CORDIALLY INVITED", "first-birthday":"A LITTLE MIRACLE", graduation:"THE NEXT CHAPTER", anniversary:"A MOMENT TO REMEMBER", engagement:"A PROMISE OF FOREVER", event:"SAVE YOUR SEAT", longevity:"PHÚC THỌ AN KHANG", housewarming:"WELCOME TO OUR NEW HOME"} as Record<string,string>)[selected.category]}</span>
+                      <span className="category-cover-kicker">{({birthday:"LET'S CELEBRATE", "grand-opening":"YOU'RE CORDIALLY INVITED", "first-birthday":"A LITTLE MIRACLE", graduation:"THE NEXT CHAPTER", anniversary:"A MOMENT TO REMEMBER", engagement:"A PROMISE OF FOREVER", event:"SAVE YOUR SEAT", longevity:"PHÚC THỌ AN KHANG", housewarming:"WELCOME TO OUR NEW HOME", congratulations:"CELEBRATE YOUR SUCCESS"} as Record<string,string>)[selected.category]}</span>
                       <span className="category-cover-symbol">{({birthday:"✺", congratulations:"✦", "grand-opening":"✦", "first-birthday":"☁", graduation:"✧", anniversary:"❦", engagement:"◇", event:"◈", longevity:"松", housewarming:"⌂"} as Record<string,string>)[selected.category]}</span>
                       <h2>{values.title || selected.name}</h2>
                       <h3>{values.host || selectedCategory.defaultHost}</h3>
@@ -638,6 +638,7 @@ export default function Home() {
                     </>}
                   </div>
                   <div className={"inside-face " + (selected.category === "wedding" ? "wedding-inside" : "")}>
+                    {selected.category === "congratulations" && <section className="congratulations-message"><span>WITH PRIDE & JOY</span><h2>{values.recipient || "Bạn"}</h2><p>{values.message || "Chúc mừng bạn với thành tựu tuyệt vời này!"}</p><b>{values.sender || values.host || selectedCategory.defaultHost}</b></section>}
                     {selected.category === "birthday" ? <>
                       <section className="birthday-section birthday-countdown">
                         <span className="birthday-eyebrow">THE PARTY BEGINS IN</span><h2>Đếm ngược đến ngày vui</h2>
