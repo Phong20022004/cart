@@ -1984,3 +1984,9 @@ export default function Home() {
 .preview-card.category-preview-congratulations.layout-compact .cover-face{justify-content:center;gap:7px;padding:22px 18px}
 .preview-card.category-preview-congratulations.layout-compact .cover-face h2{font-size:24px}
 .preview-card.category-preview-congratulations.layout-classic .cover-face:after{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.22;pointer-events:none}
+
+.congratulations-message{position:relative;margin:24px auto;padding:30px 24px;max-width:520px;text-align:center;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 72%,white),#fff9);border-radius:18px;box-shadow:0 14px 34px #1f293710}
+.congratulations-message>span{display:block;font-size:10px;letter-spacing:.24em;font-weight:800;color:var(--ink);opacity:.72}
+.congratulations-message h2{margin:14px 0 10px;color:var(--ink);font-family:Georgia,serif;font-size:clamp(24px,4vw,38px)}
+.congratulations-message p{max-width:44ch;margin:0 auto 18px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
+.congratulations-message b{display:block;color:var(--ink);letter-spacing:.08em}
