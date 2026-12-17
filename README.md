@@ -1,20 +1,17 @@
-# Online Invitation
+# CART — Online Invitation Studio
 
-A responsive digital invitation web app prototype built with Next.js, React and TypeScript.
+A responsive digital invitation builder built with Next.js, React and TypeScript.
 
-## Features in this prototype
+## Current template collection
 
-- Landing page for digital invitations
-- Wedding and birthday categories
-- 34 demo template cards (17 wedding + 17 birthday)
-- Template filtering
-- Basic invitation editor with live preview
-- Optional password-protection settings UI (prototype only)
-
-## Requirements
-
-- Node.js 20.9 or newer
-- npm
+- 10 invitation categories: wedding, birthday, grand opening, first birthday, graduation, anniversary, engagement, event, longevity and housewarming.
+- **192 template cards** in total, including **64 graduation invitation designs**.
+- Graduation styles span classic diploma, editorial, yearbook, cinematic, botanical, modernist, luxury, campus nostalgia and contemporary palettes.
+- Search, category filtering, featured templates, package filtering and sorting.
+- Live invitation editor with cover/inside preview, typography controls and five graduation presentation layouts: classic, yearbook, ticket, cinematic and editorial.
+- Graduation content fields for graduate name, school/major, class, date, venue, map, schedule, portrait/gallery, gratitude, future message and background audio.
+- Guest list CSV import and optional Google Drive Picker integration (requires environment configuration).
+- Local draft saving and browser-side RSVP / guestbook demonstrations.
 
 ## Run locally
 
@@ -25,10 +22,14 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Important security note
+## Google Drive configuration
 
-Password protection is currently a frontend demonstration only. The password is not persisted, hashed, or verified by a server. Do not use this prototype to protect real invitations until a backend password-verification endpoint, rate limiting, and expiring authenticated sessions have been implemented.
+See [GOOGLE_DRIVE_SETUP.md](./GOOGLE_DRIVE_SETUP.md). Required environment variables:
+`NEXT_PUBLIC_GOOGLE_API_KEY`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, and `NEXT_PUBLIC_GOOGLE_APP_ID`.
 
-## Project status
+## Prototype limitations
 
-This repository contains the initial frontend prototype. Authentication, database persistence, image uploads, publishing, guest-facing invitation routes, and payments are not implemented yet.
+- Drafts, RSVP responses and guestbook messages are currently stored in the visitor's browser; they are not synchronized across devices.
+- Password protection is UI-only and is not securely verified by a server.
+- Public invitation publishing, authentication, database persistence, image uploads, automated guest-open tracking and payments still require backend services.
+- Do not use the current password setting to protect real invitations until server-side verification, rate limiting and expiring sessions are implemented.
