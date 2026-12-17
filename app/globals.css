@@ -5113,3 +5113,10 @@ footer .logo span { color:#ff8b83; }
 .preview-card.image-arrangement-stack .birthday-gallery img:nth-child(even),.preview-card.image-arrangement-stack .anniversary-gallery-stack img:nth-child(even),.preview-card.image-arrangement-stack .graduation-gallery>div img:nth-child(even){transform:translate(var(--image-shift-x,0px),calc(-7px + var(--image-shift-y,0px))) rotate(5deg)}
 .preview-card.image-arrangement-stack .birthday-gallery img:hover,.preview-card.image-arrangement-stack .anniversary-gallery-stack img:hover,.preview-card.image-arrangement-stack .graduation-gallery>div img:hover{z-index:3;transform:translate(var(--image-shift-x,0px),calc(-8px + var(--image-shift-y,0px))) rotate(0) scale(1.06)}
 @media(prefers-reduced-motion:reduce){.preview-card.image-arrangement-stack img{transition:none}}
+
+.wedding-parents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px auto;max-width:620px;text-align:left}
+.wedding-parents-grid section{padding:12px 14px;border:1px solid color-mix(in srgb,var(--category-accent),white 72%);border-radius:12px;background:#fff8}
+.wedding-parents-grid section>small{display:block;margin-bottom:8px;font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--category-accent)}
+.wedding-parents-grid p{margin:5px 0;font-size:12px;line-height:1.5}
+.wedding-parents-grid p b{font-weight:750}
+@media(max-width:480px){.wedding-parents-grid{gap:8px}.wedding-parents-grid section{padding:10px}.wedding-parents-grid p{font-size:10px}}
