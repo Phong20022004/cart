@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Parisienne&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Merriweather:wght@300;400;700&family=Noto+Serif:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Bodoni+Moda:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Satisfy&family=Sacramento&family=Tangerine:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Parisienne&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: #faf9f6; color: #292820; font-family: Arial, sans-serif; }
@@ -5657,3 +5657,5 @@ footer .logo span { color:#b7a5ff; }
   .hero:before,.hero:after { animation:none; }
   .navbar nav a:after,.invitation-card,.hero .primary,.feature-card { transition:none; }
 }
+
+.font-vietnamese-note{display:block;margin-top:9px;color:#777b8d;font-size:11px;line-height:1.6;}
