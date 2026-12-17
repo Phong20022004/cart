@@ -22,11 +22,10 @@ type GuestRecord = {
 type WeddingMode = "vertical" | "flip";
 type Template = {
   id: string; category: CategoryId; name: string; description: string;
-  style: number; palette: string; featured: boolean; weddingMode?: WeddingMode;
+  style: number; palette: string; featured: boolean; premium: boolean; weddingMode?: WeddingMode;
 };
 
-const categories: CategoryInfo[] = [
-  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+const categories: CategoryInfo[] = { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
@@ -58,7 +57,7 @@ const categories: CategoryInfo[] = [
       { key: "groomAccountName", label: "Chủ tài khoản chú rể", placeholder: "TRAN VAN B" },
       { key: "groomQr", label: "Ảnh QR chú rể (URL)", placeholder: "https://..." },
     ] },
-  { id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 107, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
+{ id: "birthday", name: "Birthday", subtitle: "Sinh nhật", count: 37, defaultTitle: "A Birthday Celebration", defaultHost: "Linh",
     fields: [
       { key: "celebrant", label: "Tên người tổ chức sinh nhật", placeholder: "Tên chủ tiệc" },
       { key: "age", label: "Tuổi / Cột mốc", placeholder: "18 tuổi" },
@@ -75,9 +74,7 @@ const categories: CategoryInfo[] = [
       { key: "contactPhone", label: "Số điện thoại liên hệ", placeholder: "090..." },
       { key: "guest", label: "Lời mời / Người nhận", placeholder: "Mời bạn đến chung vui..." },
     ] },
-
-
-  { id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 48, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
+{ id: "graduation", name: "Graduation", subtitle: "Tốt nghiệp", count: 37, defaultTitle: "The Next Chapter", defaultHost: "Tên tân cử nhân",
     fields: [
       { key: "graduate", label: "Tên người tốt nghiệp", placeholder: "Họ và tên" },
       { key: "school", label: "Trường / Chuyên ngành", placeholder: "Tên trường, ngành học" },
@@ -96,7 +93,7 @@ const categories: CategoryInfo[] = [
       { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
-  { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 132, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
+{ id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 37, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
     fields: [
       { key: "couple", label: "Tên cá nhân / cặp đôi / đơn vị", placeholder: "Tên hai người hoặc tổ chức" },
       { key: "milestone", label: "Dịp kỷ niệm / số năm", placeholder: "10 năm yêu nhau, 20 năm thành lập..." },
@@ -126,8 +123,7 @@ const categories: CategoryInfo[] = [
       { key: "rsvpDeadline", label: "Hạn xác nhận tham dự", placeholder: "", type: "date" },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
-
-  { id: "event", name: "Special Events", subtitle: "Sự kiện / Hội nghị / Gala", count: 102, defaultTitle: "An Event to Remember", defaultHost: "Ban tổ chức",
+{ id: "event", name: "Special Events", subtitle: "Sự kiện / Hội nghị / Gala", count: 37, defaultTitle: "An Event to Remember", defaultHost: "Ban tổ chức",
     fields: [
       { key: "eventName", label: "Tên sự kiện / chương trình", placeholder: "Tên chương trình" },
       { key: "organizer", label: "Đơn vị / ban tổ chức", placeholder: "Tên công ty, câu lạc bộ..." },
@@ -151,7 +147,7 @@ const categories: CategoryInfo[] = [
       { key: "rsvpDeadline", label: "Hạn xác nhận tham dự", placeholder: "", type: "date" },
       { key: "socialLink", label: "Trang sự kiện / mạng xã hội", placeholder: "https://..." },
     ] },
-  { id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 66, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
+{ id: "congratulations", name: "Congratulations", subtitle: "Thiệp chúc mừng", count: 37, defaultTitle: "Congratulations!", defaultHost: "Thân gửi",
     fields: [
       { key: "recipient", label: "Tên người được chúc mừng", placeholder: "Họ và tên / tên tập thể" },
       { key: "achievement", label: "Thành tựu / dịp chúc mừng", placeholder: "Thăng chức, thành lập, đạt giải..." },
@@ -165,9 +161,7 @@ const categories: CategoryInfo[] = [
       { key: "message", label: "Lời chúc / thông điệp", placeholder: "Viết lời chúc chân thành..." },
       { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Email hoặc số điện thoại..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
-    ] },
-
-];
+    ] };
 
 const palettes = [
   ["#f3e9dc", "#a17b55"], ["#f5e5e8", "#a45d70"], ["#e6edf0", "#5e7887"],
@@ -181,12 +175,24 @@ const palettes = [
 ];
 
 const names: Record<CategoryId, string[]> = {
-  wedding: ["Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Amalfi Vows", "French Château", "Pearl Garden", "Velvet Burgundy", "Cloud Nine Wedding", "Botanical Heirloom", "Modern Monogram", "Champagne Atelier", "Japanese Sakura", "Ocean Serenade", "Art Deco Promise", "Golden Hour Vows", "Rosewater Vows", "Tuscan Olive", "Celestial Ballroom", "Midnight Pearl", "Sakura Moon", "The Heirloom", "Gardenia White", "Emerald Palace", "Royal Thai Silk", "Korean Hanbok", "Vietnamese Đông Dương", "Blue Hydrangea", "Lavender Provence", "Cottagecore Romance", "Crystal Ballroom", "Minimal Line Art"],
-  birthday: ["Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Rose Gold Soirée", "Parisian Patisserie", "Moonlight Masquerade", "Disco Fever", "Cherry Blossom Party", "Ocean Breeze", "Midnight Garden", "Champagne Toast", "Polaroid Memories", "Sweet Peony", "Tropical Paradise", "Starlight Wishes", "Lavender Dream", "Black Tie Birthday", "Retro Arcade"],
-  graduation: ["New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion", "Midnight Scholar", "Ivory Laureate", "Campus Memories", "Minimal Degree", "Royal Academia", "Sunrise Horizon", "Botanical Graduate", "The Last Bell", "Black Tie Graduate", "Crimson Legacy", "Blue Hour", "Lavender Dreams", "Architecture of Success", "Polaroid Memories", "The Honors Edition", "Emerald Scholar", "Sunset Journey", "Minimal Monogram", "Starlight Future", "Vintage Yearbook", "Pearl & Laurel", "Digital Future", "Garden of Dreams", "The Final Chapter", "Celestial Graduate"],
-  anniversary: ["Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years", "Pearl Anniversary", "Sakura Memories", "Velvet Evening", "Golden Timeline", "The Love Archive", "Silver Jubilee", "Ruby Romance", "Midnight Promise", "Blush Keepsake", "Evergreen Vows", "Crystal Milestone", "Vintage Postcard", "Sunset Together", "Marble Memories", "Garden of Us", "Starlit Years", "Heritage Celebration", "Champagne Anniversary", "Blue Hour Memories", "Forever Begins Again", "The Signature Years", "Rosewood Chronicle", "Celestial Together", "Timeless Chapter", "Diamond Jubilee"],
-  event: ["Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours", "Product Launch", "Networking Night", "Award Ceremony", "Business Forum", "Startup Demo Day", "Music Showcase", "Art Exhibition", "Charity Fundraiser", "Food & Wine Festival", "Corporate Anniversary", "Leadership Summit", "University Open Day", "Hackathon Arena", "Panel Discussion", "Fashion Runway", "Movie Premiere", "Sports Banquet", "Cultural Night", "Community Meetup", "Science Symposium", "Press Conference", "VIP Reception", "Outdoor Cinema", "Annual Town Hall", "Black Tie Summit"],
-  congratulations: ["Golden Achievement", "You Did It!", "Proud of You", "Champagne Success", "Bright Future", "A Star Is Born", "Royal Laurel", "Confetti Celebration", "Emerald Milestone", "Blue Horizon", "Elegant Congratulations", "Modern Success", "New Heights", "Bloom & Shine", "The Big Win", "Silver Prestige", "Sunrise of Success", "Bold & Brilliant", "Pearl Excellence", "Trophy Moment", "Career Milestone", "Grand Applause", "Forever Inspiring", "The Celebration Edit", "Botanical Congratulations", "Champagne Cheers", "Modern Confetti", "Proud Moment", "Floral Applause", "Golden Script", "Minimal Joy", "Retro Celebration", "Starlight Congrats", "Pearl Achievement", "The Good News Gazette", "Sunflower Wishes", "Royal Blue Toast"],
+  wedding: [
+    "Romantic Beige · W01", "Floral Wedding · W02", "Luxury Gold · W03", "Classic Wedding Book · W04", "Modern Wedding Album · W05", "Elegant Rose · W06", "Royal Burgundy", "Coastal Blue", "Vintage Letter", "Luxe Black Tie", "Sage Green", "Blush Petals", "The Royal Seal", "Ethereal Sky", "Terracotta Love", "Pearl White", "Midnight Romance", "Moonlit Vows", "Olive Garden", "Sculpted Ivory", "Sakura Promise", "Cinematic Love", "Amalfi Vows", "French Château", "Pearl Garden", "Velvet Burgundy", "Cloud Nine Wedding", "Botanical Heirloom", "Modern Monogram", "Champagne Atelier", "Japanese Sakura", "Ocean Serenade", "Art Deco Promise", "Golden Hour Vows", "Rosewater Vows", "Tuscan Olive", "Celestial Ballroom", "Midnight Pearl", "Sakura Moon", "The Heirloom", "Gardenia White", "Emerald Palace", "Royal Thai Silk", "Korean Hanbok", "Vietnamese Đông Dương", "Blue Hydrangea", "Lavender Provence", "Cottagecore Romance", "Crystal Ballroom", "Minimal Line Art"
+  ],
+  birthday: [
+    "Pastel Party", "Confetti Pop", "Little Star", "Neon Night", "Garden Picnic", "Candy Dream", "Golden Hour", "Blue Celebration", "Retro Disco", "Floral Birthday", "Minimal Chic", "Rainbow Joy", "Luxury Dinner", "Poolside Party", "Cute Doodles", "Midnight Sparkle", "Sweet Memories", "Chrome Birthday", "Buttercream Bloom", "Y2K Birthday", "Citrus Celebration", "Velvet Birthday", "Rose Gold Soirée", "Parisian Patisserie", "Moonlight Masquerade", "Disco Fever", "Cherry Blossom Party", "Ocean Breeze", "Midnight Garden", "Champagne Toast", "Polaroid Memories", "Sweet Peony", "Tropical Paradise", "Starlight Wishes", "Lavender Dream", "Black Tie Birthday", "Retro Arcade"
+  ],
+  graduation: [
+    "New Chapter", "Classic Diploma", "Golden Future", "Modern Graduate", "Navy Honor", "Floral Congrats", "The Big Moment", "Editorial Class", "Ivy League", "Modern Blueprint", "Champagne Graduate", "Future in Motion", "Midnight Scholar", "Ivory Laureate", "Campus Memories", "Minimal Degree", "Royal Academia", "Sunrise Horizon", "Botanical Graduate", "The Last Bell", "Black Tie Graduate", "Crimson Legacy", "Blue Hour", "Lavender Dreams", "Architecture of Success", "Polaroid Memories", "The Honors Edition", "Emerald Scholar", "Sunset Journey", "Minimal Monogram", "Starlight Future", "Vintage Yearbook", "Pearl & Laurel", "Digital Future", "Garden of Dreams", "The Final Chapter", "Celestial Graduate"
+  ],
+  anniversary: [
+    "Golden Years", "Our Story", "Timeless Love", "Silver Memories", "Modern Milestone", "Rose Romance", "Forever Us", "Champagne Notes", "Modern Heirloom", "Olive & Ivory", "The Memory Edit", "Candlelight Years", "Pearl Anniversary", "Sakura Memories", "Velvet Evening", "Golden Timeline", "The Love Archive", "Silver Jubilee", "Ruby Romance", "Midnight Promise", "Blush Keepsake", "Evergreen Vows", "Crystal Milestone", "Vintage Postcard", "Sunset Together", "Marble Memories", "Garden of Us", "Starlit Years", "Heritage Celebration", "Champagne Anniversary", "Blue Hour Memories", "Forever Begins Again", "The Signature Years", "Rosewood Chronicle", "Celestial Together", "Timeless Chapter", "Diamond Jubilee"
+  ],
+  event: [
+    "Conference", "Gala Night", "Creative Meetup", "Tech Summit", "Workshop", "Festival", "Formal Reception", "Monochrome Forum", "Electric Culture", "Editorial Summit", "Soft Geometry", "After Hours", "Product Launch", "Networking Night", "Award Ceremony", "Business Forum", "Startup Demo Day", "Music Showcase", "Art Exhibition", "Charity Fundraiser", "Food & Wine Festival", "Corporate Anniversary", "Leadership Summit", "University Open Day", "Hackathon Arena", "Panel Discussion", "Fashion Runway", "Movie Premiere", "Sports Banquet", "Cultural Night", "Community Meetup", "Science Symposium", "Press Conference", "VIP Reception", "Outdoor Cinema", "Annual Town Hall", "Black Tie Summit"
+  ],
+  congratulations: [
+    "Golden Achievement", "You Did It!", "Proud of You", "Champagne Success", "Bright Future", "A Star Is Born", "Royal Laurel", "Confetti Celebration", "Emerald Milestone", "Blue Horizon", "Elegant Congratulations", "Modern Success", "New Heights", "Bloom & Shine", "The Big Win", "Silver Prestige", "Sunrise of Success", "Bold & Brilliant", "Pearl Excellence", "Trophy Moment", "Career Milestone", "Grand Applause", "Forever Inspiring", "The Celebration Edit", "Botanical Congratulations", "Champagne Cheers", "Modern Confetti", "Proud Moment", "Floral Applause", "Golden Script", "Minimal Joy", "Retro Celebration", "Starlight Congrats", "Pearl Achievement", "The Good News Gazette", "Sunflower Wishes", "Royal Blue Toast"
+  ],
 };
 
 const templates: Template[] = categories.flatMap((category) =>
@@ -197,6 +203,7 @@ const templates: Template[] = categories.flatMap((category) =>
     description: category.subtitle + " · " + name,
     style: index,
     palette: palettes[index % palettes.length][0],
+    premium: true,
     featured: index === 0 || index === 3 || index === 6 || (category.id === "birthday" && [9, 12, 15, 18, 22, 24, 26, 28, 30, 32, 35, 38, 40, 42, 44, 46, 48].includes(index)) || (category.id === "congratulations" && [1, 5, 8, 10, 13, 16, 18, 20, 24, 27, 29, 33, 36, 39, 42, 45, 48].includes(index)) || (category.id === "anniversary" && [2, 7, 10, 12, 16, 18, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73, 76, 79, 82, 85, 88, 91, 94, 97, 100, 103, 106, 109, 112, 115, 118].includes(index)),
     weddingMode: category.id === "wedding" ? (index < 3 ? "vertical" : "flip") : undefined,
 
