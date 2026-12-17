@@ -7,7 +7,7 @@ A responsive digital invitation web app prototype built with Next.js, React and 
 - Invitation categories for wedding, birthday, graduation, congratulations, grand opening, first birthday, anniversary, engagement, events, longevity and housewarming
 - 109 wedding invitation templates
 - 107 birthday invitation templates
-- 86 anniversary invitation templates for relationship, wedding, family and company milestones
+- 120 anniversary invitation templates for relationship, wedding, family and company milestones
 - 36 congratulations invitation templates
 - 84 special event invitation templates across conferences, galas, festivals, workshops, product launches and networking events
 - Template filtering by category, name, recommendation, package and code
