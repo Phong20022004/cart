@@ -1417,3 +1417,24 @@ footer .logo span { color:#ff8b83; }
 @media(prefers-reduced-motion:reduce) {
   .template,.template-art { transition:none; }
 }
+
+
+/* Anniversary invitation experience */
+.anniversary-letter,.anniversary-guest-card,.anniversary-timeline,.anniversary-gallery,.anniversary-rsvp,.anniversary-thanks{margin:28px auto;padding:24px;max-width:620px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--paper) 88%,white);color:var(--ink);text-align:center;animation:anniversary-rise .8s ease both}
+.anniversary-letter>span,.anniversary-guest-card>span,.anniversary-timeline>span,.anniversary-gallery>span,.anniversary-rsvp>span,.anniversary-thanks>span{display:block;font-size:10px;letter-spacing:.22em;font-weight:700;margin-bottom:12px}
+.anniversary-letter p,.anniversary-thanks p{line-height:1.9;white-space:pre-wrap}
+.anniversary-guest-card{max-width:340px;border:1px dashed var(--ink);padding:22px}
+.anniversary-guest-card>b{display:block;font-family:Georgia,serif;font-size:25px;margin:12px 0}
+.anniversary-guest-card div{font-size:12px;margin:7px 0}
+.anniversary-timeline ol{list-style:none;padding:0;margin:22px auto 0;max-width:440px;text-align:left}
+.anniversary-timeline li{display:grid;grid-template-columns:82px 1fr;gap:14px;padding:13px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.anniversary-timeline li b{font-size:13px}.anniversary-timeline li span{font-size:13px;line-height:1.6}
+.anniversary-gallery-stack{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px auto;flex-wrap:wrap}
+.anniversary-gallery-stack img{width:min(29%,170px);aspect-ratio:3/4;object-fit:cover;border:7px solid white;box-shadow:0 12px 30px #0002;transform:rotate(var(--tilt, -3deg));transition:transform .35s ease}
+.anniversary-gallery-stack img:nth-child(2){--tilt:3deg;transform:translateY(-9px) rotate(3deg)}.anniversary-gallery-stack img:nth-child(3){--tilt:-1deg;transform:rotate(-1deg)}
+.anniversary-gallery-stack img:hover{transform:translateY(-10px) rotate(0) scale(1.04)}
+.anniversary-map-button{display:block;width:max-content;max-width:90%;margin:22px auto;padding:12px 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.08em}
+.anniversary-rsvp{display:grid;gap:12px}.anniversary-rsvp input,.anniversary-rsvp select,.anniversary-rsvp textarea{width:100%;padding:12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:#fff;color:#222;font:inherit}.anniversary-rsvp textarea{min-height:90px;resize:vertical}.anniversary-rsvp button{padding:13px 18px;border:0;background:var(--ink);color:white;cursor:pointer}
+.anniversary-thanks{border:0;background:transparent}.anniversary-audio-control{display:grid;justify-items:center;gap:6px;margin:12px auto}.anniversary-audio-control span{font-size:12px;letter-spacing:.1em}
+@keyframes anniversary-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.anniversary-letter,.anniversary-guest-card,.anniversary-timeline,.anniversary-gallery,.anniversary-rsvp,.anniversary-thanks{animation:none}.anniversary-gallery-stack img{transition:none}}
