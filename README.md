@@ -8,6 +8,7 @@ A responsive digital invitation web app prototype built with Next.js, React and 
 - 109 wedding invitation templates
 - 107 birthday invitation templates
 - 36 congratulations invitation templates
+- 84 special event invitation templates across conferences, galas, festivals, workshops, product launches and networking events
 - Template filtering by category, name, recommendation, package and code
 - Invitation editor with live preview
 - Wedding presentation modes: vertical scrolling and interactive page-flip layout
