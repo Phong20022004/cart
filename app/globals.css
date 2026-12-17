@@ -1945,3 +1945,102 @@ footer .logo span { color:#ff8b83; }
 .event-catalog-e24{background:radial-gradient(circle at 20% 15%,#514263 0,transparent 34%),linear-gradient(145deg,#211f36,#3d3049)!important;color:#d9a7c4!important;}
 .event-catalog-e24:before{border:1px dashed #d9a7c4!important;}
 .event-catalog-e24 .design-ornament:after{content:" ✦";}
+
+
+/* Anniversary collection expansion: twelve distinct keepsake themes. */
+.preview-card.anniversary-skin-a13{--paper:#f7efd9;--ink:#a77b32;}
+.preview-card.anniversary-skin-a13 .cover-face,.preview-card.anniversary-skin-a13 .inside-face{background:linear-gradient(145deg,#fff9e9,#ead8aa);color:#a77b32;}
+.preview-card.anniversary-skin-a13 .cover-face:before{inset:12px;border:2px double #a77b32;}
+.preview-card.anniversary-skin-a13 .cover-face:after{content:" ✧  ·  ✧";color:#a77b32;}
+.anniversary-catalog-a13{background:linear-gradient(145deg,#fff9e9,#ead8aa)!important;color:#a77b32!important;}
+.anniversary-catalog-a13:before{inset:12px;border:2px double #a77b32!important;}
+.anniversary-catalog-a13 .design-ornament:after{content:" ✧";}
+
+.preview-card.anniversary-skin-a14{--paper:#f7e5e9;--ink:#ad6578;}
+.preview-card.anniversary-skin-a14 .cover-face,.preview-card.anniversary-skin-a14 .inside-face{background:radial-gradient(circle at 20% 15%,#fff 0,transparent 30%),linear-gradient(145deg,#fff7f8,#edcfd8);color:#ad6578;}
+.preview-card.anniversary-skin-a14 .cover-face:before{inset:15px;border:1px dashed #ad6578;border-radius:48% 48% 8px 8px;}
+.preview-card.anniversary-skin-a14 .cover-face:after{content:" ❀  ·  ❀";color:#ad6578;}
+.anniversary-catalog-a14{background:radial-gradient(circle at 20% 15%,#fff 0,transparent 30%),linear-gradient(145deg,#fff7f8,#edcfd8)!important;color:#ad6578!important;}
+.anniversary-catalog-a14:before{inset:12px;border:1px dashed #ad6578!important;border-radius:48% 48% 8px 8px;}
+.anniversary-catalog-a14 .design-ornament:after{content:" ❀";}
+
+.preview-card.anniversary-skin-a15{--paper:#e4eafa;--ink:#536d9d;}
+.preview-card.anniversary-skin-a15 .cover-face,.preview-card.anniversary-skin-a15 .inside-face{background:linear-gradient(145deg,#f8faff,#d4def1);color:#536d9d;}
+.preview-card.anniversary-skin-a15 .cover-face:before{inset:18px;border:2px double #536d9d;}
+.preview-card.anniversary-skin-a15 .cover-face:after{content:" ◇  ·  ◇";color:#536d9d;}
+.anniversary-catalog-a15{background:linear-gradient(145deg,#f8faff,#d4def1)!important;color:#536d9d!important;}
+.anniversary-catalog-a15:before{inset:12px;border:2px double #536d9d!important;}
+.anniversary-catalog-a15 .design-ornament:after{content:" ◇";}
+
+.preview-card.anniversary-skin-a16{--paper:#f3e8dc;--ink:#a77c55;}
+.preview-card.anniversary-skin-a16 .cover-face,.preview-card.anniversary-skin-a16 .inside-face{background:linear-gradient(145deg,#fffaf2,#ead8c5);color:#a77c55;}
+.preview-card.anniversary-skin-a16 .cover-face:before{inset:21px;border:1px solid #a77c55;}
+.preview-card.anniversary-skin-a16 .cover-face:after{content:" ◌  ·  ◌";color:#a77c55;}
+.anniversary-catalog-a16{background:linear-gradient(145deg,#fffaf2,#ead8c5)!important;color:#a77c55!important;}
+.anniversary-catalog-a16:before{inset:12px;border:1px solid #a77c55!important;}
+.anniversary-catalog-a16 .design-ornament:after{content:" ◌";}
+
+.preview-card.anniversary-skin-a17{--paper:#f4e7c9;--ink:#9d7938;}
+.preview-card.anniversary-skin-a17 .cover-face,.preview-card.anniversary-skin-a17 .inside-face{background:radial-gradient(circle at 50% 0%,#fff4ce 0,transparent 38%),linear-gradient(145deg,#fff8e5,#e9d5a8);color:#9d7938;}
+.preview-card.anniversary-skin-a17 .cover-face:before{inset:12px;border:2px double #9d7938;border-radius:48% 48% 8px 8px;}
+.preview-card.anniversary-skin-a17 .cover-face:after{content:" ✦  ·  ✦";color:#9d7938;}
+.anniversary-catalog-a17{background:radial-gradient(circle at 50% 0%,#fff4ce 0,transparent 38%),linear-gradient(145deg,#fff8e5,#e9d5a8)!important;color:#9d7938!important;}
+.anniversary-catalog-a17:before{inset:12px;border:2px double #9d7938!important;border-radius:48% 48% 8px 8px;}
+.anniversary-catalog-a17 .design-ornament:after{content:" ✦";}
+
+.preview-card.anniversary-skin-a18{--paper:#e7e9ef;--ink:#65718a;}
+.preview-card.anniversary-skin-a18 .cover-face,.preview-card.anniversary-skin-a18 .inside-face{background:linear-gradient(145deg,#fff,#dce1eb);color:#65718a;}
+.preview-card.anniversary-skin-a18 .cover-face:before{inset:15px;border:2px double #65718a;}
+.preview-card.anniversary-skin-a18 .cover-face:after{content:" ✧  ·  ✧";color:#65718a;}
+.anniversary-catalog-a18{background:linear-gradient(145deg,#fff,#dce1eb)!important;color:#65718a!important;}
+.anniversary-catalog-a18:before{inset:12px;border:2px double #65718a!important;}
+.anniversary-catalog-a18 .design-ornament:after{content:" ✧";}
+
+.preview-card.anniversary-skin-a19{--paper:#eee5d8;--ink:#86694d;}
+.preview-card.anniversary-skin-a19 .cover-face,.preview-card.anniversary-skin-a19 .inside-face{background:linear-gradient(145deg,#fff8e9,#e5d4bd);color:#86694d;}
+.preview-card.anniversary-skin-a19 .cover-face:before{inset:18px;border:1px dashed #86694d;}
+.preview-card.anniversary-skin-a19 .cover-face:after{content:" ❧  ·  ❧";color:#86694d;}
+.anniversary-catalog-a19{background:linear-gradient(145deg,#fff8e9,#e5d4bd)!important;color:#86694d!important;}
+.anniversary-catalog-a19:before{inset:12px;border:1px dashed #86694d!important;}
+.anniversary-catalog-a19 .design-ornament:after{content:" ❧";}
+
+.preview-card.anniversary-skin-a20{--paper:#e7efe4;--ink:#63836a;}
+.preview-card.anniversary-skin-a20 .cover-face,.preview-card.anniversary-skin-a20 .inside-face{background:radial-gradient(circle at 15% 18%,#fff 0,transparent 28%),linear-gradient(145deg,#f8fff4,#d7e7d3);color:#63836a;}
+.preview-card.anniversary-skin-a20 .cover-face:before{inset:21px;border:1px solid #63836a;border-radius:48% 48% 8px 8px;}
+.preview-card.anniversary-skin-a20 .cover-face:after{content:" ❀  ·  ❀";color:#63836a;}
+.anniversary-catalog-a20{background:radial-gradient(circle at 15% 18%,#fff 0,transparent 28%),linear-gradient(145deg,#f8fff4,#d7e7d3)!important;color:#63836a!important;}
+.anniversary-catalog-a20:before{inset:12px;border:1px solid #63836a!important;border-radius:48% 48% 8px 8px;}
+.anniversary-catalog-a20 .design-ornament:after{content:" ❀";}
+
+.preview-card.anniversary-skin-a21{--paper:#25263a;--ink:#d9bd85;}
+.preview-card.anniversary-skin-a21 .cover-face,.preview-card.anniversary-skin-a21 .inside-face{background:radial-gradient(circle at 50% 10%,#51465e 0,transparent 38%),linear-gradient(145deg,#1d2034,#39334a);color:#f8f1df;}
+.preview-card.anniversary-skin-a21 .cover-face:before{inset:12px;border:2px double #d9bd85;}
+.preview-card.anniversary-skin-a21 .cover-face:after{content:" ✦  ·  ✦";color:#d9bd85;}
+.anniversary-catalog-a21{background:radial-gradient(circle at 50% 10%,#51465e 0,transparent 38%),linear-gradient(145deg,#1d2034,#39334a)!important;color:#d9bd85!important;}
+.anniversary-catalog-a21:before{inset:12px;border:2px double #d9bd85!important;}
+.anniversary-catalog-a21 .design-ornament:after{content:" ✦";}
+
+.preview-card.anniversary-skin-a22{--paper:#f1e3d4;--ink:#a65f48;}
+.preview-card.anniversary-skin-a22 .cover-face,.preview-card.anniversary-skin-a22 .inside-face{background:linear-gradient(145deg,#fff8ed,#e9cbb8);color:#a65f48;}
+.preview-card.anniversary-skin-a22 .cover-face:before{inset:15px;border:1px dashed #a65f48;}
+.preview-card.anniversary-skin-a22 .cover-face:after{content:" ❖  ·  ❖";color:#a65f48;}
+.anniversary-catalog-a22{background:linear-gradient(145deg,#fff8ed,#e9cbb8)!important;color:#a65f48!important;}
+.anniversary-catalog-a22:before{inset:12px;border:1px dashed #a65f48!important;}
+.anniversary-catalog-a22 .design-ornament:after{content:" ❖";}
+
+.preview-card.anniversary-skin-a23{--paper:#e8e4f2;--ink:#796b9b;}
+.preview-card.anniversary-skin-a23 .cover-face,.preview-card.anniversary-skin-a23 .inside-face{background:linear-gradient(145deg,#fffaff,#ddd5ec);color:#796b9b;}
+.preview-card.anniversary-skin-a23 .cover-face:before{inset:18px;border:2px double #796b9b;border-radius:48% 48% 8px 8px;}
+.preview-card.anniversary-skin-a23 .cover-face:after{content:" ✧  ·  ✧";color:#796b9b;}
+.anniversary-catalog-a23{background:linear-gradient(145deg,#fffaff,#ddd5ec)!important;color:#796b9b!important;}
+.anniversary-catalog-a23:before{inset:12px;border:2px double #796b9b!important;border-radius:48% 48% 8px 8px;}
+.anniversary-catalog-a23 .design-ornament:after{content:" ✧";}
+
+.preview-card.anniversary-skin-a24{--paper:#f5e7e9;--ink:#b36d83;}
+.preview-card.anniversary-skin-a24 .cover-face,.preview-card.anniversary-skin-a24 .inside-face{background:radial-gradient(circle at 80% 15%,#fff 0,transparent 30%),linear-gradient(145deg,#fff8f7,#eed2da);color:#b36d83;}
+.preview-card.anniversary-skin-a24 .cover-face:before{inset:21px;border:1px solid #b36d83;}
+.preview-card.anniversary-skin-a24 .cover-face:after{content:" ❀  ·  ❀";color:#b36d83;}
+.anniversary-catalog-a24{background:radial-gradient(circle at 80% 15%,#fff 0,transparent 30%),linear-gradient(145deg,#fff8f7,#eed2da)!important;color:#b36d83!important;}
+.anniversary-catalog-a24:before{inset:12px;border:1px solid #b36d83!important;}
+.anniversary-catalog-a24 .design-ornament:after{content:" ❀";}
+
