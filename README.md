@@ -7,6 +7,8 @@ A responsive digital invitation web app prototype built with Next.js, React and 
 - Landing page for digital invitations
 - Wedding, birthday, greeting, graduation, event and other invitation categories
 - 34 wedding invitation designs across Vertical Wedding and Flip Wedding modes
+- 34 birthday invitation designs with twelve new themed art directions: Pearl Balloon, Enchanted Garden, Disco Fever, Pink Champagne, Superhero Bash, Kawaii Dream, Midnight Galaxy, Tropical Fiesta, Vintage Postcard, Lavender Cake, Royal Celebration and Boho Picnic
+- Matching birthday catalog thumbnails and live-preview visual skins for the twelve new birthday designs
 - 22 birthday templates and 12 greeting-card templates
 - Wedding editor fields for both families, lunar/solar dates, ceremony timeline, dress code, gallery, RSVP, guest wishes and gift QR details
 - Twelve additional wedding visual themes: Jade Harmony, Cherry Blossom, Royal Sapphire, Champagne Garden, Vietnamese Heritage, Minimalist Editorial, Lavender Promise, Emerald Palace, Sunset Terracotta, Pearl Lace, Celestial Night and Lotus Serenity
