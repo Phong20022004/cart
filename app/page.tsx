@@ -613,7 +613,7 @@ export default function Home() {
                       {greetingGallery.length > 0 && <section className="greeting-gallery-section">
                         <span className="greeting-eyebrow">A GALLERY OF MOMENTS</span><h2>{values.galleryCaption || "Những khoảnh khắc đáng nhớ"}</h2>
                         <div className="greeting-gallery-grid">
-                          {greetingGallery.slice(0,4).map((url,index)=><img key={url+index} src={url} alt={"Khoảnh khắc "+(index+1)}/>)}
+                          {greetingGallery.slice(0,greetingGallery.length > 4 ? 3 : 4).map((url,index)=><img key={url+index} src={url} alt={"Khoảnh khắc "+(index+1)}/>)}
                           {greetingGallery.length > 4 && <button type="button" className="greeting-gallery-more" onClick={()=>setShowGreetingAlbum(true)}>+{greetingGallery.length-4}<small>Xem tất cả ảnh</small></button>}
                         </div>
                         {greetingGallery.length > 4 && <button type="button" className="greeting-view-album" onClick={()=>setShowGreetingAlbum(true)}>Xem toàn bộ album ↗</button>}
