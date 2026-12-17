@@ -89,15 +89,15 @@ const categories: CategoryInfo[] = [
       { key: "time", label: "Thời gian", placeholder: "17:00" },
       { key: "venue", label: "Địa điểm", placeholder: "Địa chỉ" },
       { key: "mapUrl", label: "Liên kết bản đồ", placeholder: "https://maps.google.com/..." },
-      { key: "intro", label: "Thư mời / lời dẫn", placeholder: "Trân trọng kính mời bạn đến chung vui..." },
-      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "08:00 | Check-in\\n08:30 | Khai mạc\\n09:00 | Trao bằng\\n10:00 | Chụp ảnh lưu niệm" },
+      { key: "intro", label: "Thư mời / lời dẫn", placeholder: "Trân trọng kính mời bạn đến chung vui...", type: "textarea" },
+      { key: "timeline", label: "Lịch trình (mỗi dòng: giờ | hoạt động)", placeholder: "08:00 | Check-in\\n08:30 | Khai mạc\\n09:00 | Trao bằng\\n10:00 | Chụp ảnh lưu niệm", type: "textarea" },
       { key: "photo", label: "Ảnh chân dung / ảnh bìa (URL)", placeholder: "https://..." },
       { key: "photo2", label: "Ảnh kỷ niệm 2 (URL)", placeholder: "https://..." },
       { key: "photo3", label: "Ảnh kỷ niệm 3 (URL)", placeholder: "https://..." },
-      { key: "gratitude", label: "Lời tri ân", placeholder: "Cảm ơn gia đình, thầy cô và bạn bè..." },
-      { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins..." },
+      { key: "gratitude", label: "Lời tri ân", placeholder: "Cảm ơn gia đình, thầy cô và bạn bè...", type: "textarea" },
+      { key: "futureMessage", label: "Lời nhắn cho tương lai", placeholder: "A new chapter begins...", type: "textarea" },
       { key: "hashtag", label: "Hashtag của khóa / sự kiện", placeholder: "#ClassOf2027" },
-      { key: "afterParty", label: "Thông tin tiệc sau lễ", placeholder: "Thời gian, địa điểm và hoạt động..." },
+      { key: "afterParty", label: "Thông tin tiệc sau lễ", placeholder: "Thời gian, địa điểm và hoạt động...", type: "textarea" },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
   { id: "anniversary", name: "Anniversary", subtitle: "Kỷ niệm", count: 12, defaultTitle: "Celebrating Us", defaultHost: "Tên người kỷ niệm",
@@ -528,7 +528,7 @@ export default function Home() {
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện ảnh",graphics:"Đồ họa trang trí",shape:"Hình & khung",background:"Nền thiệp",music:"Nhạc nền",widgets:"Tiện ích",blocks:"Khối nội dung",templates:"Mẫu thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp"} as Record<string,string>)[activeTool]}</b></div>
               <label htmlFor="inv-title">Tiêu đề thiệp</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} />
               <label htmlFor="inv-host">Người gửi / Chủ tiệc / Đơn vị</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} />
-              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
+              {selectedCategory.fields.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label>{field.type === "textarea" ? <textarea id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /> : <input id={"field-" + field.key} type={field.type ?? "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} />}</div>)}
               {selected.category === "graduation" && <div className="field graduation-effect-setting"><label htmlFor="graduation-effect">Hiệu ứng khi mở thiệp</label><select id="graduation-effect" value={graduationEffect} onChange={e=>setGraduationEffect(e.target.value as typeof graduationEffect)}><option value="confetti">Pháo giấy tốt nghiệp</option><option value="petals">Cánh hoa bay</option><option value="sparkles">Ánh sáng lấp lánh</option><option value="reveal">Hiện nội dung từng phần</option><option value="none">Không hiệu ứng</option></select><small>Hiệu ứng được áp dụng trực tiếp trong bản xem trước.</small></div>}
               <button className="secondary-action" onClick={() => setShowExtra((old) => !old)}>{showExtra ? "Ẩn" : "＋ Thêm"} thông tin bổ sung</button>
               {showExtra && extras.map((field) => <div className="field" key={field.key}><label htmlFor={"field-" + field.key}>{field.label}</label><input id={"field-" + field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={(e) => setField(field.key, e.target.value)} /></div>)}
@@ -664,7 +664,7 @@ export default function Home() {
                           <strong>{values.slogan || "The best is yet to come."}</strong>
                         </section>
                         {values.intro && <section className="graduation-letter"><span>A PERSONAL INVITATION</span><p>{values.intro}</p></section>}
-                        {values.timeline && <section className="graduation-timeline"><span>CELEBRATION SCHEDULE</span><h3>Lịch trình buổi lễ</h3><ol>{values.timeline.split(/\\r?\\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{(parts[0]||"").trim()}</b><span>{(parts.slice(1).join("|")||"Hoạt động").trim()}</span></li>;})}</ol></section>}
+                        {values.timeline && <section className="graduation-timeline"><span>CELEBRATION SCHEDULE</span><h3>Lịch trình buổi lễ</h3><ol>{values.timeline.split(/\r?\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{(parts[0]||"").trim()}</b><span>{(parts.slice(1).join("|")||"Hoạt động").trim()}</span></li>;})}</ol></section>}
                         {(values.photo || values.photo2 || values.photo3) && <section className="graduation-gallery"><span>THE JOURNEY SO FAR</span><h3>Những khoảnh khắc đáng nhớ</h3><div>{[values.photo,values.photo2,values.photo3].filter(Boolean).map((url,index)=><img key={url} src={url} alt={"Kỷ niệm tốt nghiệp "+(index+1)}/>)}</div></section>}
                         {(values.venue || values.mapUrl) && <section className="graduation-location"><span>MEET ME THERE</span><h3>{values.venue || "Địa điểm tổ chức"}</h3>{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở bản đồ chỉ đường ↗</a>}{values.afterParty && <p className="graduation-afterparty"><b>AFTER PARTY</b><br/>{values.afterParty}</p>}</section>}
                         {(values.gratitude || values.futureMessage || values.hashtag) && <section className="graduation-gratitude"><span>WITH GRATITUDE & HOPE</span>{values.gratitude && <p>{values.gratitude}</p>}{values.futureMessage && <em>{values.futureMessage}</em>}{values.hashtag && <strong className="graduation-hashtag">{values.hashtag}</strong>}</section>}
