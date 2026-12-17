@@ -177,6 +177,19 @@ const categories = [
     ] },
 ].filter((category) => ["wedding", "birthday", "graduation", "anniversary", "event", "congratulations"].includes(category.id));
 
+const SUPPLEMENTAL_DEMO_IMAGES = [
+  "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1507504031003-b417219a0talk?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85",
+] as const;
+
 const categoryHeroImages: Partial<Record<CategoryId, string>> = {
   wedding: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
   birthday: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85",
@@ -595,7 +608,7 @@ export default function Home() {
   }, [selected, previewOpened, weddingMode, layoutMode, graduationLayout]);
 
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
-  const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "").filter(Boolean);
+  const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "");
   async function handleImageSelection(key: string, fileList: FileList | null, multiple = false) {
     if (!fileList?.length) return;
     const files = Array.from(fileList).filter((file) => file.type.startsWith("image/"));
@@ -670,6 +683,8 @@ export default function Home() {
     category.fields.forEach((field) => { initial[field.key] = ""; });
     extras.forEach((field) => { initial[field.key] = ""; });
     Object.assign(initial, demoByCategory[template.category] || {});
+    // Nạp sẵn đủ 10 ảnh demo vào đúng 10 vị trí; tải ảnh mới ở ô nào sẽ thay đúng ảnh ô đó.
+    SUPPLEMENTAL_DEMO_IMAGES.forEach((src, index) => { initial["extraPhoto" + (index + 1)] = initial["extraPhoto" + (index + 1)] || src; });
     // Ảnh demo được nạp sẵn vào từng ô; khi người dùng chọn ảnh mới, ô tương ứng sẽ được thay thế.
     initial.coverPhoto = initial.coverPhoto || initial.photo || categoryHeroImages[template.category] || "";
     setValues(initial);
@@ -821,15 +836,15 @@ export default function Home() {
                 <label htmlFor="inv-title">{EDITOR_COPY[selected.category]?.title}</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} placeholder={selectedCategory.defaultTitle} />
                 <label htmlFor="inv-host">{EDITOR_COPY[selected.category]?.host}</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} placeholder={selectedCategory.defaultHost} />
                 <section className="editor-fields-group"><h3>NỘI DUNG & THÔNG TIN THEO MẪU</h3><p>Toàn bộ nội dung chữ của mẫu được nhập tại đây. Các trường gia đình, bố mẹ cô dâu/chú rể và nghi lễ vẫn được giữ nguyên.</p>
-                  {selectedCategory.fields.filter(field => !/^(coverPhoto|photo|photo2|photo3|extraPhoto\\d+|thumbnail|.*Qr|video|audio)$/i.test(field.key) && !/gallery/i.test(field.key)).map(field => <div className="field" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label>{MULTILINE_FIELDS.has(field.key) ? <textarea id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)} rows={3}/> : <input id={"field-"+field.key} type={field.type || "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/>} {FIELD_HELP[field.key] && <small>{FIELD_HELP[field.key]}</small>}</div>)}
+                  {selectedCategory.fields.filter(field => !(field.key === "coverPhoto" || field.key === "photo" || field.key === "photo2" || field.key === "photo3" || field.key.startsWith("extraPhoto") || field.key === "thumbnail" || /Qr|video|audio|gallery/i.test(field.key))).map(field => <div className="field" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label>{MULTILINE_FIELDS.has(field.key) ? <textarea id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)} rows={3}/> : <input id={"field-"+field.key} type={field.type || "text"} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/>} {FIELD_HELP[field.key] && <small>{FIELD_HELP[field.key]}</small>}</div>)}
                 </section>
                 <section className="editor-fields-group extra-information-group"><button type="button" className="secondary-action" onClick={() => setShowExtra(old=>!old)}>{showExtra ? "Ẩn" : "＋ Mở"} THÔNG TIN BỔ SUNG</button>
-                  {showExtra && <><p>Các trường tùy chọn, không bắt buộc. Phần này được tách riêng khỏi nội dung chính.</p>{extras.filter(field=>!(/^(coverPhoto|photo|extraPhoto\\d+|thumbnail|.*Qr|video|audio)$/i.test(field.key))).map(field=><div className="field" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label><input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/></div>)}</>}
+                  {showExtra && <><p>Các trường tùy chọn, không bắt buộc. Phần này được tách riêng khỏi nội dung chính.</p>{extras.filter(field=>!(field.key === "coverPhoto" || field.key === "photo" || field.key.startsWith("extraPhoto") || field.key === "thumbnail" || /Qr|video|audio/i.test(field.key))).map(field=><div className="field" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label><input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/></div>)}</>}
                 </section>
               </>}
               {activeTool === "image" && <>
                 <section className="image-design-controls"><div className="image-design-heading"><b>THƯ VIỆN ẢNH & VIDEO</b><small>Chọn ảnh/video từ thiết bị. Mỗi vị trí có thể thay thế độc lập.</small></div>
-                  {extras.filter(field=>/^(coverPhoto|photo|extraPhoto\\d+|thumbnail|.*Qr)$/i.test(field.key)).map(field=><div className="field" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label><input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/><div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-extra-"+field.key}>▧ Chọn ảnh từ thư viện</label><input className="image-upload-input" id={"upload-extra-"+field.key} type="file" accept="image/*" onChange={e=>{void handleImageSelection(field.key,e.currentTarget.files);e.currentTarget.value="";}}/><small>JPG, PNG, WebP · tối đa 8 MB</small>{values[field.key] && <small>✓ Đã chọn ảnh</small>}</div></div>)}
+                  {extras.filter(field=>field.key === "coverPhoto" || field.key === "photo" || field.key.startsWith("extraPhoto") || field.key === "thumbnail" || /Qr/i.test(field.key)).map(field=><div className="field image-library-slot" key={field.key}><label htmlFor={"upload-extra-"+field.key}>{field.label}</label>{field.key.startsWith("extraPhoto") && values[field.key] && <img src={values[field.key]} alt={field.label} className="image-slot-preview" style={{width:"100%",maxHeight:150,objectFit:"cover",borderRadius:12,margin:"8px 0"}}/>}{!field.key.startsWith("extraPhoto") && <input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/>}<div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-extra-"+field.key}>▧ {field.key.startsWith("extraPhoto") ? "Thay ảnh này từ thiết bị" : "Chọn ảnh từ thiết bị"}</label><input className="image-upload-input" id={"upload-extra-"+field.key} type="file" accept="image/*" onChange={e=>{void handleImageSelection(field.key,e.currentTarget.files);e.currentTarget.value="";}}/><small>JPG, PNG, WebP · tối đa 8 MB · ảnh được thay đúng vị trí này</small></div></div>)}
                   {selectedCategory.fields.filter(field=>/^(photo2|photo3|gallery)$/i.test(field.key)).map(field=><div className="field" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label><input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/></div>)}
                   <div className="field"><label htmlFor="field-video">Video giới thiệu</label><input id="field-video" placeholder="Chọn video từ thiết bị" value={values.video ?? ""} onChange={e=>setField("video",e.target.value)}/><div className="image-upload-control"><label className="image-upload-button" htmlFor="upload-extra-video">▶ Chọn video từ thư viện</label><input className="image-upload-input" id="upload-extra-video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" onChange={e=>{void handleVideoSelection("video",e.currentTarget.files);e.currentTarget.value="";}}/><small>MP4, WebM, MOV, M4V · tối đa 40 MB</small>{values.video && <small>✓ Đã chọn video</small>}</div></div>
                 </section>
