@@ -1956,3 +1956,24 @@ footer .logo span { color:#ff8b83; }
 .preview-card.wedding-skin-w24 .cover-face:before,.preview-card.wedding-skin-w28 .cover-face:before,.preview-card.wedding-skin-w33 .cover-face:before{content:"";position:absolute;inset:17px;border:1px solid currentColor;opacity:.42;pointer-events:none}
 .preview-card.wedding-skin-w29 .cover-face:before{content:"✦  ✧  ✦";position:absolute;top:24px;left:0;right:0;text-align:center;letter-spacing:12px;color:#b89a60;font-size:18px}
 .preview-card.wedding-skin-w32 .cover-face:after{content:"";position:absolute;inset:12px;border:1px double #b68d59;pointer-events:none}
+
+/* Wedding collection: six additional curated visual identities (W35-W40) */
+.template-art.wedding-skin-w35 { background:linear-gradient(145deg,#f4e2e6,#fff8f2)!important;color:#a66f82!important; }
+.template-art.wedding-skin-w35:before { inset:16px 24px;border:1px solid #c99aaa;border-radius:48% 48% 3px 3px; }
+.template-art.wedding-skin-w36 { background:linear-gradient(145deg,#e5eadc,#c6d1b6)!important;color:#62734e!important; }
+.template-art.wedding-skin-w36:before { inset:12px;border:3px double #87966d; }
+.template-art.wedding-skin-w37 { background:radial-gradient(circle at 50% 35%,#f7f0dc,#c9b58a)!important;color:#78613c!important; }
+.template-art.wedding-skin-w37:before { inset:18px;border:1px solid #a78d5e;outline:1px solid #a78d5e;outline-offset:-6px; }
+.template-art.wedding-skin-w38 { background:linear-gradient(145deg,#202331,#41465a)!important;color:#e8d7b2!important; }
+.template-art.wedding-skin-w38:before { inset:10px;border:1px solid #c9b27e; }
+.template-art.wedding-skin-w39 { background:linear-gradient(145deg,#f5e8e8,#e6d5ee)!important;color:#80658e!important; }
+.template-art.wedding-skin-w39:before { inset:20px 28px;border:1px dashed #a48bb0;border-radius:48% 48% 0 0; }
+.template-art.wedding-skin-w40 { background:linear-gradient(145deg,#f1eadb,#d4c4a7)!important;color:#79664b!important; }
+.template-art.wedding-skin-w40:before { inset:14px;border:4px double #a58c65; }
+.preview-card.wedding-skin-w35 { --paper:#f4e2e6!important;--ink:#a66f82!important; }
+.preview-card.wedding-skin-w36 { --paper:#e5eadc!important;--ink:#62734e!important; }
+.preview-card.wedding-skin-w37 { --paper:#f7f0dc!important;--ink:#78613c!important; }
+.preview-card.wedding-skin-w38 { --paper:#202331!important;--ink:#e8d7b2!important; }
+.preview-card.wedding-skin-w39 { --paper:#f5e8e8!important;--ink:#80658e!important; }
+.preview-card.wedding-skin-w40 { --paper:#f1eadb!important;--ink:#79664b!important; }
+@media(max-width:720px) { .template-art[class*="wedding-skin-w"] { min-height:240px; } }
