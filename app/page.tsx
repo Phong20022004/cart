@@ -460,6 +460,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [sortMode, setSortMode] = useState<"recommended" | "name" | "code">("recommended");
   const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [showAllTemplates, setShowAllTemplates] = useState(false);
   const [packageFilter, setPackageFilter] = useState<"all" | "basic" | "premium">("all");
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
@@ -531,6 +532,8 @@ export default function Home() {
       return Number(b.featured) - Number(a.featured) || a.style - b.style;
     });
   }, [activeCategory, search, sortMode, featuredOnly, packageFilter]);
+
+  const displayedTemplates = showAllTemplates ? visibleTemplates : visibleTemplates.slice(0, 10);
 
   const selectedCategory = selected ? categories.find((item) => item.id === selected.category)! : null;
   const previewGuestName = guestRows.find((guest) => guest.id === previewGuestId)?.name || guestRows[0]?.name || "Quý khách";
@@ -729,7 +732,7 @@ export default function Home() {
       </section>
 
       <section className="templates" id="templates">
-        <div className="section-heading"><div><span className="eyebrow">THE INVITATION COLLECTION</span><h2>Tìm thiết kế dành riêng cho dịp của bạn</h2><p className="section-subtitle">Từ những buổi tiệc thân mật đến ngày trọng đại — bắt đầu với một mẫu bạn yêu thích.</p></div><div className="catalog-total"><b>{visibleTemplates.length.toString().padStart(2,"0")}</b><span> / {templates.length}<br/>MẪU HIỂN THỊ</span></div></div>
+        <div className="section-heading"><div><span className="eyebrow">THE INVITATION COLLECTION</span><h2>Tìm thiết kế dành riêng cho dịp của bạn</h2><p className="section-subtitle">Từ những buổi tiệc thân mật đến ngày trọng đại — bắt đầu với một mẫu bạn yêu thích.</p></div><div className="catalog-total"><b>{displayedTemplates.length.toString().padStart(2,"0")}</b><span> / {visibleTemplates.length}<br/>MẪU ĐANG HIỆN</span></div></div>
         <div className="category-pills catalog-tabs">
           <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>Tất cả <small>{templates.length}</small></button>
           {categories.map((category) => <button key={category.id} className={activeCategory === category.id ? "active" : ""} onClick={() => setActiveCategory(category.id)}>{category.name}<small>{category.count}</small></button>)}
@@ -749,11 +752,11 @@ export default function Home() {
           </div>
         </div>
         <div className="template-grid">
-          {visibleTemplates.map((item) => {
+          {displayedTemplates.map((item) => {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.premium ? "premium" : "basic")}>{item.premium ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.category === "event" ? item.style % 60 : item.category === "anniversary" ? item.style % 132 : item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "birthday" ? " birthday-skin-b" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "anniversary" ? " anniversary-skin-a" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "congratulations" ? " congratulations-skin-c" + String(item.style + (item.style ><img className="template-cover-photo" src={categoryHeroImages[item.category] || categoryHeroImages.event} alt={"Ảnh minh họa " + cat.subtitle} loading="lazy" /><div className="template-demo-details">= 24 ? 13 : 1)).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+              <button className={"template-art design design-" + (item.category === "event" ? item.style % 60 : item.category === "anniversary" ? item.style % 132 : item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "birthday" ? " birthday-skin-b" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "anniversary" ? " anniversary-skin-a" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "congratulations" ? " congratulations-skin-c" + String(item.style + (item.style ><img className="template-cover-photo" src={categoryHeroImages[item.category] || categoryHeroImages.event} alt={"Ảnh minh họa " + cat.subtitle} loading="lazy" /><div className="template-demo-details">= 24 ? 13 : 1)).padStart(2,"0") : "") + " variant-" + (item.style % 4) + " template-atmosphere-" + (item.style % 10)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
                 {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : cat.id === "congratulations" ? "Wishing you every success" : cat.id === "anniversary" ? "Celebrating every moment" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span></div>
               </button>
               <div className="template-info"><div><div className="template-title-row"><h3>{item.name}</h3>{item.featured && <span className="template-featured">ĐỀ XUẤT</span>}</div><p>{cat.name} · Mã {item.id.toUpperCase()}</p></div><button onClick={() => openEditor(item)}>Xem & tùy chỉnh ↗</button></div>
@@ -761,6 +764,7 @@ export default function Home() {
           })}
           {visibleTemplates.length === 0 && <div className="empty-state">Không tìm thấy mẫu phù hợp. Thử từ khóa khác nhé.</div>}
         </div>
+        {visibleTemplates.length > 10 && <div className="catalog-more-wrap"><button type="button" className="catalog-more-button" onClick={() => setShowAllTemplates((current) => !current)}>{showAllTemplates ? "Thu gọn còn 10 thiệp ↑" : `Xem thêm tất cả ${visibleTemplates.length} thiệp ↓`}</button></div>}
       </section>
 
       {serviceBannerVisible && <aside className="service-banner"><div><b>Bận rộn? Để CART làm giúp</b><p>Dịch vụ thiết kế thiệp mời chỉn chu theo yêu cầu của bạn.</p><a href="#about">Xem dịch vụ →</a></div><button onClick={() => setServiceBannerVisible(false)} aria-label="Đóng thông báo">×</button></aside>}
