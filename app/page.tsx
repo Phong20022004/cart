@@ -595,9 +595,9 @@ export default function Home() {
                       {glyph:"🎊",kind:"fall",color:"#dca7a7"},{glyph:"✨",kind:"burst",color:"#f4d98a"}
                     ],
                     anniversary: [
-                      {glyph:"♥",kind:"rise",color:"#ec829e"},{glyph:"♡",kind:"rise",color:"#d99ac1"},
+                      {glyph:"♥",kind:"pulse",color:"#ec829e"},{glyph:"♡",kind:"pulse",color:"#d99ac1"},
                       {glyph:"🌹",kind:"fall",color:"#d77e91"},{glyph:"✧",kind:"sparkle",color:"#e9c77b"},
-                      {glyph:"💌",kind:"glide",color:"#d8b5c4"},{glyph:"💍",kind:"burst",color:"#e5c77e"},
+                      {glyph:"💌",kind:"wiggle",color:"#d8b5c4"},{glyph:"💍",kind:"burst",color:"#e5c77e"},
                       {glyph:"🌷",kind:"fall",color:"#e7a4b4"},{glyph:"✨",kind:"sparkle",color:"#f0d88f"}
                     ],
                     congratulations: [
@@ -608,9 +608,9 @@ export default function Home() {
                     ],
                     wedding: [
                       {glyph:"❀",kind:"fall",color:"#f4dce5"},{glyph:"🌸",kind:"fall",color:"#efb7ca"},
-                      {glyph:"♡",kind:"rise",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},
+                      {glyph:"♡",kind:"pulse",color:"#e8a5b9"},{glyph:"✧",kind:"sparkle",color:"#f2dda0"},
                       {glyph:"◇",kind:"glide",color:"#e8dfc9"},{glyph:"💍",kind:"burst",color:"#e7c77e"},
-                      {glyph:"🕊️",kind:"rise",color:"#eee9df"},{glyph:"💌",kind:"glide",color:"#e8b6c6"}
+                      {glyph:"🕊️",kind:"rise",color:"#eee9df"},{glyph:"💌",kind:"wiggle",color:"#e8b6c6"}
                     ],
                     "grand-opening": [{glyph:"🎊",kind:"burst",color:"#e9c16b"},{glyph:"✨",kind:"sparkle",color:"#f3d98b"},{glyph:"🎈",kind:"rise",color:"#d99a72"}],
                     "first-birthday": [{glyph:"🎈",kind:"rise",color:"#f28da8"},{glyph:"🧸",kind:"glide",color:"#d7b18b"},{glyph:"⭐",kind:"sparkle",color:"#f6d66f"}],
