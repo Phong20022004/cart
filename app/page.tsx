@@ -284,6 +284,8 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [lightboxSrc, setLightboxSrc] = useState("");
   const [particleEffectsEnabled, setParticleEffectsEnabled] = useState(true);
   const [particleIntensity, setParticleIntensity] = useState<"low" | "medium" | "high">("medium");
   const [particleMotion, setParticleMotion] = useState<"auto" | "fall" | "rise" | "burst" | "glide" | "sparkle">("auto");
@@ -572,7 +574,8 @@ export default function Home() {
                 </div>
                 <div className="particle-studio-foot"><span><i></i> Xem trước trực tiếp trên thiệp</span><button type="button" onClick={()=>{setParticleMotion("auto");setParticleTrigger("always");setParticleIntensity("medium");setParticleSpeed(1);setParticleEffectsEnabled(true);}}>↺ Đặt lại hiệu ứng</button></div>
               </section>
-              <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
+              <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onScroll={e=>{const el=e.currentTarget;setScrollProgress(el.scrollHeight>el.clientHeight?el.scrollTop/(el.scrollHeight-el.clientHeight):0);}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center","--scroll-progress":scrollProgress} as CSSProperties}>
+                <div className="scroll-progress-track" aria-label={"Đã cuộn "+Math.round(scrollProgress*100)+" phần trăm"}><span style={{width:(scrollProgress*100)+"%"}}/></div>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
                 {(() => {
                   const presets: Record<CategoryId, Array<{ glyph: string; kind: string; color: string }>> = {
@@ -724,7 +727,7 @@ export default function Home() {
                         {values.intro && <section className="anniversary-letter"><span> A LETTER FROM THE HOST </span><p>{values.intro}</p></section>}
                         {(values.guestRole || values.tableNumber || values.dressCode) && <section className="anniversary-guest-card"><span>YOUR PERSONAL INVITATION</span><b>{previewGuestName || "Quý khách"}</b><div>{values.guestRole}</div><div>{values.tableNumber && "Khu vực / bàn: " + values.tableNumber}</div><div>{values.dressCode && "Dress code: " + values.dressCode}</div></section>}
                         {values.timeline && <section className="anniversary-timeline"><span>THE CELEBRATION</span><h3>Chương trình buổi tiệc</h3><ol>{values.timeline.split(/\r?\n/).filter(Boolean).map((line,index)=>{const parts=line.split("|");return <li key={index}><b>{(parts[0]||"").trim()}</b><span>{(parts.slice(1).join("|")||parts[0]).trim()}</span></li>;})}</ol></section>}
-                        {(values.photo || values.photo2 || values.photo3) && <section className="anniversary-gallery"><span>OUR MEMORIES</span><h3>Album kỷ niệm</h3><div className="anniversary-gallery-stack">{[values.photo,values.photo2,values.photo3].filter(Boolean).map((src,index)=><img key={index} src={src} alt={"Ảnh kỷ niệm "+(index+1)} />)}</div></section>}
+                        {(values.photo || values.photo2 || values.photo3) && <section className="anniversary-gallery"><span>OUR MEMORIES</span><h3>Album kỷ niệm</h3><div className="anniversary-gallery-stack">{[values.photo,values.photo2,values.photo3].filter(Boolean).map((src,index)=><img key={index} src={src} alt={"Ảnh kỷ niệm "+(index+1)} onClick={()=>setLightboxSrc(src)} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setLightboxSrc(src);}}}/>)}</div></section>}
                         {values.mapUrl && <a className="anniversary-map-button" href={values.mapUrl} target="_blank" rel="noreferrer">↗ Mở bản đồ & chỉ đường</a>}
                         <form className="anniversary-rsvp" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,message:rsvpGuestMessage,reply:rsvpReply,createdAt:new Date().toISOString()};const key="cart-anniversary-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã lưu phản hồi trên trình duyệt này. Đồng bộ về chủ thiệp cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");setRsvpReply("");}}>
                           <span>PLEASE REPLY</span><h3>Xác nhận tham dự & gửi lời chúc</h3>
@@ -735,12 +738,13 @@ export default function Home() {
                         </form>
                         {values.message && <section className="anniversary-thanks"><span>WITH GRATITUDE</span><p>{values.message}</p><b>{values.host || selectedCategory.defaultHost}</b></section>}
                       </>}
-                      {values.photo && selected.category !== "anniversary" && <img className="category-inside-photo" src={values.photo} alt="Ảnh minh họa thiệp mời" />}
+                      {values.photo && selected.category !== "anniversary" && <img className="category-inside-photo" src={values.photo} alt="Ảnh minh họa thiệp mời" onClick={()=>setLightboxSrc(values.photo)} role="button" tabIndex={0}/>}
                       {selected.category !== "anniversary" && <div className="category-inside-footer"><span>WITH JOY & GRATITUDE</span><b>{values.host || selectedCategory.defaultHost}</b><small>MADE WITH CART ✦</small></div>}
                     </>}
                   </div>
                 </div>
               </div>
+              {lightboxSrc && <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" onClick={()=>setLightboxSrc("")}><button type="button" className="photo-lightbox-close" aria-label="Đóng ảnh" onClick={()=>setLightboxSrc("")}>×</button><img src={lightboxSrc} alt="Ảnh phóng to" onClick={e=>e.stopPropagation()}/></div>}
               <div className="preview-actions">{selected.category === "birthday" && <><audio ref={birthdayAudioRef} src={values.audio || undefined} loop preload="none"/><button type="button" className="birthday-music-toggle" disabled={!values.audio} onClick={()=>setBirthdayMusicPlaying(v=>!v)}>{birthdayMusicPlaying ? "Ⅱ Tắt nhạc nền" : "♫ Bật nhạc nền"}</button><small>{values.audio ? "Nhạc nền sinh nhật" : "Thêm URL nhạc ở phần thông tin bổ sung để bật nhạc."}</small></>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}{values.audio && <div className="anniversary-audio-control"><span>♫ Nhạc nền</span><audio controls loop preload="none" src={values.audio} className="preview-audio"/></div>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶ Đóng thiệp" : "✧ Xem hiệu ứng mở thiệp"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
