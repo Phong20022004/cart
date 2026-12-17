@@ -28,7 +28,7 @@ type Template = {
 };
 
 const categories = [
-  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Minh & Anh",
+  { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Phong & Thảo",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
@@ -168,6 +168,90 @@ const categories = [
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
 ].filter((category) => ["wedding", "birthday", "graduation", "anniversary", "event", "congratulations"].includes(category.id));
+
+const categoryHeroImages: Partial<Record<CategoryId, string>> = {
+  wedding: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+  birthday: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85",
+  graduation: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85",
+  anniversary: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85",
+  event: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85",
+  congratulations: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85",
+};
+
+const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
+  wedding: {
+    bride: "Thảo", groom: "Phong", brideFather: "Nguyễn Văn Minh", brideMother: "Trần Thị Hoa",
+    groomFather: "Lê Văn Thành", groomMother: "Phạm Thị Lan", brideAddress: "Quận 3, TP. Hồ Chí Minh",
+    groomAddress: "Quận 1, TP. Hồ Chí Minh", family: "Gia đình hai bên trân trọng kính mời",
+    ceremony: "Lễ thành hôn", date: "2027-06-19", lunarDate: "Ngày 15 tháng 5 năm Đinh Mùi",
+    time: "10:30", anniversaryDate: "2022-06-19", story: "Từ một lần gặp gỡ tình cờ, Phong và Thảo đã cùng viết nên câu chuyện của riêng mình.",
+    photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+    gallery: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80, https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=80",
+    venueName: "The Garden Wedding & Convention", venue: "12 Nguyễn Văn Bảo, TP. Hồ Chí Minh",
+    mapUrl: "https://maps.google.com/?q=The+Garden+Wedding+Convention", dressCode: "Trang phục thanh lịch · Trắng, be và xanh navy",
+    timeline: "09:30 | Đón khách\n10:30 | Làm lễ thành hôn\n11:30 | Khai tiệc\n13:00 | Chụp ảnh lưu niệm",
+    guest: "Sự hiện diện của bạn là niềm vui và vinh dự của gia đình chúng tôi."
+  },
+  birthday: {
+    celebrant: "Thảo", age: "23 tuổi", date: "2027-08-12", time: "18:00",
+    venue: "Sky Lounge, Quận 1, TP. Hồ Chí Minh", theme: "Pastel Garden Party",
+    photo: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85",
+    gallery: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80",
+    story: "Một tuổi mới, thêm nhiều trải nghiệm mới và thật nhiều khoảnh khắc đáng nhớ.",
+    venueName: "Sky Lounge", mapUrl: "https://maps.google.com/?q=Sky+Lounge+District+1",
+    contactName: "Phong", contactPhone: "090 123 4567", guest: "Mời bạn đến chung vui và lưu lại những khoảnh khắc thật đẹp!"
+  },
+  graduation: {
+    graduate: "Lê Thanh Phong", school: "Đại học Soongsil · Khoa Công nghệ thông tin",
+    degree: "Class of 2027", slogan: "The best is yet to come.", date: "2027-02-20", time: "14:00",
+    venue: "Soongsil University, Seoul, Korea", mapUrl: "https://maps.google.com/?q=Soongsil+University",
+    intro: "Trân trọng kính mời bạn đến chung vui trong ngày đánh dấu một hành trình nỗ lực và trưởng thành.",
+    timeline: "13:30 | Đón khách\n14:00 | Lễ tốt nghiệp\n15:30 | Chụp ảnh kỷ niệm\n16:00 | Tiệc chúc mừng",
+    photo: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85",
+    photo2: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80",
+    photo3: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=700&q=80",
+    gratitude: "Cảm ơn gia đình, thầy cô và bạn bè đã luôn đồng hành.",
+    futureMessage: "Một chương khép lại, một hành trình mới bắt đầu."
+  },
+  anniversary: {
+    couple: "Phong & Thảo", milestone: "5 năm đồng hành", storyHighlight: "Từ ngày đầu gặp gỡ đến những chuyến đi đáng nhớ",
+    yearsTogether: "5 năm", celebrationType: "Kỷ niệm ngày yêu", anniversaryDate: "2022-06-19",
+    date: "2027-06-19", time: "18:30", venueName: "The Moon Garden", venue: "Quận 1, TP. Hồ Chí Minh",
+    mapUrl: "https://maps.google.com/?q=The+Moon+Garden+Ho+Chi+Minh",
+    guestRole: "Gia đình và những người bạn thân thiết", tableNumber: "Bàn thân mật · 01",
+    dressCode: "Elegant · Pastel", intro: "Cùng chúng tôi nhìn lại hành trình 5 năm với thật nhiều yêu thương.",
+    timeline: "18:00 | Đón khách\n18:30 | Nhìn lại hành trình\n19:00 | Dùng tiệc\n20:00 | Chụp ảnh lưu niệm",
+    photo: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85",
+    photo2: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80",
+    photo3: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80",
+    gallery: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
+    memoryHighlights: "2022 | Ngày đầu gặp nhau\n2024 | Chuyến đi đầu tiên\n2027 | Kỷ niệm 5 năm",
+    quote: "Together is our favorite place to be.", message: "Cảm ơn vì đã cùng nhau tạo nên những ký ức tuyệt vời.",
+    contact: "RSVP: hello@cart.example", rsvpDeadline: "2027-06-01"
+  },
+  event: {
+    eventName: "CART Creative Connect 2027", organizer: "CART Community",
+    eventType: "Hội thảo công nghệ & sáng tạo", date: "2027-09-18", time: "08:30", endTime: "17:00",
+    venueName: "Innovation Convention Center", venue: "Seoul, South Korea",
+    mapUrl: "https://maps.google.com/?q=Seoul+Convention+Center",
+    speaker: "Lê Thanh Phong · Product & Technology", dressCode: "Smart casual",
+    agenda: "08:30 | Check-in & networking\n09:30 | Khai mạc\n10:00 | Keynote\n13:30 | Workshop\n16:00 | Giao lưu",
+    registrationUrl: "https://cart.example/register", contact: "hello@cart.example",
+    guest: "Trân trọng kính mời bạn tham gia ngày hội kết nối sáng tạo.",
+    photo: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85",
+    ticketType: "Standard · Free entry", capacity: "200 khách", rsvpDeadline: "2027-09-10",
+    socialLink: "https://cart.example/community"
+  },
+  congratulations: {
+    recipient: "Lê Thanh Phong", achievement: "Hoàn thành cột mốc mới",
+    milestone: "A New Achievement", sender: "Gia đình & bạn bè",
+    date: "2027-06-19", time: "18:00", venue: "The Celebration Hall",
+    photo: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=85",
+    gallery: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+    message: "Chúc mừng bạn với thành quả xứng đáng! Chúc bạn tiếp tục tự tin, bền bỉ và tỏa sáng trên hành trình phía trước.",
+    contact: "Gửi lời chúc: hello@cart.example"
+  }
+};
 
 const palettes = [
   ["#f3e9dc", "#a17b55"], ["#f5e5e8", "#a45d70"], ["#e6edf0", "#5e7887"],
@@ -490,7 +574,7 @@ export default function Home() {
 
   function openEditor(template: Template) {
     const category = categories.find((item) => item.id === template.category)!;
-    const initial: Record<string, string> = { title: category.defaultTitle, host: category.defaultHost };
+    const initial: Record<string, string> = { title: category.defaultTitle, host: category.defaultHost, ...(demoByCategory[template.category] || {}) };
     category.fields.forEach((field) => { initial[field.key] = ""; });
     extras.forEach((field) => { initial[field.key] = ""; });
     setValues(initial);
@@ -597,8 +681,8 @@ export default function Home() {
             const cat = categories.find((entry) => entry.id === item.category)!;
             return <article className="template" key={item.id}>
               <span className={"template-tier " + (item.premium ? "premium" : "basic")}>{item.premium ? "♛ PREMIUM" : "BASIC"}</span>
-              <button className={"template-art design design-" + (item.category === "event" ? item.style % 60 : item.category === "anniversary" ? item.style % 132 : item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "birthday" ? " birthday-skin-b" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "anniversary" ? " anniversary-skin-a" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "congratulations" ? " congratulations-skin-c" + String(item.style + (item.style >= 24 ? 13 : 1)).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
-                {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : cat.id === "congratulations" ? "Wishing you every success" : cat.id === "anniversary" ? "Celebrating every moment" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span>
+              <button className={"template-art design design-" + (item.category === "event" ? item.style % 60 : item.category === "anniversary" ? item.style % 132 : item.style % 36) + " category-" + item.category + (item.category === "graduation" ? " graduation-style-" + (item.style % 48) : "") + (item.category === "wedding" ? " wedding-skin-w" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "birthday" ? " birthday-skin-b" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "anniversary" ? " anniversary-skin-a" + String(item.style + 1).padStart(2,"0") : "") + (item.category === "congratulations" ? " congratulations-skin-c" + String(item.style + (item.style ><img className="template-cover-photo" src={categoryHeroImages[item.category] || categoryHeroImages.event} alt={"Ảnh minh họa " + cat.subtitle} loading="lazy" /><div className="template-demo-details">= 24 ? 13 : 1)).padStart(2,"0") : "") + " variant-" + (item.style % 4)} style={{ "--paper": item.palette, "--ink": palettes[item.style % palettes.length][1] } as CSSVars} onClick={() => openEditor(item)} aria-label={"Chọn mẫu " + item.name}>
+                {cat.id === "graduation" ? <div className={"graduation-mini graduation-mini-" + (item.style % 8)}><span className="graduation-mini-kicker">CLASS OF 2027 · COMMENCEMENT</span><span className="graduation-mini-symbol">{["✦","❧","✧","▦","✺","❋","◈","✳"][item.style%8]}</span><b>{item.name}</b><i>THE NEXT CHAPTER BEGINS</i><span className="graduation-mini-rule"></span><small>YOU ARE INVITED</small></div> : <><span className="design-top">{cat.name.toUpperCase()}</span><span className="design-ornament">{["✿", "❀", "✧", "❋", "❦", "✺", "❈", "◇", "✴"][item.style % 9]}</span><span className="design-title">{item.name}</span><span className="design-script">{cat.id === "wedding" || cat.id === "engagement" ? "Together with love" : cat.id === "birthday" || cat.id === "first-birthday" ? "A day to remember" : cat.id === "congratulations" ? "Wishing you every success" : cat.id === "anniversary" ? "Celebrating every moment" : "You are invited"}</span><span className="design-line"></span><span className="design-bottom">SAVE THE DATE · 2027</span></>}<span className="template-number">{String(item.style + 1).padStart(2, "0")}</span></div>
               </button>
               <div className="template-info"><div><div className="template-title-row"><h3>{item.name}</h3>{item.featured && <span className="template-featured">ĐỀ XUẤT</span>}</div><p>{cat.name} · Mã {item.id.toUpperCase()}</p></div><button onClick={() => openEditor(item)}>Xem & tùy chỉnh ↗</button></div>
             </article>;
