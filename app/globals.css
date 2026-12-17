@@ -856,3 +856,71 @@ export default function Home() {
 .preview-card.wedding-skin-w85{--paper:#f1eee8!important;--ink:#81796b!important}
 .preview-card.wedding-skin-w85 .cover-face,.preview-card.wedding-skin-w85 .inside-face{background:linear-gradient(145deg,#fff,#e7e1d6);color:#81796b}
 .template-art.wedding-skin-w85{background:linear-gradient(145deg,#fff,#e7e1d6)!important;color:#81796b!important}
+
+.template-art.wedding-skin-w69 { background:linear-gradient(145deg,#f0e9df,#fffaf5)!important;color:#6a7890!important; }
+.template-art.wedding-skin-w69:before { inset:12px 20px;border:1px dashed #aab8c8; }
+.preview-card.wedding-skin-w69 { --paper:#f0e9df!important;--ink:#6a7890!important;--category-accent:#aab8c8!important; }
+
+.template-art.wedding-skin-w70 { background:linear-gradient(145deg,#f7e6e8,#fffaf5)!important;color:#9d6274!important; }
+.template-art.wedding-skin-w70:before { inset:18px 14px;border:1px solid #d3a6b4;border-radius:48% 48% 2px 2px; }
+.preview-card.wedding-skin-w70 { --paper:#f7e6e8!important;--ink:#9d6274!important;--category-accent:#d3a6b4!important; }
+
+.template-art.wedding-skin-w71 { background:linear-gradient(145deg,#f2eee2,#fffaf5)!important;color:#8a7756!important; }
+.template-art.wedding-skin-w71:before { inset:15px;border:1px solid #c2ae86; }
+.preview-card.wedding-skin-w71 { --paper:#f2eee2!important;--ink:#8a7756!important;--category-accent:#c2ae86!important; }
+
+.template-art.wedding-skin-w72 { background:linear-gradient(145deg,#f1dfc8,#fffaf5)!important;color:#8e5c3e!important; }
+.template-art.wedding-skin-w72:before { inset:12px 20px;border:3px double #bd8c67; }
+.preview-card.wedding-skin-w72 { --paper:#f1dfc8!important;--ink:#8e5c3e!important;--category-accent:#bd8c67!important; }
+
+.template-art.wedding-skin-w73 { background:linear-gradient(145deg,#eee3dc,#fffaf5)!important;color:#785a51!important; }
+.template-art.wedding-skin-w73:before { inset:18px 14px;border:1px dashed #b69a8c;border-radius:48% 48% 2px 2px; }
+.preview-card.wedding-skin-w73 { --paper:#eee3dc!important;--ink:#785a51!important;--category-accent:#b69a8c!important; }
+
+.template-art.wedding-skin-w74 { background:linear-gradient(145deg,#e1edf0,#fffaf5)!important;color:#537e8b!important; }
+.template-art.wedding-skin-w74:before { inset:15px;border:1px solid #91b5bf; }
+.preview-card.wedding-skin-w74 { --paper:#e1edf0!important;--ink:#537e8b!important;--category-accent:#91b5bf!important; }
+
+.template-art.wedding-skin-w75 { background:linear-gradient(145deg,#e3ecdf,#fffaf5)!important;color:#5d7659!important; }
+.template-art.wedding-skin-w75:before { inset:12px 20px;border:1px solid #9eb093; }
+.preview-card.wedding-skin-w75 { --paper:#e3ecdf!important;--ink:#5d7659!important;--category-accent:#9eb093!important; }
+
+.template-art.wedding-skin-w76 { background:linear-gradient(145deg,#282538,#fffaf5)!important;color:#e5d5b5!important; }
+.template-art.wedding-skin-w76:before { inset:18px 14px;border:3px double #c0a16e;border-radius:48% 48% 2px 2px; }
+.preview-card.wedding-skin-w76 { --paper:#282538!important;--ink:#e5d5b5!important;--category-accent:#c0a16e!important; }
+
+.template-art.wedding-skin-w77 { background:linear-gradient(145deg,#e9e2f1,#fffaf5)!important;color:#77638e!important; }
+.template-art.wedding-skin-w77:before { inset:15px;border:1px dashed #b2a0c6; }
+.preview-card.wedding-skin-w77 { --paper:#e9e2f1!important;--ink:#77638e!important;--category-accent:#b2a0c6!important; }
+
+.template-art.wedding-skin-w78 { background:linear-gradient(145deg,#e5eadf,#fffaf5)!important;color:#61745c!important; }
+.template-art.wedding-skin-w78:before { inset:12px 20px;border:1px solid #a1b097; }
+.preview-card.wedding-skin-w78 { --paper:#e5eadf!important;--ink:#61745c!important;--category-accent:#a1b097!important; }
+
+.template-art.wedding-skin-w79 { background:linear-gradient(145deg,#f4e5df,#fffaf5)!important;color:#996d65!important; }
+.template-art.wedding-skin-w79:before { inset:18px 14px;border:1px solid #d1aaa0;border-radius:48% 48% 2px 2px; }
+.preview-card.wedding-skin-w79 { --paper:#f4e5df!important;--ink:#996d65!important;--category-accent:#d1aaa0!important; }
+
+.template-art.wedding-skin-w80 { background:linear-gradient(145deg,#efe3c9,#fffaf5)!important;color:#80663f!important; }
+.template-art.wedding-skin-w80:before { inset:15px;border:3px double #bea06a; }
+.preview-card.wedding-skin-w80 { --paper:#efe3c9!important;--ink:#80663f!important;--category-accent:#bea06a!important; }
+
+.template-art.wedding-skin-w81 { background:linear-gradient(145deg,#f4e9e5,#fffaf5)!important;color:#956f72!important; }
+.template-art.wedding-skin-w81:before { inset:12px 20px;border:1px dashed #c5a0a1; }
+.preview-card.wedding-skin-w81 { --paper:#f4e9e5!important;--ink:#956f72!important;--category-accent:#c5a0a1!important; }
+
+.template-art.wedding-skin-w82 { background:linear-gradient(145deg,#8b2635,#fffaf5)!important;color:#f2dfc4!important; }
+.template-art.wedding-skin-w82:before { inset:18px 14px;border:1px solid #d3b27c;border-radius:48% 48% 2px 2px; }
+.preview-card.wedding-skin-w82 { --paper:#8b2635!important;--ink:#f2dfc4!important;--category-accent:#d3b27c!important; }
+
+.template-art.wedding-skin-w83 { background:linear-gradient(145deg,#f7f0e8,#fffaf5)!important;color:#a38a76!important; }
+.template-art.wedding-skin-w83:before { inset:15px;border:1px solid #d2bfae; }
+.preview-card.wedding-skin-w83 { --paper:#f7f0e8!important;--ink:#a38a76!important;--category-accent:#d2bfae!important; }
+
+.template-art.wedding-skin-w84 { background:linear-gradient(145deg,#e8e1ef,#fffaf5)!important;color:#78678c!important; }
+.template-art.wedding-skin-w84:before { inset:12px 20px;border:3px double #b2a3c4; }
+.preview-card.wedding-skin-w84 { --paper:#e8e1ef!important;--ink:#78678c!important;--category-accent:#b2a3c4!important; }
+
+.template-art.wedding-skin-w85 { background:linear-gradient(145deg,#e4ebf2,#fffaf5)!important;color:#526d88!important; }
+.template-art.wedding-skin-w85:before { inset:18px 14px;border:1px dashed #a2b4c9;border-radius:48% 48% 2px 2px; }
+.preview-card.wedding-skin-w85 { --paper:#e4ebf2!important;--ink:#526d88!important;--category-accent:#a2b4c9!important; }
