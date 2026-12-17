@@ -5271,3 +5271,38 @@ h1, h2, h3, .logo, .design-title, .hero h1, .section-heading h2, .features h2,
   .template-cover-photo { transition: none; }
   .template-art:hover .template-demo-details,.template-art:focus-visible .template-demo-details { animation: none; }
 }
+
+
+/* CART invitation collection: distinct modern, classic and editorial paper atmospheres */
+.template-art.template-atmosphere-0,
+.template-art.template-atmosphere-0 .template-demo-details { --paper:#f8f4ec !important; --ink:#77634f !important; background:radial-gradient(circle at 18% 16%,#fff 0,transparent 34%),linear-gradient(145deg,#fbf8f1,#e8dfd1) !important; color:#77634f !important; }
+.template-art.template-atmosphere-1,
+.template-art.template-atmosphere-1 .template-demo-details { --paper:#f2e8d5 !important; --ink:#765a3d !important; background:repeating-linear-gradient(0deg,#8b70400b 0 1px,transparent 1px 5px),linear-gradient(135deg,#f7efdE,#e4d2b5) !important; color:#765a3d !important; }
+.template-art.template-atmosphere-2,
+.template-art.template-atmosphere-2 .template-demo-details { --paper:#20283b !important; --ink:#e8d39c !important; background:radial-gradient(ellipse at 50% 0,#56617b 0,transparent 55%),linear-gradient(145deg,#171d2e,#34394d) !important; color:#e8d39c !important; }
+.template-art.template-atmosphere-3,
+.template-art.template-atmosphere-3 .template-demo-details { --paper:#e7eee5 !important; --ink:#58715d !important; background:radial-gradient(circle at 85% 18%,#fff9,transparent 28%),linear-gradient(145deg,#f4f6ed,#d3e1d2) !important; color:#58715d !important; }
+.template-art.template-atmosphere-4,
+.template-art.template-atmosphere-4 .template-demo-details { --paper:#f6e6e8 !important; --ink:#9a6270 !important; background:radial-gradient(circle at 50% 0,#fff9,transparent 42%),linear-gradient(145deg,#fff4f3,#eacbd1) !important; color:#9a6270 !important; }
+.template-art.template-atmosphere-5,
+.template-art.template-atmosphere-5 .template-demo-details { --paper:#302536 !important; --ink:#e6c88b !important; background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 9px),linear-gradient(145deg,#211c2a,#493342) !important; color:#e6c88b !important; }
+.template-art.template-atmosphere-6,
+.template-art.template-atmosphere-6 .template-demo-details { --paper:#e5eef3 !important; --ink:#55788d !important; background:radial-gradient(circle at 15% 15%,#fff9,transparent 34%),linear-gradient(145deg,#f5fafb,#c9dce7) !important; color:#55788d !important; }
+.template-art.template-atmosphere-7,
+.template-art.template-atmosphere-7 .template-demo-details { --paper:#f0e0d1 !important; --ink:#96674f !important; background:repeating-linear-gradient(90deg,#8c60400a 0 1px,transparent 1px 7px),linear-gradient(145deg,#f8eee3,#dfc2a8) !important; color:#96674f !important; }
+.template-art.template-atmosphere-8,
+.template-art.template-atmosphere-8 .template-demo-details { --paper:#ece8f4 !important; --ink:#766b98 !important; background:radial-gradient(circle at 80% 12%,#fff9,transparent 32%),linear-gradient(145deg,#f8f5fc,#d9d1e9) !important; color:#766b98 !important; }
+.template-art.template-atmosphere-9,
+.template-art.template-atmosphere-9 .template-demo-details { --paper:#e2e9df !important; --ink:#58705b !important; background:radial-gradient(ellipse at 50% 0,#fff8,transparent 40%),linear-gradient(145deg,#eff2e9,#cbd8c6) !important; color:#58705b !important; }
+
+.catalog-more-wrap { display:flex; justify-content:center; padding:30px 0 4px; }
+.catalog-more-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-width:220px; padding:13px 24px; border:1px solid #d8c8b5; border-radius:999px;
+  background:linear-gradient(135deg,#fffdf9,#f1e9df); color:#67513d;
+  font:700 13px "DM Sans",sans-serif; letter-spacing:.2px; cursor:pointer;
+  box-shadow:0 7px 20px #49331b0d; transition:transform .2s,box-shadow .2s,background .2s;
+}
+.catalog-more-button:hover { transform:translateY(-2px); box-shadow:0 12px 26px #49331b18; background:#fff; }
+.catalog-more-button:focus-visible { outline:3px solid #b99669; outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { .catalog-more-button { transition:none; } }
