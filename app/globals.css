@@ -4999,8 +4999,8 @@ footer .logo span { color:#ff8b83; }
 @keyframes cart-particle-burst{0%{transform:translate3d(0,0,0) scale(.2);opacity:0}12%{opacity:1}70%{transform:translate3d(18px,-38vh,0) scale(1.15) rotate(160deg);opacity:.9}100%{transform:translate3d(-18px,-70vh,0) scale(.3) rotate(280deg);opacity:0}}
 @keyframes cart-particle-glide{0%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}15%{opacity:.75}85%{opacity:.7}100%{transform:translate3d(115vw,-8vh,0) rotate(12deg);opacity:0}}
 @keyframes cart-particle-twinkle{0%,100%{transform:scale(.35) rotate(0);opacity:0}35%,65%{transform:scale(1.15) rotate(80deg);opacity:.9}}
-.invitation-atmosphere[data-intensity="low"] .invitation-particle:nth-child(n+7){display:none}
-.invitation-atmosphere[data-intensity="medium"] .invitation-particle:nth-child(n+13){display:none}
+.invitation-atmosphere[data-intensity="low"] .invitation-particle:nth-child(n+9){display:none}
+.invitation-atmosphere[data-intensity="medium"] .invitation-particle:nth-child(n+17){display:none}
 .invitation-atmosphere[data-intensity="high"] .invitation-particle{display:block}
 .invitation-atmosphere.effects-enabled .invitation-particle{animation-duration:var(--duration,12s);animation-delay:var(--delay,0s)}
 .preview-stage.is-opened .invitation-particle{animation-duration:calc(var(--duration,12s) * .68)}
@@ -5184,3 +5184,23 @@ footer .logo span { color:#ff8b83; }
 @media (prefers-reduced-motion: reduce) {
   .preview-card .scroll-reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+
+/* Per-template particle tuning: 24 seeded elements, adaptive size and theme atmosphere */
+.invitation-particle{font-size:var(--particle-size,20px);line-height:1;transform-origin:center;will-change:transform,opacity}
+.invitation-atmosphere[data-theme="wedding"] .invitation-particle,
+.invitation-atmosphere[data-theme="petals"] .invitation-particle{filter:drop-shadow(0 3px 7px #d98da52b)}
+.invitation-atmosphere[data-theme="birthday"] .invitation-particle,
+.invitation-atmosphere[data-theme="celebration"] .invitation-particle{filter:drop-shadow(0 3px 6px #e4a76a36)}
+.invitation-atmosphere[data-theme="graduation"] .invitation-particle,
+.invitation-atmosphere[data-theme="gold"] .invitation-particle{filter:drop-shadow(0 0 8px #e8c36d55)}
+.invitation-atmosphere[data-theme="anniversary"] .invitation-particle,
+.invitation-atmosphere[data-theme="love"] .invitation-particle{filter:drop-shadow(0 3px 8px #e58eae45)}
+.invitation-atmosphere[data-theme="event"] .invitation-particle{filter:drop-shadow(0 0 9px #d8b56a55)}
+.invitation-atmosphere[data-theme="snow"] .invitation-particle{filter:drop-shadow(0 0 8px #c5e7f4aa)}
+.invitation-atmosphere[data-theme="tet"] .invitation-particle{filter:drop-shadow(0 2px 7px #e2a24b55)}
+.invitation-atmosphere[data-theme="nature"] .invitation-particle{filter:drop-shadow(0 3px 6px #83a98744)}
+.invitation-atmosphere[data-theme="ocean"] .invitation-particle{filter:drop-shadow(0 0 8px #8bcbdc66)}
+.invitation-atmosphere[data-theme="halloween"] .invitation-particle{filter:drop-shadow(0 0 8px #8b6d9b66)}
+@media(max-width:720px){.invitation-particle{font-size:min(var(--particle-size,18px),19px)}}
+@media(prefers-reduced-motion:reduce){.invitation-particle{font-size:var(--particle-size,18px)}}
