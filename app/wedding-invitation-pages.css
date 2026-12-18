@@ -5,3 +5,9 @@
 .wip-page-stack:before,.wip-page-stack:after{content:"";position:absolute;inset:7px 4px -5px;border:1px solid #dfcdbb;border-radius:18px;background:#f8f1e9;z-index:-1;box-shadow:0 10px 22px #5c3b2410}
 .wip-page-stack:before{transform:rotate(1.2deg) translateY(3px)}
 .wip-page-stack:after{transform:rotate(-.8deg) translateY(1px);background:#fffaf4}
+
+
+/* Five live typography groups: inline styles on their content blocks remain authoritative. */
+.wip-page :is(h2,h3,p,strong,small,b,article,span){max-width:100%}
+.wip-page{overflow-wrap:anywhere}
+.wip-page-controls button{z-index:3}
