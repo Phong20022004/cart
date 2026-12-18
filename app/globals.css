@@ -5853,3 +5853,8 @@ footer .logo span { color:#b7a5ff; }
 .preview-card.wedding-flip .inside-face > .wip-book {min-height:100%}
 .preview-card.wedding-vertical .inside-face {height:auto;min-height:0;overflow:visible}
 .preview-card.wedding-vertical .inside-face > .wip-book {width:100%}
+
+/* Keep wedding content behind the cover until the guest opens the invitation. */
+.preview-stage.wedding-scroll-stage:not(.is-opened) .preview-card.wedding-vertical .inside-face {display:none}
+.preview-stage.wedding-scroll-stage.is-opened .preview-card.wedding-vertical .inside-face {display:flex}
+.wip-feedback{margin:10px auto;padding:10px 14px;max-width:420px;border-radius:10px;background:#fff;color:#8b5964;font-size:12px;text-align:center}
