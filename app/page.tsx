@@ -486,8 +486,8 @@ function getEditorPageForField(key:string, category:string):number {
     if(["extraphoto6","extraphoto7"].includes(k)) return 6;
     if(["extraphoto8","extraphoto9","extraphoto10","brideqr","groomqr"].includes(k)) return 7;
   }
-  if(["title","host","coverphoto","coversubtitle","covercaption","guest","thumbnail","audio"].includes(k)) return 1;
-  if(/bride|groom|father|mother|family|recipient|sender|achievement|milestone|organizer/.test(k)) return 2;
+  if(["title","host","coverphoto","coversubtitle","covercaption","guest","thumbnail","audio","eventname","eventtype"].includes(k)) return 1;
+  if(/bride|groom|father|mother|family|recipient|sender|achievement|milestone|organizer|person|name|age|birth|zodiac|hometown|school|university|degree|major|student|graduate|class|course|company|speaker|performer/.test(k)) return 2;
   if(/date|time|lunar|venue|map|ceremony|dresscode|address|location|endtime/.test(k)) return 3;
   if(/story|intro|quote|message|memory|gratitude|thankyou|future|caption|highlight|description|bio/.test(k)) return 4;
   if(/timeline|agenda|schedule|program|speaker|activity|session/.test(k)) return 5;
