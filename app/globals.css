@@ -6660,3 +6660,34 @@ footer .logo span { color:#b7a5ff; }
   .preview-card .cover-face>.universal-cover-open{bottom:33.333%!important}
   .preview-card .universal-cover-close{height:40px;min-width:124px}
 }
+
+
+/* Generic invitations in vertical mode are connected into one continuous scroll. */
+.generic-invitation-vertical-flow{
+  display:flex;
+  flex-direction:column;
+  gap:0!important;
+  overflow:hidden;
+  border:1px solid #dfd0bd;
+  border-radius:16px;
+  background:#fffdf9;
+  box-shadow:0 12px 28px #5c3b2415;
+}
+.generic-invitation-vertical-flow>.generic-invitation-vertical-page{
+  margin:0!important;
+  padding:22px 18px 42px;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.generic-invitation-vertical-flow>.generic-invitation-vertical-page+.generic-invitation-vertical-page{
+  border-top:1px solid #e7d9ca!important;
+}
+.generic-invitation-vertical-flow .generic-invitation-page-item{
+  margin:0;
+}
+@media(max-width:720px){
+  .generic-invitation-vertical-flow>.generic-invitation-vertical-page{
+    padding:18px 13px 38px;
+  }
+}
