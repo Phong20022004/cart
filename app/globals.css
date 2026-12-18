@@ -6691,3 +6691,10 @@ footer .logo span { color:#b7a5ff; }
     padding:18px 13px 38px;
   }
 }
+
+/* Remove the unwanted tall oval/inner decorative frame from every invitation page. */
+.wip-page:before,
+.generic-invitation-page:before{
+  content:none!important;
+  display:none!important;
+}
