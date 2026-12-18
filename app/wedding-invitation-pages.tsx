@@ -10,7 +10,7 @@ export default function WeddingInvitationPages({values:v,mode,guestName,countdow
  const [page,setPage]=useState(0),[guest,setGuest]=useState(guestName||""),[party,setParty]=useState("2"),[reply,setReply]=useState("yes"),[note,setNote]=useState(""),[giftOpen,setGiftOpen]=useState(false),[feedback,setFeedback]=useState("");
  useEffect(()=>{setPage(0);setGuest(guestName||"");setGiftOpen(false);setFeedback("");},[templateId,mode,guestName]);
  const extra=(n:number)=>img(v,"extraPhoto"+n);
- const photo3=extra(1),brideProfile=img(v,"bridePortrait")||extra(2),groomProfile=img(v,"groomPortrait")||extra(3),photo5Top=extra(4),photo5Bottom=extra(5),photo6Left=extra(6),photo6Right=extra(7),photo7Background=extra(8),brideCloseup=extra(9),groomCloseup=extra(10);
+ const photo3=extra(1),brideProfile=extra(2)||img(v,"bridePortrait"),groomProfile=extra(3)||img(v,"groomPortrait"),photo5Top=extra(4),photo5Bottom=extra(5),photo6Left=extra(6),photo6Right=extra(7),photo7Background=extra(8),brideCloseup=extra(9),groomCloseup=extra(10);
  const timeline=parseTimeline(v.timeline);
  const calendar=useMemo(()=>{if(!v.date)return [];const weddingDay=new Date(v.date+"T12:00:00");return Array.from({length:30},(_,i)=>{const d=new Date(weddingDay);d.setDate(weddingDay.getDate()-29+i);return d;});},[v.date]);
  const total=v.date?Math.max(0,Math.floor((new Date(v.date+"T"+(v.time||"00:00")+":00").getTime()-countdownNow)/1000)):0;
