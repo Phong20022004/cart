@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import WeddingInvitationPages from "./wedding-invitation-pages";
+import InvitationContentPages from "./invitation-content-pages";
 
 type CategoryId =
   | "wedding" | "birthday" | "grand-opening" | "first-birthday"
@@ -1049,6 +1050,7 @@ export default function Home() {
                     <button type="button" className="universal-cover-open" onClick={()=>setPreviewOpened(true)}>✧ MỞ THIỆP ✧</button>
                   </div>
                   <div className={"inside-face " + (selected.category === "wedding" ? "wedding-inside" : "")}>
+                    <InvitationContentPages mode={weddingMode} paginate={selected.category !== "wedding"}>
                     {selected.category !== "wedding" && selected.category !== "birthday" && values.date && <section className="event-countdown-card"><span>COUNTDOWN</span><h3>Đếm ngược đến giờ tổ chức</h3>{(() => { const target=new Date(values.date+"T"+(values.time||"00:00")+":00").getTime(); const total=Math.max(0,Math.floor((target-countdownNow)/1000)); return <div className="event-countdown-units">{[{n:Math.floor(total/86400),t:"Ngày"},{n:Math.floor(total%86400/3600),t:"Giờ"},{n:Math.floor(total%3600/60),t:"Phút"},{n:total%60,t:"Giây"}].map(v=><div key={v.t}><b>{String(v.n).padStart(2,"0")}</b><small>{v.t}</small></div>)}</div>; })()}</section>}
                      {selected.category === "congratulations" && <section className="congratulations-message"><span>WITH PRIDE & JOY</span><h2>{values.recipient || "Bạn"}</h2><p>{values.message || "Chúc mừng bạn với thành tựu tuyệt vời này!"}</p><b>{values.sender || values.host || selectedCategory.defaultHost}</b></section>}
                     {selected.category === "birthday" ? <>
@@ -1133,6 +1135,7 @@ export default function Home() {
                       {supplementalPhotos.length > 0 && <section className="extra-album-preview"><span>ẢNH BỔ SUNG</span><h3>Những khoảnh khắc đáng nhớ</h3><div className="birthday-gallery">{supplementalPhotos.map((src,index)=><figure key={"extra-photo-"+index}><img src={src} alt={"Ảnh "+(index+1)}/><figcaption>Ảnh {index+1}</figcaption></figure>)}</div></section>}
                       {selected.category !== "anniversary" && <div className="category-inside-footer"><span>WITH JOY & GRATITUDE</span><b>{values.host || selectedCategory.defaultHost}</b><small>MADE WITH CART ✦</small></div>}
                     </>}
+                    </InvitationContentPages>
                   </div>
                 </div>
               </div>
