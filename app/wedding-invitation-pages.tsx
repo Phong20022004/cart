@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import "./wedding-invitation-pages.css";
 
 type Props = { values: Record<string,string>; mode: "vertical" | "flip"; guestName: string; countdownNow: number; templateId: string };
 const img = (v:Record<string,string>, ...keys:string[]) => keys.map(k=>v[k]).find(Boolean) || "";
