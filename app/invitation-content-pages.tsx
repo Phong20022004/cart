@@ -33,9 +33,9 @@ export default function InvitationContentPages({ mode, paginate, children }: Pro
       {(pages[current] || []).map((node, index) => <div className="generic-invitation-page-item" key={index}>{node}</div>)}
     </div>
     <div className="generic-invitation-page-controls">
-      <button type="button" disabled={current === 0} onClick={() => setPage(p => Math.max(0, p - 1))}>← Trang trước</button>
+      <button type="button" disabled={current === 0} onClick={() => setPage(p => Math.max(0, p - 1))} className="generic-page-prev" aria-label="Trang trước" title="Trang trước">‹</button>
       <span>TRANG {current + 1} / {count}</span>
-      <button type="button" disabled={current >= count - 1} onClick={() => setPage(p => Math.min(count - 1, p + 1))}>Trang sau →</button>
+      <button type="button" disabled={current >= count - 1} onClick={() => setPage(p => Math.min(count - 1, p + 1))} className="generic-page-next" aria-label="Trang tiếp theo" title="Trang tiếp theo">›</button>
     </div>
     <small className="generic-invitation-swipe-hint">Vuốt ngang hoặc chạm nút để lật trang</small>
   </div>;
