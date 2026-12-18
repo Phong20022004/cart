@@ -6125,3 +6125,138 @@ footer .logo span { color:#b7a5ff; }
     height:540px!important;min-height:540px!important;max-height:540px!important;
   }
 }
+
+/* CART invitation studio polish: refined preview frame, layered paper and controls. */
+.preview-column{
+  padding:14px;
+  border:1px solid #e8dfd2;
+  border-radius:22px;
+  background:linear-gradient(155deg,#fffefa 0%,#f7f1e9 52%,#f2e9e1 100%);
+  box-shadow:0 14px 38px #4c35200d,inset 0 1px #ffffff;
+}
+.preview-area{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #e7ded2;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 12% 10%,#fffdf6 0,transparent 35%),
+    radial-gradient(ellipse at 90% 85%,#eadfd4 0,transparent 38%),
+    linear-gradient(135deg,#f6f1e9,#eee8df);
+}
+.preview-area:before,.preview-area:after{
+  content:"✦";
+  position:absolute;
+  z-index:0;
+  color:#b89a70;
+  opacity:.32;
+  pointer-events:none;
+}
+.preview-area:before{top:13px;left:17px;font-size:22px}
+.preview-area:after{right:19px;bottom:13px;font-size:28px}
+.preview-stage{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%,#fffefa 0%,#f5f0e8 52%,#e9e1d7 100%);
+}
+.preview-stage:before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #cbb99455;
+  border-radius:13px;
+  pointer-events:none;
+}
+.preview-card{
+  border-radius:5px;
+  outline:1px solid #ffffffa8;
+  box-shadow:0 24px 55px #34271c25,0 4px 12px #34271c12;
+}
+.preview-card .cover-face,.preview-card .inside-face{
+  border:1px solid color-mix(in srgb,var(--ink),transparent 68%);
+  box-shadow:inset 0 0 0 5px #ffffff38;
+}
+.preview-card .cover-face:after,.preview-card .inside-face:after{
+  content:"";
+  position:absolute;
+  inset:19px;
+  border:1px solid color-mix(in srgb,var(--ink),transparent 82%);
+  pointer-events:none;
+}
+.preview-label,.wedding-mode-caption{
+  color:#8d7968;
+  letter-spacing:2px;
+  font-size:9px;
+  font-weight:700;
+}
+.preview-zoom-control{
+  position:relative;
+  border:1px solid #e5d8c8;
+  border-radius:15px;
+  background:linear-gradient(135deg,#fffefa,#f8f2e9);
+  box-shadow:0 6px 18px #4c35200a;
+}
+.preview-zoom-control input[type=range]{
+  appearance:none;
+  height:5px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#c5a77a,#e8d9c5);
+  outline:none;
+}
+.preview-zoom-control input[type=range]::-webkit-slider-thumb{
+  appearance:none;
+  width:17px;height:17px;border-radius:50%;
+  border:3px solid #fffaf2;background:#98764d;
+  box-shadow:0 2px 7px #4d382b45;
+}
+.preview-zoom-control input[type=range]::-moz-range-thumb{
+  width:12px;height:12px;border-radius:50%;
+  border:3px solid #fffaf2;background:#98764d;
+  box-shadow:0 2px 7px #4d382b45;
+}
+.preview-actions .secondary-action{
+  border:1px solid #dfcbb4;
+  background:linear-gradient(145deg,#fffefa,#f3e9dc);
+  color:#98764d;
+  box-shadow:0 5px 14px #4c352016;
+  transition:transform .2s,box-shadow .2s;
+}
+.preview-actions .secondary-action:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px #4c352020;
+}
+.wip-page,.generic-invitation-page{
+  border-color:#dfcdbb;
+  box-shadow:0 16px 36px #5c3b2418,inset 0 0 0 5px #ffffff65;
+}
+.wip-page:after,.generic-invitation-page:after{
+  content:"";
+  position:absolute;
+  inset:17px;
+  border:1px solid #c9a77a35;
+  border-radius:10px;
+  pointer-events:none;
+}
+.wip-family article,.wip-detail-grid article,.wip-bios article,
+.generic-invitation-map,.anniversary-guest-card,.anniversary-letter{
+  box-shadow:0 5px 15px #60452b0a;
+}
+.wip-page-controls button,.generic-invitation-page-controls button{
+  border-color:#d8c2a7!important;
+  background:linear-gradient(145deg,#fffefa,#f3e8dc)!important;
+  color:#8f6d4b!important;
+  box-shadow:0 7px 20px #39251b24!important;
+}
+.wip-page-controls button:hover:not(:disabled),
+.generic-invitation-page-controls button:hover:not(:disabled){
+  background:#fff!important;
+  transform:translateY(-50%) scale(1.07)!important;
+}
+@media(max-width:720px){
+  .preview-column{padding:9px;border-radius:16px}
+  .preview-area{border-radius:13px}
+  .preview-stage:before{inset:7px}
+  .preview-card .cover-face:after,.preview-card .inside-face:after{inset:14px}
+}
+
