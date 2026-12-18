@@ -478,6 +478,14 @@ const EDITOR_PAGES = [
 ] as const;
 function getEditorPageForField(key:string, category:string):number {
   const k=key.toLowerCase();
+  if(category==="wedding"){
+    if(["title","host","coverphoto","photo","coversubtitle","covercaption","guest","thumbnail"].includes(k)) return 1;
+    if(k==="extraphoto1") return 3;
+    if(["extraphoto2","extraphoto3","brideportrait","groomportrait"].includes(k)) return 4;
+    if(["extraphoto4","extraphoto5"].includes(k)) return 5;
+    if(["extraphoto6","extraphoto7"].includes(k)) return 6;
+    if(["extraphoto8","extraphoto9","extraphoto10","brideqr","groomqr"].includes(k)) return 7;
+  }
   if(["title","host","coverphoto","coversubtitle","covercaption","guest","thumbnail","audio"].includes(k)) return 1;
   if(/bride|groom|father|mother|family|recipient|sender|achievement|milestone|organizer/.test(k)) return 2;
   if(/date|time|lunar|venue|map|ceremony|dresscode|address|location|endtime/.test(k)) return 3;
