@@ -65,7 +65,7 @@ const categories = [
       { key: "family", label: "Đại diện gia đình", placeholder: "Gia đình hai bên" },
       { key: "ceremony", label: "Lễ cưới / Tiệc cưới", placeholder: "Lễ thành hôn" },
       { key: "date", label: "Ngày tổ chức (dương lịch)", placeholder: "", type: "date" },
-      { key: "lunarDate", label: "Ngày âm lịch", placeholder: "Ví dụ: 15 tháng 8 năm Bính Ngọ" },
+      { key: "lunarDate", label: "Ngày âm lịch (có thể nhập tay)", placeholder: "Ví dụ: 15 tháng 8 năm Bính Ngọ" },
       { key: "time", label: "Giờ tổ chức / khai tiệc", placeholder: "11:00", type: "time" },
       { key: "anniversaryDate", label: "Ngày kỷ niệm / ngày bắt đầu yêu", placeholder: "", type: "date" },
       { key: "story", label: "Câu chuyện tình yêu", placeholder: "Chia sẻ hành trình của hai bạn..." },
