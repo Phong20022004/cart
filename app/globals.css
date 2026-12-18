@@ -5897,3 +5897,47 @@ footer .logo span { color:#b7a5ff; }
 .universal-cover-backdrop{opacity:.42}
 .wip-final-bg{opacity:.27}
 .invitation-content-flow{width:100%}
+
+
+/* CART wedding editor typography controls and compact invitation proportions */
+.wedding-text-style-controls{border:1px solid #ead9df;border-radius:16px;background:linear-gradient(145deg,#fffafc,#fff 72%);padding:15px;margin-top:14px}
+.wedding-text-style-controls>p{font-size:12px;color:#82727a;line-height:1.6}
+.wedding-text-style-row{display:grid;gap:7px;padding:12px 0;border-top:1px solid #f0e5e9}
+.wedding-text-style-row>b{font-size:12px;color:#79545b}
+.wedding-text-style-row>label{font-size:11px;color:#71636a}
+.wedding-text-style-row select{width:100%;min-height:36px;border:1px solid #e5d9de;border-radius:9px;padding:7px;background:#fff;color:#51454a}
+.wedding-text-style-inline{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wedding-text-style-inline label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#71636a}
+.wedding-text-style-inline input[type=color]{width:42px;height:32px;padding:2px;border:1px solid #e5d9de;border-radius:8px;background:#fff}
+.wedding-text-style-inline select{max-width:110px}
+.wip-page{min-height:390px;padding:30px clamp(16px,4vw,34px);border-radius:16px;box-shadow:0 13px 34px #5c3b2412}
+.wip-vertical-pages{gap:13px}
+.wip-page:before{inset:10px}
+.wip-eyebrow{margin-bottom:13px;letter-spacing:2.4px}
+.wip-page h2{margin:9px 0 14px;font-size:clamp(24px,4.2vw,36px)}
+.wip-family,.wip-detail-grid,.wip-bios{gap:9px;margin:14px 0}
+.wip-family article,.wip-detail-grid article,.wip-bios article{padding:12px}
+.wip-couple-gallery img{height:220px}
+.wip-bios article img{height:185px}
+.wip-venue{margin-top:14px;padding:14px}
+.wip-venue iframe{height:155px}
+.wip-banner-photo{height:155px}
+.wip-calendar{margin:15px auto;padding:14px}
+.wip-calendar-grid>*{padding:5px 0}
+.wip-timeline{margin:14px auto}
+.wip-timeline article{padding:9px}
+.wip-thanks-photos img{height:155px}
+.wip-countdown{margin:16px auto;padding:12px}
+.wip-heart-gift{margin:16px auto}
+.wip-page-controls{position:relative;min-height:42px;display:flex;align-items:center;justify-content:center;margin:12px 0 4px}
+.wip-page-controls button,.generic-invitation-page-controls button{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;min-width:36px;padding:0!important;display:grid;place-items:center;border:1px solid #d9bdc6;border-radius:50%;background:#fffafc;color:#966b78;font-size:25px;line-height:1;box-shadow:0 4px 12px #6c3e4a18;cursor:pointer}
+.wip-page-controls .wip-nav-prev,.generic-invitation-page-controls .generic-page-prev{left:0}
+.wip-page-controls .wip-nav-next,.generic-invitation-page-controls .generic-page-next{right:0}
+.wip-page-controls span,.generic-invitation-page-controls span{font-size:9px;letter-spacing:1.5px;color:#987b83}
+.wip-page-controls button:disabled,.generic-invitation-page-controls button:disabled{opacity:.28;cursor:not-allowed}
+.generic-invitation-page-controls{position:relative;min-height:42px;justify-content:center;padding:0 44px}
+.generic-invitation-page-controls button{font-size:25px}
+.generic-invitation-page{min-height:390px;padding:16px 13px;gap:12px}
+.universal-cover-open{width:42px;height:42px;min-width:42px;padding:0;margin-top:12px;display:inline-grid;place-items:center;border-radius:50%;font-size:21px;line-height:1;letter-spacing:0;background:#fffaf0e8;border:1px solid #d8bd9d;color:#956d62;box-shadow:0 6px 18px #34251a20}
+.preview-actions .secondary-action{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;font-size:20px;display:inline-grid;place-items:center}
+@media(max-width:720px){.wip-page{min-height:0;padding:25px 17px}.wip-page h2{font-size:26px}.wip-couple-gallery img,.wip-bios article img{height:175px}.wip-venue iframe{height:140px}.wip-page-controls button,.generic-invitation-page-controls button{width:34px;height:34px;min-width:34px}}
