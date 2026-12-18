@@ -6045,3 +6045,62 @@ footer .logo span { color:#b7a5ff; }
  .wip-page-controls .wip-nav-prev,.generic-invitation-page-controls .generic-page-prev{left:-7px!important}
  .wip-page-controls .wip-nav-next,.generic-invitation-page-controls .generic-page-next{right:-7px!important}
 }
+
+
+/* Equal page dimensions across the invitation cover and every discrete content page. */
+.preview-card.presentation-vertical:not(.wedding-flip)>.cover-face{
+  min-height:560px!important;
+  height:560px!important;
+  max-height:560px!important;
+}
+.preview-card.wedding-vertical>.cover-face{
+  min-height:560px!important;
+  height:560px!important;
+  max-height:560px!important;
+}
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page{
+  box-sizing:border-box;
+  height:560px!important;
+  min-height:560px!important;
+  max-height:560px!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.preview-card.wedding-flip .wip-flip-page>.wip-page{
+  box-sizing:border-box;
+}
+.preview-card.presentation-flip:not(.wedding-flip) .generic-invitation-page{
+  box-sizing:border-box;
+}
+.preview-zoom-control{
+  width:min(100%,420px);
+  display:grid;
+  gap:7px;
+  padding:11px 14px;
+  border:1px solid #e8e1d6;
+  border-radius:12px;
+  background:#fffdf9;
+}
+.preview-zoom-control>label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:#74634e;
+  font-size:10px;
+  letter-spacing:1.1px;
+  font-weight:800;
+}
+.preview-zoom-control>label b{color:#a17d50;font-size:12px;letter-spacing:0}
+.preview-zoom-control input[type=range]{width:100%;accent-color:#a17d50;cursor:pointer}
+.preview-zoom-control>div{display:flex;justify-content:space-between;color:#928779;font-size:9px}
+@media(max-width:720px){
+  .preview-card.presentation-vertical:not(.wedding-flip)>.cover-face,
+  .preview-card.wedding-vertical>.cover-face{
+    min-height:540px!important;height:540px!important;max-height:540px!important;
+  }
+  .preview-card.wedding-vertical .wip-vertical-pages>.wip-page{
+    height:540px!important;min-height:540px!important;max-height:540px!important;
+  }
+}
