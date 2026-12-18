@@ -21,7 +21,48 @@ export default function WeddingInvitationPages({values:v,mode,guestName,countdow
  const mapLink=v.mapUrl||("https://www.google.com/maps/search/?api=1&query="+mapQuery);
  const pages=[
   <section className="wip-page wip-opening" key="p1" style={{backgroundImage:"linear-gradient(rgba(255,250,244,.42),rgba(245,233,225,.58)),url("+img(v,"photo","coverPhoto")+")",backgroundSize:"cover",backgroundPosition:"center"}}><span className="wip-eyebrow">SAVE THE DATE · OUR WEDDING</span><p className="wip-script">{v.coverSubtitle||"With love, we invite you to celebrate"}</p><h2>{v.bride||"Cô dâu"} <i>&</i> {v.groom||"Chú rể"}</h2><p>{v.guest||"Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình."}</p><strong className="wip-date">{dateText(v)}{v.time?" · "+v.time:""}</strong><span className="wip-flourish">❧ ✦ ❧</span></section>,
-  <section className="wip-page" key="p2"><span className="wip-eyebrow">THE WEDDING DETAILS</span><h2>Trân trọng báo tin</h2><h3>{v.bride||"Cô dâu"} <i>&</i> {v.groom||"Chú rể"}</h3>{hasFamily&&<div className="wip-family">{(v.brideFather||v.brideMother||v.brideAddress)&&<article><b>NHÀ GÁI</b>{v.brideFather&&<p>Bố cô dâu: {v.brideFather}</p>}{v.brideMother&&<p>Mẹ cô dâu: {v.brideMother}</p>}{v.brideAddress&&<p>{v.brideAddress}</p>}</article>}{(v.groomFather||v.groomMother||v.groomAddress)&&<article><b>NHÀ TRAI</b>{v.groomFather&&<p>Bố chú rể: {v.groomFather}</p>}{v.groomMother&&<p>Mẹ chú rể: {v.groomMother}</p>}{v.groomAddress&&<p>{v.groomAddress}</p>}</article>}</div>}<div className="wip-detail-grid"><article><small>NGÀY DƯƠNG LỊCH</small><b>{dateText(v)}</b></article>{v.lunarDate&&<article><small>NGÀY ÂM LỊCH</small><b>{v.lunarDate}</b></article><article><small>THỜI GIAN</small><b>{v.time||"Sẽ cập nhật"}</b></article><article><small>NGHI THỨC</small><b>{v.ceremony||"Lễ thành hôn"}</b></article></div><div className="wip-venue"><h3>{v.venueName||"Địa điểm tổ chức hôn lễ"}</h3><p>{v.venue||"Địa chỉ sẽ được cập nhật"}</p>{(v.venue||v.venueName)&&<><iframe title="Bản đồ địa điểm tổ chức hôn lễ" loading="lazy" src={"https://www.google.com/maps?q="+mapQuery+"&output=embed"}></iframe><a href={mapLink} target="_blank" rel="noreferrer"><b>⌖ Chạm để mở Google Maps / chỉ đường ↗</b></a></>}</div>{v.dressCode&&<p className="wip-note">✧ Trang phục: {v.dressCode}</p>}</section>,
+  <section className="wip-page" key="p2">
+   <span className="wip-eyebrow">THE WEDDING DETAILS</span>
+   <h2>Trân trọng báo tin</h2>
+   <h3>{v.bride || "Cô dâu"} <i>&amp;</i> {v.groom || "Chú rể"}</h3>
+   {hasFamily ? (
+    <div className="wip-family">
+     {(v.brideFather || v.brideMother || v.brideAddress) ? (
+      <article>
+       <b>NHÀ GÁI</b>
+       {v.brideFather ? <p>Bố cô dâu: {v.brideFather}</p> : null}
+       {v.brideMother ? <p>Mẹ cô dâu: {v.brideMother}</p> : null}
+       {v.brideAddress ? <p>{v.brideAddress}</p> : null}
+      </article>
+     ) : null}
+     {(v.groomFather || v.groomMother || v.groomAddress) ? (
+      <article>
+       <b>NHÀ TRAI</b>
+       {v.groomFather ? <p>Bố chú rể: {v.groomFather}</p> : null}
+       {v.groomMother ? <p>Mẹ chú rể: {v.groomMother}</p> : null}
+       {v.groomAddress ? <p>{v.groomAddress}</p> : null}
+      </article>
+     ) : null}
+    </div>
+   ) : null}
+   <div className="wip-detail-grid">
+    <article><small>NGÀY DƯƠNG LỊCH</small><b>{dateText(v)}</b></article>
+    {v.lunarDate ? <article><small>NGÀY ÂM LỊCH</small><b>{v.lunarDate}</b></article> : null}
+    <article><small>THỜI GIAN</small><b>{v.time || "Sẽ cập nhật"}</b></article>
+    <article><small>NGHI THỨC</small><b>{v.ceremony || "Lễ thành hôn"}</b></article>
+   </div>
+   <div className="wip-venue">
+    <h3>{v.venueName || "Địa điểm tổ chức hôn lễ"}</h3>
+    <p>{v.venue || "Địa chỉ sẽ được cập nhật"}</p>
+    {(v.venue || v.venueName) ? (
+     <>
+      <iframe title="Bản đồ địa điểm tổ chức hôn lễ" loading="lazy" src={"https://www.google.com/maps?q=" + mapQuery + "&output=embed"}></iframe>
+      <a href={mapLink} target="_blank" rel="noreferrer"><b>⌖ Chạm để mở Google Maps / chỉ đường ↗</b></a>
+     </>
+    ) : null}
+   </div>
+   {v.dressCode ? <p className="wip-note">✧ Trang phục: {v.dressCode}</p> : null}
+  </section>,
   <section className="wip-page" key="p3"><span className="wip-eyebrow">A MOMENT TO REMEMBER</span><h2>Our precious moments</h2><p className="wip-script">Every love story is beautiful, but ours is our favorite.</p><div className="wip-couple-gallery">{photo3&&<img src={photo3} alt="Ảnh phụ 1 cô dâu chú rể"/>}</div><h3>{v.bride||"Cô dâu"} <i>♡</i> {v.groom||"Chú rể"}</h3>{v.photoCaption&&<p>{v.photoCaption}</p>}<span className="wip-flourish">✦ ❀ ✦</span></section>,
   <section className="wip-page" key="p4"><span className="wip-eyebrow">MEET THE COUPLE</span><h2>Hai nửa của một hành trình</h2><div className="wip-bios"><article>{brideProfile&&<img src={brideProfile} alt="Ảnh phụ 2 chân dung cô dâu"/>}<h3>{v.bride||"Cô dâu"}</h3>{v.brideBirthYear&&<p>Năm sinh: {v.brideBirthYear}</p>}{v.brideAge&&<p>Tuổi: {v.brideAge}</p>}{v.brideZodiac&&<p>Cung hoàng đạo: {v.brideZodiac}</p>}{v.brideHometown&&<p>Quê quán: {v.brideHometown}</p>}</article><article>{groomProfile&&<img src={groomProfile} alt="Ảnh phụ 3 chân dung chú rể"/>}<h3>{v.groom||"Chú rể"}</h3>{v.groomBirthYear&&<p>Năm sinh: {v.groomBirthYear}</p>}{v.groomAge&&<p>Tuổi: {v.groomAge}</p>}{v.groomZodiac&&<p>Cung hoàng đạo: {v.groomZodiac}</p>}{v.groomHometown&&<p>Quê quán: {v.groomHometown}</p>}</article></div>{hasBio&&<div className="wip-love-story"><h3>Hành trình yêu thương</h3><p>{v.story}</p>{v.anniversaryDate&&<small>CHÚNG MÌNH BẮT ĐẦU TỪ · {v.anniversaryDate}</small>}</div>}</section>,
   <section className="wip-page" key="p5"><span className="wip-eyebrow">THE WEDDING DAY</span><h2>Hẹn bạn ngày chung đôi</h2>{photo5Top&&<img className="wip-banner-photo" src={photo5Top} alt="Ảnh phụ 4 cô dâu chú rể"/>}<div className="wip-calendar"><b>30 NGÀY ĐẾN NGÀY VUI · {v.date?new Date(v.date+"T12:00:00").toLocaleDateString("vi-VN",{month:"long",year:"numeric"}):"Lịch ngày cưới"}</b><div className="wip-calendar-grid">{["T2","T3","T4","T5","T6","T7","CN"].map(x=><small key={x}>{x}</small>)}{calendar.map((d,i)=><span key={i} className={d&&v.date&&d.toDateString()===new Date(v.date+"T12:00:00").toDateString()?"is-wedding-day":""}>{d?d.getDate():""}</span>)}</div></div>{timeline.length>0&&<div className="wip-timeline"><h3>Lịch trình ngày vui</h3>{timeline.map((x,i)=><article key={i}><b>{x[0]}</b><span>{x.slice(1).join(" · ")}</span></article>)}</div>}{photo5Bottom&&<div className="wip-one-photo"><img src={photo5Bottom} alt="Ảnh phụ 5 cô dâu chú rể"/></div>}</section>,
