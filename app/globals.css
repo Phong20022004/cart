@@ -5870,3 +5870,16 @@ footer .logo span { color:#b7a5ff; }
 .preview-card.presentation-vertical:not(.wedding-flip){height:auto;min-height:0}
 .preview-card.presentation-vertical:not(.wedding-flip)>.inside-face{height:auto;min-height:0;overflow:visible}
 @media(max-width:520px){.preview-card.presentation-flip:not(.wedding-flip){height:540px;min-height:540px}.preview-card.presentation-flip:not(.wedding-flip)>.cover-face,.preview-card.presentation-flip:not(.wedding-flip)>.inside-face{min-height:540px}}
+
+/* Cover-first flow for every invitation category. */
+.preview-card.presentation-vertical:not(.wedding-flip)>.cover-face{position:relative;inset:auto;min-height:410px;transform-origin:left center}
+.preview-card.presentation-vertical:not(.wedding-flip)>.inside-face{position:relative;inset:auto;min-height:410px}
+.preview-card.presentation-vertical:not(.wedding-flip):not(.is-opened)>.inside-face{display:none}
+.preview-card.presentation-vertical:not(.wedding-flip).is-opened>.inside-face{display:flex}
+.preview-card.presentation-flip:not(.wedding-flip).is-opened>.cover-face{transform:rotateY(0deg)}
+.universal-cover-open{position:relative;z-index:4;margin-top:12px;padding:11px 25px;border:1px solid currentColor;border-radius:999px;background:#ffffffd9;color:inherit;font-size:11px;font-weight:800;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 24px #34251a18;transition:transform .2s ease,box-shadow .2s ease}
+.universal-cover-open:hover{transform:translateY(-2px);box-shadow:0 12px 28px #34251a25}
+.wip-one-photo{margin:20px auto;max-width:520px}
+.wip-one-photo img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:16px;box-shadow:0 12px 30px #5c3b2418}
+.wip-countdown-page-six{margin:24px auto 0}
+.wip-calendar-grid span.is-wedding-day{font-size:0}
