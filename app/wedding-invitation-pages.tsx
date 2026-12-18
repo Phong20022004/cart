@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./wedding-invitation-pages.css";
 
 type Props = { values: Record<string,string>; mode: "vertical" | "flip"; guestName: string; countdownNow: number; templateId: string };
@@ -7,7 +7,8 @@ const img = (v:Record<string,string>, ...keys:string[]) => keys.map(k=>v[k]).fin
 const dateText = (v:Record<string,string>) => v.date ? new Date(v.date+"T12:00:00").toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}) : "Ngày tổ chức sẽ được cập nhật";
 const parseTimeline = (v:string) => (v||"").split(/\r?\n/).map(x=>x.split("|").map(y=>y.trim())).filter(x=>x.length>1&&x[1]);
 export default function WeddingInvitationPages({values:v,mode,guestName,countdownNow,templateId}:Props) {
- const [page,setPage]=useState(0),[guest,setGuest]=useState(guestName||""),[party,setParty]=useState("2"),[reply,setReply]=useState("yes"),[note,setNote]=useState(""),[giftOpen,setGiftOpen]=useState(false);
+ const [page,setPage]=useState(0),[guest,setGuest]=useState(guestName||""),[party,setParty]=useState("2"),[reply,setReply]=useState("yes"),[note,setNote]=useState(""),[giftOpen,setGiftOpen]=useState(false),[feedback,setFeedback]=useState("");
+ useEffect(()=>{setPage(0);setGuest(guestName||"");setGiftOpen(false);setFeedback("");},[templateId,mode,guestName]);
  const photos=[img(v,"photo2","extraPhoto1"),img(v,"photo3","extraPhoto2"),img(v,"extraPhoto3"),img(v,"extraPhoto4")].filter(Boolean);
  const timeline=parseTimeline(v.timeline);
  const calendar=useMemo(()=>{if(!v.date)return [];const d=new Date(v.date+"T12:00:00");const count=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();const offset=new Date(d.getFullYear(),d.getMonth(),1).getDay();return [...Array(offset).fill(0),...Array.from({length:count},(_,i)=>i+1)];},[v.date]);
