@@ -11,3 +11,79 @@
 .wip-page :is(h2,h3,p,strong,small,b,article,span){max-width:100%}
 .wip-page{overflow-wrap:anywhere}
 .wip-page-controls button{z-index:3}
+
+
+/* Compact wedding pages without hiding, truncating, or removing any invitation fields. */
+.wip-page{min-height:0;padding:clamp(18px,2.8vw,28px) clamp(14px,3.2vw,30px)}
+.wip-page:before{inset:8px}
+.wip-page .wip-eyebrow{margin-bottom:8px;font-size:9px;letter-spacing:2px}
+.wip-page h2{margin:6px 0 10px;font-size:clamp(22px,3.6vw,32px);line-height:1.12}
+.wip-page h3{font-size:clamp(17px,2.3vw,20px);line-height:1.2}
+.wip-page p{line-height:1.48}
+.wip-opening>p:not(.wip-script){margin:9px auto;line-height:1.5}
+.wip-opening .wip-script{font-size:14px}
+.wip-opening .wip-flourish{margin:12px}
+.wip-family,.wip-detail-grid,.wip-bios{gap:8px;margin:10px 0}
+.wip-family article,.wip-detail-grid article,.wip-bios article{padding:9px}
+.wip-family p,.wip-bios p{font-size:11px;line-height:1.4;margin:2px 0}
+.wip-family b,.wip-detail-grid small{font-size:9px}
+.wip-detail-grid b{font-size:11px;line-height:1.35;margin-top:4px}
+.wip-venue{margin-top:9px;padding:10px}
+.wip-venue h3{margin-bottom:4px}
+.wip-venue p{font-size:11px}
+.wip-venue iframe{height:112px;margin:8px 0}
+.wip-venue a{font-size:10px}
+.wip-note{margin-top:8px;font-size:10px}
+.wip-couple-gallery{gap:8px}
+.wip-couple-gallery img{height:155px}
+.wip-page .wip-flourish{margin:12px;font-size:18px}
+.wip-bios article img{height:135px;margin-bottom:5px}
+.wip-love-story{margin:10px auto;padding:10px 12px;line-height:1.5;font-size:12px}
+.wip-love-story h3{margin-bottom:5px}
+.wip-love-story p{font-size:11px}
+.wip-banner-photo{height:115px}
+.wip-calendar{margin:9px auto;padding:10px}
+.wip-calendar>b{margin-bottom:7px;font-size:10px}
+.wip-calendar-grid{gap:2px}
+.wip-calendar-grid>*{padding:3px 0;font-size:9px}
+.wip-timeline{margin:9px auto}
+.wip-timeline h3{margin-bottom:4px}
+.wip-timeline article{grid-template-columns:62px 1fr;gap:7px;padding:6px 8px;font-size:10px;line-height:1.35}
+.wip-one-photo{margin:9px auto}
+.wip-one-photo img{max-height:135px}
+.wip-thanks-photos{gap:8px;margin-top:10px}
+.wip-thanks-photos img{height:115px}
+.wip-countdown{margin:10px auto;padding:9px}
+.wip-countdown>div{gap:4px;margin-top:7px}
+.wip-countdown b{font-size:19px}
+.wip-countdown b small{font-size:8px;margin-top:3px}
+.wip-page .wip-heart-gift{margin:9px auto}
+.wip-heart-gift button{width:125px;height:112px;transform:scale(.92)}
+.wip-final form,.wip-rsvp{gap:7px;margin:9px auto;padding:10px}
+.wip-final input,.wip-final textarea,.wip-final select{padding:8px;font-size:11px}
+.wip-final textarea{min-height:54px}
+.wip-final button{padding:8px 12px;font-size:11px}
+.wip-rsvp h3{font-size:16px}
+.wip-rsvp label{font-size:10px}
+.wip-final-names{font-size:19px}
+.wip-feedback{margin:6px auto;padding:7px 10px;font-size:10px}
+.wip-gift-modal>div{padding:18px}
+.wip-gift-modal article{padding:8px}
+.wip-gift-person{width:46px;height:46px}
+.wip-gift-modal .wip-qr{max-width:100px}
+.wip-page-controls{margin:8px 0 2px}
+.wip-touch-hint{font-size:9px}
+@media(max-width:520px){
+ .wip-page{padding:17px 13px}
+ .wip-page h2{font-size:23px;margin:5px 0 8px}
+ .wip-family,.wip-detail-grid,.wip-bios{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wip-family article,.wip-detail-grid article,.wip-bios article{padding:7px}
+ .wip-couple-gallery img,.wip-bios article img{height:120px}
+ .wip-venue iframe{height:100px}
+ .wip-banner-photo{height:100px}
+ .wip-thanks-photos img{height:95px}
+ .wip-calendar{padding:8px}
+ .wip-calendar-grid>*{font-size:8px;padding:2px 0}
+ .wip-timeline article{grid-template-columns:55px 1fr;font-size:9px}
+}
+@media(max-width:360px){.wip-family,.wip-detail-grid,.wip-bios{grid-template-columns:1fr}}
