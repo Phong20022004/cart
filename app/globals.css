@@ -6104,3 +6104,24 @@ footer .logo span { color:#b7a5ff; }
     height:540px!important;min-height:540px!important;max-height:540px!important;
   }
 }
+
+
+/* In vertical presentation, keep the cover and the content canvas at the same page size too. */
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.cover-face,
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.inside-face{
+  box-sizing:border-box;
+  height:560px!important;
+  min-height:560px!important;
+  max-height:560px!important;
+}
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.inside-face{
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+@media(max-width:720px){
+  .preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.cover-face,
+  .preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.inside-face{
+    height:540px!important;min-height:540px!important;max-height:540px!important;
+  }
+}
