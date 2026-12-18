@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import WeddingEnhancements from "./wedding-enhancements";
 import WeddingInvitationPages from "./wedding-invitation-pages";
 
 type CategoryId =
@@ -575,6 +574,18 @@ export default function Home() {
     setBirthdayWish("");
     setBirthdayWishes([]);
   }, [selected?.id]);
+
+  useEffect(() => {
+    if (selected?.category !== "wedding") return;
+    const stage = previewScrollRef.current;
+    if (!stage) return;
+    if (previewOpened && weddingMode === "vertical") {
+      const inside = stage.querySelector<HTMLElement>(".inside-face");
+      if (inside) stage.scrollTo({ top: inside.offsetTop, behavior: "smooth" });
+    } else if (!previewOpened) {
+      stage.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [previewOpened, weddingMode, selected?.id]);
 
   useEffect(() => {
     const player = birthdayAudioRef.current;
