@@ -5941,3 +5941,107 @@ footer .logo span { color:#b7a5ff; }
 .universal-cover-open{width:42px;height:42px;min-width:42px;padding:0;margin-top:12px;display:inline-grid;place-items:center;border-radius:50%;font-size:21px;line-height:1;letter-spacing:0;background:#fffaf0e8;border:1px solid #d8bd9d;color:#956d62;box-shadow:0 6px 18px #34251a20}
 .preview-actions .secondary-action{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;font-size:20px;display:inline-grid;place-items:center}
 @media(max-width:720px){.wip-page{min-height:0;padding:25px 17px}.wip-page h2{font-size:26px}.wip-couple-gallery img,.wip-bios article img{height:175px}.wip-venue iframe{height:140px}.wip-page-controls button,.generic-invitation-page-controls button{width:34px;height:34px;min-width:34px}}
+
+
+/* Flip navigation sits at the vertical midpoint of the left/right page edges.
+   Every flip-mode cover and content page shares one fixed reading frame. */
+.preview-card.wedding-flip,
+.preview-card.presentation-flip:not(.wedding-flip){
+  height:560px!important;
+  min-height:560px!important;
+}
+.preview-card.wedding-flip>.cover-face,
+.preview-card.wedding-flip>.inside-face,
+.preview-card.presentation-flip:not(.wedding-flip)>.cover-face,
+.preview-card.presentation-flip:not(.wedding-flip)>.inside-face{
+  height:560px!important;
+  min-height:560px!important;
+  max-height:560px!important;
+}
+.preview-card.wedding-flip .inside-face{overflow:hidden!important}
+.preview-card.wedding-flip .inside-face>.wip-book{
+  height:100%;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.wip-flip-shell,.generic-invitation-flip-book{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.wip-page-stack,.generic-invitation-page{
+  height:100%;
+  min-height:0;
+}
+.wip-flip-page,.generic-invitation-page{
+  height:100%;
+  min-height:0;
+}
+.wip-flip-page>.wip-page,.generic-invitation-page{
+  height:560px;
+  min-height:560px;
+  max-height:560px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.wip-page-controls,.generic-invitation-page-controls{
+  position:absolute!important;
+  z-index:20;
+  top:50%;
+  left:0;
+  right:0;
+  min-height:0!important;
+  height:0;
+  margin:0!important;
+  padding:0!important;
+  transform:translateY(-50%);
+  display:block!important;
+  pointer-events:none;
+}
+.wip-page-controls button,.generic-invitation-page-controls button{
+  position:absolute!important;
+  top:0!important;
+  transform:translateY(-50%)!important;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  pointer-events:auto;
+  box-shadow:0 5px 18px #39252b30;
+}
+.wip-page-controls .wip-nav-prev,.generic-invitation-page-controls .generic-page-prev{left:-16px!important;right:auto!important}
+.wip-page-controls .wip-nav-next,.generic-invitation-page-controls .generic-page-next{right:-16px!important;left:auto!important}
+.wip-page-controls span,.generic-invitation-page-controls span{
+  position:absolute;
+  top:calc(280px + 14px);
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  pointer-events:none;
+}
+.wip-touch-hint,.generic-invitation-swipe-hint{display:none!important}
+.generic-invitation-flip-book{padding:0!important;gap:0!important}
+.generic-invitation-page{padding:18px 16px!important}
+@media(max-width:720px){
+ .preview-card.wedding-flip,
+ .preview-card.presentation-flip:not(.wedding-flip){height:540px!important;min-height:540px!important}
+ .preview-card.wedding-flip>.cover-face,
+ .preview-card.wedding-flip>.inside-face,
+ .preview-card.presentation-flip:not(.wedding-flip)>.cover-face,
+ .preview-card.presentation-flip:not(.wedding-flip)>.inside-face{
+  height:540px!important;min-height:540px!important;max-height:540px!important
+ }
+ .wip-flip-page>.wip-page,.generic-invitation-page{
+  height:540px;min-height:540px;max-height:540px
+ }
+ .wip-page-controls .wip-nav-prev,.generic-invitation-page-controls .generic-page-prev{left:-10px!important}
+ .wip-page-controls .wip-nav-next,.generic-invitation-page-controls .generic-page-next{right:-10px!important}
+ .wip-page-controls span,.generic-invitation-page-controls span{top:calc(270px + 12px)}
+}
+@media(max-width:380px){
+ .wip-page-controls button,.generic-invitation-page-controls button{width:32px!important;height:32px!important;min-width:32px!important}
+ .wip-page-controls .wip-nav-prev,.generic-invitation-page-controls .generic-page-prev{left:-7px!important}
+ .wip-page-controls .wip-nav-next,.generic-invitation-page-controls .generic-page-next{right:-7px!important}
+}
