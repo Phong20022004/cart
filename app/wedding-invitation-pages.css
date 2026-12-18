@@ -103,3 +103,29 @@
 .editor-page-heading{display:flex;flex-direction:column;gap:4px;padding:11px 12px;margin:8px 0 14px;border-radius:10px;background:#f8f2ed;color:#73574f}
 .editor-page-heading b{font-size:11px;letter-spacing:.7px}
 .editor-page-heading small{font-size:10px;color:#897a72}
+
+
+/* Vertical reading mode: pages form one continuous invitation, not separate cards. */
+.wip-book.is-vertical .wip-vertical-pages{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  overflow:hidden;
+  border:1px solid #e8d9ca;
+  border-radius:18px;
+  background:#fffaf4;
+  box-shadow:0 18px 45px #5c3b2412;
+}
+.wip-book.is-vertical .wip-vertical-pages>.wip-page{
+  width:100%;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.wip-book.is-vertical .wip-vertical-pages>.wip-page+.wip-page{
+  border-top:1px solid #e8d9ca;
+}
+.wip-book.is-vertical .wip-vertical-pages>.wip-page:before{
+  border-radius:0;
+}
