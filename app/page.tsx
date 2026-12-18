@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import WeddingEnhancements from "./wedding-enhancements";
+import WeddingInvitationPages from "./wedding-invitation-pages";
 
 type CategoryId =
   | "wedding" | "birthday" | "grand-opening" | "first-birthday"
@@ -43,6 +44,17 @@ const categories = [
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
       { key: "groom", label: "Tên chú rể", placeholder: "Trần ..." },
+      { key: "bridePortrait", label: "Ảnh chân dung cô dâu (URL)", placeholder: "https://..." },
+      { key: "groomPortrait", label: "Ảnh chân dung chú rể (URL)", placeholder: "https://..." },
+      { key: "brideBirthYear", label: "Năm sinh cô dâu", placeholder: "2000" },
+      { key: "groomBirthYear", label: "Năm sinh chú rể", placeholder: "1998" },
+      { key: "brideZodiac", label: "Cung hoàng đạo cô dâu", placeholder: "Song Ngư..." },
+      { key: "groomZodiac", label: "Cung hoàng đạo chú rể", placeholder: "Bạch Dương..." },
+      { key: "brideHometown", label: "Quê quán cô dâu", placeholder: "Tỉnh / thành phố..." },
+      { key: "groomHometown", label: "Quê quán chú rể", placeholder: "Tỉnh / thành phố..." },
+      { key: "thankYou", label: "Lời cảm ơn", placeholder: "Cảm ơn gia đình và bạn bè..." },
+      { key: "photo2", label: "Ảnh cưới thứ hai (URL)", placeholder: "https://..." },
+      { key: "photo3", label: "Ảnh cưới thứ ba (URL)", placeholder: "https://..." },
       { key: "brideFather", label: "Bố cô dâu", placeholder: "Họ và tên bố cô dâu" },
       { key: "brideMother", label: "Mẹ cô dâu", placeholder: "Họ và tên mẹ cô dâu" },
       { key: "groomFather", label: "Bố chú rể", placeholder: "Họ và tên bố chú rể" },
@@ -1054,26 +1066,7 @@ export default function Home() {
                         </form>
                         <div className="birthday-wish-list">{birthdayWishes.map((wish,index)=><p key={index}>💌 {wish}</p>)}</div>
                       </section>
-                    </> : selected.category === "wedding" ? <>
-                      <div className="magazine-inside-head"><span>OUR LOVE BEGINS</span><span>THE WEDDING JOURNAL · 2027</span></div>
-                      <h2 className="inside-couple">{values.bride || "Tên cô dâu"} <i>&</i> {values.groom || "Tên chú rể"}</h2>
-                       {(values.brideFather || values.brideMother || values.groomFather || values.groomMother) && <div className="wedding-parents-grid"><section><small>NHÀ GÁI</small>{values.brideFather && <p><b>Bố cô dâu:</b> {values.brideFather}</p>}{values.brideMother && <p><b>Mẹ cô dâu:</b> {values.brideMother}</p>}</section><section><small>NHÀ TRAI</small>{values.groomFather && <p><b>Bố chú rể:</b> {values.groomFather}</p>}{values.groomMother && <p><b>Mẹ chú rể:</b> {values.groomMother}</p>}</section></div>}
-                      <p className="magazine-intro">{personalizedGreeting(previewGuestName)}</p>
-                      <div className="magazine-event-grid">
-                        <div><small>THE DATE</small><b>{values.date || "Ngày cưới"}</b></div>
-                        <div><small>THE TIME</small><b>{values.time || "Thời gian"}</b></div>
-                        <div className="magazine-venue"><small>THE PLACE</small><b>{values.venue || "Địa điểm tổ chức"}</b></div>
-                      </div>
-                      <div className="magazine-columns">
-                        <section><span>01 / OUR STORY</span><h3>Our story</h3><p>{values.story || values.ceremony || "Một hành trình yêu thương, một lời hẹn ước và một ngày chúng tôi muốn sẻ chia cùng bạn."}</p>{values.anniversaryDate && <small className="story-anniversary">OUR JOURNEY BEGAN · {values.anniversaryDate}</small>}</section>
-                        <section><span>02 / GALLERY</span><h3>Moments</h3>{values.photo ? <img src={values.photo} alt="Khoảnh khắc của đôi uyên ương" /> : <div className="gallery-placeholder">A COLLECTION OF MEMORIES</div>}</section>
-                      </div>
-                      <section className="event-countdown-card"><span>COUNTDOWN TO OUR DAY</span><h3>Đếm ngược đến giờ tổ chức</h3>{(() => { const target=values.date?new Date(values.date+"T"+(values.time||"00:00")+":00").getTime():0; const total=Math.max(0,Math.floor((target-countdownNow)/1000)); return <div className="event-countdown-units">{[{n:Math.floor(total/86400),t:"Ngày"},{n:Math.floor(total%86400/3600),t:"Giờ"},{n:Math.floor(total%3600/60),t:"Phút"},{n:total%60,t:"Giây"}].map(v=><div key={v.t}><b>{String(v.n).padStart(2,"0")}</b><small>{v.t}</small></div>)}</div>; })()}</section>
-                       <div className="magazine-extra-details"><div className="magazine-calendar"><span>THE WEDDING DAY</span><b>{values.date || "Ngày tổ chức"}</b><small>{values.time || "Thời gian sẽ được cập nhật"}</small></div><div className="magazine-map"><span>FIND US</span><b>{values.venueName || "Địa điểm tổ chức"}</b><small>{values.venue || "Địa chỉ sẽ được cập nhật"}</small>{(values.venue || values.venueName) && <iframe title="Bản đồ địa điểm tổ chức" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={"https://www.google.com/maps?q="+encodeURIComponent([values.venueName,values.venue].filter(Boolean).join(", "))+"&output=embed"}/>}{values.mapUrl && <a href={values.mapUrl} target="_blank" rel="noreferrer">Mở Google Maps ↗</a>}</div></div>
-                       {(values.brideBank || values.brideAccount || values.groomBank || values.groomAccount || values.brideQr || values.groomQr) && <section className="wedding-gift-section"><button type="button" className="wedding-gift-toggle" aria-expanded={giftDetailsOpen} onClick={()=>setGiftDetailsOpen(v=>!v)}>♡ Gửi quà mừng <span>{giftDetailsOpen?"−":"＋"}</span></button>{giftDetailsOpen && <div className="wedding-gift-details">{(values.brideBank||values.brideAccount||values.brideQr) && <div><b>Mừng cưới cô dâu</b><p>{values.brideBank}</p><p>{values.brideAccountName}</p><strong>{values.brideAccount}</strong>{values.brideQr && <img src={values.brideQr} alt="QR mừng cưới cô dâu"/>}</div>}{(values.groomBank||values.groomAccount||values.groomQr) && <div><b>Mừng cưới chú rể</b><p>{values.groomBank}</p><p>{values.groomAccountName}</p><strong>{values.groomAccount}</strong>{values.groomQr && <img src={values.groomQr} alt="QR mừng cưới chú rể"/>}</div>}</div>}</section>}{rsvpEnabled && <form className="magazine-rsvp-form" onSubmit={(e)=>{e.preventDefault();const entry={name:rsvpGuestName,reply:rsvpReply,message:rsvpGuestMessage,createdAt:new Date().toISOString()};const key="cart-rsvp-"+selected.id;const old=JSON.parse(window.localStorage.getItem(key)||"[]");window.localStorage.setItem(key,JSON.stringify([...old,entry]));alert("Đã ghi nhận phản hồi trên trình duyệt này. Để chủ thiệp nhận phản hồi từ khách ở thiết bị khác cần backend.");setRsvpGuestName("");setRsvpGuestMessage("");}}><b>PLEASE RSVP</b><p>Vui lòng xác nhận tham dự</p><input required placeholder="Tên khách mời" value={rsvpGuestName} onChange={e=>setRsvpGuestName(e.target.value)}/><select required value={rsvpReply} onChange={e=>setRsvpReply(e.target.value)}><option value="">Bạn sẽ tham dự?</option><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không thể tham dự</option></select><textarea placeholder="Lời nhắn gửi đến cô dâu chú rể (không bắt buộc)" value={rsvpGuestMessage} onChange={e=>setRsvpGuestMessage(e.target.value)}/><button type="submit">Gửi xác nhận</button></form>}<div id="wedding-rsvp" className="magazine-rsvp">WITH LOVE · WE CAN'T WAIT TO SEE YOU</div>
-                      <WeddingEnhancements values={values} templateId={selected.id} />
-                      {supplementalPhotos.length > 0 && <section className="extra-album-preview"><span>ẢNH PHỤ</span><h3>Những khoảnh khắc đáng nhớ</h3><div className="birthday-gallery">{supplementalPhotos.map((src,index)=><figure key={"wedding-extra-photo-"+index}><img src={src} alt={"Ảnh phụ "+(index+1)}/><figcaption>Ảnh {index+1}</figcaption></figure>)}</div></section>}
-                    </> : <>
+                    </> : selected.category === "wedding" ? <WeddingInvitationPages values={values} mode={weddingMode} guestName={previewGuestName} countdownNow={countdownNow} templateId={selected.id} /> : <>
                       <div className="category-inside-heading"><span>YOU ARE INVITED</span><h2>{values.title || selected.name}</h2><p>{personalizedGreeting(previewGuestName)}</p></div>
                       <div className="category-detail-grid">
                         {selectedCategory.fields.filter((field) => values[field.key] && !["guest","message","agenda","story"].includes(field.key)).map((field) => <div className="category-detail" key={field.key}><small>{field.label.toUpperCase()}</small><b>{values[field.key]}</b></div>)}
