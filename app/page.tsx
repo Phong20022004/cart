@@ -1144,6 +1144,11 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+              <div className="preview-zoom-control">
+                <label htmlFor="preview-zoom-slider"><span>KÍCH THƯỚC XEM TRƯỚC</span><b>{zoom}%</b></label>
+                <input id="preview-zoom-slider" type="range" min="60" max="130" step="5" value={zoom} onChange={e=>setZoom(Number(e.target.value))} aria-label="Điều chỉnh kích thước thiệp xem trước"/>
+                <div><small>Thu nhỏ</small><small>Phóng to</small></div>
+              </div>
               <div className="preview-actions">{values.audio && <audio ref={birthdayAudioRef} loop preload="auto" src={values.audio} style={{display:"none"}}/>}{values.video && <div className="anniversary-audio-control"><span>▶ Video giới thiệu</span><video controls playsInline preload="metadata" src={values.video} style={{width:"100%",maxHeight:420,borderRadius:14}}/></div>}{selected.category === "wedding" && <p className="wedding-mode-caption">{weddingMode === "vertical" ? "VERTICAL WEDDING · CUỘN DỌC" : "FLIP WEDDING · LẬT TRANG 3D"}</p>}<button className="secondary-action" onClick={() => setPreviewOpened((old) => !old)}>{previewOpened ? "↶" : "♡"}</button><p className="preview-label">XEM TRƯỚC · {selectedCategory.name.toUpperCase()}</p></div>
             </div>
           </div>
