@@ -6432,3 +6432,36 @@ footer .logo span { color:#b7a5ff; }
   .wip-banner-photo,.wip-one-photo img{height:155px}
   .wip-thanks-photos img{height:120px}
 }
+
+
+/* Align generic flip pages to the top edge as well; avoid flex centering crop. */
+.preview-card.presentation-flip:not(.wedding-flip)>.inside-face{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.preview-card.presentation-flip:not(.wedding-flip) .generic-invitation-flip-book{
+  display:flex!important;
+  flex:0 0 560px!important;
+  width:100%;
+  height:560px!important;
+  min-height:560px!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  overflow:visible!important;
+}
+.preview-card.presentation-flip:not(.wedding-flip) .generic-invitation-page{
+  box-sizing:border-box;
+  align-self:flex-start;
+  margin-top:0!important;
+  transform-origin:top center;
+}
+@media(max-width:720px){
+  .preview-card.presentation-flip:not(.wedding-flip) .generic-invitation-flip-book{
+    flex-basis:540px!important;
+    height:540px!important;
+    min-height:540px!important;
+  }
+}
