@@ -5842,3 +5842,14 @@ footer .logo span { color:#b7a5ff; }
  .wedding-gift-details {grid-template-columns:1fr}
  .magazine-map iframe,.invitation-map-embed {height:165px}
 }
+
+
+/* Wedding invitation: the opened cover reveals the dedicated seven-page content only. */
+.preview-stage.is-opened .invitation-atmosphere,
+.preview-stage.is-opened .editor-decoration-overlay,
+.preview-stage.is-opened .preview-autoscroll-control {display:none!important}
+.preview-card.wedding-flip.is-opened {transform:rotateY(180deg)}
+.preview-card.wedding-flip .inside-face {padding:0;overflow-y:auto}
+.preview-card.wedding-flip .inside-face > .wip-book {min-height:100%}
+.preview-card.wedding-vertical .inside-face {height:auto;min-height:0;overflow:visible}
+.preview-card.wedding-vertical .inside-face > .wip-book {width:100%}
