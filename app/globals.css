@@ -5883,3 +5883,13 @@ footer .logo span { color:#b7a5ff; }
 .wip-one-photo img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:16px;box-shadow:0 12px 30px #5c3b2418}
 .wip-countdown-page-six{margin:24px auto 0}
 .wip-calendar-grid span.is-wedding-day{font-size:0}
+
+.generic-invitation-flip-book{width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:4px 0}
+.generic-invitation-page{position:relative;display:flex;flex-direction:column;gap:16px;min-height:450px;padding:18px 14px;border:1px solid #dfd0bd;border-radius:12px;background:linear-gradient(145deg,#fffdf9,#f6eee5);box-shadow:0 12px 28px #5c3b2415;animation:wip-page-turn .45s ease both}
+.generic-invitation-page:before{content:"";position:absolute;inset:8px;border:1px solid #cdb18a66;border-radius:8px;pointer-events:none}
+.generic-invitation-page-item{position:relative;z-index:1;width:100%}
+.generic-invitation-page-controls{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.generic-invitation-page-controls button{padding:9px 12px;border:1px solid #d9c7b2;border-radius:999px;background:#fffaf4;color:#805d54;font-size:11px;cursor:pointer}
+.generic-invitation-page-controls button:disabled{opacity:.35;cursor:not-allowed}
+.generic-invitation-page-controls span{font-size:10px;letter-spacing:1px}
+.generic-invitation-swipe-hint{display:block;text-align:center;color:#9c8278;font-size:10px}
