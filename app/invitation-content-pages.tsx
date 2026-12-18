@@ -16,9 +16,10 @@ export default function InvitationContentPages({ mode, paginate, children }: Pro
   const pages: ReactNode[][] = [];
   for (let i = 0; i < items.length; i += 2) pages.push(items.slice(i, i + 2));
   useEffect(() => { setPage(0); }, [mode, paginate]);
-  if (!paginate || mode === "vertical") return <div className="invitation-content-flow">{children}</div>;
+  if (!paginate) return <div className="invitation-content-flow">{children}</div>;
   const count = Math.max(1, pages.length);
   const current = Math.min(page, count - 1);
+  if(mode==="vertical") return <div className="invitation-content-flow generic-invitation-vertical-flow">{pages.map((group,index)=><section className="generic-invitation-vertical-page" key={index}><span className="generic-invitation-page-number">TRANG {String(index+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>{group.map((node,nodeIndex)=><div className="generic-invitation-page-item" key={nodeIndex}>{node}</div>)}</section>)}</div>;
   return <div className="generic-invitation-flip-book"
     onTouchStart={e => { touchStartX.current = e.touches[0]?.clientX ?? null; }}
     onTouchEnd={e => {
@@ -30,6 +31,7 @@ export default function InvitationContentPages({ mode, paginate, children }: Pro
       touchStartX.current = null;
     }}>
     <div className="generic-invitation-page" key={current}>
+      <span className="generic-invitation-page-number">TRANG {String(current+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>
       {(pages[current] || []).map((node, index) => <div className="generic-invitation-page-item" key={index}>{node}</div>)}
     </div>
     <div className="generic-invitation-page-controls">
