@@ -6698,3 +6698,366 @@ footer .logo span { color:#b7a5ff; }
   content:none!important;
   display:none!important;
 }
+
+/* Premium editorial invitation system inspired by the red/champagne reference.
+   Shared layout across every non-wedding invitation; category accents remain distinct. */
+.category-editorial-theme{
+  --editorial-accent:#a33b43;
+  --editorial-accent-soft:#f8e9e7;
+  --editorial-gold:#b99a6a;
+  --editorial-ink:#51413e;
+  --editorial-paper:#fffaf6;
+  color:var(--editorial-ink);
+  background:
+    radial-gradient(ellipse at 8% 0%,#fff 0,transparent 42%),
+    radial-gradient(ellipse at 96% 100%,#ead8ca55 0,transparent 38%),
+    linear-gradient(155deg,#fffaf6 0%,#f7eee8 52%,#fffdf9 100%);
+  font-family:Georgia,"Noto Serif",serif;
+}
+.category-editorial-birthday{--editorial-accent:#b64e59;--editorial-accent-soft:#fbe9e9;--editorial-gold:#c49b68}
+.category-editorial-grand-opening{--editorial-accent:#8d3038;--editorial-accent-soft:#f7e8e4;--editorial-gold:#bd9b62}
+.category-editorial-first-birthday{--editorial-accent:#bd7180;--editorial-accent-soft:#faedf0;--editorial-gold:#c5a16e}
+.category-editorial-graduation{--editorial-accent:#344c70;--editorial-accent-soft:#eaf0f7;--editorial-gold:#b99a62}
+.category-editorial-anniversary{--editorial-accent:#986044;--editorial-accent-soft:#f4e9df;--editorial-gold:#b99a6a}
+.category-editorial-engagement{--editorial-accent:#a34257;--editorial-accent-soft:#f8e9ed;--editorial-gold:#c1a071}
+.category-editorial-event{--editorial-accent:#8e3d42;--editorial-accent-soft:#f5e9e6;--editorial-gold:#b99a6a}
+.category-editorial-longevity{--editorial-accent:#a52f32;--editorial-accent-soft:#f8e7e3;--editorial-gold:#c4a052}
+.category-editorial-housewarming{--editorial-accent:#687c66;--editorial-accent-soft:#edf1e9;--editorial-gold:#b49b72}
+.category-editorial-congratulations{--editorial-accent:#8d653c;--editorial-accent-soft:#f5eddf;--editorial-gold:#c1a064}
+
+.category-editorial-theme .generic-invitation-vertical-flow,
+.category-editorial-theme .generic-invitation-flip-book{gap:0!important}
+.category-editorial-theme .generic-invitation-vertical-page,
+.category-editorial-theme .generic-invitation-page{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(22px,4vw,38px) clamp(16px,4.5vw,38px);
+  border:0!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff 0,transparent 48%),
+    linear-gradient(160deg,#fffdfb 0%,var(--editorial-paper) 72%,#f8f0e9 100%);
+  box-shadow:none!important;
+  color:var(--editorial-ink);
+}
+.category-editorial-theme .generic-invitation-vertical-page+.generic-invitation-vertical-page{border-top:1px solid #c6a77a88!important}
+.category-editorial-theme .generic-invitation-page-number{
+  display:block;
+  width:max-content;
+  margin:0 auto 20px;
+  padding:5px 14px;
+  border-top:1px solid var(--editorial-gold);
+  border-bottom:1px solid var(--editorial-gold);
+  color:var(--editorial-accent);
+  font:600 9px/1.5 "Be Vietnam Pro",sans-serif;
+  letter-spacing:2.2px;
+}
+.category-editorial-theme .category-inside-heading{
+  position:relative;
+  max-width:620px;
+  margin:0 auto 26px;
+  padding:8px 8px 22px;
+  text-align:center;
+  border-bottom:1px solid #c5a57488;
+}
+.category-editorial-theme .category-inside-heading:after{
+  content:"✦  ❦  ✦";
+  display:block;
+  margin:14px auto 0;
+  color:var(--editorial-gold);
+  font-size:15px;
+  letter-spacing:7px;
+}
+.category-editorial-theme .category-inside-heading>span,
+.category-editorial-theme .category-message>small,
+.category-editorial-theme .category-detail small,
+.category-editorial-theme .generic-invitation-map>span,
+.category-editorial-theme .extra-album-preview>span,
+.category-editorial-theme .birthday-eyebrow,
+.category-editorial-theme .graduation-hero>span,
+.category-editorial-theme .graduation-letter>span,
+.category-editorial-theme .graduation-timeline>span,
+.category-editorial-theme .graduation-location>span,
+.category-editorial-theme .graduation-gratitude>span,
+.category-editorial-theme .anniversary-letter>span,
+.category-editorial-theme .anniversary-guest-card>span,
+.category-editorial-theme .anniversary-timeline>span,
+.category-editorial-theme .anniversary-thanks>span{
+  display:block;
+  color:var(--editorial-accent);
+  font:700 9px/1.6 "Be Vietnam Pro",sans-serif;
+  letter-spacing:2.4px;
+}
+.category-editorial-theme .category-inside-heading h2{
+  margin:12px 0;
+  color:var(--editorial-accent);
+  font:italic clamp(25px,5vw,38px)/1.2 "Bodoni Moda",Georgia,serif;
+}
+.category-editorial-theme .category-inside-heading p{
+  color:#806d64;
+  font:italic 13px/1.8 Georgia,serif;
+}
+.category-editorial-theme h2,
+.category-editorial-theme h3{
+  color:var(--editorial-accent);
+  font-family:"DM Serif Display","Noto Serif",Georgia,serif;
+}
+.category-editorial-theme .category-detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  max-width:680px;
+  margin:20px auto;
+}
+.category-editorial-theme .category-detail{
+  min-width:0;
+  padding:14px 12px;
+  border:1px solid #d8c4a766;
+  border-radius:3px;
+  background:linear-gradient(145deg,#fff 0%,#fffaf5 100%);
+  box-shadow:0 5px 15px #644b3510;
+  text-align:center;
+}
+.category-editorial-theme .category-detail b{
+  display:block;
+  margin-top:6px;
+  color:#54433e;
+  font:600 13px/1.6 "Be Vietnam Pro",sans-serif;
+  overflow-wrap:anywhere;
+}
+.category-editorial-theme .category-message,
+.category-editorial-theme .event-countdown-card,
+.category-editorial-theme .graduation-letter,
+.category-editorial-theme .graduation-gratitude,
+.category-editorial-theme .anniversary-letter,
+.category-editorial-theme .anniversary-thanks{
+  position:relative;
+  max-width:680px;
+  margin:22px auto;
+  padding:22px 18px;
+  border-top:1px solid var(--editorial-gold);
+  border-bottom:1px solid var(--editorial-gold);
+  background:linear-gradient(120deg,#fffdf9d9,var(--editorial-accent-soft),#fffdf9d9);
+  text-align:center;
+}
+.category-editorial-theme .category-message p,
+.category-editorial-theme .graduation-letter p,
+.category-editorial-theme .graduation-gratitude p,
+.category-editorial-theme .anniversary-letter p,
+.category-editorial-theme .anniversary-thanks p{
+  margin:10px auto 0;
+  color:#66554f;
+  font:italic 14px/1.9 Georgia,"Noto Serif",serif;
+  white-space:pre-line;
+}
+.category-editorial-theme .event-countdown-card{
+  border:1px solid #d4bd98;
+  border-radius:4px;
+  box-shadow:0 8px 22px #5c3b2410;
+}
+.category-editorial-theme .event-countdown-card>span{
+  color:var(--editorial-accent);
+  font:700 9px "Be Vietnam Pro",sans-serif;
+  letter-spacing:3px;
+}
+.category-editorial-theme .event-countdown-card h3{margin:8px 0 14px;font-size:21px}
+.category-editorial-theme .event-countdown-units,
+.category-editorial-theme .birthday-countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+}
+.category-editorial-theme .event-countdown-units>div,
+.category-editorial-theme .birthday-countdown-grid>div{
+  padding:11px 5px;
+  border:1px solid #d8c4a766;
+  background:#fffdf9;
+}
+.category-editorial-theme .event-countdown-units b,
+.category-editorial-theme .birthday-countdown-grid b{
+  display:block;
+  color:var(--editorial-accent);
+  font:24px Georgia,serif;
+}
+.category-editorial-theme .event-countdown-units small,
+.category-editorial-theme .birthday-countdown-grid small{display:block;margin-top:5px;color:#806e63;font:9px "Be Vietnam Pro",sans-serif}
+.category-editorial-theme .category-inside-photo,
+.category-editorial-theme .birthday-gallery img,
+.category-editorial-theme .extra-album-preview img{
+  display:block;
+  width:100%;
+  max-height:360px;
+  object-fit:cover;
+  border:5px solid #fff;
+  outline:1px solid #c5a57488;
+  box-shadow:0 12px 28px #5c3b241c;
+}
+.category-editorial-theme .category-inside-photo{max-width:620px;margin:26px auto}
+.category-editorial-theme .generic-invitation-map,
+.category-editorial-theme .birthday-location,
+.category-editorial-theme .graduation-location{
+  margin:22px auto;
+  padding:20px 16px;
+  border:1px solid #d5c09b;
+  background:#fffdf9;
+  text-align:center;
+}
+.category-editorial-theme .generic-invitation-map h3,
+.category-editorial-theme .birthday-location h2,
+.category-editorial-theme .graduation-location h3{margin:8px 0;font-size:22px}
+.category-editorial-theme .invitation-map-embed{
+  display:block;
+  width:100%;
+  max-width:620px;
+  height:190px;
+  margin:14px auto 0;
+  border:4px solid #fff;
+  outline:1px solid #c5a57477;
+}
+.category-editorial-theme .birthday-section{
+  position:relative;
+  margin:0;
+  padding:24px 16px;
+  border-bottom:1px solid #d4bd98;
+  background:linear-gradient(160deg,#fffdfb,#fff8f4);
+  text-align:center;
+}
+.category-editorial-theme .birthday-section h2{margin:8px 0 16px;font-size:24px}
+.category-editorial-theme .birthday-calendar-card{
+  max-width:310px;
+  margin:12px auto;
+  padding:18px;
+  border:1px solid var(--editorial-gold);
+  background:#fffdf9;
+  box-shadow:0 8px 20px #5c3b2410;
+}
+.category-editorial-theme .birthday-calendar-card strong{
+  display:block;
+  margin:10px 0;
+  color:var(--editorial-accent);
+  font:42px "DM Serif Display",Georgia,serif;
+}
+.category-editorial-theme .birthday-story{max-width:600px;margin:12px auto;line-height:1.9}
+.category-editorial-theme .birthday-section form,
+.category-editorial-theme .graduation-rsvp,
+.category-editorial-theme .anniversary-rsvp{
+  display:grid;
+  gap:10px;
+  max-width:480px;
+  margin:18px auto;
+  padding:18px;
+  border:1px solid #d5c09b;
+  background:#fffdf9;
+  text-align:left;
+}
+.category-editorial-theme input,
+.category-editorial-theme textarea,
+.category-editorial-theme select{
+  width:100%;
+  min-width:0;
+  padding:11px 12px;
+  border:1px solid #d8c8b4;
+  border-radius:2px;
+  background:#fff;
+  color:#51413e;
+  font:12px "Be Vietnam Pro",sans-serif;
+}
+.category-editorial-theme textarea{min-height:82px;resize:vertical}
+.category-editorial-theme form button,
+.category-editorial-theme .birthday-heart-button,
+.category-editorial-theme .birthday-action-link,
+.category-editorial-theme .anniversary-map-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:11px 17px;
+  border:1px solid var(--editorial-accent);
+  border-radius:2px;
+  background:var(--editorial-accent);
+  color:#fff;
+  font:700 10px "Be Vietnam Pro",sans-serif;
+  letter-spacing:1px;
+  text-decoration:none;
+}
+.category-editorial-theme .graduation-hero{
+  margin:18px auto;
+  padding:32px 18px;
+  border:1px solid var(--editorial-gold);
+  background:linear-gradient(145deg,#fffdf8,var(--editorial-accent-soft));
+  text-align:center;
+}
+.category-editorial-theme .graduation-hero h2{margin:12px 0;font:italic clamp(26px,5vw,40px) Georgia,serif}
+.category-editorial-theme .graduation-hero p{font-size:13px}
+.category-editorial-theme .graduation-hero strong{color:var(--editorial-gold);font:italic 15px Georgia,serif}
+.category-editorial-theme .graduation-timeline,
+.category-editorial-theme .anniversary-timeline{
+  max-width:650px;
+  margin:20px auto;
+  padding:20px 16px;
+  border:1px solid #d5c09b;
+  background:#fffdf9;
+}
+.category-editorial-theme .graduation-timeline h3,
+.category-editorial-theme .anniversary-timeline h3{margin:8px 0 14px;text-align:center}
+.category-editorial-theme .graduation-timeline ol,
+.category-editorial-theme .anniversary-timeline ol{padding:0;list-style:none}
+.category-editorial-theme .graduation-timeline li,
+.category-editorial-theme .anniversary-timeline li{
+  display:grid;
+  grid-template-columns:85px 1fr;
+  gap:12px;
+  padding:11px 4px;
+  border-bottom:1px solid #eadfce;
+  font-size:12px;
+}
+.category-editorial-theme .graduation-timeline li b,
+.category-editorial-theme .anniversary-timeline li b{color:var(--editorial-accent)}
+.category-editorial-theme .graduation-guestbook,
+.category-editorial-theme .anniversary-guest-card{
+  margin:20px auto;
+  padding:20px 16px;
+  border:1px solid #d5c09b;
+  background:#fffdf9;
+}
+.category-editorial-theme .graduation-signoff,
+.category-editorial-theme .category-inside-footer{
+  margin:25px auto 0;
+  padding:20px 10px 5px;
+  border-top:1px solid var(--editorial-gold);
+  color:var(--editorial-accent);
+  text-align:center;
+  font:10px "Be Vietnam Pro",sans-serif;
+  letter-spacing:2px;
+}
+.category-editorial-theme .category-inside-footer b{display:block;margin:8px 0;color:#5b4942;font:italic 22px "Bodoni Moda",Georgia,serif;letter-spacing:0}
+.category-editorial-theme .category-inside-footer small{font-size:8px;letter-spacing:2px;color:#9b8068}
+.category-editorial-theme .extra-album-preview{margin:22px auto;text-align:center}
+.category-editorial-theme .extra-album-preview h3{margin:8px 0 14px}
+.category-editorial-theme .birthday-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-editorial-theme .birthday-gallery figure{margin:0}
+.category-editorial-theme .birthday-gallery img{height:170px}
+.category-editorial-theme .birthday-gallery figcaption{padding:6px;color:#826d60;font-size:10px}
+.category-editorial-theme .birthday-heart-pop{color:var(--editorial-accent)}
+.category-editorial-theme .birthday-wish-list p,
+.category-editorial-theme .graduation-wish-list p{padding:10px;border-bottom:1px solid #e7d8c5;font:italic 13px/1.7 Georgia,serif}
+.category-editorial-theme .anniversary-guest-card{text-align:center}
+.category-editorial-theme .anniversary-guest-card>b{display:block;margin:12px;color:var(--editorial-accent);font:italic 24px "Bodoni Moda",Georgia,serif}
+.category-editorial-theme .anniversary-thanks b{display:block;margin-top:12px;color:var(--editorial-accent)}
+.category-editorial-theme .generic-invitation-page-controls button{
+  border-color:var(--editorial-gold);
+  background:#fffdf9;
+  color:var(--editorial-accent);
+}
+.category-editorial-theme .generic-invitation-swipe-hint{color:#9b8068}
+.category-editorial-theme .generic-invitation-page-controls span{color:var(--editorial-accent)}
+@media(max-width:600px){
+  .category-editorial-theme .category-detail-grid{gap:7px}
+  .category-editorial-theme .category-detail{padding:11px 8px}
+  .category-editorial-theme .category-detail b{font-size:11px}
+  .category-editorial-theme .category-inside-heading{margin-bottom:18px}
+  .category-editorial-theme .birthday-section{padding:20px 12px}
+  .category-editorial-theme .graduation-timeline li,
+  .category-editorial-theme .anniversary-timeline li{grid-template-columns:68px 1fr;gap:8px}
+  .category-editorial-theme .birthday-gallery img{height:135px}
+}
