@@ -822,3 +822,13 @@
 .canvas-layer-group-form button{padding:5px 8px;border:1px solid #e4d6ca;border-radius:6px;background:#fff;color:#765d4f;font-size:10px;cursor:pointer}
 .canvas-layer-entry{display:grid;gap:4px}
 .canvas-layer-entry:has(.canvas-layer-row.multi-selected){padding-left:3px}
+
+
+/* Group creation and membership controls */
+.canvas-layer-group-tools{display:grid;gap:6px;margin:9px 0;padding:9px;border:1px solid #eadbd0;border-radius:9px;background:#fffaf6}
+.canvas-layer-group-tools button,.canvas-layer-group-assign select{min-height:32px;padding:6px 9px;border:1px solid #e4d2c4;border-radius:7px;background:#fff;color:#765744;font-size:10px;font-weight:650;cursor:pointer}
+.canvas-layer-group-tools button:disabled{opacity:.42;cursor:not-allowed}
+.canvas-layer-group-tools>button:first-child{background:#f5e9df;border-color:#d9bda7}
+.canvas-layer-group-assign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
+.canvas-layer-group-assign select{min-width:0;font-weight:400}
+.canvas-layer-group-tools .canvas-layer-remove-group{justify-self:start;background:#fff;border-color:#eadbd0;color:#8a6656}
