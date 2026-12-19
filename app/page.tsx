@@ -1129,8 +1129,8 @@ export default function Home() {
     const sharedTemplate=selected?.name||templates.find(x=>x.id===guestRows[0]?.templateId)?.name||"";
     const lines=[header,...guestRows.map(g=>[g.name,g.email,g.phone,g.group,g.inviteCode,sharedTemplate,personalizedGreeting(g.name),"Chưa có link xuất bản",g.sentStatus,g.openedStatus,g.rsvpStatus])];
     // Prevent spreadsheet formula injection from guest-provided names and contact fields.
-    const safeCsvCell=(value:unknown)=>{const text=String(value??"");return /^[\\s]*[=+@-]/.test(text)?"'"+text:text;};
-    const csv="\\uFEFF"+lines.map(line=>line.map(v=>'"'+safeCsvCell(v).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const safeCsvCell=(value:unknown)=>{const text=String(value??"");return /^[\s]*[=+@-]/.test(text)?"'"+text:text;};
+    const csv="\uFEFF"+lines.map(line=>line.map(v=>'"'+safeCsvCell(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CART_guest_invitation_mapping.csv";a.click();URL.revokeObjectURL(url);
   }
 
