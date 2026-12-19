@@ -332,7 +332,7 @@ export default function Home() {
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
   const [canvasHidden, setCanvasHidden] = useState<Record<string,boolean>>({});
   const [canvasLocked, setCanvasLocked] = useState<Record<string,boolean>>({});
-  const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape";label:string}>>([]);
+  const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
     revision: historyRevision,
