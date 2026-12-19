@@ -41,6 +41,11 @@ export function useCanvasHistory<TShape, TGraphic>(
     setRevision((value) => value + 1);
   };
 
+  const clear = () => {
+    historyRef.current = { past: [], future: [] };
+    setRevision((value) => value + 1);
+  };
+
   const redo = () => {
     const history = historyRef.current;
     if (!history.future.length) return;
@@ -52,5 +57,5 @@ export function useCanvasHistory<TShape, TGraphic>(
     setRevision((value) => value + 1);
   };
 
-  return { historyRef, revision, push, undo, redo };
+  return { historyRef, revision, push, undo, redo, clear };
 }
