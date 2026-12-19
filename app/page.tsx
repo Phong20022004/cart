@@ -6,7 +6,7 @@ import InvitationContentPages from "./invitation-content-pages";
 import EditorImageLibrary from "./components/editor/editor-image-library";
 import { compressImageToDataUrl } from "../lib/editor/image-processing";
 import { useCanvasHistory } from "../lib/editor/use-canvas-history";
-import { readDraft, writeDraft } from "../lib/editor/draft-storage";
+import { draftKey, readDraft, writeDraft } from "../lib/editor/draft-storage";
 import {
   categories,
   categoryHeroImages,
@@ -340,6 +340,7 @@ export default function Home() {
     push: pushCanvasHistory,
     undo: undoCanvas,
     redo: redoCanvas,
+    clear: clearCanvasHistory,
   } = useCanvasHistory<CanvasShape, InsertedGraphic>(
     () => ({
       values: { ...values },
@@ -705,7 +706,7 @@ export default function Home() {
   useEffect(()=>{
     if(!selected?.id)return;
     let cancelled=false;
-    void readDraft<Record<string, unknown>>("cart-draft-"+selected.id).then(draft=>{
+    void readDraft<Record<string, unknown>>(draftKey(selected.id)).then(draft=>{
       if(cancelled||!draft)return;
       const restoreString=(key:string,setter:(value:string)=>void)=>{if(typeof draft[key]==="string")setter(draft[key] as string);};
       const restoreBoolean=(key:string,setter:(value:boolean)=>void)=>{if(typeof draft[key]==="boolean")setter(draft[key] as boolean);};
@@ -715,6 +716,15 @@ export default function Home() {
       restoreString("designName",setDesignName);
       restoreObject<Record<string,string>>("values",value=>setValues(Object.fromEntries(Object.entries(value).filter(([,item])=>typeof item==="string"))));
       restoreBoolean("passwordEnabled",setPasswordEnabled);
+      restoreBoolean("showExtra",setShowExtra);
+      restoreString("graduationLayout",value=>setGraduationLayout(value as typeof graduationLayout));
+      restoreNumber("editorFontSize",setEditorFontSize);
+      restoreString("editorTextColor",setEditorTextColor);
+      restoreString("editorFontFamily",setEditorFontFamily);
+      restoreString("editorDecoration",setEditorDecoration);
+      restoreString("editorShape",setEditorShape);
+      restoreArray<string>("selectedEffects",setSelectedEffects);
+      restoreNumber("zoom",setZoom);
       restoreString("password",setPassword);
       restoreString("hint",setHint);
       restoreString("layoutMode",value=>setLayoutMode(value as typeof layoutMode));
@@ -841,6 +851,46 @@ export default function Home() {
     // Ảnh demo được nạp sẵn vào từng ô; khi người dùng chọn ảnh mới, ô tương ứng sẽ được thay thế.
     initial.coverPhoto = initial.coverPhoto || initial.photo || categoryHeroImages[template.category] || "";
     setValues(initial);
+    clearCanvasHistory();
+    setCanvasPositions({});
+    setCanvasRotations({});
+    setCanvasLayers({});
+    setCanvasHidden({});
+    setCanvasLocked({});
+    setCanvasShapes([]);
+    setInsertedGraphics([]);
+    setInsertedBlocks([]);
+    setInsertedWidgets([]);
+    setImageLibrary([]);
+    setSelectedCanvasItem(null);
+    setCanvasLayerItems([]);
+    setImageTargetKey("photo");
+    setGraphicCategory("Tất cả");
+    setExpandedGraphicCategories([]);
+    setBlockCategory("Tất cả");
+    setWidgetCategory("Tất cả");
+    setWidgetSlideIndex({});
+    setGuestbookEntries([]);
+    setGuestbookDraft("");
+    setCustomWidgetAnswer("");
+    setMusicTrackName("May Mắn / 有幸 - Nhậm Nhiên");
+    setMusicPreviewPlaying(false);
+    setMusicLoopEnabled(false);
+    setMusicShuffleEnabled(false);
+    setOpeningEffect("cover");
+    setBackgroundImage("");
+    setBackgroundMode("solid");
+    setBackgroundTab("color");
+    setBackgroundColorA("#f6d8c9");
+    setBackgroundColorB("#f7e8ed");
+    setBackgroundGradientDirection("135deg");
+    setImageFrameStyle("white");
+    setImageTilt("alternating");
+    setImageOffsetX(0);
+    setImageOffsetY(0);
+    setImageArrangement("stack");
+    setCanvasItemWidth(240);
+    setEditorPage(1);
     setPasswordEnabled(false);
     setPassword("");
     setHint("");
@@ -994,7 +1044,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" onClick={undoCanvas} disabled={!canvasHistoryRef.current.past.length} title="Hoàn tác (Ctrl/Cmd+Z)">↶ Hoàn tác</button><button className="studio-icon-button" onClick={redoCanvas} disabled={!canvasHistoryRef.current.future.length} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button><button className="studio-save" onClick={async () => {try{await writeDraft("cart-draft-"+selected.id,{designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled});alert("Đã lưu bản nháp trên thiết bị này.");}catch(error){alert(error instanceof Error?error.message:"Không thể lưu bản nháp.");}}}>💾 Lưu nháp</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
+          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" onClick={undoCanvas} disabled={!canvasHistoryRef.current.past.length} title="Hoàn tác (Ctrl/Cmd+Z)">↶ Hoàn tác</button><button className="studio-icon-button" onClick={redoCanvas} disabled={!canvasHistoryRef.current.future.length} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button><button className="studio-save" onClick={async () => {try{await writeDraft(draftKey(selected.id),{designName,values,passwordEnabled,password,hint,showExtra,layoutMode,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorFontFamily,editorDecoration,editorShape,selectedEffects,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled});alert("Đã lưu bản nháp trên thiết bị này.");}catch(error){alert(error instanceof Error?error.message:"Không thể lưu bản nháp.");}}}>💾 Lưu nháp</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
           <div className="studio-toolrail">{[["templates","▧","Mẫu"],["text","T","Chữ"],["image","▧","Hình ảnh"],["shapes","◇","Hình"],["layers","▤","Lớp"],["blocks","▦","Khối mẫu"],["graphics","✿","Đồ họa"],["effects","✧","Hiệu ứng"],["music","♫","Âm thanh"],["widgets","⊞","Tiện ích"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
