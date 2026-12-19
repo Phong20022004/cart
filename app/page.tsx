@@ -740,7 +740,8 @@ export default function Home() {
     if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
     const key=selectedCanvasItem.key;
     pushCanvasHistory("text-style:"+key);
-    setCanvasTextStyles(current=>({...current,[key]:{fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,...current[key],...patch}}));
+    const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,lineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline};
+    setCanvasTextStyles(current=>({...current,[key]:{...baseStyle,...current[key],...patch}}));
     if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);
     if(patch.color!==undefined)setEditorTextColor(patch.color);
     if(patch.fontFamily!==undefined)setEditorFontFamily(patch.fontFamily);
