@@ -13,9 +13,6 @@ import { useCanvasHistory } from "../lib/editor/use-canvas-history";
 import { draftKey, readDraft, writeDraft, listDraftVersions, saveDraftVersion, restoreDraftVersion, type DraftVersion } from "../lib/editor/draft-storage";
 import {
   categories,
-  categoryHeroImages,
-  demoByCategory,
-  SUPPLEMENTAL_DEMO_IMAGES,
   templates,
   palettes,
   type CategoryId,
@@ -894,6 +891,7 @@ export default function Home() {
       element.style.setProperty("font-size",(savedStyle?.fontSize??editorFontSize)+"px","important");
       element.style.setProperty("color",savedStyle?.color??editorTextColor,"important");
       if(fontFamily!=="inherit") element.style.setProperty("font-family",fontFamily,"important");
+      else element.style.removeProperty("font-family");
       element.style.fontWeight=savedStyle?.fontWeight??editorFontWeight;
       element.style.textAlign=savedStyle?.textAlign??textAlign;
       element.style.lineHeight=String(savedStyle?.lineHeight??editorLineHeight);
