@@ -604,3 +604,29 @@
 .canvas-group-rotate-handle{position:fixed;z-index:100002;display:grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid #2878e8;border-radius:50%;background:#fff;color:#246ac2;font:700 19px/1 Arial,sans-serif;transform:translate(-50%,-50%);box-shadow:0 1px 5px #0002;cursor:grab;touch-action:none;pointer-events:auto}
 .canvas-group-rotate-handle:active{background:#2878e8;color:#fff;cursor:grabbing}
 .canvas-group-selection-frame:after{content:"";position:absolute;left:50%;top:-14px;height:13px;border-left:1px solid #2878e8;pointer-events:none}
+
+
+/* Minimal typography controls: no couple-specific labels or nested settings card. */
+.editor-workspace .canvas-text-format-panel{
+  display:grid;gap:8px;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.editor-workspace .canvas-text-format-panel .canvas-text-size-row{
+  display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;
+}
+.editor-workspace .canvas-text-format-panel .canvas-text-size-row>label{margin:0}
+.editor-workspace .canvas-text-format-panel .canvas-text-size-row input[type="number"]{
+  width:100%;min-height:36px;padding:7px 9px;border:1px solid #e6ddd4;border-radius:8px;
+  background:#fff;color:#4d4039;font:600 12px "Be Vietnam Pro",Arial,sans-serif;
+}
+.editor-workspace .canvas-text-format-panel .canvas-text-control-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.editor-workspace .canvas-text-format-panel .canvas-text-control-row>label{margin:0}
+.editor-workspace .canvas-text-format-panel .canvas-text-control-row input[type="color"]{flex:0 0 48px}
+.preview-card.is-empty-canvas{
+  min-height:720px!important;background:#fff!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;
+}
+.preview-card.is-empty-canvas>*{display:none!important}
+.preview-stage:has(.preview-card.is-empty-canvas) .invitation-atmosphere{display:none!important}
