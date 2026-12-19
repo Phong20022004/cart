@@ -462,3 +462,10 @@
 .canvas-item-delete{position:absolute!important;top:-13px!important;right:-13px!important;z-index:1000!important;display:grid!important;place-items:center!important;width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#d93648!important;color:#fff!important;font:700 18px/1 Arial,sans-serif!important;box-shadow:0 2px 8px #0003!important;cursor:pointer!important;touch-action:manipulation!important}
 .canvas-item-delete:hover{background:#b91c31!important;transform:scale(1.08)}
 .graphic-selection-tools input[type=range],.canvas-shape-inspector input[type=range]{width:100%;accent-color:#a96065}
+
+
+/* Selected inserted details: visible one-click delete control. */
+.canvas-inserted-graphic,.canvas-inserted-shape{position:relative}
+.canvas-item-delete{position:absolute!important;top:-13px!important;right:-13px!important;z-index:1000!important;display:grid!important;place-items:center!important;width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#d93648!important;color:#fff!important;font:700 18px/1 Arial,sans-serif!important;box-shadow:0 2px 8px #0003!important;cursor:pointer!important;touch-action:manipulation!important}
+.canvas-item-delete:hover{background:#b91c31!important;transform:scale(1.08)}
+.graphic-selection-tools input[type=range],.canvas-shape-inspector input[type=range]{width:100%;accent-color:#a96065}
