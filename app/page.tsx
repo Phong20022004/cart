@@ -1432,7 +1432,8 @@ export default function Home() {
       const restoreNumber=(key:string,setter:(value:number)=>void)=>{if(typeof draft[key]==="number"&&Number.isFinite(draft[key]))setter(draft[key] as number);};
       const restoreObject=<T,>(key:string,setter:(value:T)=>void)=>{const value=draft[key];if(value&&typeof value==="object"&&!Array.isArray(value))setter(value as T);};
       const restoreArray=<T,>(key:string,setter:(value:T[])=>void)=>{const value=draft[key];if(Array.isArray(value))setter(value as T[]);};
-      restoreArray<CustomFont>("customFonts",setCustomFonts);\n      restoreObject<Record<string,CanvasTextStyle>>("canvasTextStyles",setCanvasTextStyles);
+      restoreArray<CustomFont>("customFonts",setCustomFonts);
+      restoreObject<Record<string,CanvasTextStyle>>("canvasTextStyles",setCanvasTextStyles);
       restoreObject<Record<string,CanvasTextStyle>>("favoriteTextStyles",setFavoriteTextStyles);
       restoreString("designName",setDesignName);
       restoreObject<Record<string,string>>("values",value=>setValues(Object.fromEntries(Object.entries(value).filter(([,item])=>typeof item==="string"))));
