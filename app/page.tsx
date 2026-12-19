@@ -653,6 +653,16 @@ export default function Home() {
       if(!selected||!selectedCanvasItem)return;
       const target=event.target as HTMLElement|null;
       if(target?.closest("input,textarea,select,[contenteditable=true]"))return;
+      if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)){
+        event.preventDefault();
+        const step=event.shiftKey?10:1;
+        const current=canvasPositions[selectedCanvasItem.key]||{x:0,y:0};
+        const next={x:current.x+(event.key==="ArrowLeft"?-step:event.key==="ArrowRight"?step:0),y:current.y+(event.key==="ArrowUp"?-step:event.key==="ArrowDown"?step:0)};
+        pushCanvasHistory("nudge:"+selectedCanvasItem.key);
+        setCanvasPositions(entries=>({...entries,[selectedCanvasItem.key]:next}));
+        if(selectedCanvasElementRef.current)selectedCanvasElementRef.current.style.translate=next.x+"px "+next.y+"px";
+        return;
+      }
       if(event.key==="Escape"){
         selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
         selectedCanvasElementRef.current=null;
