@@ -551,12 +551,56 @@ export default function Home() {
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
   const [selectedTimelineObjects,setSelectedTimelineObjects]=useState<string[]>([]);
   const [selectedTimelineKeyframes,setSelectedTimelineKeyframes]=useState<string[]>([]);
+  const [selectedKeyframeClipboard,setSelectedKeyframeClipboard]=useState<{frames:Array<{sourceKey:string;frame:{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"}}>;originTime:number}|null>(null);
   const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"}>>>({});
   const keyframeDragRef=useRef<{key:string;frameId:string;pointerId:number;startX:number;startTime:number;trackWidth:number}|null>(null);
   const keyframeGroupDragRef=useRef<{pointerId:number;startX:number;trackWidth:number;frames:Record<string,Array<{id:string;time:number}>>}|null>(null);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const [keyframeClipboard,setKeyframeClipboard]=useState<{frames:Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"}>;animation?:{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number};extras:Array<{id:string;type:"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number}>}|null>(null);
   const timelineDragRef=useRef<{key:string;effectId?:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (!selectedTimelineKeyframes.length) return;
+      const shortcut = event.metaKey || event.ctrlKey;
+      const selectedFrames = selectedTimelineObjects.flatMap(sourceKey => (canvasObjectKeyframes[sourceKey] || []).filter(frame => selectedTimelineKeyframes.includes(sourceKey + "::" + frame.id)).map(frame => ({ sourceKey, frame: { ...frame } })));
+      if (!selectedFrames.length) return;
+      if (shortcut && event.key.toLowerCase() === "c") {
+        event.preventDefault();
+        setSelectedKeyframeClipboard({ frames: selectedFrames, originTime: Math.min(...selectedFrames.map(entry => entry.frame.time)) });
+      } else if (shortcut && event.key.toLowerCase() === "x") {
+        event.preventDefault();
+        setSelectedKeyframeClipboard({ frames: selectedFrames, originTime: Math.min(...selectedFrames.map(entry => entry.frame.time)) });
+        pushCanvasHistory("cut-selected-keyframes");
+        setCanvasObjectKeyframes(old => {
+          const next = { ...old };
+          selectedFrames.forEach(({ sourceKey, frame }) => { next[sourceKey] = (next[sourceKey] || []).filter(entry => entry.id !== frame.id); });
+          return next;
+        });
+        setSelectedTimelineKeyframes([]);
+      } else if (shortcut && event.key.toLowerCase() === "v" && selectedCanvasItem && !canvasLocked[selectedCanvasItem.key] && selectedKeyframeClipboard) {
+        event.preventDefault();
+        const targetKey = selectedCanvasItem.key;
+        const pasted = selectedKeyframeClipboard.frames.map(({ frame }) => ({ ...frame, id: "kf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9), time: Math.max(0, timelineElapsed + frame.time - selectedKeyframeClipboard.originTime) }));
+        pushCanvasHistory("paste-selected-keyframes");
+        setCanvasObjectKeyframes(old => ({ ...old, [targetKey]: [...(old[targetKey] || []), ...pasted].sort((a, b) => a.time - b.time) }));
+        setSelectedTimelineKeyframes(pasted.map(frame => targetKey + "::" + frame.id));
+      } else if (!shortcut && (event.key === "Delete" || event.key === "Backspace")) {
+        event.preventDefault();
+        pushCanvasHistory("delete-selected-keyframes");
+        setCanvasObjectKeyframes(old => {
+          const next = { ...old };
+          selectedFrames.forEach(({ sourceKey, frame }) => { next[sourceKey] = (next[sourceKey] || []).filter(entry => entry.id !== frame.id); });
+          return next;
+        });
+        setSelectedTimelineKeyframes([]);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedTimelineKeyframes, selectedTimelineObjects, canvasObjectKeyframes, selectedCanvasItem, canvasLocked, selectedKeyframeClipboard, timelineElapsed, pushCanvasHistory]);
+
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))),...Object.values(canvasObjectKeyframes).flat().map(frame=>frame.time+250));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
@@ -2220,7 +2264,7 @@ export default function Home() {
                         <button type="button" disabled={!selectedCanvasItem||!keyframeClipboard||!!canvasLocked[selectedCanvasItem.key]} onClick={()=>{if(!selectedCanvasItem||!keyframeClipboard)return;const key=selectedCanvasItem.key;pushCanvasHistory("duplicate-motion:"+key);setCanvasObjectKeyframes(old=>({...old,[key]:[...(old[key]||[]),...keyframeClipboard.frames.map(frame=>({...frame,id:"kf-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),time:frame.time+Math.max(100,...(old[key]||[]).map(item=>item.time+100))}))].sort((a,b)=>a.time-b.time)}));if(keyframeClipboard.animation)setCanvasObjectAnimations(old=>({...old,[key]:{...keyframeClipboard.animation!,delay:(old[key]?.delay||0)+Math.max(100,...(canvasObjectKeyframes[key]||[]).map(item=>item.time+100))}}));setTimelinePlaying(false);}}>Nhân đôi chuyển động</button>
                       </div>
                       {selectedTimelineObjects.length>1&&<div style={{display:"grid",gap:7,padding:9,border:"1px solid rgba(166,111,117,.3)",borderRadius:9,background:"rgba(166,111,117,.045)"}}>
-                        <b style={{fontSize:11}}>CHỌN KEYFRAME RIÊNG · KÉO NHÓM ĐƯỢC CHỌN</b><small style={{color:"#806b69"}}>Chọn mốc bằng checkbox hoặc Ctrl/⌘ + nhấp chấm. Kéo mốc đã chọn để dịch chuyển riêng nhóm này.</small><div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}><button type="button" onClick={()=>setSelectedTimelineKeyframes(selectedTimelineObjects.flatMap(key=>(canvasObjectKeyframes[key]||[]).map(frame=>key+"::"+frame.id)))}>Chọn tất cả mốc</button><button type="button" onClick={()=>setSelectedTimelineKeyframes([])}>Bỏ chọn mốc</button><span style={{fontSize:11}}>Đã chọn: {selectedTimelineKeyframes.length}</span></div>
+                        <b style={{fontSize:11}}>CHỌN KEYFRAME RIÊNG · KÉO NHÓM ĐƯỢC CHỌN</b><small style={{color:"#806b69"}}>Chọn mốc bằng checkbox hoặc Ctrl/⌘ + nhấp chấm. Kéo mốc đã chọn để dịch chuyển riêng nhóm này.</small><div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}><button type="button" onClick={()=>setSelectedTimelineKeyframes(selectedTimelineObjects.flatMap(key=>(canvasObjectKeyframes[key]||[]).map(frame=>key+"::"+frame.id)))}>Chọn tất cả mốc</button><button type="button" onClick={()=>setSelectedTimelineKeyframes([])}>Bỏ chọn mốc</button><span style={{fontSize:11}}>Đã chọn: {selectedTimelineKeyframes.length}</span></div><div style={{display:"flex",gap:6,flexWrap:"wrap"}}><button type="button" disabled={!selectedTimelineKeyframes.length} onClick={()=>{const frames=selectedTimelineObjects.flatMap(sourceKey=>(canvasObjectKeyframes[sourceKey]||[]).filter(frame=>selectedTimelineKeyframes.includes(sourceKey+"::"+frame.id)).map(frame=>({sourceKey,frame:{...frame}})));if(frames.length)setSelectedKeyframeClipboard({frames,originTime:Math.min(...frames.map(entry=>entry.frame.time))});}}>Sao chép mốc</button><button type="button" disabled={!selectedTimelineKeyframes.length} onClick={()=>{const frames=selectedTimelineObjects.flatMap(sourceKey=>(canvasObjectKeyframes[sourceKey]||[]).filter(frame=>selectedTimelineKeyframes.includes(sourceKey+"::"+frame.id)).map(frame=>({sourceKey,frame:{...frame}})));if(!frames.length)return;setSelectedKeyframeClipboard({frames,originTime:Math.min(...frames.map(entry=>entry.frame.time))});pushCanvasHistory("cut-selected-keyframes");setCanvasObjectKeyframes(old=>{const next={...old};frames.forEach(({sourceKey,frame})=>{next[sourceKey]=(next[sourceKey]||[]).filter(entry=>entry.id!==frame.id);});return next;});setSelectedTimelineKeyframes([]);}}>Cắt</button><button type="button" disabled={!selectedTimelineKeyframes.length} onClick={()=>{const frames=selectedTimelineObjects.flatMap(sourceKey=>(canvasObjectKeyframes[sourceKey]||[]).filter(frame=>selectedTimelineKeyframes.includes(sourceKey+"::"+frame.id)).map(frame=>({sourceKey,frame:{...frame}})));if(!frames.length)return;pushCanvasHistory("delete-selected-keyframes");setCanvasObjectKeyframes(old=>{const next={...old};frames.forEach(({sourceKey,frame})=>{next[sourceKey]=(next[sourceKey]||[]).filter(entry=>entry.id!==frame.id);});return next;});setSelectedTimelineKeyframes([]);}}>Xóa mốc</button><button type="button" disabled={!selectedCanvasItem||!!canvasLocked[selectedCanvasItem.key]||!selectedKeyframeClipboard} onClick={()=>{if(!selectedCanvasItem||!selectedKeyframeClipboard)return;const targetKey=selectedCanvasItem.key;const pasted=selectedKeyframeClipboard.frames.map(({frame})=>({...frame,id:"kf-"+Date.now()+"-"+Math.random().toString(36).slice(2,9),time:Math.max(0,timelineElapsed+frame.time-selectedKeyframeClipboard.originTime)}));pushCanvasHistory("paste-selected-keyframes");setCanvasObjectKeyframes(old=>({...old,[targetKey]:[...(old[targetKey]||[]),...pasted].sort((a,b)=>a.time-b.time)}));setSelectedTimelineKeyframes(pasted.map(frame=>targetKey+"::"+frame.id));}}>Dán vào vật thể đang chọn</button><small style={{alignSelf:"center",color:"#806b69"}}>⌘/Ctrl+C · X · V · Delete</small></div>
                         <small style={{color:"#806b69"}}>Kéo bất kỳ chấm nào bên dưới để dịch toàn bộ keyframe của các vật thể đang chọn, giữ nguyên khoảng cách thời gian giữa chúng.</small>
                         {selectedTimelineObjects.filter(key=>(canvasObjectKeyframes[key]||[]).length>0).map(key=>{
                           const item=canvasLayerItems.find(entry=>entry.key===key);
