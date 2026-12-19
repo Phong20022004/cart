@@ -454,6 +454,7 @@ export default function Home() {
   const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [canvasRotations, setCanvasRotations] = useState<Record<string,number>>({});
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
+  const [canvasLayerNames, setCanvasLayerNames] = useState<Record<string,string>>({});
   const [canvasHidden, setCanvasHidden] = useState<Record<string,boolean>>({});
   const [canvasLocked, setCanvasLocked] = useState<Record<string,boolean>>({});
   const [canvasGroups,setCanvasGroups]=useState<Record<string,string>>({});
@@ -723,8 +724,8 @@ export default function Home() {
     insertedWidgets.forEach((entry,index)=>{const item=INVITATION_WIDGETS.find(widget=>widget.id===entry.widgetId);if(item)found.push({key:"__widget:"+entry.instanceId,kind:"widget",label:"Tiện ích · "+(item.name||item.id)+" "+(index+1)});});
     const unique=new Map<string,{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>();
     found.forEach(item=>{if(!unique.has(item.key))unique.set(item.key,item);});
-    setCanvasLayerItems(Array.from(unique.values()));
-  },[selected,values,previewOpened,layoutMode,weddingMode,canvasShapes,insertedGraphics,insertedBlocks,insertedWidgets,customCanvasObjects]);
+    setCanvasLayerItems(Array.from(unique.values()).map(item=>({...item,label:canvasLayerNames[item.key]||item.label})));
+  },[selected,values,previewOpened,layoutMode,weddingMode,canvasShapes,insertedGraphics,insertedBlocks,insertedWidgets,customCanvasObjects,canvasLayerNames]);
   useEffect(()=>{
     const card=previewScrollRef.current?.querySelector(".preview-card");
     if(!card)return;
@@ -1424,7 +1425,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -1503,6 +1504,7 @@ export default function Home() {
       restoreObject<Record<string,{width:number;height:number}>>("canvasElementSizes",setCanvasElementSizes);
       restoreObject<Record<string,number>>("canvasRotations",setCanvasRotations);
       restoreObject<Record<string,number>>("canvasLayers",setCanvasLayers);
+      restoreObject<Record<string,string>>("canvasLayerNames",setCanvasLayerNames);
       restoreObject<Record<string,boolean>>("canvasHidden",setCanvasHidden);
       restoreObject<Record<string,boolean>>("canvasLocked",setCanvasLocked);
       restoreObject<Record<string,string>>("canvasGroups",setCanvasGroups);
@@ -2140,6 +2142,10 @@ export default function Home() {
               {activeTool === "layers" && <CanvasLayerManager
                 items={canvasLayerItems}
                 selectedKey={selectedCanvasItem?.key || null}
+                selectedKeys={selectedCanvasItems.map(item=>item.key)}
+                onToggleSelection={(item) => setSelectedCanvasItems(current=>current.some(entry=>entry.key===item.key)?current.filter(entry=>entry.key!==item.key):[...current,item])}
+                onRename={(key,name) => { pushCanvasHistory(); setCanvasLayerNames(current=>({...current,[key]:name})); }}
+                onReorder={(sourceKey,targetKey) => { if(canvasLocked[sourceKey]||canvasLocked[targetKey])return; const ordered=[...canvasLayerItems].sort((a,b)=>(canvasLayers[b.key]??1)-(canvasLayers[a.key]??1)); const from=ordered.findIndex(item=>item.key===sourceKey),to=ordered.findIndex(item=>item.key===targetKey); if(from<0||to<0)return; const [moved]=ordered.splice(from,1); ordered.splice(to,0,moved); pushCanvasHistory(); setCanvasLayers(current=>({...current,...Object.fromEntries(ordered.map((item,index)=>[item.key,ordered.length-index]))})); }}
                 layers={canvasLayers}
                 hidden={canvasHidden}
                 locked={canvasLocked}
