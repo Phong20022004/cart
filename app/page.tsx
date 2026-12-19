@@ -2215,6 +2215,12 @@ export default function Home() {
                       {selectedCanvasItem&&(canvasObjectKeyframes[selectedCanvasItem.key]||[]).map(frame=><div key={frame.id} style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",fontSize:12}}>
                         <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(frame.time);}}>{frame.time} ms</button>
                         <span>X: {Math.round(frame.x)} · Y: {Math.round(frame.y)} · Xoay: {Math.round(frame.rotation)}° · {frame.width?Math.round(frame.width)+"×"+Math.round(frame.height||0)+" px":"kích thước gốc"}</span>
+                        <select aria-label="Kiểu nội suy đến keyframe này" value={frame.easing||"ease-in-out"} onChange={event=>{pushCanvasHistory("keyframe-easing:"+selectedCanvasItem.key);setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:(old[selectedCanvasItem.key]||[]).map(item=>item.id===frame.id?{...item,easing:event.target.value as "linear"|"ease-in"|"ease-out"|"ease-in-out"}:item)}));}} style={{fontSize:11,border:"1px solid rgba(166,111,117,.3)",borderRadius:6,padding:"3px 5px",background:"#fff",color:"#76545a"}}>
+                          <option value="linear">Linear</option>
+                          <option value="ease-in">Ease In</option>
+                          <option value="ease-out">Ease Out</option>
+                          <option value="ease-in-out">Ease In-Out</option>
+                        </select>
                         <button type="button" aria-label="Xóa keyframe" onClick={()=>{pushCanvasHistory("delete-keyframe:"+selectedCanvasItem.key);setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:old[selectedCanvasItem.key].filter(item=>item.id!==frame.id)}));}}>×</button>
                       </div>)}
                       <small>Kéo các chấm trên Keyframe Track để chỉnh thời điểm; bấm chấm để tua Playhead đến mốc tương ứng.</small>
