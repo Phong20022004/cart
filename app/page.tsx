@@ -273,6 +273,41 @@ export default function Home() {
       return next;
     });
   };
+  const distributeSelectedCanvasItems=(axis:"horizontal"|"vertical")=>{
+    if(selectedCanvasItems.length<3)return;
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    const entries=selectedCanvasItems.map(item=>({item,node:Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")).find(node=>node.dataset.canvasEditKey===item.key)})).filter((entry):entry is {item:typeof selectedCanvasItems[number];node:HTMLElement}=>Boolean(entry.node));
+    if(entries.length<3)return;
+    const ordered=[...entries].sort((a,b)=>axis==="horizontal"?a.node.getBoundingClientRect().left-b.node.getBoundingClientRect().left:a.node.getBoundingClientRect().top-b.node.getBoundingClientRect().top);
+    const rects=ordered.map(entry=>entry.node.getBoundingClientRect());
+    const first=axis==="horizontal"?rects[0].left:rects[0].top;
+    const last=axis==="horizontal"?rects[rects.length-1].right:rects[rects.length-1].bottom;
+    const totalSize=rects.reduce((sum,rect)=>sum+(axis==="horizontal"?rect.width:rect.height),0);
+    const gap=(last-first-totalSize)/(rects.length-1);
+    if(!Number.isFinite(gap)||gap<0)return;
+    pushCanvasHistory();
+    setCanvasPositions(current=>{
+      const next={...current};
+      let cursor=first;
+      ordered.forEach(({item,node},index)=>{
+        const rect=rects[index];
+        const currentStart=axis==="horizontal"?rect.left:rect.top;
+        const delta=cursor-currentStart;
+        const position=current[item.key]||{x:0,y:0};
+        next[item.key]=axis==="horizontal"?{x:Math.round(position.x+delta),y:position.y}:{x:position.x,y:Math.round(position.y+delta)};
+        node.style.translate=next[item.key].x+"px "+next[item.key].y+"px";
+        cursor+=(axis==="horizontal"?rect.width:rect.height)+gap;
+      });
+      return next;
+    });
+  };
+  const toggleSelectedCanvasLocks=()=>{
+    if(selectedCanvasItems.length<2)return;
+    const allLocked=selectedCanvasItems.every(item=>canvasLocked[item.key]);
+    pushCanvasHistory();
+    setCanvasLocked(current=>({...current,...Object.fromEntries(selectedCanvasItems.map(item=>[item.key,!allLocked]))}));
+  };
   type CustomCanvasObject = {id:string;kind:"text"|"image";content:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
@@ -771,7 +806,7 @@ export default function Home() {
     if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
     const key=selectedCanvasItem.key;
     pushCanvasHistory("text-style:"+key);
-    const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,lineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:canvasTextStyles[key]?.opacity??1};
+    const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:canvasTextStyles[key]?.opacity??1};
     setCanvasTextStyles(current=>({...current,[key]:{...baseStyle,...current[key],...patch}}));
     if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);
     if(patch.color!==undefined)setEditorTextColor(patch.color);
@@ -1637,7 +1672,7 @@ export default function Home() {
             </div>
             <div className="preview-column">
               <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>
-              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
+              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><span>Phân bố:</span><button type="button" onClick={()=>distributeSelectedCanvasItems("horizontal")} disabled={selectedCanvasItems.length<3}>Ngang đều</button><button type="button" onClick={()=>distributeSelectedCanvasItems("vertical")} disabled={selectedCanvasItems.length<3}>Dọc đều</button><button type="button" onClick={toggleSelectedCanvasLocks}>{selectedCanvasItems.every(item=>canvasLocked[item.key])?"Mở khóa nhóm":"Khóa nhóm"}</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onPointerDown={event=>{if(!particleEffectsEnabled||!event.isPrimary)return;const rect=event.currentTarget.getBoundingClientRect();setTapBurst({x:Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100)),y:Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100)),id:Date.now()});}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-theme={particleTheme === "auto" ? selected.category : particleTheme} data-style={selected.style} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
                 {(() => {
