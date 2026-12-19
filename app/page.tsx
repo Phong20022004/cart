@@ -549,7 +549,7 @@ export default function Home() {
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
-  const timelineDragRef=useRef<{key:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
+  const timelineDragRef=useRef<{key:string;effectId?:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
@@ -2169,7 +2169,7 @@ export default function Home() {
                               const delta=(event.clientX-drag.startX)/Math.max(1,drag.trackWidth)*(timelineDurationMs/timelineZoom);
                               const nextStart=Math.max(0,Math.min(30000,drag.start+(drag.mode==="move"||drag.mode==="start"?delta:0)));
                               const nextDuration=Math.max(100,Math.min(10000,drag.duration+(drag.mode==="end"?delta:drag.mode==="start"?-delta:0)));
-                              setCanvasObjectAnimations(old=>({...old,[drag.key]:{...old[drag.key],delay:Math.max(0,nextStart-(old[drag.key].order-1)*old[drag.key].stagger),duration:nextDuration}}));
+                              if(drag.effectId){setCanvasObjectAnimationExtras(old=>({...old,[drag.key]:(old[drag.key]||[]).map(effect=>effect.id===drag.effectId?{...effect,delay:nextStart,duration:nextDuration}:effect)}));}else{setCanvasObjectAnimations(old=>({...old,[drag.key]:{...old[drag.key],delay:Math.max(0,nextStart-(old[drag.key].order-1)*old[drag.key].stagger),duration:nextDuration}}));}
                             }}
                             onPointerUp={event=>{if(timelineDragRef.current?.pointerId===event.pointerId)timelineDragRef.current=null;}}
                             onPointerCancel={()=>{timelineDragRef.current=null;}}
@@ -2199,6 +2199,33 @@ export default function Home() {
                       {!canvasLayerItems.some(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none")&&<small>Chưa có vật thể nào được gán hiệu ứng.</small>}
                     </div>
                   </div>
+                    <div style={{display:"grid",gap:7,marginTop:12,paddingTop:10,borderTop:"1px dashed rgba(166,111,117,.35)"}}>
+                      <b style={{fontSize:12}}>TRACK HIỆU ỨNG BỔ SUNG</b>
+                      {canvasLayerItems.flatMap(item=>(canvasObjectAnimationExtras[item.key]||[]).map(effect=>({item,effect}))).map(({item,effect})=>{
+                        const start=Math.max(0,effect.delay||0);
+                        const duration=Math.max(100,effect.duration||700);
+                        const total=Math.max(1000,timelineDurationMs);
+                        const locked=Boolean(canvasLocked[item.key]);
+                        return <div key={item.key+":"+effect.id} onClick={()=>setSelectedCanvasItem(item)} style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(100px,2fr) 72px 76px",gap:7,alignItems:"center",fontSize:12,padding:5,borderRadius:6,cursor:"pointer",outline:selectedCanvasItem?.key===item.key?"1px solid #b98283":"1px solid transparent",background:selectedCanvasItem?.key===item.key?"rgba(185,130,131,.08)":"transparent"}}>
+                          <span title={item.label+" · "+effect.type} style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.label} <small style={{color:"#a06e73"}}>· {effect.type}</small></span>
+                          <div onPointerMove={event=>{
+                            const drag=timelineDragRef.current;if(!drag||drag.pointerId!==event.pointerId||drag.effectId!==effect.id)return;
+                            const delta=(event.clientX-drag.startX)/Math.max(1,drag.trackWidth)*(timelineDurationMs/timelineZoom);
+                            const nextStart=Math.max(0,Math.min(30000,drag.start+(drag.mode==="move"||drag.mode==="start"?delta:0)));
+                            const nextDuration=Math.max(100,Math.min(10000,drag.duration+(drag.mode==="end"?delta:drag.mode==="start"?-delta:0)));
+                            setCanvasObjectAnimationExtras(old=>({...old,[drag.key]:(old[drag.key]||[]).map(entry=>entry.id===drag.effectId?{...entry,delay:nextStart,duration:nextDuration}:entry)}));
+                          }} onPointerUp={event=>{if(timelineDragRef.current?.pointerId===event.pointerId)timelineDragRef.current=null;}} onPointerCancel={()=>{timelineDragRef.current=null;}} style={{height:20,background:"rgba(160,130,110,.12)",borderRadius:20,position:"relative",overflow:"hidden",touchAction:"none",cursor:locked?"not-allowed":"crosshair"}}>
+                            <span onPointerDown={event=>{if(locked)return;event.stopPropagation();event.preventDefault();pushCanvasHistory("animation-extra-timeline:"+item.key+":"+effect.id);const track=event.currentTarget.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);timelineDragRef.current={key:item.key,effectId:effect.id,mode:"move",pointerId:event.pointerId,startX:event.clientX,start,duration,trackWidth:rect.width};}} title="Kéo để đổi thời điểm bắt đầu" style={{position:"absolute",left:(start/total*100*timelineZoom)+"%",width:Math.max(2,duration*Math.max(1,effect.iterations||1)/total*100*timelineZoom)+"%",top:3,bottom:3,borderRadius:20,background:"linear-gradient(90deg,#8ca9a0,#66877d)",cursor:locked?"not-allowed":"grab",minWidth:8}}>
+                              <span onPointerDown={event=>{if(locked)return;event.stopPropagation();event.preventDefault();pushCanvasHistory("animation-extra-start:"+item.key+":"+effect.id);const track=event.currentTarget.parentElement?.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);timelineDragRef.current={key:item.key,effectId:effect.id,mode:"start",pointerId:event.pointerId,startX:event.clientX,start,duration,trackWidth:rect.width};}} title="Kéo để đổi điểm bắt đầu" style={{position:"absolute",left:0,top:0,bottom:0,width:8,background:"#496e63",borderRadius:"20px 0 0 20px",cursor:"ew-resize"}}/>
+                              <span onPointerDown={event=>{if(locked)return;event.stopPropagation();event.preventDefault();pushCanvasHistory("animation-extra-end:"+item.key+":"+effect.id);const track=event.currentTarget.parentElement?.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);timelineDragRef.current={key:item.key,effectId:effect.id,mode:"end",pointerId:event.pointerId,startX:event.clientX,start,duration,trackWidth:rect.width};}} title="Kéo để đổi thời lượng" style={{position:"absolute",right:0,top:0,bottom:0,width:8,background:"#496e63",borderRadius:"0 20px 20px 0",cursor:"ew-resize"}}/>
+                            </span>
+                          </div>
+                          <label style={{display:"grid",gap:2}}>Bắt đầu<input aria-label={"Thời điểm bắt đầu hiệu ứng "+effect.type} disabled={locked} type="number" min="0" max="30000" step="100" value={start} onClick={event=>event.stopPropagation()} onFocus={()=>pushCanvasHistory("animation-extra-time:"+effect.id)} onChange={event=>{const value=Math.max(0,Math.min(30000,Number(event.target.value)||0));setCanvasObjectAnimationExtras(old=>({...old,[item.key]:(old[item.key]||[]).map(entry=>entry.id===effect.id?{...entry,delay:value}:entry)}));}} style={{width:"100%",minWidth:0}}/></label>
+                          <label style={{display:"grid",gap:2}}>Dài<input aria-label={"Thời lượng hiệu ứng "+effect.type} disabled={locked} type="number" min="100" max="10000" step="100" value={duration} onClick={event=>event.stopPropagation()} onFocus={()=>pushCanvasHistory("animation-extra-duration:"+effect.id)} onChange={event=>{const value=Math.max(100,Math.min(10000,Number(event.target.value)||100));setCanvasObjectAnimationExtras(old=>({...old,[item.key]:(old[item.key]||[]).map(entry=>entry.id===effect.id?{...entry,duration:value}:entry)}));}} style={{width:"100%",minWidth:0}}/></label>
+                        </div>;
+                      })}
+                      {!canvasLayerItems.some(item=>(canvasObjectAnimationExtras[item.key]||[]).length>0)&&<small>Chưa có hiệu ứng bổ sung. Thêm hiệu ứng trong bảng thuộc tính của vật thể.</small>}
+                    </div>
                   <small>Hiệu ứng chạy khi thiệp được mở; thiết bị bật giảm chuyển động sẽ tự tắt hoạt ảnh.</small>
                 </div>
                 <div className="canvas-object-border-controls" aria-label="Đổ bóng vật thể">
