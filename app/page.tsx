@@ -548,6 +548,7 @@ export default function Home() {
   const timelineElapsedRef=useRef(0);
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
+  const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const timelineDragRef=useRef<{key:string;effectId?:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))));
@@ -2156,6 +2157,36 @@ export default function Home() {
                       <button type="button" aria-label="Phóng to timeline" disabled={timelineZoom>=4} onClick={()=>setTimelineZoom(value=>Math.min(4,Number((value*1.25).toFixed(2))))}>＋</button>
                       <button type="button" onClick={()=>setTimelineZoom(1)}>Đặt lại</button>
                     </div>
+                    <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginTop:9}}>
+                      <small style={{marginRight:"auto"}}>Chọn track bổ sung bằng Ctrl/Cmd + nhấp · Đã chọn: {selectedTimelineEffects.length}</small>
+                      <button type="button" disabled={!selectedTimelineEffects.length} onClick={()=>{
+                        const chosen=canvasLayerItems.flatMap(item=>(canvasObjectAnimationExtras[item.key]||[]).filter(effect=>selectedTimelineEffects.includes(item.key+"::"+effect.id)).map(effect=>({item,effect}))).filter(entry=>!canvasLocked[entry.item.key]);
+                        if(!chosen.length)return;
+                        pushCanvasHistory("animation-extra-bulk-align");
+                        const earliest=Math.min(...chosen.map(entry=>entry.effect.delay));
+                        setCanvasObjectAnimationExtras(old=>{const next={...old};chosen.forEach(({item,effect})=>{next[item.key]=(next[item.key]||[]).map(value=>value.id===effect.id?{...value,delay:earliest}:value);});return next;});
+                      }}>Căn cùng thời điểm</button>
+                      <button type="button" disabled={!selectedTimelineEffects.length} onClick={()=>{
+                        const chosen=canvasLayerItems.flatMap(item=>(canvasObjectAnimationExtras[item.key]||[]).filter(effect=>selectedTimelineEffects.includes(item.key+"::"+effect.id)).map(effect=>({item,effect}))).filter(entry=>!canvasLocked[entry.item.key]);
+                        if(!chosen.length)return;
+                        pushCanvasHistory("animation-extra-bulk-shift");
+                        setCanvasObjectAnimationExtras(old=>{const next={...old};chosen.forEach(({item,effect})=>{next[item.key]=(next[item.key]||[]).map(value=>value.id===effect.id?{...value,delay:Math.max(0,Math.min(30000,value.delay+100))}:value);});return next;});
+                      }}>Dịch +100 ms</button>
+                      <button type="button" disabled={!selectedTimelineEffects.length} onClick={()=>{
+                        const chosen=canvasLayerItems.flatMap(item=>(canvasObjectAnimationExtras[item.key]||[]).filter(effect=>selectedTimelineEffects.includes(item.key+"::"+effect.id)).map(effect=>({item,effect}))).filter(entry=>!canvasLocked[entry.item.key]);
+                        if(!chosen.length)return;
+                        pushCanvasHistory("animation-extra-bulk-shift-back");
+                        setCanvasObjectAnimationExtras(old=>{const next={...old};chosen.forEach(({item,effect})=>{next[item.key]=(next[item.key]||[]).map(value=>value.id===effect.id?{...value,delay:Math.max(0,value.delay-100)}:value);});return next;});
+                      }}>Dịch −100 ms</button>
+                      <button type="button" disabled={!selectedTimelineEffects.length} onClick={()=>setSelectedTimelineEffects([])}>Bỏ chọn</button>
+                    </div>
+                    <div style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(100px,2fr) 72px 76px",gap:7,alignItems:"center",marginTop:8,padding:"4px 5px",fontSize:10,color:"#8b7470",borderBottom:"1px solid rgba(166,111,117,.2)"}}>
+                      <span>THƯỚC THỜI GIAN</span>
+                      <div style={{height:24,position:"relative",borderBottom:"1px solid rgba(139,116,112,.35)"}}>
+                        {Array.from({length:Math.min(31,Math.ceil(timelineDurationMs/500)+1)},(_,index)=>index*500).filter(value=>value<=timelineDurationMs).map(value=><span key={value} style={{position:"absolute",left:(value/timelineDurationMs*100*timelineZoom)+"%",top:0,bottom:0,borderLeft:"1px solid rgba(139,116,112,.25)",paddingLeft:3,whiteSpace:"nowrap"}}>{value>=1000?(value/1000)+"s":value+"ms"}</span>)}
+                      </div>
+                      <span></span><span></span>
+                    </div>
                     <div style={{display:"grid",gap:8,marginTop:10}}>
                       {canvasLayerItems.filter(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none").map(item=>({item,animation:canvasObjectAnimations[item.key]})).sort((a,b)=>(a.animation.delay+(a.animation.order-1)*a.animation.stagger)-(b.animation.delay+(b.animation.order-1)*b.animation.stagger)).map(({item,animation})=>{
                         const start=animation.delay+(animation.order-1)*animation.stagger;
@@ -2206,7 +2237,7 @@ export default function Home() {
                         const duration=Math.max(100,effect.duration||700);
                         const total=Math.max(1000,timelineDurationMs);
                         const locked=Boolean(canvasLocked[item.key]);
-                        return <div key={item.key+":"+effect.id} onClick={()=>setSelectedCanvasItem(item)} style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(100px,2fr) 72px 76px",gap:7,alignItems:"center",fontSize:12,padding:5,borderRadius:6,cursor:"pointer",outline:selectedCanvasItem?.key===item.key?"1px solid #b98283":"1px solid transparent",background:selectedCanvasItem?.key===item.key?"rgba(185,130,131,.08)":"transparent"}}>
+                        return <div key={item.key+":"+effect.id} onClick={event=>{setSelectedCanvasItem(item);if(event.ctrlKey||event.metaKey){setSelectedTimelineEffects(old=>old.includes(item.key+"::"+effect.id)?old.filter(value=>value!==item.key+"::"+effect.id):[...old,item.key+"::"+effect.id]);}else{setSelectedTimelineEffects([item.key+"::"+effect.id]);}}} style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(100px,2fr) 72px 76px",gap:7,alignItems:"center",fontSize:12,padding:5,borderRadius:6,cursor:"pointer",outline:selectedTimelineEffects.includes(item.key+"::"+effect.id)?"2px solid #66877d":selectedCanvasItem?.key===item.key?"1px solid #b98283":"1px solid transparent",background:selectedTimelineEffects.includes(item.key+"::"+effect.id)?"rgba(102,135,125,.12)":selectedCanvasItem?.key===item.key?"rgba(185,130,131,.08)":"transparent"}}>
                           <span title={item.label+" · "+effect.type} style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.label} <small style={{color:"#a06e73"}}>· {effect.type}</small></span>
                           <div onPointerMove={event=>{
                             const drag=timelineDragRef.current;if(!drag||drag.pointerId!==event.pointerId||drag.effectId!==effect.id)return;
