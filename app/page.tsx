@@ -710,8 +710,15 @@ export default function Home() {
   function handleCanvasDoubleClick(event:React.MouseEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
     const editable=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
-    if(!editable || editable.tagName==="IMG" || !selectedCanvasItem || selectedCanvasItem.kind!=="text" || editable.dataset.canvasEditKey!==selectedCanvasItem.key) return;
+    if(!editable || editable.tagName==="IMG")return;
+    const key=editable.dataset.canvasEditKey;
+    if(!key || canvasLocked[key] || canvasHidden[key])return;
+    if(!selectedCanvasItem || selectedCanvasItem.kind!=="text" || key!==selectedCanvasItem.key){
+      selectCanvasElement(editable,key,"text");
+    }
     editable.contentEditable="true";
+    editable.setAttribute("role","textbox");
+    editable.setAttribute("aria-multiline","true");
     editable.focus();
     const selection=window.getSelection();
     if(selection){const range=document.createRange();range.selectNodeContents(editable);range.collapse(false);selection.removeAllRanges();selection.addRange(range);}
@@ -728,6 +735,9 @@ export default function Home() {
       if(key.startsWith("custom-text-")){pushCanvasHistory();setCustomCanvasObjects(items=>items.map(item=>item.id===key?{...item,content:target.innerText}:item));}
       else setField(key,target.innerText);
       target.contentEditable="false";
+      target.removeAttribute("role");
+      target.removeAttribute("aria-multiline");
+      delete target.dataset.canvasPendingValue;
     }
   }
   function handleCanvasPointerDown(event:PointerEvent<HTMLDivElement>) {
