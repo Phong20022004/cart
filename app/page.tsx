@@ -968,6 +968,55 @@ export default function Home() {
         });
       };
       const cleanups:Array<()=>void>=[];
+      const rotateHandle=document.createElement("button");
+      rotateHandle.type="button";
+      rotateHandle.className="canvas-group-rotate-handle";
+      rotateHandle.title="Kéo để xoay toàn bộ nhóm";
+      rotateHandle.setAttribute("aria-label","Xoay toàn bộ nhóm");
+      rotateHandle.textContent="↻";
+      const placeRotateHandle=()=>{
+        const bounds=getBounds();
+        rotateHandle.style.left=(bounds.left+bounds.right)/2+"px";
+        rotateHandle.style.top=(bounds.top-25)+"px";
+      };
+      const rotateDown=(event:globalThis.PointerEvent)=>{
+        event.preventDefault();event.stopPropagation();
+        if(entries.some(({item})=>canvasLocked[item.key]))return;
+        const bounds=getBounds(),centerX=(bounds.left+bounds.right)/2,centerY=(bounds.top+bounds.bottom)/2;
+        const startAngle=Math.atan2(event.clientY-centerY,event.clientX-centerX);
+        const bases=entries.map(({item,node})=>({item,node,rect:node.getBoundingClientRect(),position:canvasPositions[item.key]||{x:0,y:0},rotation:canvasRotations[item.key]||0,centerX:(node.getBoundingClientRect().left+node.getBoundingClientRect().right)/2,centerY:(node.getBoundingClientRect().top+node.getBoundingClientRect().bottom)/2}));
+        let appliedAngle=0;
+        pushCanvasHistory();
+        const move=(moveEvent:globalThis.PointerEvent)=>{
+          const angle=Math.atan2(moveEvent.clientY-centerY,moveEvent.clientX-centerX)-startAngle;
+          appliedAngle=angle;
+          const degrees=angle*180/Math.PI;
+          bases.forEach(base=>{
+            const dx=base.centerX-centerX,dy=base.centerY-centerY;
+            const x=centerX+dx*Math.cos(angle)-dy*Math.sin(angle);
+            const y=centerY+dx*Math.sin(angle)+dy*Math.cos(angle);
+            base.node.style.rotate=(base.rotation+degrees)+"deg";
+            base.node.style.translate=(base.position.x+x-base.centerX)+"px "+(base.position.y+y-base.centerY)+"px";
+          });
+          place();
+          placeRotateHandle();
+        };
+        const up=()=>{
+          window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+          const degrees=appliedAngle*180/Math.PI;
+          setCanvasRotations(current=>({...current,...Object.fromEntries(bases.map(base=>[base.item.key,((base.rotation+degrees)%360+360)%360]))}));
+          setCanvasPositions(current=>({...current,...Object.fromEntries(bases.map(base=>{
+            const dx=base.centerX-centerX,dy=base.centerY-centerY;
+            const x=centerX+dx*Math.cos(appliedAngle)-dy*Math.sin(appliedAngle);
+            const y=centerY+dx*Math.sin(appliedAngle)+dy*Math.cos(appliedAngle);
+            return [base.item.key,{x:Math.round(base.position.x+x-base.centerX),y:Math.round(base.position.y+y-base.centerY)}];
+          }))}));
+        };
+        window.addEventListener("pointermove",move);window.addEventListener("pointerup",up,{once:true});window.addEventListener("pointercancel",up,{once:true});
+      };
+      rotateHandle.addEventListener("pointerdown",rotateDown);
+      cleanups.push(()=>rotateHandle.removeEventListener("pointerdown",rotateDown));
+      frame.appendChild(rotateHandle);
       corners.forEach(corner=>{
         const handle=document.createElement("span");
         handle.dataset.groupResizeHandle=corner;
@@ -1005,7 +1054,7 @@ export default function Home() {
         };
         handle.addEventListener("pointerdown",down);cleanups.push(()=>handle.removeEventListener("pointerdown",down));handles.push(handle);frame.appendChild(handle);
       });
-      place();
+      place();placeRotateHandle();
       window.addEventListener("scroll",place,true);window.addEventListener("resize",place);
       return ()=>{
         cleanups.forEach(cleanup=>cleanup());
