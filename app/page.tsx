@@ -1042,7 +1042,7 @@ export default function Home() {
         reader.readAsDataURL(file);
       });
       setField(key, dataUrl);
-      if(key==="audio"){setMusicTrackName(file.name.replace(/\\.[^.]+$/,""));setMusicTab("mine");setMusicPreviewPlaying(false);}
+      if(key==="audio"){setMusicTrackName(file.name.replace(/\.[^.]+$/,""));setMusicTab("mine");setMusicPreviewPlaying(false);}
     } catch {
       alert("Không thể đọc tệp nhạc này. Vui lòng thử lại.");
     }
