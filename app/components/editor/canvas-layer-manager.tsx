@@ -23,6 +23,7 @@ type Props = {
   onAssignToGroup: (keys: string[], groupId: string) => void;
   onRemoveFromGroup: (keys: string[]) => void;
   onMergeGroups: (sourceGroupId: string, targetGroupId: string) => void;
+  onMoveGroup: (groupId: string, direction: -1 | 1) => void;
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
   locked: Record<string, boolean>;
@@ -32,7 +33,7 @@ type Props = {
   onMoveLayer: (key: string, direction: -1 | 1) => void;
 };
 
-export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, onMergeGroups, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
+export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, onMergeGroups, onMoveGroup, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "visible" | "hidden" | "locked">("all");
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
@@ -89,6 +90,8 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
                 <span>{collapsedGroups[entry.groupId] ? "▸" : "▾"}</span><b>{groupNames[entry.groupId] || "Nhóm vật thể"}</b><small>{entry.members.length} lớp</small>
               </button>
               <button type="button" className="canvas-layer-group-select" onClick={() => onSelectGroup(entry.members.map(item => item.key))}>Chọn nhóm</button>
+              <button type="button" className="canvas-layer-group-order" title="Đưa cả nhóm lên trước" aria-label="Đưa cả nhóm lên trước" onClick={() => onMoveGroup(entry.groupId,-1)}>↑</button>
+              <button type="button" className="canvas-layer-group-order" title="Đưa cả nhóm ra sau" aria-label="Đưa cả nhóm ra sau" onClick={() => onMoveGroup(entry.groupId,1)}>↓</button>
               <button type="button" className="canvas-layer-group-rename" onClick={() => { setRenamingGroup(entry.groupId); setGroupRenameValue(groupNames[entry.groupId] || "Nhóm vật thể"); }} aria-label="Đổi tên nhóm">✎</button>
               {renamingGroup === entry.groupId && <form className="canvas-layer-group-form" onSubmit={event => { event.preventDefault(); const name = groupRenameValue.trim(); if (name) onRenameGroup(entry.groupId, name.slice(0, 60)); setRenamingGroup(null); }}><input autoFocus maxLength={60} value={groupRenameValue} onChange={event => setGroupRenameValue(event.target.value)} aria-label="Tên nhóm mới" /><button type="submit">Lưu</button><button type="button" onClick={() => setRenamingGroup(null)}>Hủy</button></form>}
             </div>
