@@ -647,6 +647,54 @@ export default function Home() {
     canvasDragRef.current=null;
   }
   useEffect(()=>{
+    const onCanvasShortcut=(event:KeyboardEvent)=>{
+      if(!selected||!selectedCanvasItem)return;
+      const target=event.target as HTMLElement|null;
+      if(target?.closest("input,textarea,select,[contenteditable=true]"))return;
+      if(event.key==="Escape"){
+        selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+        selectedCanvasElementRef.current=null;
+        setSelectedCanvasItem(null);
+        return;
+      }
+      if((event.key==="Delete"||event.key==="Backspace")&&!event.metaKey&&!event.ctrlKey){
+        event.preventDefault();
+        const item=selectedCanvasItem;
+        pushCanvasHistory();
+        if(item.kind==="graphic")setInsertedGraphics(items=>items.filter(entry=>entry.id!==item.key));
+        else if(item.kind==="shape")setCanvasShapes(items=>items.filter(entry=>entry.id!==item.key));
+        else setField(item.key,"");
+        selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+        selectedCanvasElementRef.current=null;
+        setSelectedCanvasItem(null);
+        return;
+      }
+      if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="d"){
+        const item=selectedCanvasItem;
+        if(item.kind!=="graphic"&&item.kind!=="shape")return;
+        event.preventDefault();
+        const id=(item.kind==="graphic"?"graphic-":"shape-")+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+        pushCanvasHistory();
+        if(item.kind==="graphic"){
+          const source=insertedGraphics.find(entry=>entry.id===item.key);
+          if(!source)return;
+          setInsertedGraphics(entries=>[...entries,{...source,id}]);
+        }else{
+          const source=canvasShapes.find(entry=>entry.id===item.key);
+          if(!source)return;
+          setCanvasShapes(entries=>[...entries,{...source,id}]);
+        }
+        const position=canvasPositions[item.key]||{x:0,y:0};
+        setCanvasPositions(entries=>({...entries,[id]:{x:position.x+24,y:position.y+24}}));
+        if(canvasRotations[item.key]!==undefined)setCanvasRotations(entries=>({...entries,[id]:canvasRotations[item.key]}));
+        if(canvasLayers[item.key]!==undefined)setCanvasLayers(entries=>({...entries,[id]:canvasLayers[item.key]}));
+        setSelectedCanvasItem({...item,key:id,label:item.label+" · bản sao"});
+      }
+    };
+    window.addEventListener("keydown",onCanvasShortcut);
+    return ()=>window.removeEventListener("keydown",onCanvasShortcut);
+  },[selected,selectedCanvasItem,insertedGraphics,canvasShapes,canvasPositions,canvasRotations,canvasLayers,pushCanvasHistory]);
+  useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
     if(selectedCanvasItem.kind==="graphic"){element.style.width="";element.style.height="";element.style.maxWidth="";}
