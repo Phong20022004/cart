@@ -1,0 +1,45 @@
+"use client";
+
+type Props = {
+  title: string;
+  subtitle: string;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+  onSave: () => void | Promise<void>;
+  onTogglePreview: () => void;
+  onClose: () => void;
+};
+
+export default function EditorTopbar({
+  title,
+  subtitle,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
+  onSave,
+  onTogglePreview,
+  onClose,
+}: Props) {
+  return (
+    <header className="studio-topbar">
+      <a className="studio-brand" href="#" onClick={(event) => { event.preventDefault(); onClose(); }}>
+        CART<span>✦</span>
+      </a>
+      <div className="studio-document">
+        <b>{title}</b>
+        <small>Bản nháp · {subtitle}</small>
+      </div>
+      <div className="studio-top-actions">
+        <button type="button" className="studio-icon-button" onClick={onUndo} disabled={!canUndo} title="Hoàn tác (Ctrl/Cmd+Z)">↶ Hoàn tác</button>
+        <button type="button" className="studio-icon-button" onClick={onRedo} disabled={!canRedo} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button>
+        <button type="button" className="studio-save" onClick={() => { void onSave(); }}>💾 Lưu nháp</button>
+        <button type="button" className="studio-icon-button" onClick={onTogglePreview} aria-label="Bật/tắt xem trước">◉</button>
+        <button type="button" className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button>
+        <button type="button" className="close studio-close" onClick={onClose} aria-label="Đóng">×</button>
+      </div>
+    </header>
+  );
+}
