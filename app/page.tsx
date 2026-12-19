@@ -1063,7 +1063,7 @@ export default function Home() {
     frame.dataset.canvasSelectionFrame="true";
     frame.className="canvas-selection-frame";
     document.body.appendChild(frame);
-    const handles=["left","right","top","bottom","bottom-left"];
+    const handles=["top-left","top","top-right","right","bottom-right","bottom","bottom-left","left"];
     const nodes:HTMLElement[]=[];
     const placeHandles=()=>{
       const rect=element.getBoundingClientRect();
@@ -1071,11 +1071,10 @@ export default function Home() {
       nodes.forEach(node=>{
         const kind=node.dataset.canvasResizeHandle;
         let left=rect.left+rect.width/2,top=rect.top+rect.height/2;
-        if(kind==="left")left=rect.left;
-        if(kind==="right")left=rect.right;
-        if(kind==="top")top=rect.top;
-        if(kind==="bottom")top=rect.bottom;
-        if(kind==="bottom-left"){left=rect.left;top=rect.bottom;}
+        if(kind.includes("left"))left=rect.left;
+        if(kind.includes("right"))left=rect.right;
+        if(kind.includes("top"))top=rect.top;
+        if(kind.includes("bottom"))top=rect.bottom;
         node.style.position="fixed";node.style.left=left+"px";node.style.top=top+"px";node.style.right="auto";node.style.bottom="auto";
       });
     };
@@ -1096,11 +1095,12 @@ export default function Home() {
           const drag=resizeDragRef.current;if(!drag)return;
           const dx=moveEvent.clientX-drag.startX,dy=moveEvent.clientY-drag.startY;
           let width=drag.width,height=drag.height,x=drag.position.x,y=drag.position.y;
-          if(handleName==="left"){width=Math.max(24,drag.width-dx);x=drag.position.x+drag.width-width;}
-          else if(handleName==="right")width=Math.max(24,drag.width+dx);
-          else if(handleName==="top"){height=Math.max(24,drag.height-dy);y=drag.position.y+drag.height-height;}
-          else if(handleName==="bottom")height=Math.max(24,drag.height+dy);
-          else {const scale=Math.max(0.15,1+Math.max(-dx/Math.max(24,drag.width),dy/Math.max(24,drag.height)));width=Math.max(24,drag.width*scale);height=Math.max(24,drag.height*scale);x=drag.position.x-(width-drag.width);}
+          const fromLeft=handleName.includes("left"),fromRight=handleName.includes("right");
+          const fromTop=handleName.includes("top"),fromBottom=handleName.includes("bottom");
+          if(fromLeft){width=Math.max(24,drag.width-dx);x=drag.position.x+drag.width-width;}
+          if(fromRight)width=Math.max(24,drag.width+dx);
+          if(fromTop){height=Math.max(24,drag.height-dy);y=drag.position.y+drag.height-height;}
+          if(fromBottom)height=Math.max(24,drag.height+dy);
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow="hidden";if(drag.element.tagName==="IMG"){(drag.element as HTMLImageElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           setCanvasElementSizes(old=>({...old,[drag.key]:{width:Math.round(width),height:Math.round(height)}}));
           if(x!==drag.position.x||y!==drag.position.y)setCanvasPositions(old=>({...old,[drag.key]:{x:Math.round(x),y:Math.round(y)}}));
