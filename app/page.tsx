@@ -371,11 +371,28 @@ export default function Home() {
     sample:font.sample,
     style:{fontSize:font.category==="Hiện đại"?variant.size-8:variant.size,color:variant.color,fontFamily:font.family,displayFont:font.family,fontWeight:variant.weight,textAlign:"center" as const,verticalAlign:"middle" as const,lineHeight:1.3,letterSpacing:variant.spacing,italic:variant.italic,underline:false,opacity:1}
   })));
+  type CustomFont = {id:string;name:string;family:string;dataUrl:string;format:string};
+  const [customFonts,setCustomFonts]=useState<CustomFont[]>([]);
+  const [customFontNotice,setCustomFontNotice]=useState("");
+  const [customFontBusy,setCustomFontBusy]=useState(false);
+  const customFontInputRef=useRef<HTMLInputElement|null>(null);
   const [favoriteTextStyles,setFavoriteTextStyles]=useState<Record<string,CanvasTextStyle>>({});
   const [favoriteTextStyleName,setFavoriteTextStyleName]=useState("");
   const [selectedFavoriteTextStyle,setSelectedFavoriteTextStyle]=useState("");
   const [typographySearch,setTypographySearch]=useState("");
   const [typographyCategory,setTypographyCategory]=useState("Tất cả");
+  useEffect(()=>{
+    if(typeof document==="undefined")return;
+    let cancelled=false;
+    customFonts.forEach(font=>{
+      if(document.fonts.check('16px "'+font.family+'"'))return;
+      try{
+        const face=new FontFace(font.family,'url("'+font.dataUrl+'")');
+        void face.load().then(loaded=>{if(!cancelled)document.fonts.add(loaded);}).catch(()=>{if(!cancelled)setCustomFontNotice("Không thể nạp phông "+font.name+". Hãy tải lại tệp phông hợp lệ.");});
+      }catch{if(!cancelled)setCustomFontNotice("Tệp phông "+font.name+" không được trình duyệt hỗ trợ.");}
+    });
+    return()=>{cancelled=true;};
+  },[customFonts]);
   const [customCanvasObjects,setCustomCanvasObjects]=useState<CustomCanvasObject[]>([]);
   const [customTextSearch,setCustomTextSearch]=useState("");
   const [graphicCategory,setGraphicCategory]=useState<"Tất cả"|GraphicCategory>("Tất cả");
@@ -964,6 +981,51 @@ export default function Home() {
     setEditorUnderline(preset.style.underline);
     setSelectedFavoriteTextStyle("");
   };
+  const handleCustomFontUpload=(file?:File)=>{
+    if(!file)return;
+    const extension=file.name.split(".").pop()?.toLowerCase()||"";
+    const formats:Record<string,string>={ttf:"truetype",otf:"opentype",woff:"woff",woff2:"woff2"};
+    if(!formats[extension]){setCustomFontNotice("Định dạng không hợp lệ. Hãy chọn tệp .TTF, .OTF, .WOFF hoặc .WOFF2.");return;}
+    if(file.size>5*1024*1024){setCustomFontNotice("Mỗi phông chữ tối đa 5 MB để tránh làm đầy bộ nhớ bản nháp.");return;}
+    const name=file.name.replace(/\\.[^.]+$/,"");
+    if(customFonts.some(font=>font.name.toLocaleLowerCase()===name.toLocaleLowerCase())){setCustomFontNotice("Phông chữ cùng tên đã tồn tại. Hãy đổi tên tệp trước khi tải lên.");return;}
+    setCustomFontBusy(true);setCustomFontNotice("");
+    const reader=new FileReader();
+    reader.onload=()=>{
+      if(typeof reader.result!=="string"){setCustomFontBusy(false);setCustomFontNotice("Không thể đọc tệp phông chữ.");return;}
+      const id="font-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+      const family="CARTCustom_"+id.replace(/[^a-zA-Z0-9_]/g,"");
+      const entry:CustomFont={id,name,family,dataUrl:reader.result,format:formats[extension]};
+      try{
+        const face=new FontFace(family,'url("'+reader.result+'")');
+        void face.load().then(loaded=>{
+          document.fonts.add(loaded);
+          setCustomFonts(old=>[...old,entry]);
+          setCustomFontNotice("Đã thêm phông "+name+". Phông chữ sẽ được lưu cùng bản nháp trên thiết bị này.");
+          setCustomFontBusy(false);
+        }).catch(()=>{
+          setCustomFontBusy(false);
+          setCustomFontNotice("Trình duyệt không đọc được tệp này. Hãy thử một tệp TTF, OTF, WOFF hoặc WOFF2 khác.");
+        });
+      }catch{
+        setCustomFontBusy(false);
+        setCustomFontNotice("Tệp phông chữ không hợp lệ hoặc không được hỗ trợ.");
+      }
+    };
+    reader.onerror=()=>{setCustomFontBusy(false);setCustomFontNotice("Đã xảy ra lỗi khi đọc tệp phông chữ.");};
+    reader.readAsDataURL(file);
+  };
+  const applyCustomFont=(font:CustomFont)=>{
+    if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
+    updateSelectedTextStyle({fontFamily:'"'+font.family+'", cursive',displayFont:'"'+font.family+'", cursive'});
+    setCustomFontNotice("Đã áp dụng phông "+font.name+" cho chữ đang chọn.");
+  };
+  const removeCustomFont=(font:CustomFont)=>{
+    const inUse=Object.values(canvasTextStyles).some(style=>style.fontFamily.includes(font.family)||style.displayFont.includes(font.family));
+    if(inUse&&!window.confirm("Phông này đang được dùng trong thiệp. Xóa khỏi thư viện sẽ khiến các chữ liên quan chuyển sang phông thay thế. Bạn vẫn muốn xóa?"))return;
+    setCustomFonts(old=>old.filter(item=>item.id!==font.id));
+    setCustomFontNotice("Đã xóa phông "+font.name+" khỏi thư viện.");
+  };
   const deleteFavoriteTextStyle=(name:string)=>{
     setFavoriteTextStyles(old=>{const next={...old};delete next[name];return next;});
     if(selectedFavoriteTextStyle===name)setSelectedFavoriteTextStyle("");
@@ -1356,7 +1418,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -1370,7 +1432,7 @@ export default function Home() {
       const restoreNumber=(key:string,setter:(value:number)=>void)=>{if(typeof draft[key]==="number"&&Number.isFinite(draft[key]))setter(draft[key] as number);};
       const restoreObject=<T,>(key:string,setter:(value:T)=>void)=>{const value=draft[key];if(value&&typeof value==="object"&&!Array.isArray(value))setter(value as T);};
       const restoreArray=<T,>(key:string,setter:(value:T[])=>void)=>{const value=draft[key];if(Array.isArray(value))setter(value as T[]);};
-      restoreObject<Record<string,CanvasTextStyle>>("canvasTextStyles",setCanvasTextStyles);
+      restoreArray<CustomFont>("customFonts",setCustomFonts);\n      restoreObject<Record<string,CanvasTextStyle>>("canvasTextStyles",setCanvasTextStyles);
       restoreObject<Record<string,CanvasTextStyle>>("favoriteTextStyles",setFavoriteTextStyles);
       restoreString("designName",setDesignName);
       restoreObject<Record<string,string>>("values",value=>setValues(Object.fromEntries(Object.entries(value).filter(([,item])=>typeof item==="string"))));
@@ -1916,7 +1978,16 @@ export default function Home() {
                    </div>
                    <small>Áp dụng cho ô chữ đang chọn; nếu chọn nhiều ô chữ, kiểu sẽ áp dụng đồng loạt.</small>
                  </section>
-                 <section className="typography-preset-library" aria-label="Thư viện 50 mẫu kiểu chữ">
+                 <section className="custom-font-library" aria-label="Phông chữ tải lên">
+                    <div className="custom-font-library-heading"><strong>PHÔNG CHỮ CỦA BẠN</strong><span>{customFonts.length} phông</span></div>
+                    <p>Tải phông chữ riêng từ máy tính để dùng trực tiếp trên thiệp. Hỗ trợ TTF, OTF, WOFF, WOFF2 · tối đa 5 MB mỗi tệp.</p>
+                    <input ref={customFontInputRef} className="custom-font-file-input" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" onChange={e=>{handleCustomFontUpload(e.currentTarget.files?.[0]);e.currentTarget.value="";}}/>
+                    <button type="button" className="custom-font-upload-button" onClick={()=>customFontInputRef.current?.click()} disabled={customFontBusy}>{customFontBusy?"ĐANG TẢI PHÔNG…":"＋ Tải phông chữ từ thiết bị"}</button>
+                    {customFonts.length>0&&<div className="custom-font-list">{customFonts.map(font=><div className="custom-font-item" key={font.id}><button type="button" className="custom-font-apply" onClick={()=>applyCustomFont(font)} disabled={!selectedCanvasItem||selectedCanvasItem.kind!=="text"}><span style={{fontFamily:'"'+font.family+'", cursive'}}>Aa Bb 123</span><b>{font.name}</b><small>{font.format.toUpperCase()}</small></button><button type="button" className="custom-font-remove" onClick={()=>removeCustomFont(font)} aria-label={"Xóa phông "+font.name} title="Xóa phông">×</button></div>)}</div>}
+                    {customFontNotice&&<p className="custom-font-notice" role="status">{customFontNotice}</p>}
+                    <small className="custom-font-storage-note">Phông được lưu trong bản nháp IndexedDB của trình duyệt hiện tại; khi mở thiệp trên thiết bị khác, cần tải phông lên lại.</small>
+                  </section>
+                  <section className="typography-preset-library" aria-label="Thư viện 50 mẫu kiểu chữ">
                    <strong>THƯ VIỆN 50 KIỂU CHỮ</strong>
                    <p>Gồm 35 mẫu viết tay và 15 mẫu cổ điển, hiện đại. Chọn mẫu để áp dụng cho một hoặc nhiều ô chữ.</p>
                    <input className="typography-preset-search" type="search" value={typographySearch} onChange={e=>setTypographySearch(e.target.value)} placeholder="Tìm tên phông hoặc kiểu chữ..." aria-label="Tìm kiểu chữ"/>
@@ -1978,6 +2049,7 @@ export default function Home() {
                      <option value="Lora, serif">Lora</option><option value="Playfair Display, serif">Playfair Display</option><option value="Cormorant Garamond, serif">Cormorant Garamond</option><option value="Merriweather, serif">Merriweather</option><option value="Noto Serif, serif">Noto Serif</option><option value="Libre Baskerville, serif">Libre Baskerville</option><option value="Bodoni Moda, serif">Bodoni Moda</option><option value="DM Serif Display, serif">DM Serif Display</option><option value="Georgia, serif">Georgia</option><option value="Times New Roman, serif">Times New Roman</option>
                    </optgroup>
                    <optgroup label="Khác"><option value="Dancing Script, cursive">Dancing Script</option><option value="Great Vibes, cursive">Great Vibes</option><option value="Parisienne, cursive">Parisienne</option><option value="Sacramento, cursive">Sacramento</option><option value="Courier New, monospace">Courier New</option></optgroup>
+                    {customFonts.length>0&&<optgroup label="Phông chữ của bạn">{customFonts.map(font=><option key={font.id} value={'"'+font.family+'", cursive'}>{font.name}</option>)}</optgroup>}
                  </select>
                  <label>Độ đậm chữ</label>
                  <select value={editorFontWeight} onChange={e=>updateSelectedTextStyle({fontWeight:e.target.value})}><option value="300">Mỏng</option><option value="400">Thường</option><option value="500">Vừa</option><option value="600">Đậm vừa</option><option value="700">Đậm</option></select>
