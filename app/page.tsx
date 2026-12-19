@@ -248,6 +248,31 @@ export default function Home() {
     setWidgetNotice("Đã thêm tiện ích “"+widget.name+"” vào thiệp.");
   };
   const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}|null>(null);
+  const [selectedCanvasItems,setSelectedCanvasItems]=useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
+  const alignSelectedCanvasItems=(alignment:"left"|"center"|"right"|"top"|"middle"|"bottom")=>{
+    if(selectedCanvasItems.length<2)return;
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    const selected=selectedCanvasItems.map(item=>({item,node:Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")).find(node=>node.dataset.canvasEditKey===item.key)})).filter((entry):entry is {item:typeof selectedCanvasItems[number];node:HTMLElement}=>Boolean(entry.node));
+    if(selected.length<2)return;
+    const rects=selected.map(entry=>entry.node.getBoundingClientRect());
+    const left=Math.min(...rects.map(rect=>rect.left)),right=Math.max(...rects.map(rect=>rect.right));
+    const top=Math.min(...rects.map(rect=>rect.top)),bottom=Math.max(...rects.map(rect=>rect.bottom));
+    const centerX=(left+right)/2,centerY=(top+bottom)/2;
+    pushCanvasHistory();
+    setCanvasPositions(current=>{
+      const next={...current};
+      selected.forEach(({item,node},index)=>{
+        const rect=rects[index];
+        const dx=alignment==="left"?left-rect.left:alignment==="right"?right-rect.right:alignment==="center"?centerX-(rect.left+rect.width/2):0;
+        const dy=alignment==="top"?top-rect.top:alignment==="bottom"?bottom-rect.bottom:alignment==="middle"?centerY-(rect.top+rect.height/2):0;
+        const position=current[item.key]||{x:0,y:0};
+        next[item.key]={x:Math.round(position.x+dx),y:Math.round(position.y+dy)};
+        node.style.translate=next[item.key].x+"px "+next[item.key].y+"px";
+      });
+      return next;
+    });
+  };
   type CustomCanvasObject = {id:string;kind:"text"|"image";content:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
@@ -526,6 +551,7 @@ export default function Home() {
     element.dataset.canvasEditKey=key;
     selectedCanvasElementRef.current=element;
     setSelectedCanvasItem({key,kind,label:kind==="image"?"Ảnh · "+key:key});
+    setSelectedCanvasItems([{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
     setActiveTool(kind==="image"?"image":kind==="graphic"?"graphics":kind==="shape"?"shapes":"text");
     if(kind==="image") setCanvasItemWidth(Math.round(element.offsetWidth||element.getBoundingClientRect().width));
     else if(kind==="shape"){const shape=canvasShapes.find(item=>item.id===key);if(shape){setShapeWidth(shape.width);setShapeHeight(shape.height);setShapeColor(shape.color);}}
@@ -654,6 +680,10 @@ export default function Home() {
     if(!key||canvasLocked[key]||canvasHidden[key])return;
     const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
     selectCanvasElement(element,key,kind);
+    if(event.shiftKey){
+      setSelectedCanvasItems(current=>current.some(item=>item.key===key)?current:[...current,{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
+      return;
+    }
     if(element.isContentEditable)return;
     const position=canvasPositions[key]||{x:0,y:0};
     canvasDragRef.current={key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,x:position.x,y:position.y,element};
@@ -697,6 +727,7 @@ export default function Home() {
         selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
         selectedCanvasElementRef.current=null;
         setSelectedCanvasItem(null);
+        setSelectedCanvasItems([]);
         return;
       }
       if((event.key==="Delete"||event.key==="Backspace")&&!event.metaKey&&!event.ctrlKey){
@@ -1599,6 +1630,7 @@ export default function Home() {
             </div>
             <div className="preview-column">
               <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>
+              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onPointerDown={event=>{if(!particleEffectsEnabled||!event.isPrimary)return;const rect=event.currentTarget.getBoundingClientRect();setTapBurst({x:Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100)),y:Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100)),id:Date.now()});}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-theme={particleTheme === "auto" ? selected.category : particleTheme} data-style={selected.style} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
                 {(() => {
