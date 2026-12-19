@@ -11,6 +11,7 @@ type CanvasDecorationLayerProps = {
   rotations: Record<string, number>;
   layers: Record<string, number>;
   graphicSizes: Record<string, number>;
+  graphicColors: Record<string, string>;
   stickers: GraphicSticker[];
   onDelete: (key: string, kind: "graphic" | "shape") => void;
 };
@@ -31,6 +32,7 @@ export default function CanvasDecorationLayer({
   rotations,
   layers,
   graphicSizes,
+  graphicColors,
   stickers,
   onDelete,
 }: CanvasDecorationLayerProps) {
@@ -44,7 +46,7 @@ export default function CanvasDecorationLayer({
           left: "50%",
           top: `${18 + (index % 8) * 8}%`,
           transform: "translate(-50%,-50%)",
-          color: sticker.color,
+          color: graphicColors[entry.id] || sticker.color,
           zIndex: layers[entry.id] || 3,
           rotate: (rotations[entry.id] || 0) + "deg",
           fontSize: (graphicSizes[entry.id] || 44) + "px",
