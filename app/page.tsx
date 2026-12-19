@@ -1913,7 +1913,26 @@ export default function Home() {
                   <button type="button" disabled={!selectedCanvasItem} onClick={()=>selectedCanvasItem&&setCanvasLocked(old=>({...old,[selectedCanvasItem.key]:!old[selectedCanvasItem.key]}))}>{selectedCanvasItem&&canvasLocked[selectedCanvasItem.key]?"Mở khóa":"Khóa vật thể"}</button>
                   <button type="button" className="canvas-quick-delete" disabled={!selectedCanvasItem} onClick={()=>selectedCanvasItem&&deleteSelectedCanvasObject(selectedCanvasItem.key,selectedCanvasItem.kind)}>Xóa vật thể</button>
                 </div>
-                {!selectedCanvasItem&&<small className="canvas-quick-hint">Các công cụ sẽ được mở khi bạn chọn một vật thể trên thiệp. Bạn vẫn có thể thêm chữ, ảnh, hình và nhãn dán bình thường.</small>}
+                <div className="canvas-quick-multi">
+                  <b>CHỈNH SỬA NHIỀU VẬT THỂ</b>
+                  <small>{selectedCanvasItems.length} vật thể đang chọn · Cần chọn ít nhất 2 vật thể (3 để phân bố đều).</small>
+                  <div className="canvas-quick-actions">
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={groupSelectedCanvasItems}>Nhóm vật thể</button>
+                    <button type="button" disabled={!selectedCanvasItems.length||!selectedCanvasItems.some(item=>canvasGroups[item.key])} onClick={ungroupSelectedCanvasItems}>Tách nhóm</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>alignSelectedCanvasItems("left")}>Căn trái</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>alignSelectedCanvasItems("center")}>Căn giữa ngang</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>alignSelectedCanvasItems("right")}>Căn phải</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>alignSelectedCanvasItems("top")}>Căn trên</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>alignSelectedCanvasItems("middle")}>Căn giữa dọc</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>alignSelectedCanvasItems("bottom")}>Căn dưới</button>
+                    <button type="button" disabled={selectedCanvasItems.length<3} onClick={()=>distributeSelectedCanvasItems("horizontal")}>Phân bố ngang</button>
+                    <button type="button" disabled={selectedCanvasItems.length<3} onClick={()=>distributeSelectedCanvasItems("vertical")}>Phân bố dọc</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>scaleSelectedCanvasGroup(1.1)}>Phóng to nhóm</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={()=>scaleSelectedCanvasGroup(.9)}>Thu nhỏ nhóm</button>
+                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={toggleSelectedCanvasLocks}>Khóa / mở khóa nhóm</button>
+                  </div>
+                </div>
+                {!selectedCanvasItem&&<small className="canvas-quick-hint">Các công cụ chỉnh sửa đơn và nhóm sẽ mở khi chọn vật thể. Thêm chữ, ảnh, hình dạng và nhãn dán vẫn dùng được bình thường.</small>}
               </section>
               {activeTool === "templates" && <section className="editor-template-shelf">
                 <header className="template-shelf-header"><span>DESIGN COLLECTION</span><h3>Chọn mẫu thiệp</h3><p>Áp dụng phong cách mới cho toàn bộ thiệp, vẫn giữ thông tin sự kiện đã nhập.</p><b>{templateShelfItems.length} mẫu</b></header>
@@ -1984,7 +2003,7 @@ export default function Home() {
                 </div>}
                 <footer className="music-manager-foot">Lưu ý: file nhạc tải lên được lưu trong dữ liệu bản nháp của trình duyệt. Hãy ưu tiên file nhẹ, chất lượng tốt và có quyền sử dụng hợp pháp.</footer>
               </section>}
-              {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
+              {activeTool === "text" && <><section className="image-design-controls"><b>QUẢN LÝ NỘI DUNG CHỮ</b><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
                <section className="image-design-controls canvas-text-format-panel">
                  <b>ĐỊNH DẠNG CHỮ</b>
                  <section className="favorite-text-style-panel" aria-label="Kiểu chữ yêu thích">
