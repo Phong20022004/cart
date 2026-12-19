@@ -17,16 +17,16 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   customObjects: TCustom[];
 };
 
-type HistoryStack<TShape, TGraphic, TBlock, TWidget> = {
-  past: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>[];
+type HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom> = {
+  past: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>[];
   future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>[];
 };
 
 export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never>(
-  capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>,
-  restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>) => void,
+  capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>,
+  restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>) => void,
 ) {
-  const historyRef = useRef<HistoryStack<TShape, TGraphic, TBlock, TWidget>>({ past: [], future: [] });
+  const historyRef = useRef<HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom>>({ past: [], future: [] });
   const lastPushRef = useRef<{ key: string; at: number } | null>(null);
   const [revision, setRevision] = useState(0);
 
