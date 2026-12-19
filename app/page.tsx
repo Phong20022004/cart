@@ -275,6 +275,7 @@ export default function Home() {
       setWidgetNotice("Gói Miễn phí chỉ cho phép thêm tiện ích “"+widget.name+"” một lần trong mỗi thiệp.");
       return;
     }
+    pushCanvasHistory();
     setInsertedWidgets(current=>[...current,{instanceId:"widget-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),widgetId}]);
     setWidgetNotice("Đã thêm tiện ích “"+widget.name+"” vào thiệp.");
   };
@@ -294,6 +295,7 @@ export default function Home() {
     const template=INVITATION_BLOCK_TEMPLATES.find(item=>item.id===templateId);
     if(!template)return;
     if(template.premium){setBlockNotice("Khối này thuộc thư viện trả phí. Hiện CART chưa tích hợp thanh toán/mở khóa Premium.");return;}
+    pushCanvasHistory();
     setInsertedBlocks(current=>[...current,{instanceId:"block-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),templateId}]);
     setBlockNotice("Đã thêm “"+template.name+"” vào cuối nội dung thiệp.");
   };
@@ -343,7 +345,7 @@ export default function Home() {
     undo: undoCanvas,
     redo: redoCanvas,
     clear: clearCanvasHistory,
-  } = useCanvasHistory<CanvasShape, InsertedGraphic>(
+  } = useCanvasHistory<CanvasShape, InsertedGraphic, InsertedInvitationBlock, InsertedInvitationWidget>(
     () => ({
       values: { ...values },
       positions: { ...canvasPositions },
@@ -353,6 +355,8 @@ export default function Home() {
       locked: { ...canvasLocked },
       shapes: [...canvasShapes],
       graphics: [...insertedGraphics],
+      blocks: [...insertedBlocks],
+      widgets: [...insertedWidgets],
     }),
     (snapshot) => {
       setValues(snapshot.values);
@@ -363,6 +367,8 @@ export default function Home() {
       setCanvasLocked(snapshot.locked);
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
+      setInsertedBlocks(snapshot.blocks);
+      setInsertedWidgets(snapshot.widgets);
     },
   );
   useEffect(()=>{
@@ -527,7 +533,7 @@ export default function Home() {
     return () => observer.disconnect();
   }, [selected, previewOpened, weddingMode, layoutMode, graduationLayout]);
 
-  const setField = (key: string, value: string) => { if(values[key]!==value)pushCanvasHistory(); setValues((old) => ({ ...old, [key]: value })); };
+  const setField = (key: string, value: string) => { if(values[key]!==value)pushCanvasHistory("field:"+key); setValues((old) => ({ ...old, [key]: value })); };
   function selectCanvasElement(element:HTMLElement,key:string,kind:"text"|"image"|"shape"|"graphic") {
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     element.classList.add("canvas-item-selected");
@@ -1458,7 +1464,7 @@ export default function Home() {
                       {selected.category !== "anniversary" && <div className="category-inside-footer"><span>WITH JOY & GRATITUDE</span><b>{values.host || selectedCategory.defaultHost}</b><small>MADE WITH CART ✦</small></div>}
                     </>}
                     </InvitationContentPages>
-                    {insertedWidgets.map((entry,index)=>{const widget=INVITATION_WIDGETS.find(item=>item.id===entry.widgetId);if(!widget)return null;const dateValue=values.date||"";const eventDate=dateValue?new Date(dateValue+"T"+(values.time||"00:00")+":00"):null;const validDate=!!eventDate&&!Number.isNaN(eventDate.getTime());const remaining=validDate?Math.max(0,eventDate!.getTime()-countdownNow):0;const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),minutes=Math.floor(remaining%3600000/60000),seconds=Math.floor(remaining%60000/1000);const mapQuery=values.venue||values.venueName||"";const mapHref=values.mapUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapQuery);const youtubeId=(values.videoUrl||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/)?.[1];const phone=values.contactPhone||values.phone||"";const photos=(values.gallery||"").split(",").map((v:string)=>v.trim()).filter(Boolean);const slide=widgetSlideIndex[entry.instanceId]||0;const guestParam=typeof window!=="undefined"?new URLSearchParams(window.location.search).get("guest")||new URLSearchParams(window.location.search).get("to"):"";return <section key={entry.instanceId} className={"inserted-invitation-widget widget-"+widget.id}><button type="button" className="inserted-widget-remove" onClick={()=>setInsertedWidgets(current=>current.filter(item=>item.instanceId!==entry.instanceId))} aria-label={"Xóa "+widget.name}>×</button><span className="inserted-widget-kicker">{widget.category} · {String(index+1).padStart(2,"0")}</span><h3>{widget.name}</h3>
+                    {insertedWidgets.map((entry,index)=>{const widget=INVITATION_WIDGETS.find(item=>item.id===entry.widgetId);if(!widget)return null;const dateValue=values.date||"";const eventDate=dateValue?new Date(dateValue+"T"+(values.time||"00:00")+":00"):null;const validDate=!!eventDate&&!Number.isNaN(eventDate.getTime());const remaining=validDate?Math.max(0,eventDate!.getTime()-countdownNow):0;const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),minutes=Math.floor(remaining%3600000/60000),seconds=Math.floor(remaining%60000/1000);const mapQuery=values.venue||values.venueName||"";const mapHref=values.mapUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapQuery);const youtubeId=(values.videoUrl||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/)?.[1];const phone=values.contactPhone||values.phone||"";const photos=(values.gallery||"").split(",").map((v:string)=>v.trim()).filter(Boolean);const slide=widgetSlideIndex[entry.instanceId]||0;const guestParam=typeof window!=="undefined"?new URLSearchParams(window.location.search).get("guest")||new URLSearchParams(window.location.search).get("to"):"";return <section key={entry.instanceId} className={"inserted-invitation-widget widget-"+widget.id}><button type="button" className="inserted-widget-remove" onClick={()=>{pushCanvasHistory();setInsertedWidgets(current=>current.filter(item=>item.instanceId!==entry.instanceId));}} aria-label={"Xóa "+widget.name}>×</button><span className="inserted-widget-kicker">{widget.category} · {String(index+1).padStart(2,"0")}</span><h3>{widget.name}</h3>
                     {widget.id==="calendar"&&<div className="widget-calendar"><b>{validDate?eventDate!.toLocaleDateString("vi-VN",{month:"long",year:"numeric"}):"Lịch ngày cưới"}</b><div className="widget-calendar-days">{["T2","T3","T4","T5","T6","T7","CN"].map(d=><small key={d}>{d}</small>)}{Array.from({length:validDate?(new Date(eventDate!.getFullYear(),eventDate!.getMonth(),1).getDay()+6)%7:0},(_,i)=><i key={"blank"+i}/>)}{Array.from({length:validDate?new Date(eventDate!.getFullYear(),eventDate!.getMonth()+1,0).getDate():31},(_,i)=><span key={i} className={validDate&&i+1===eventDate!.getDate()?"is-wedding-day":""}>{i+1}</span>)}</div></div>}
                     {widget.id==="countdown"&&<div className="widget-countdown">{[["Ngày",days],["Giờ",hours],["Phút",minutes],["Giây",seconds]].map(([label,value])=><div key={String(label)}><b>{String(value).padStart(2,"0")}</b><small>{label}</small></div>)}</div>}
                     {widget.id==="map"&&<><p>{values.venueName||values.venue||"Vui lòng cập nhật địa điểm tổ chức"}</p>{mapQuery&&<iframe className="widget-map-embed" title="Bản đồ địa điểm tổ chức" loading="lazy" src={"https://www.google.com/maps?q="+encodeURIComponent(mapQuery)+"&output=embed"}/>}<a href={mapHref} target="_blank" rel="noreferrer">⌖ Mở trong Maps ↗</a></>}
@@ -1477,7 +1483,7 @@ export default function Home() {
                     </section>;})}
                     {insertedGraphics.map((entry,index)=>{const sticker=GRAPHIC_STICKERS.find(item=>item.id===entry.stickerId);if(!sticker)return null;return <div key={entry.id} data-canvas-graphic="true" data-canvas-edit-key={entry.id} className={"canvas-inserted-graphic graphic-style-"+sticker.style+(selectedCanvasItem?.key===entry.id?" canvas-item-selected":"")} style={{position:"absolute",left:"50%",top:`${18+(index%8)*8}%`,transform:"translate(-50%,-50%)",color:sticker.color,zIndex:canvasLayers[entry.id]||3,rotate:(canvasRotations[entry.id]||0)+"deg",translate:(canvasPositions[entry.id]?.x||0)+"px "+(canvasPositions[entry.id]?.y||0)+"px"}}>{sticker.glyph}</div>})}
                     {canvasShapes.map((shape,index)=>{const shapeName=({line:"Đường kẻ",rectangle:"Hình chữ nhật",square:"Hình vuông",circle:"Hình tròn",triangle:"Tam giác"} as Record<CanvasShapeType,string>)[shape.type];return <div key={shape.id} data-canvas-shape="true" data-canvas-edit-key={shape.id} aria-label={shapeName} className={"canvas-inserted-shape shape-type-"+shape.type+(selectedCanvasItem?.key===shape.id?" canvas-item-selected":"")} style={{position:"absolute",left:"50%",top:`${35+index*7}%`,marginLeft:-shape.width/2,width:shape.width,height:shape.height,background:shape.color,borderColor:shape.color,"--shape-color":shape.color,zIndex:canvasLayers[shape.id]||2,rotate:(canvasRotations[shape.id]||0)+"deg",translate:(canvasPositions[shape.id]?.x||0)+"px "+(canvasPositions[shape.id]?.y||0)+"px"}}/>})}
-                    {insertedBlocks.map((entry,index)=>{const item=INVITATION_BLOCK_TEMPLATES.find(template=>template.id===entry.templateId);if(!item)return null;const photo=values.coverPhoto||values.photo||"";const title=values.title||"Ngày vui của chúng mình";const couple=(values.bride||"Cô dâu")+" & "+(values.groom||"Chú rể");const date=values.date||"Ngày tổ chức";const venue=values.venue||values.venueName||"Địa điểm sẽ được cập nhật";return <section key={entry.instanceId} className={"inserted-invitation-block block-variant-"+item.variant}><button type="button" className="inserted-block-remove" onClick={()=>setInsertedBlocks(current=>current.filter(block=>block.instanceId!==entry.instanceId))} aria-label={"Xóa khối "+item.name}>×</button><span className="inserted-block-eyebrow">{item.category.toUpperCase()} · {String(index+1).padStart(2,"0")}</span>
+                    {insertedBlocks.map((entry,index)=>{const item=INVITATION_BLOCK_TEMPLATES.find(template=>template.id===entry.templateId);if(!item)return null;const photo=values.coverPhoto||values.photo||"";const title=values.title||"Ngày vui của chúng mình";const couple=(values.bride||"Cô dâu")+" & "+(values.groom||"Chú rể");const date=values.date||"Ngày tổ chức";const venue=values.venue||values.venueName||"Địa điểm sẽ được cập nhật";return <section key={entry.instanceId} className={"inserted-invitation-block block-variant-"+item.variant}><button type="button" className="inserted-block-remove" onClick={()=>{pushCanvasHistory();setInsertedBlocks(current=>current.filter(block=>block.instanceId!==entry.instanceId));}} aria-label={"Xóa khối "+item.name}>×</button><span className="inserted-block-eyebrow">{item.category.toUpperCase()} · {String(index+1).padStart(2,"0")}</span>
                       {item.variant==="photo"||item.variant==="polaroid"||item.variant==="film"?<><h3>{item.name==="Khung ảnh lớn"?"A MOMENT TO REMEMBER":item.name}</h3>{photo?<img src={photo} alt="Ảnh minh họa khối mẫu"/>:<div className="inserted-block-photo-placeholder">＋ Thêm ảnh cưới trong mục Hình ảnh</div>}</>
                       :item.variant==="couple"||item.variant==="pair"||item.variant==="grid"?<><h3>{couple}</h3><div className="inserted-block-photo-grid">{[0,1,2].slice(0,item.variant==="pair"?2:3).map(n=><div key={n}>{photo?<img src={photo} alt={"Ảnh kỷ niệm "+(n+1)}/>:<span>＋ Ảnh {n+1}</span>}</div>)}</div></>
                       :item.variant==="calendar"?<><h3>{title}</h3><div className="inserted-block-calendar"><b>{date}</b><strong>♡</strong><small>{couple}</small></div>{photo&&<img src={photo} alt="Ảnh cưới"/>}</>
