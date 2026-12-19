@@ -77,7 +77,6 @@ const INVITATION_TEXT_GROUPS: {label:string;groups:{key:InvitationTextGroup;labe
   {label:"7. Hộp quà mừng",groups:[{key:"gift",label:"Thông tin hộp quà"}]}
 ];
 
-\n
 function parseGuestCsv(text: string): Array<{name:string;email:string;phone:string;group:string;template:string}> {
   const rows: string[][] = [];
   let row: string[] = [], cell = "", quoted = false;
@@ -248,7 +247,9 @@ export default function Home() {
   const [musicLoopEnabled,setMusicLoopEnabled]=useState(false);
   const [musicShuffleEnabled,setMusicShuffleEnabled]=useState(false);
   const musicPreviewRef=useRef<HTMLAudioElement>(null);
-\n  const [templateShelfCategory,setTemplateShelfCategory]=useState<TemplateShelfCategory>("Tất cả");\n  const [favoriteTemplateIds,setFavoriteTemplateIds]=useState<string[]>([]);\n  const [templateShelfNotice,setTemplateShelfNotice]=useState("");
+
+  const [templateShelfCategory,setTemplateShelfCategory]=useState<TemplateShelfCategory>("Tất cả");
+  const [favoriteTemplateIds,setFavoriteTemplateIds]=useState<string[]>([]);\n  const [templateShelfNotice,setTemplateShelfNotice]=useState("");
   const [blockCategory,setBlockCategory] = useState<"Tất cả"|InvitationBlockCategory>("Tất cả");
   const [insertedBlocks,setInsertedBlocks] = useState<InsertedInvitationBlock[]>([]);
   const [blockNotice,setBlockNotice] = useState("");
