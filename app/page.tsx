@@ -708,7 +708,7 @@ export default function Home() {
     setEditorBackground(template.palette);
     setInvitationTextStyles(DEFAULT_INVITATION_TEXT_STYLES);
     setWeddingTextStyles(DEFAULT_WEDDING_TEXT_STYLES);
-    setCanvasPositions({});setCanvasRotations({});setCanvasLayers({});
+    setCanvasPositions({});setCanvasRotations({});setCanvasLayers({});setCanvasShapes([]);setInsertedGraphics([]);
     setInsertedBlocks([]);setInsertedWidgets([]);
     setSelectedCanvasItem(null);
     setDesignName(template.name+" · "+template.id.toUpperCase());
@@ -997,7 +997,8 @@ export default function Home() {
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
-    if(selectedCanvasItem.kind==="shape"){const shape=canvasShapes.find(item=>item.id===selectedCanvasItem.key);if(shape){element.style.width=shape.width+"px";element.style.height=shape.height+"px";element.style.background=shape.color;}}
+    if(selectedCanvasItem.kind==="graphic"){element.style.width="";element.style.height="";element.style.maxWidth="";}
+    else if(selectedCanvasItem.kind==="shape"){const shape=canvasShapes.find(item=>item.id===selectedCanvasItem.key);if(shape){element.style.width=shape.width+"px";element.style.height=shape.height+"px";element.style.background=shape.color;}}
     else if(selectedCanvasItem.kind==="text"){
       if(editorFontSize) element.style.fontSize=editorFontSize+"px";
       if(editorTextColor) element.style.color=editorTextColor;
