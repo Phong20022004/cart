@@ -344,6 +344,13 @@ export default function Home() {
   type CustomCanvasObject = {id:string;kind:"text"|"image";content:string;label?:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
+  const TYPOGRAPHY_PRESETS: Array<{id:string;name:string;description:string;sample:string;style:CanvasTextStyle}> = [
+    {id:"classic",name:"Cổ điển",description:"Thanh lịch, trang trọng",sample:"The Wedding",style:{fontSize:34,color:"#76515a",fontFamily:"Cormorant Garamond, serif",displayFont:"Cormorant Garamond, serif",fontWeight:"600",textAlign:"center",verticalAlign:"middle",lineHeight:1.25,letterSpacing:1.2,italic:false,underline:false,opacity:1}},
+    {id:"calligraphy",name:"Thư pháp",description:"Mềm mại, lãng mạn",sample:"Forever Love",style:{fontSize:36,color:"#9b6871",fontFamily:" cursive",displayFont:" cursive",fontWeight:"500",textAlign:"center",verticalAlign:"middle",lineHeight:1.3,letterSpacing:.4,italic:true,underline:false,opacity:1}},
+    {id:"minimal",name:"Tối giản",description:"Gọn gàng, hiện đại",sample:"SAVE THE DATE",style:{fontSize:18,color:"#514b49",fontFamily:"Be Vietnam Pro, sans-serif",displayFont:"Be Vietnam Pro, sans-serif",fontWeight:"600",textAlign:"center",verticalAlign:"middle",lineHeight:1.5,letterSpacing:2.4,italic:false,underline:false,opacity:1}},
+    {id:"luxury",name:"Sang trọng",description:"Tông champagne và vàng",sample:"Our Celebration",style:{fontSize:30,color:"#a17b45",fontFamily:"Playfair Display, Georgia, serif",displayFont:"Playfair Display, Georgia, serif",fontWeight:"500",textAlign:"center",verticalAlign:"middle",lineHeight:1.35,letterSpacing:1.1,italic:false,underline:false,opacity:1}},
+    {id:"modern",name:"Hiện đại",description:"Rõ nét, trẻ trung",sample:"Together",style:{fontSize:28,color:"#40566b",fontFamily:"Montserrat, sans-serif",displayFont:"Montserrat, sans-serif",fontWeight:"700",textAlign:"center",verticalAlign:"middle",lineHeight:1.35,letterSpacing:.2,italic:false,underline:false,opacity:1}}
+  ];
   const [favoriteTextStyles,setFavoriteTextStyles]=useState<Record<string,CanvasTextStyle>>({});
   const [favoriteTextStyleName,setFavoriteTextStyleName]=useState("");
   const [selectedFavoriteTextStyle,setSelectedFavoriteTextStyle]=useState("");
@@ -913,6 +920,27 @@ export default function Home() {
     pushCanvasHistory();
     setCanvasTextStyles(old=>({...old,...Object.fromEntries(targets.map(key=>[key,{...style}]))}));
     setSelectedFavoriteTextStyle(name);
+  };
+  const applyTypographyPreset=(presetId:string)=>{
+    const preset=TYPOGRAPHY_PRESETS.find(item=>item.id===presetId);
+    if(!preset)return;
+    const targets=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")
+      ?selectedCanvasItems.map(item=>item.key)
+      :selectedCanvasItem?.kind==="text"?[selectedCanvasItem.key]:[];
+    if(!targets.length)return;
+    pushCanvasHistory();
+    setCanvasTextStyles(old=>({...old,...Object.fromEntries(targets.map(key=>[key,{...preset.style}]))}));
+    setEditorFontSize(preset.style.fontSize);
+    setEditorTextColor(preset.style.color);
+    setEditorFontFamily(preset.style.fontFamily);
+    setEditorDisplayFont(preset.style.displayFont);
+    setEditorFontWeight(preset.style.fontWeight);
+    setTextAlign(preset.style.textAlign);
+    setEditorLineHeight(preset.style.lineHeight);
+    setEditorLetterSpacing(preset.style.letterSpacing);
+    setEditorItalic(preset.style.italic);
+    setEditorUnderline(preset.style.underline);
+    setSelectedFavoriteTextStyle("");
   };
   const deleteFavoriteTextStyle=(name:string)=>{
     setFavoriteTextStyles(old=>{const next={...old};delete next[name];return next;});
@@ -1865,6 +1893,16 @@ export default function Home() {
                      <button type="button" onClick={()=>selectedFavoriteTextStyle&&deleteFavoriteTextStyle(selectedFavoriteTextStyle)} disabled={!selectedFavoriteTextStyle}>Xóa</button>
                    </div>
                    <small>Áp dụng cho ô chữ đang chọn; nếu chọn nhiều ô chữ, kiểu sẽ áp dụng đồng loạt.</small>
+                 </section>
+                 <section className="typography-preset-library" aria-label="Mẫu kiểu chữ có sẵn">
+                   <strong>MẪU KIỂU CHỮ</strong>
+                   <p>Chọn một phong cách để áp dụng cho ô chữ đang chọn hoặc nhóm ô chữ đã chọn.</p>
+                   <div className="typography-preset-grid">
+                     {TYPOGRAPHY_PRESETS.map(preset=><button type="button" className="typography-preset-card" key={preset.id} onClick={()=>applyTypographyPreset(preset.id)} disabled={!((selectedCanvasItem?.kind==="text")||(selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")))} title={"Áp dụng mẫu "+preset.name}>
+                       <span className={"typography-preset-sample preset-"+preset.id} style={{fontFamily:preset.style.displayFont,color:preset.style.color,fontSize:Math.min(preset.style.fontSize,25),fontWeight:preset.style.fontWeight,fontStyle:preset.style.italic?"italic":"normal",letterSpacing:preset.style.letterSpacing}}>{preset.sample}</span>
+                       <b>{preset.name}</b><small>{preset.description}</small>
+                     </button>)}
+                   </div>
                  </section>
                  <section className="custom-text-manager" aria-label="Danh sách ô văn bản">
                    <div className="custom-text-manager-heading"><strong>DANH SÁCH Ô VĂN BẢN</strong><span>{customCanvasObjects.filter(item=>item.kind==="text").length} ô</span></div>
