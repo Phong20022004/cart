@@ -63,6 +63,7 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
             <button type="button" title={locked[item.key] ? "Mở khóa lớp" : "Khóa lớp"} aria-label={locked[item.key] ? "Mở khóa lớp" : "Khóa lớp"} onClick={() => onToggleLocked(item.key)}>{locked[item.key] ? "🔒" : "🔓"}</button>
           </div>
           {renamingKey === item.key && <form className="canvas-layer-rename-form" onSubmit={event => { event.preventDefault(); const next = renameValue.trim(); if (next) onRename(item.key, next.slice(0, 60)); setRenamingKey(null); }}><input autoFocus maxLength={60} value={renameValue} onChange={event => setRenameValue(event.target.value)} aria-label="Tên lớp mới" /><button type="submit">Lưu</button><button type="button" onClick={() => setRenamingKey(null)}>Hủy</button></form>}
+          </div>
         ))}</div>
       )}
       <div className="canvas-layer-footer"><span>{visibleItems.length} lớp · {selectedKeys.length} lớp đang chọn</span><button type="button" onClick={() => { setSearch(""); setFilter("all"); }}>Xóa bộ lọc</button></div>
