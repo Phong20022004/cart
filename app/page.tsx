@@ -543,6 +543,7 @@ export default function Home() {
   const [canvasObjectAnimations,setCanvasObjectAnimations]=useState<Record<string,{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}>>({});
   const [timelinePlaying,setTimelinePlaying]=useState(false);
   const [timelineElapsed,setTimelineElapsed]=useState(0);
+  const timelineElapsedRef=useRef(0);
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
@@ -1187,13 +1188,15 @@ export default function Home() {
       node.style.animationTimingFunction=config.type==="bounce"?"cubic-bezier(.2,.8,.2,1)":"ease";
     });
   },[canvasObjectAnimations,previewOpened,timelineRunToken]);
+  useEffect(()=>{timelineElapsedRef.current=timelineElapsed;},[timelineElapsed]);
   useEffect(()=>{
     if(!timelinePlaying)return;
-    const timer=window.setInterval(()=>setTimelineElapsed(value=>{
-      const next=Math.min(timelineDurationMs,value+50);
-      if(next>=timelineDurationMs){window.clearInterval(timer);setTimelinePlaying(false);}
-      return next;
-    }),50);
+    const timer=window.setInterval(()=>{
+      const next=Math.min(timelineDurationMs,timelineElapsedRef.current+50);
+      timelineElapsedRef.current=next;
+      setTimelineElapsed(next);
+      if(next>=timelineDurationMs)setTimelinePlaying(false);
+    },50);
     return ()=>window.clearInterval(timer);
   },[timelinePlaying,timelineDurationMs]);
   useEffect(()=>{
