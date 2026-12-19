@@ -1125,7 +1125,7 @@ export default function Home() {
       frame.className="canvas-selection-frame canvas-group-selection-frame";
       document.body.appendChild(frame);
       const handles:HTMLElement[]=[];
-      const corners=["top-left","top-right","bottom-left","bottom-right"];
+      const corners=["top-left","top","top-right","right","bottom-right","bottom","bottom-left","left"];
       const getBounds=()=>{
         const rects=entries.map(entry=>entry.node.getBoundingClientRect());
         return {left:Math.min(...rects.map(rect=>rect.left)),top:Math.min(...rects.map(rect=>rect.top)),right:Math.max(...rects.map(rect=>rect.right)),bottom:Math.max(...rects.map(rect=>rect.bottom))};
@@ -1134,9 +1134,11 @@ export default function Home() {
         const bounds=getBounds();
         frame.style.left=bounds.left+"px";frame.style.top=bounds.top+"px";frame.style.width=(bounds.right-bounds.left)+"px";frame.style.height=(bounds.bottom-bounds.top)+"px";
         handles.forEach(handle=>{
-          const corner=handle.dataset.groupResizeHandle||"";
-          handle.style.left=(corner.endsWith("left")?bounds.left:bounds.right)+"px";
-          handle.style.top=(corner.startsWith("top")?bounds.top:bounds.bottom)+"px";
+          const side=handle.dataset.groupResizeHandle||"";
+          const left=side.includes("left")?bounds.left:side.includes("right")?bounds.right:(bounds.left+bounds.right)/2;
+          const top=side.includes("top")?bounds.top:side.includes("bottom")?bounds.bottom:(bounds.top+bounds.bottom)/2;
+          handle.style.left=left+"px";
+          handle.style.top=top+"px";
         });
       };
       const cleanups:Array<()=>void>=[];
@@ -1204,8 +1206,12 @@ export default function Home() {
           pushCanvasHistory();
           const move=(moveEvent:globalThis.PointerEvent)=>{
             const dx=moveEvent.clientX-event.clientX,dy=moveEvent.clientY-event.clientY;
-            const sx=corner.endsWith("left")?-1:1,sy=corner.startsWith("top")?-1:1;
-            const factor=Math.max(.2,Math.min(4,1+Math.max(sx*dx/width,sy*dy/height)));
+            const horizontal=corner==="left"||corner==="right";
+            const vertical=corner==="top"||corner==="bottom";
+            const sx=corner.includes("left")?-1:1,sy=corner.includes("top")?-1:1;
+            const changeX=sx*dx/width,changeY=sy*dy/height;
+            const change=horizontal?changeX:vertical?changeY:Math.abs(changeX)>Math.abs(changeY)?changeX:changeY;
+            const factor=Math.max(.2,Math.min(4,1+change));
             appliedFactor=factor;
             bases.forEach(base=>{
               const itemCenterX=base.rect.left+base.rect.width/2,itemCenterY=base.rect.top+base.rect.height/2;
