@@ -479,3 +479,16 @@
 .canvas-resize-bottom{left:50%;bottom:-7px;transform:translate(-50%,50%);cursor:ns-resize}
 .canvas-resize-bottom-left{left:-8px;bottom:-8px;width:15px;height:15px;border-radius:50%;background:#2563eb;transform:translate(-50%,50%);cursor:nesw-resize}
 .canvas-item-selected{outline:1px solid #4389e8!important;outline-offset:2px}
+
+
+/* Selection frame and transform handles: a single dashed rectangle around any selected object. */
+.canvas-item-selected{outline:none!important;outline-offset:0!important}
+.canvas-selection-frame{position:fixed;z-index:99999;pointer-events:none;border:1px dashed #2878e8;box-sizing:border-box;background:transparent}
+.canvas-resize-handle{position:absolute;z-index:2;display:block;width:10px;height:10px;border:1px solid #2878e8;border-radius:2px;background:#fff;box-shadow:0 0 0 1px #fff;touch-action:none;pointer-events:auto}
+.canvas-resize-left{left:0;top:50%;transform:translate(-50%,-50%);cursor:ew-resize}
+.canvas-resize-right{left:100%;top:50%;transform:translate(-50%,-50%);cursor:ew-resize}
+.canvas-resize-top{left:50%;top:0;transform:translate(-50%,-50%);cursor:ns-resize}
+.canvas-resize-bottom{left:50%;top:100%;transform:translate(-50%,-50%);cursor:ns-resize}
+.canvas-resize-bottom-left{left:0;top:100%;width:14px;height:14px;border-radius:50%;background:#2878e8;transform:translate(-50%,-50%);cursor:nesw-resize}
+.canvas-selection-delete{position:absolute;right:0;top:0;transform:translate(50%,-50%);width:22px;height:22px;padding:0;border:1px solid #fff;border-radius:50%;background:#e5484d;color:#fff;font:700 17px/19px Arial,sans-serif;pointer-events:auto;cursor:pointer;box-shadow:0 1px 5px #0003}
+.canvas-selection-delete:hover{background:#c92d38}
