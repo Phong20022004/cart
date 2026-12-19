@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = never> = {
   values: Record<string, string>;
   positions: Record<string, { x: number; y: number }>;
+  graphicSizes: Record<string, number>;
   rotations: Record<string, number>;
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
