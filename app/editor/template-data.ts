@@ -19,7 +19,7 @@ export type Template = {
   style: number; palette: string; featured: boolean; premium: boolean; weddingMode?: WeddingMode;
 };
 
-export const categories: CategoryInfo[] = [
+export const categories = ([
   { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Phong & Thảo",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
@@ -165,7 +165,7 @@ export const categories: CategoryInfo[] = [
       { key: "contact", label: "Thông tin liên hệ / RSVP", placeholder: "Email hoặc số điện thoại..." },
       { key: "audio", label: "Nhạc nền (URL audio)", placeholder: "https://..." },
     ] },
-].filter((category) => ["wedding", "birthday", "graduation", "anniversary", "event", "congratulations"].includes(category.id));
+] as CategoryInfo[]).filter((category) => ["wedding", "birthday", "graduation", "anniversary", "event", "congratulations"].includes(category.id));
 
 export const SUPPLEMENTAL_DEMO_IMAGES = [
   "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
