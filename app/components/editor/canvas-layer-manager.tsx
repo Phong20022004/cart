@@ -22,6 +22,7 @@ type Props = {
   onCreateGroup: (keys: string[]) => void;
   onAssignToGroup: (keys: string[], groupId: string) => void;
   onRemoveFromGroup: (keys: string[]) => void;
+  onMergeGroups: (sourceGroupId: string, targetGroupId: string) => void;
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
   locked: Record<string, boolean>;
@@ -31,7 +32,7 @@ type Props = {
   onMoveLayer: (key: string, direction: -1 | 1) => void;
 };
 
-export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
+export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, onMergeGroups, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "visible" | "hidden" | "locked">("all");
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
@@ -68,7 +69,7 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
         <button type="button" className={filter === "hidden" ? "active" : ""} onClick={() => setFilter("hidden")}>Đang ẩn</button>
         <button type="button" className={filter === "locked" ? "active" : ""} onClick={() => setFilter("locked")}>Đang khóa</button>
       </div>
-      <small className="canvas-layer-help">Chọn vật thể rồi tạo nhóm mới, chuyển vào nhóm có sẵn hoặc bỏ khỏi nhóm.</small>
+      <small className="canvas-layer-help">Kéo vật thể vào tiêu đề nhóm để chuyển nhanh. Kéo một nhóm vào nhóm khác để gộp nhóm.</small>
       <div className="canvas-layer-group-tools">
         <button type="button" disabled={selectedKeys.length < 2} onClick={() => onCreateGroup(selectedKeys)}>＋ Tạo nhóm từ lựa chọn</button>
         <div className="canvas-layer-group-assign">
@@ -83,7 +84,7 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
       {visibleItems.length === 0 ? <p className="canvas-layer-empty">{items.length === 0 ? "Chưa nhận diện được vật thể nào trên thiệp." : "Không tìm thấy vật thể phù hợp."}</p> : (
         <div className="canvas-layer-list">
           {groupedEntries.map(entry => entry.type === "group" ? (
-            <div className="canvas-layer-group" key={"group-" + entry.groupId}>
+            <div className={"canvas-layer-group " + (dragKey === "group:" + entry.groupId ? "is-dragging" : "")} key={"group-" + entry.groupId} draggable onDragStart={event => { setDragKey("group:" + entry.groupId); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", "group:" + entry.groupId); }} onDragOver={event => { if (dragKey && dragKey !== "group:" + entry.groupId) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; } }} onDrop={event => { event.preventDefault(); const source = dragKey || event.dataTransfer.getData("text/plain"); if (source.startsWith("group:")) { const sourceGroupId = source.slice(6); if (sourceGroupId !== entry.groupId) onMergeGroups(sourceGroupId,entry.groupId); } else if (source) onAssignToGroup([source],entry.groupId); setDragKey(null); }} onDragEnd={() => setDragKey(null)}>
               <button type="button" className="canvas-layer-group-toggle" onClick={() => setCollapsedGroups(current => ({ ...current, [entry.groupId]: !current[entry.groupId] }))}>
                 <span>{collapsedGroups[entry.groupId] ? "▸" : "▾"}</span><b>{groupNames[entry.groupId] || "Nhóm vật thể"}</b><small>{entry.members.length} lớp</small>
               </button>
