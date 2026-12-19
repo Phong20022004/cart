@@ -2068,6 +2068,25 @@ export default function Home() {
                     <label>Số lần lặp<input type="number" min="1" max="10" step="1" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])||!canvasObjectAnimations[selectedCanvasItem.key]||canvasObjectAnimations[selectedCanvasItem.key].type==="none"} value={selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]?.iterations??1:1} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-animation:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectAnimations(old=>({...old,[selectedCanvasItem.key]:{type:old[selectedCanvasItem.key]?.type||"fade",duration:old[selectedCanvasItem.key]?.duration??700,delay:old[selectedCanvasItem.key]?.delay??0,iterations:Math.max(1,Math.min(10,Number(e.target.value)||1))}}))}/></label>
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectAnimations[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectAnimations(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Xóa hiệu ứng riêng</button>
+                  <div className="canvas-object-border-controls" aria-label="Dòng thời gian hoạt ảnh">
+                    <b>TIMELINE · TRÌNH TỰ XUẤT HIỆN</b>
+                    <small>Các thanh được sắp xếp theo thời điểm bắt đầu dự kiến. Chọn vật thể trong danh sách lớp để chỉnh thông số.</small>
+                    <div style={{display:"grid",gap:8,marginTop:10}}>
+                      {canvasLayerItems.filter(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none").map(item=>({item,animation:canvasObjectAnimations[item.key]})).sort((a,b)=>(a.animation.delay+(a.animation.order-1)*a.animation.stagger)-(b.animation.delay+(b.animation.order-1)*b.animation.stagger)).map(({item,animation})=>{
+                        const start=animation.delay+(animation.order-1)*animation.stagger;
+                        const duration=Math.max(100,animation.duration||700);
+                        const total=Math.max(1000,...canvasLayerItems.filter(layer=>(canvasObjectAnimations[layer.key]?.type||"none")!=="none").map(layer=>{const value=canvasObjectAnimations[layer.key];return value.delay+(value.order-1)*value.stagger+value.duration;}));
+                        return <div key={item.key} style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(120px,2fr) 62px",gap:8,alignItems:"center",fontSize:12}}>
+                          <span title={item.label} style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.label}</span>
+                          <div style={{height:12,background:"rgba(160,130,110,.12)",borderRadius:20,position:"relative",overflow:"hidden"}}>
+                            <span style={{position:"absolute",left:(start/total*100)+"%",width:Math.max(2,duration/total*100)+"%",top:0,bottom:0,borderRadius:20,background:"linear-gradient(90deg,#c89c83,#9e6b70)"}}/>
+                          </div>
+                          <span style={{textAlign:"right",fontVariantNumeric:"tabular-nums"}}>{(start/1000).toFixed(2)}s</span>
+                        </div>;
+                      })}
+                      {!canvasLayerItems.some(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none")&&<small>Chưa có vật thể nào được gán hiệu ứng.</small>}
+                    </div>
+                  </div>
                   <small>Hiệu ứng chạy khi thiệp được mở; thiết bị bật giảm chuyển động sẽ tự tắt hoạt ảnh.</small>
                 </div>
                 <div className="canvas-object-border-controls" aria-label="Đổ bóng vật thể">
