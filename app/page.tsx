@@ -1202,6 +1202,33 @@ export default function Home() {
   },[canvasObjectAnimations,canvasObjectAnimationExtras,previewOpened,timelineRunToken]);
   useEffect(()=>{timelineElapsedRef.current=timelineElapsed;},[timelineElapsed]);
   useEffect(()=>{
+    document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{
+      const key=node.dataset.canvasEditKey||"";
+      const frames=[...(canvasObjectKeyframes[key]||[])].sort((a,b)=>a.time-b.time);
+      if(!frames.length)return;
+      let before=frames[0],after=frames[frames.length-1];
+      if(timelineElapsed<=frames[0].time){before=after=frames[0];}
+      else if(timelineElapsed>=frames[frames.length-1].time){before=after=frames[frames.length-1];}
+      else{
+        for(let index=0;index<frames.length-1;index++){
+          if(timelineElapsed>=frames[index].time&&timelineElapsed<=frames[index+1].time){before=frames[index];after=frames[index+1];break;}
+        }
+      }
+      const span=after.time-before.time;
+      const raw=span>0?(timelineElapsed-before.time)/span:0;
+      const progress=Math.max(0,Math.min(1,raw));
+      const smooth=progress*progress*(3-2*progress);
+      const mix=(a:number,b:number)=>a+(b-a)*smooth;
+      const x=mix(before.x,after.x),y=mix(before.y,after.y);
+      const rotation=mix(before.rotation,after.rotation);
+      const opacity=mix(before.opacity,after.opacity);
+      node.style.translate=x+"px "+y+"px";
+      node.style.rotate=rotation+"deg";
+      node.style.opacity=String(Math.max(0,Math.min(1,opacity)));
+    });
+  },[timelineElapsed,canvasObjectKeyframes,previewOpened]);
+
+  useEffect(()=>{
     if(!timelinePlaying)return;
     const timer=window.setInterval(()=>{
       const next=Math.min(timelineDurationMs,timelineElapsedRef.current+50);
