@@ -2373,6 +2373,41 @@ export default function Home() {
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CART_guest_invitation_mapping.csv";a.click();URL.revokeObjectURL(url);
   }
 
+  function exportGuestInviteHistory() {
+    if (!guestInviteHistory.length) {
+      window.alert("Chưa có lịch sử xử lý lời mời để xuất.");
+      return;
+    }
+    const actionLabels:Record<GuestInviteHistoryEntry["action"],string>={
+      "queue-started":"Thêm vào hàng đợi",
+      "share-opened":"Mở trình chia sẻ (chưa xác nhận gửi)",
+      "sent-confirmed":"Người dùng xác nhận đã gửi",
+      "skipped":"Bỏ qua khách này",
+      "queue-stopped":"Dừng hàng đợi"
+    };
+    const header=["Thời gian","Mã khách","Tên khách","Hoạt động","Chi tiết"];
+    const lines=[header,...guestInviteHistory.map(entry=>[
+      new Date(entry.createdAt).toISOString(),
+      entry.guestId,
+      entry.guestName,
+      actionLabels[entry.action],
+      entry.detail
+    ])];
+    // Chặn CSV formula injection từ tên khách và nội dung hoạt động.
+    const safeCsvCell=(value:unknown)=>{
+      const cell=String(value??"");
+      return /^[\\s]*[=+@-]/.test(cell)?"'"+cell:cell;
+    };
+    const csv="\\uFEFF"+lines.map(line=>line.map(value=>'"'+safeCsvCell(value).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="CART_guest_invitation_history.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function closeEditor() {
     if(selected && draftHydratedFor===selected.id) {
       try { await persistCurrentDraft(false); }
@@ -3188,7 +3223,7 @@ export default function Home() {
                   </section>}
 
                   <details className="guest-invite-history" style={{border:"1px solid #eadfda",borderRadius:12,padding:12,margin:"12px 0",background:"#fff"}}><summary style={{cursor:"pointer",fontWeight:700}}>LỊCH SỬ XỬ LÝ LỜI MỜI · {guestInviteHistory.length} hoạt động</summary>{guestInviteHistory.length?<div style={{maxHeight:260,overflowY:"auto",marginTop:10}}><ol style={{paddingLeft:22,margin:0}}>{guestInviteHistory.slice(0,100).map(entry=><li key={entry.id} style={{padding:"6px 0"}}><b>{entry.guestName}</b> · {entry.action==="queue-started"?"Thêm vào hàng đợi":entry.action==="share-opened"?"Mở trình chia sẻ":entry.action==="sent-confirmed"?"Xác nhận đã gửi":entry.action==="skipped"?"Bỏ qua":"Dừng hàng đợi"}<small style={{display:"block",opacity:.7}}>{new Date(entry.createdAt).toLocaleString("vi-VN")} · {entry.detail}</small></li>)}</ol></div>:<p className="guest-privacy-note">Chưa có hoạt động. Lịch sử sẽ được lưu cùng bản nháp hiện tại trên trình duyệt.</p>}</details>
-                  <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button></div>
+                  <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button><button type="button" onClick={exportGuestInviteHistory}>↓ Xuất lịch sử CSV</button></div></div>
                    <div className="guest-tracking-summary"><span><b>{guestRows.filter(g=>g.sentStatus==="Đã gửi").length}</b> Đã gửi</span><span><b>{guestRows.filter(g=>g.openedStatus==="Đã mở").length}</b> Đã mở</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Tham dự").length}</b> Tham dự</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Không tham dự").length}</b> Không tham dự</span></div>
                   <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp dùng chung</th><th>Lời chào cá nhân hóa</th><th>Đường dẫn mở thiệp</th><th>Đã gửi</th><th>Đã mở</th><th>Xác nhận tham dự</th><th></th></tr></thead><tbody>
                     {guestRows.map(guest=><tr key={guest.id}><td><label style={{display:"inline-flex",alignItems:"center",gap:6}}><input type="checkbox" aria-label={"Chọn lời mời cho "+guest.name} checked={selectedGuestIds.includes(guest.id)} onChange={event=>setSelectedGuestIds(old=>event.target.checked?[...old.filter(id=>id!==guest.id),guest.id]:old.filter(id=>id!==guest.id))}/><b>{guest.name}</b></label></td><td>{guest.email||"—"}<small>{guest.phone}</small></td><td>{guest.group||"—"}</td><td><span className="guest-shared-template">{selected?.name || templates.find(t=>t.id===guest.templateId)?.name || guest.templateId}</span><small>Đồng bộ toàn bộ khách</small></td><td className="guest-greeting-cell">{personalizedGreeting(guest.name)}</td><td><span className="guest-link-pending">Link xem trước</span><small>Mã: {guest.inviteCode}</small><button type="button" className="guest-copy-link" onClick={()=>void copyGuestPreviewLink(guest)}>Sao chép link riêng</button></td><td><select aria-label={"Trạng thái gửi "+guest.name} value={guest.sentStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,sentStatus:e.target.value as GuestRecord["sentStatus"]}:item))}><option>Chưa gửi</option><option>Đã gửi</option></select></td><td><select aria-label={"Trạng thái mở "+guest.name} value={guest.openedStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,openedStatus:e.target.value as GuestRecord["openedStatus"]}:item))}><option>Chưa mở</option><option>Đã mở</option></select></td><td><select aria-label={"Xác nhận tham dự "+guest.name} value={guest.rsvpStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,rsvpStatus:e.target.value as GuestRecord["rsvpStatus"]}:item))}><option>Chưa phản hồi</option><option>Tham dự</option><option>Không tham dự</option></select></td><td><button type="button" className="guest-remove" aria-label={"Xóa "+guest.name} onClick={()=>setGuestRows(old=>old.filter(item=>item.id!==guest.id))}>×</button></td></tr>)}
