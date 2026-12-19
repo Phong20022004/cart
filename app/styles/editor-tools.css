@@ -628,5 +628,6 @@
   min-height:720px!important;background:#fff!important;background-image:none!important;
   border:0!important;box-shadow:none!important;
 }
-.preview-card.is-empty-canvas>*{display:none!important}
+.preview-card.is-empty-canvas>*,
+.preview-card.is-empty-canvas::before,.preview-card.is-empty-canvas::after{display:none!important}
 .preview-stage:has(.preview-card.is-empty-canvas) .invitation-atmosphere{display:none!important}
