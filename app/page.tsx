@@ -101,7 +101,9 @@ const INVITATION_WIDGETS:InvitationWidget[] = [
 ];
 type InsertedInvitationWidget = {instanceId:string;widgetId:string};
 
-type Template = {
+type TemplateShelfCategory = "Tất cả"|"Thiệp cưới"|"Thiệp sinh nhật"|"Thiệp tốt nghiệp"|"Sự kiện"|"Kỷ niệm"|"Lời chúc"|"Khác"|"Yêu thích";
+const TEMPLATE_SHELF_CATEGORIES:TemplateShelfCategory[]=["Tất cả","Thiệp cưới","Thiệp sinh nhật","Thiệp tốt nghiệp","Sự kiện","Kỷ niệm","Lời chúc","Khác","Yêu thích"];
+\ntype Template = {
   id: string; category: CategoryId; name: string; description: string;
   style: number; palette: string; featured: boolean; premium: boolean; weddingMode?: WeddingMode;
 };
@@ -613,7 +615,7 @@ export default function Home() {
   const [autoScroll, setAutoScroll] = useState(false);
   const previewScrollRef = useRef<HTMLDivElement>(null);
   const [fontScale, setFontScale] = useState(1);
-  const [activeTool, setActiveTool] = useState("text");
+  const [activeTool, setActiveTool] = useState("text");\n  const [templateShelfCategory,setTemplateShelfCategory]=useState<TemplateShelfCategory>("Tất cả");\n  const [favoriteTemplateIds,setFavoriteTemplateIds]=useState<string[]>([]);\n  const [templateShelfNotice,setTemplateShelfNotice]=useState("");
   const [blockCategory,setBlockCategory] = useState<"Tất cả"|InvitationBlockCategory>("Tất cả");
   const [insertedBlocks,setInsertedBlocks] = useState<InsertedInvitationBlock[]>([]);
   const [blockNotice,setBlockNotice] = useState("");
@@ -643,6 +645,35 @@ export default function Home() {
     setBlockNotice("Đã thêm “"+template.name+"” vào cuối nội dung thiệp.");
   };
 
+  useEffect(()=>{try{const saved=window.localStorage.getItem("cart-favorite-templates");if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))setFavoriteTemplateIds(parsed.filter((id):id is string=>typeof id==="string"));}}catch{}},[]);
+  useEffect(()=>{try{window.localStorage.setItem("cart-favorite-templates",JSON.stringify(favoriteTemplateIds));}catch{}},[favoriteTemplateIds]);
+  const toggleFavoriteTemplate=(id:string)=>setFavoriteTemplateIds(current=>current.includes(id)?current.filter(item=>item!==id):[...current,id]);
+  const templateShelfItems=templates.filter(item=>{
+    if(templateShelfCategory==="Yêu thích")return favoriteTemplateIds.includes(item.id);
+    if(templateShelfCategory==="Tất cả")return true;
+    if(templateShelfCategory==="Thiệp cưới")return item.category==="wedding"||item.category==="engagement";
+    if(templateShelfCategory==="Thiệp sinh nhật")return item.category==="birthday"||item.category==="first-birthday";
+    if(templateShelfCategory==="Thiệp tốt nghiệp")return item.category==="graduation";
+    if(templateShelfCategory==="Sự kiện")return item.category==="event"||item.category==="grand-opening";
+    if(templateShelfCategory==="Kỷ niệm")return item.category==="anniversary";
+    if(templateShelfCategory==="Lời chúc")return item.category==="congratulations"||item.category==="longevity";
+    return item.category==="housewarming";
+  });
+  const applyTemplateToCurrent=(template:Template)=>{
+    if(!selected)return;
+    if(template.premium){setTemplateShelfNotice("Mẫu này thuộc gói Trả phí. Hiện CART chưa tích hợp thanh toán/mở khóa Premium.");return;}
+    setSelected(template);
+    setLayoutMode(template.category==="wedding"?"save-date":template.category==="graduation"?"editorial":"classic");
+    setGraduationLayout("editorial");
+    setEditorBackground(template.palette);
+    setInvitationTextStyles(DEFAULT_INVITATION_TEXT_STYLES);
+    setWeddingTextStyles(DEFAULT_WEDDING_TEXT_STYLES);
+    setCanvasPositions({});setCanvasRotations({});setCanvasLayers({});
+    setInsertedBlocks([]);setInsertedWidgets([]);
+    setSelectedCanvasItem(null);
+    setDesignName(template.name+" · "+template.id.toUpperCase());
+    setTemplateShelfNotice("Đã áp dụng mẫu mới. Tên, ngày cưới, địa điểm và nội dung sự kiện được giữ nguyên; bố cục, phong cách và các khối chèn thêm đã được làm mới.");
+  };
   const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
   const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement}|null>(null);
   const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
@@ -1180,9 +1211,23 @@ export default function Home() {
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
           <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" onClick={undoCanvas} disabled={!canvasHistoryRef.current.past.length} title="Hoàn tác (Ctrl/Cmd+Z)">↶ Hoàn tác</button><button className="studio-icon-button" onClick={redoCanvas} disabled={!canvasHistoryRef.current.future.length} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,editorFontFamily,editorDisplayFont,editorFontWeight,editorBackground,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,openingEffect,insertedBlocks,insertedWidgets}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>💾 Lưu nháp</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
-          <div className="studio-toolrail">{[["text","T","Chữ"],["image","▧","Hình ảnh"],["layers","▤","Lớp"],["blocks","▦","Khối mẫu"],["graphics","✿","Đồ họa"],["effects","✧","Hiệu ứng"],["music","♫","Âm thanh"],["widgets","⊞","Tiện ích"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
+          <div className="studio-toolrail">{[["templates","▧","Mẫu"],["text","T","Chữ"],["image","▧","Hình ảnh"],["layers","▤","Lớp"],["blocks","▦","Khối mẫu"],["graphics","✿","Đồ họa"],["effects","✧","Hiệu ứng"],["music","♫","Âm thanh"],["widgets","⊞","Tiện ích"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
-            <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa, hình khối & nền",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
+            <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa, hình khối & nền",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
+              {activeTool === "templates" && <section className="editor-template-shelf">
+                <header className="template-shelf-header"><span>DESIGN COLLECTION</span><h3>Chọn mẫu thiệp</h3><p>Áp dụng phong cách mới cho toàn bộ thiệp, vẫn giữ thông tin sự kiện đã nhập.</p><b>{templateShelfItems.length} mẫu</b></header>
+                <nav className="template-shelf-filters">{TEMPLATE_SHELF_CATEGORIES.map(category=><button type="button" key={category} onClick={()=>{setTemplateShelfCategory(category);setTemplateShelfNotice("");}} className={templateShelfCategory===category?"active":""}>{category}{category==="Yêu thích"?" ♥":""}</button>)}</nav>
+                <div className="editor-template-grid">{templateShelfItems.map(item=>{const cat=categories.find(c=>c.id===item.category)!;const favorite=favoriteTemplateIds.includes(item.id);return <article className="editor-template-card" key={item.id}>
+                  <div className={"editor-template-art editor-template-art-"+item.category+" editor-template-art-"+(item.style%8)} style={{"--template-paper":item.palette,"--template-accent":palettes[item.style%palettes.length][1]} as CSSProperties}>
+                    <button type="button" className={"template-favorite-heart "+(favorite?"is-favorite":"")} onClick={()=>toggleFavoriteTemplate(item.id)} aria-label={favorite?"Bỏ yêu thích":"Thêm vào yêu thích"}>{favorite?"♥":"♡"}</button>
+                    <span className="editor-template-art-kicker">{cat.subtitle}</span><span className="editor-template-art-flower">{["❀","✦","❧","✿","◇","❋","♡","✧"][item.style%8]}</span><strong>{item.name}</strong><i>{item.category==="wedding"?"Save the Date":item.category==="birthday"?"A day to remember":item.category==="graduation"?"The next chapter":item.category==="anniversary"?"Forever & always":"You are invited"}</i><small>{item.category==="wedding"?"2026 · WITH LOVE":"A SPECIAL MOMENT"}</small>
+                    {item.premium&&<span className="template-premium-ribbon">TRẢ PHÍ</span>}
+                  </div>
+                  <div className="editor-template-card-info"><b title={item.name}>{item.name}</b><small>{cat.subtitle} · {item.id.toUpperCase()}</small><button type="button" disabled={item.premium} onClick={()=>applyTemplateToCurrent(item)}>{item.premium?"Mẫu trả phí":"Áp dụng mẫu"}</button></div>
+                </article>;})}</div>
+                {templateShelfItems.length===0&&<div className="template-shelf-empty">Chưa có mẫu yêu thích. Nhấn ♡ trên mẫu để lưu vào đây.</div>}
+                {templateShelfNotice&&<p className="template-shelf-notice">{templateShelfNotice}</p>}
+              </section>}
               {activeTool === "text" && <>
                 {selectedCanvasItem?.kind==="text" && <div className="canvas-selection-inspector"><b>ĐANG CHỌN CHỮ TRÊN THIỆP</b><span>{selectedCanvasItem.label}</span><label>Nội dung · nhấp đúp vào chữ trên thiệp để sửa tại chỗ</label>{MULTILINE_FIELDS.has(selectedCanvasItem.key)?<textarea rows={3} value={values[selectedCanvasItem.key]??""} onChange={e=>setField(selectedCanvasItem.key,e.target.value)}/>:<input value={values[selectedCanvasItem.key]??""} onChange={e=>setField(selectedCanvasItem.key,e.target.value)}/>}<button type="button" className="secondary-action" onClick={()=>{selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");selectedCanvasElementRef.current=null;setSelectedCanvasItem(null);}}>Bỏ chọn</button><div className="canvas-transform-controls"><label>Góc xoay · {canvasRotations[selectedCanvasItem.key]||0}°</label><input aria-label="Xoay đối tượng đã chọn" type="range" min="-180" max="180" step="1" value={canvasRotations[selectedCanvasItem.key]||0} onPointerDown={pushCanvasHistory} onChange={e=>setCanvasRotations(old=>({...old,[selectedCanvasItem.key]:Number(e.target.value)}))}/><div className="canvas-layer-actions"><button type="button" onClick={()=>{pushCanvasHistory();setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.min(999,(old[selectedCanvasItem.key]||1)+1)}));}}>Đưa lên trước ↑</button><button type="button" onClick={()=>{pushCanvasHistory();setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.max(0,(old[selectedCanvasItem.key]||1)-1)}));}}>Đưa ra sau ↓</button><button type="button" onClick={()=>{pushCanvasHistory();setCanvasRotations(old=>({...old,[selectedCanvasItem.key]:0}));setCanvasPositions(old=>({...old,[selectedCanvasItem.key]:{x:0,y:0}}));setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:1}));if(selectedCanvasElementRef.current)selectedCanvasElementRef.current.style.translate="0px 0px";}}>Đặt lại vị trí</button></div></div></div>}<nav className="editor-page-tabs" aria-label="Chọn trang thiệp">{EDITOR_PAGES.map(page=><button type="button" key={page.number} className={editorPage===page.number?"active":""} onClick={()=>setEditorPage(page.number)}><span>0{page.number}</span><small>{page.label}</small></button>)}</nav><div className="editor-page-heading"><b>MỤC {editorPage} · {EDITOR_PAGES[editorPage-1].label.toUpperCase()}</b><small>Chỉ hiển thị nội dung thuộc nhóm này.</small></div><section className="editor-category-intro"><span>THÔNG TIN CHÍNH CỦA THIỆP</span><p>{EDITOR_COPY[selected.category]?.intro}</p></section>
                 {editorPage===1 && <><label htmlFor="inv-title">{EDITOR_COPY[selected.category]?.title}</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} placeholder={selectedCategory.defaultTitle} />
