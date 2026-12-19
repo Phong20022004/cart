@@ -891,16 +891,24 @@ export default function Home() {
 
   const updateSelectedTextStyle=(patch:Partial<CanvasTextStyle>)=>{
     if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
-    const key=selectedCanvasItem.key;
-    pushCanvasHistory("text-style:"+key);
-    const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:canvasTextStyles[key]?.opacity??1};
-    setCanvasTextStyles(current=>({...current,[key]:{...baseStyle,...current[key],...patch}}));
+    const multiText=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text");
+    const keys=multiText?selectedCanvasItems.map(item=>item.key):[selectedCanvasItem.key];
+    pushCanvasHistory("text-style:"+keys.join("|"));
+    setCanvasTextStyles(current=>{
+      const next={...current};
+      keys.forEach(key=>{
+        const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:"top",lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:1};
+        next[key]={...baseStyle,...current[key],...patch};
+      });
+      return next;
+    });
     if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);
     if(patch.color!==undefined)setEditorTextColor(patch.color);
     if(patch.fontFamily!==undefined)setEditorFontFamily(patch.fontFamily);
     if(patch.displayFont!==undefined)setEditorDisplayFont(patch.displayFont);
     if(patch.fontWeight!==undefined)setEditorFontWeight(patch.fontWeight);
     if(patch.textAlign!==undefined)setTextAlign(patch.textAlign);
+    if(patch.verticalAlign!==undefined){}
     if(patch.lineHeight!==undefined)setEditorLineHeight(patch.lineHeight);
     if(patch.letterSpacing!==undefined)setEditorLetterSpacing(patch.letterSpacing);
     if(patch.italic!==undefined)setEditorItalic(patch.italic);
@@ -2002,6 +2010,15 @@ export default function Home() {
             </div>
             <div className="preview-column">
               <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>
+              {selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")&&<div className="canvas-multi-text-toolbar" role="toolbar" aria-label="Định dạng nhiều ô chữ">
+                <strong>ĐỊNH DẠNG {selectedCanvasItems.length} Ô CHỮ</strong>
+                <label>Cỡ chữ <input aria-label="Cỡ chữ cho các ô đang chọn" type="number" min="8" max="120" value={editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/></label>
+                <label>Màu chữ <input aria-label="Màu chữ cho các ô đang chọn" type="color" value={editorTextColor} onChange={e=>updateSelectedTextStyle({color:e.target.value})}/></label>
+                <label>Độ đậm <select aria-label="Độ đậm cho các ô đang chọn" value={editorFontWeight} onChange={e=>updateSelectedTextStyle({fontWeight:e.target.value})}><option value="300">Mỏng</option><option value="400">Thường</option><option value="500">Vừa</option><option value="600">Đậm vừa</option><option value="700">Đậm</option></select></label>
+                <label>Căn chữ <select aria-label="Căn chữ cho các ô đang chọn" value={textAlign} onChange={e=>updateSelectedTextStyle({textAlign:e.target.value as "left"|"center"|"right"})}><option value="left">Trái</option><option value="center">Giữa</option><option value="right">Phải</option></select></label>
+                <button type="button" onClick={()=>updateSelectedTextStyle({italic:!editorItalic})} aria-pressed={editorItalic}>Nghiêng</button>
+                <button type="button" onClick={()=>updateSelectedTextStyle({underline:!editorUnderline})} aria-pressed={editorUnderline}>Gạch chân</button>
+              </div>}
               {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><button type="button" onClick={groupSelectedCanvasItems} disabled={selectedCanvasItems.length<2}>Nhóm</button><button type="button" onClick={()=>scaleSelectedCanvasGroup(.9)} disabled={selectedCanvasItems.length<2}>Thu nhỏ nhóm</button><button type="button" onClick={()=>scaleSelectedCanvasGroup(1.1)} disabled={selectedCanvasItems.length<2}>Phóng to nhóm</button><button type="button" onClick={ungroupSelectedCanvasItems} disabled={!selectedCanvasItems.some(item=>canvasGroups[item.key])}>Tách nhóm</button><span>Phân bố:</span><button type="button" onClick={()=>distributeSelectedCanvasItems("horizontal")} disabled={selectedCanvasItems.length<3}>Ngang đều</button><button type="button" onClick={()=>distributeSelectedCanvasItems("vertical")} disabled={selectedCanvasItems.length<3}>Dọc đều</button><button type="button" onClick={toggleSelectedCanvasLocks}>{selectedCanvasItems.every(item=>canvasLocked[item.key])?"Mở khóa nhóm":"Khóa nhóm"}</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onPointerDown={event=>{if(!particleEffectsEnabled||!event.isPrimary)return;const rect=event.currentTarget.getBoundingClientRect();setTapBurst({x:Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100)),y:Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100)),id:Date.now()});}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-theme={particleTheme === "auto" ? selected.category : particleTheme} data-style={selected.style} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
