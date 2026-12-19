@@ -631,3 +631,21 @@
 .preview-card.is-empty-canvas>*,
 .preview-card.is-empty-canvas::before,.preview-card.is-empty-canvas::after{display:none!important}
 .preview-stage:has(.preview-card.is-empty-canvas) .invitation-atmosphere{display:none!important}
+
+/* Eight resize directions for every individually selected canvas element. */
+.canvas-resize-top-left,.canvas-resize-bottom-right{cursor:nwse-resize!important}
+.canvas-resize-top-right,.canvas-resize-bottom-left{cursor:nesw-resize!important}
+.canvas-resize-top,.canvas-resize-bottom{cursor:ns-resize!important}
+.canvas-resize-left,.canvas-resize-right{cursor:ew-resize!important}
+.canvas-resize-top-left,.canvas-resize-top-right,
+.canvas-resize-bottom-left,.canvas-resize-bottom-right{
+  width:12px!important;height:12px!important;border-radius:3px!important;
+}
+.canvas-resize-top-left{left:0!important;top:0!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-top-right{left:100%!important;top:0!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-bottom-left{left:0!important;top:100%!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-bottom-right{left:100%!important;top:100%!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-top{left:50%!important;top:0!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-bottom{left:50%!important;top:100%!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-left{left:0!important;top:50%!important;transform:translate(-50%,-50%)!important}
+.canvas-resize-right{left:100%!important;top:50%!important;transform:translate(-50%,-50%)!important}
