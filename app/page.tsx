@@ -281,7 +281,7 @@ export default function Home() {
     setInsertedWidgets(current=>[...current,{instanceId:"widget-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),widgetId}]);
     setWidgetNotice("Đã thêm tiện ích “"+widget.name+"” vào thiệp.");
   };
-  const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image"|"shape"|"graphic";label:string}|null>(null);
+  const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}|null>(null);
   const [graphicCategory,setGraphicCategory]=useState<"Tất cả"|GraphicCategory>("Tất cả");
   const [expandedGraphicCategories,setExpandedGraphicCategories]=useState<GraphicCategory[]>([]);
   const [insertedGraphics,setInsertedGraphics]=useState<InsertedGraphic[]>([]);
@@ -546,7 +546,7 @@ export default function Home() {
   }, [selected, previewOpened, weddingMode, layoutMode, graduationLayout]);
 
   const setField = (key: string, value: string) => { if(values[key]!==value)pushCanvasHistory("field:"+key); setValues((old) => ({ ...old, [key]: value })); };
-  function selectCanvasElement(element:HTMLElement,key:string,kind:"text"|"image"|"shape"|"graphic") {
+  function selectCanvasElement(element:HTMLElement,key:string,kind:"text"|"image"|"shape"|"graphic"|"block"|"widget") {
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     element.classList.add("canvas-item-selected");
     element.dataset.canvasEditKey=key;
@@ -555,7 +555,7 @@ export default function Home() {
     setActiveTool(kind==="image"?"image":kind==="graphic"?"graphics":kind==="shape"?"shapes":"text");
     if(kind==="image") setCanvasItemWidth(Math.round(element.offsetWidth||element.getBoundingClientRect().width));
     else if(kind==="shape"){const shape=canvasShapes.find(item=>item.id===key);if(shape){setShapeWidth(shape.width);setShapeHeight(shape.height);setShapeColor(shape.color);}}
-    else if(kind==="graphic"){return;}
+    else if(kind==="graphic"){return;} else if(kind==="block"||kind==="widget"){setActiveTool("layers");return;}
     else {
       const style=window.getComputedStyle(element);
       const channels=style.color.match(/\d+/g);
@@ -574,7 +574,7 @@ export default function Home() {
   useEffect(()=>{
     const card=previewScrollRef.current?.querySelector(".preview-card");
     if(!card)return;
-    const found:Array<{key:string;kind:"text"|"image"|"shape"|"graphic";label:string}>=[];
+    const found:Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>=[];
     const textNodes=Array.from(card.querySelectorAll("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote")) as HTMLElement[];
     textNodes.forEach(node=>{
       const text=node.innerText?.trim();if(!text)return;
@@ -589,9 +589,9 @@ export default function Home() {
     });
     insertedGraphics.forEach(entry=>{const sticker=GRAPHIC_STICKERS.find(item=>item.id===entry.stickerId);if(sticker)found.push({key:entry.id,kind:"graphic",label:sticker.name});});
     canvasShapes.forEach(shape=>found.push({key:shape.id,kind:"shape",label:({line:"Đường kẻ",rectangle:"Hình chữ nhật",square:"Hình vuông",circle:"Hình tròn",triangle:"Tam giác"} as Record<CanvasShapeType,string>)[shape.type]}));
-    insertedBlocks.forEach((entry,index)=>{const item=INVITATION_BLOCK_TEMPLATES.find(template=>template.id===entry.templateId);if(item)found.push({key:"__block:"+entry.instanceId,kind:"text",label:"Khối · "+item.name+" "+(index+1)});});
-    insertedWidgets.forEach((entry,index)=>{const item=INVITATION_WIDGETS.find(widget=>widget.id===entry.widgetId);if(item)found.push({key:"__widget:"+entry.instanceId,kind:"text",label:"Tiện ích · "+(item.name||item.id)+" "+(index+1)});});
-    const unique=new Map<string,{key:string;kind:"text"|"image"|"shape"|"graphic";label:string}>();
+    insertedBlocks.forEach((entry,index)=>{const item=INVITATION_BLOCK_TEMPLATES.find(template=>template.id===entry.templateId);if(item)found.push({key:"__block:"+entry.instanceId,kind:"block",label:"Khối · "+item.name+" "+(index+1)});});
+    insertedWidgets.forEach((entry,index)=>{const item=INVITATION_WIDGETS.find(widget=>widget.id===entry.widgetId);if(item)found.push({key:"__widget:"+entry.instanceId,kind:"widget",label:"Tiện ích · "+(item.name||item.id)+" "+(index+1)});});
+    const unique=new Map<string,{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>();
     found.forEach(item=>{if(!unique.has(item.key))unique.set(item.key,item);});
     setCanvasLayerItems(Array.from(unique.values()));
   },[selected,values,previewOpened,layoutMode,weddingMode,canvasShapes,insertedGraphics,insertedBlocks,insertedWidgets]);
@@ -657,7 +657,7 @@ export default function Home() {
     if(!element) return;
     const key=element.dataset.canvasEditKey||"";
     if(!key||canvasLocked[key]||canvasHidden[key])return;
-    const kind=element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
+    const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
     selectCanvasElement(element,key,kind);
     if(element.isContentEditable)return;
     const position=canvasPositions[key]||{x:0,y:0};
@@ -1098,7 +1098,7 @@ export default function Home() {
   function deleteCanvasDecoration(key:string,kind:"graphic"|"shape") {
     deleteSelectedCanvasObject(key,kind);
   }
-  function deleteSelectedCanvasObject(key:string,kind:"text"|"image"|"graphic"|"shape") {
+  function deleteSelectedCanvasObject(key:string,kind:"text"|"image"|"graphic"|"shape"|"block"|"widget") {
     pushCanvasHistory();
     if(kind==="graphic")setInsertedGraphics(items=>items.filter(item=>item.id!==key));
     else if(kind==="shape")setCanvasShapes(items=>items.filter(item=>item.id!==key));
