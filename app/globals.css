@@ -7099,3 +7099,59 @@ footer .logo span { color:#b7a5ff; }
 .preview-card.wedding-vertical>.cover-face{
   flex:0 0 auto;
 }
+
+
+/* CART: remove the visual page-by-page frames and unify the invitation canvas. */
+.preview-card.wedding-vertical .inside-face.wedding-inside{
+  background:#fffaf4!important;
+}
+.preview-card.wedding-vertical .wip-book.is-vertical,
+.preview-card.wedding-vertical .wip-vertical-pages{
+  width:100%;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:#fffaf4!important;
+}
+.preview-card.wedding-vertical .wip-vertical-pages{
+  overflow:visible!important;
+}
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page,
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page+.wip-page{
+  border:0!important;
+  border-top:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page:before,
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page:after{
+  content:none!important;
+  display:none!important;
+}
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .category-editorial-theme{
+  background:
+    radial-gradient(ellipse at 8% 0%,#fff 0,transparent 42%),
+    radial-gradient(ellipse at 96% 100%,#ead8ca55 0,transparent 38%),
+    linear-gradient(155deg,#fffaf6 0%,#f7eee8 52%,#fffdf9 100%)!important;
+}
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .generic-invitation-vertical-flow{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .generic-invitation-vertical-page,
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .generic-invitation-vertical-page+.generic-invitation-vertical-page{
+  border:0!important;
+  border-top:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .generic-invitation-vertical-page:before,
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .generic-invitation-vertical-page:after{
+  content:none!important;
+  display:none!important;
+}
