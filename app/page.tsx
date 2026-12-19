@@ -591,9 +591,10 @@ export default function Home() {
       const match=Object.entries(values).find(([,value])=>typeof value==="string"&&value.length>0&&(value===src||value===node.src));
       if(match){node.dataset.canvasEditKey=match[0];found.push({key:match[0],kind:"image",label:"Ảnh · "+match[0]});}
     });
-    const visualNodes=Array.from(card.querySelectorAll<HTMLElement>("img,h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote"));
+    const visualNodes=Array.from(card.querySelectorAll<HTMLElement>('img,svg,h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote,[class*="ornament"],[class*="decoration"],[class*="emblem"],[class*="seal"],[class*="floral"],[class*="badge"],[class*="art"]'));
     visualNodes.forEach((node,index)=>{
-      if(node.dataset.canvasEditKey||node.closest("[data-canvas-edit-key]"))return;
+      const owner=node.closest<HTMLElement>("[data-canvas-edit-key]");
+      if(node.dataset.canvasEditKey||(owner&&!owner.dataset.canvasEditKey?.startsWith("__part:")))return;
       const hasText=!!node.innerText?.trim();
       if(node.tagName!=="IMG"&&!hasText)return;
       const key="__auto:"+Array.from((node.parentElement?.children||[])).indexOf(node)+":"+index;
