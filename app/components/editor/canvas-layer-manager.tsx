@@ -19,6 +19,9 @@ type Props = {
   groupNames: Record<string, string>;
   onRenameGroup: (groupId: string, name: string) => void;
   onSelectGroup: (keys: string[]) => void;
+  onCreateGroup: (keys: string[]) => void;
+  onAssignToGroup: (keys: string[], groupId: string) => void;
+  onRemoveFromGroup: (keys: string[]) => void;
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
   locked: Record<string, boolean>;
@@ -28,7 +31,7 @@ type Props = {
   onMoveLayer: (key: string, direction: -1 | 1) => void;
 };
 
-export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
+export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "visible" | "hidden" | "locked">("all");
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
@@ -37,6 +40,7 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [renamingGroup, setRenamingGroup] = useState<string | null>(null);
   const [groupRenameValue, setGroupRenameValue] = useState("");
+  const [targetGroupId, setTargetGroupId] = useState("");
   const labels: Record<CanvasLayerItem["kind"], string> = { text: "Chữ", image: "Ảnh", shape: "Hình", graphic: "Nhãn dán", block: "Khối", widget: "Tiện ích" };
   const visibleItems = useMemo(() => items.filter(item => {
     const matches = (item.label + " " + labels[item.kind]).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase());
@@ -64,7 +68,18 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
         <button type="button" className={filter === "hidden" ? "active" : ""} onClick={() => setFilter("hidden")}>Đang ẩn</button>
         <button type="button" className={filter === "locked" ? "active" : ""} onClick={() => setFilter("locked")}>Đang khóa</button>
       </div>
-      <small className="canvas-layer-help">Các vật thể cùng nhóm được gom lại. Có thể thu gọn nhóm, chọn cả nhóm hoặc đổi tên nhóm.</small>
+      <small className="canvas-layer-help">Chọn vật thể rồi tạo nhóm mới, chuyển vào nhóm có sẵn hoặc bỏ khỏi nhóm.</small>
+      <div className="canvas-layer-group-tools">
+        <button type="button" disabled={selectedKeys.length < 2} onClick={() => onCreateGroup(selectedKeys)}>＋ Tạo nhóm từ lựa chọn</button>
+        <div className="canvas-layer-group-assign">
+          <select aria-label="Chọn nhóm đích" value={targetGroupId} onChange={event => setTargetGroupId(event.target.value)}>
+            <option value="">Chọn nhóm đích...</option>
+            {Array.from(new Set(Object.values(groups))).filter(Boolean).map(groupId => <option key={groupId} value={groupId}>{groupNames[groupId] || "Nhóm vật thể"}</option>)}
+          </select>
+          <button type="button" disabled={!targetGroupId || selectedKeys.length === 0} onClick={() => onAssignToGroup(selectedKeys,targetGroupId)}>Chuyển vào nhóm</button>
+        </div>
+        <button type="button" className="canvas-layer-remove-group" disabled={selectedKeys.length === 0 || !selectedKeys.some(key=>groups[key])} onClick={() => onRemoveFromGroup(selectedKeys)}>Bỏ khỏi nhóm</button>
+      </div>
       {visibleItems.length === 0 ? <p className="canvas-layer-empty">{items.length === 0 ? "Chưa nhận diện được vật thể nào trên thiệp." : "Không tìm thấy vật thể phù hợp."}</p> : (
         <div className="canvas-layer-list">
           {groupedEntries.map(entry => entry.type === "group" ? (
