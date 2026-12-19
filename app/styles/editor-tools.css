@@ -795,3 +795,16 @@
 .canvas-layer-row>button:not(.canvas-layer-select){font-size:13px}
 .canvas-layer-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;color:#927e72;font-size:10px}
 .canvas-layer-footer button{border-radius:6px}
+
+
+/* Layer manager: multi-select, inline rename and drag sorting. */
+.canvas-layer-row{grid-template-columns:22px minmax(0,1fr) 28px 28px 28px 28px 28px!important;cursor:grab}
+.canvas-layer-row:active{cursor:grabbing}
+.canvas-layer-row.multi-selected{border-color:#a98a70;background:#f8f1e9;box-shadow:inset 3px 0 #a98a70}
+.canvas-layer-check{width:15px;height:15px;margin:auto;accent-color:#9b7558;cursor:pointer}
+.canvas-layer-row>.canvas-layer-rename{font-size:14px;font-weight:700}
+.canvas-layer-rename-form{grid-column:1/-1;display:flex;gap:5px;padding:4px 2px 2px}
+.canvas-layer-rename-form input{flex:1;min-width:0;height:32px;padding:5px 8px;border:1px solid #dfcabb;border-radius:6px;background:#fff;color:#59483e;font:inherit;font-size:11px}
+.canvas-layer-rename-form button{padding:5px 9px;border:1px solid #e4d6ca;border-radius:6px;background:#fff;color:#765d4f;font-size:10px;cursor:pointer}
+.canvas-layer-rename-form button[type=submit]{background:#f4e8dd;border-color:#c9a98e;font-weight:700}
+@media(max-width:420px){.canvas-layer-row{grid-template-columns:20px minmax(0,1fr) 26px 26px 26px 26px 26px!important;gap:3px}.canvas-layer-row>.canvas-layer-select{gap:4px}}
