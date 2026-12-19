@@ -480,6 +480,8 @@ export default function Home() {
       hidden: { ...canvasHidden },
       locked: { ...canvasLocked },
       groups: {...canvasGroups},
+      groupNames: {...canvasGroupNames},
+      layerNames: {...canvasLayerNames},
       groupScales: {...canvasGroupScales},
       shapes: [...canvasShapes],
       graphics: [...insertedGraphics],
