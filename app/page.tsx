@@ -1160,11 +1160,11 @@ export default function Home() {
     let style=document.getElementById(styleId) as HTMLStyleElement|null;
     if(!style){style=document.createElement("style");style.id=styleId;style.textContent=`
       @keyframes cinelove-fade{from{opacity:0}to{opacity:1}}
-      @keyframes cinelove-slide-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes cinelove-slide-left{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
-      @keyframes cinelove-zoom{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
-      @keyframes cinelove-bounce{0%{opacity:0;transform:translateY(24px)}65%{opacity:1;transform:translateY(-8px)}100%{transform:translateY(0)}}
-      @keyframes cinelove-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      @keyframes cinelove-slide-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+      @keyframes cinelove-slide-left{from{opacity:0;translate:28px 0}to{opacity:1;translate:0 0}}
+      @keyframes cinelove-zoom{from{opacity:0;scale:.72}to{opacity:1;scale:1}}
+      @keyframes cinelove-bounce{0%{opacity:0;translate:0 24px}65%{opacity:1;translate:0 -8px}100%{translate:0 0}}
+      @keyframes cinelove-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
       @media(prefers-reduced-motion:reduce){[data-canvas-edit-key]{animation:none!important}}
     `;document.head.appendChild(style);}
     const nodes=document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]");
