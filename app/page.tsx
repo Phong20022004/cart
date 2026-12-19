@@ -541,6 +541,9 @@ export default function Home() {
   const [canvasObjectShadows,setCanvasObjectShadows]=useState<Record<string,{enabled:boolean;color:string;opacity:number;blur:number;spread:number;offsetX:number;offsetY:number}>>({});
   const [canvasGroupShadows,setCanvasGroupShadows]=useState<Record<string,{enabled:boolean;color:string;opacity:number;blur:number;spread:number;offsetX:number;offsetY:number}>>({});
   const [canvasObjectAnimations,setCanvasObjectAnimations]=useState<Record<string,{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}>>({});
+  const [timelinePlaying,setTimelinePlaying]=useState(false);
+  const [timelineElapsed,setTimelineElapsed]=useState(0);
+  const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -1182,7 +1185,17 @@ export default function Home() {
       node.style.animationFillMode="both";
       node.style.animationTimingFunction=config.type==="bounce"?"cubic-bezier(.2,.8,.2,1)":"ease";
     });
-  },[canvasObjectAnimations,previewOpened]);
+  },[canvasObjectAnimations,previewOpened,timelineRunToken]);
+  useEffect(()=>{
+    if(!timelinePlaying)return;
+    const timer=window.setInterval(()=>setTimelineElapsed(value=>value+50),50);
+    return ()=>window.clearInterval(timer);
+  },[timelinePlaying]);
+  useEffect(()=>{
+    document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{
+      if(node.style.animationName&&node.style.animationName!=="none")node.style.animationPlayState=timelinePlaying?"running":"paused";
+    });
+  },[timelinePlaying,timelineRunToken]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
@@ -2071,6 +2084,15 @@ export default function Home() {
                   <div className="canvas-object-border-controls" aria-label="Dòng thời gian hoạt ảnh">
                     <b>TIMELINE · TRÌNH TỰ XUẤT HIỆN</b>
                     <small>Các thanh được sắp xếp theo thời điểm bắt đầu dự kiến. Chọn vật thể trong danh sách lớp để chỉnh thông số.</small>
+                    <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",marginTop:8}}>
+                      <button type="button" onClick={()=>{
+                        setTimelineElapsed(0);setTimelinePlaying(true);setTimelineRunToken(value=>value+1);
+                        window.setTimeout(()=>{document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{if(node.style.animationName&&node.style.animationName!=="none")node.style.animationPlayState="running";});},0);
+                      }}>▶ Phát lại</button>
+                      <button type="button" onClick={()=>setTimelinePlaying(value=>!value)}>{timelinePlaying?"Ⅱ Tạm dừng":"▶ Tiếp tục"}</button>
+                      <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(0);setTimelineRunToken(value=>value+1);}}>↺ Đặt lại</button>
+                      <span style={{fontSize:12,fontVariantNumeric:"tabular-nums"}}>{(timelineElapsed/1000).toFixed(2)} giây</span>
+                    </div>
                     <div style={{display:"grid",gap:8,marginTop:10}}>
                       {canvasLayerItems.filter(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none").map(item=>({item,animation:canvasObjectAnimations[item.key]})).sort((a,b)=>(a.animation.delay+(a.animation.order-1)*a.animation.stagger)-(b.animation.delay+(b.animation.order-1)*b.animation.stagger)).map(({item,animation})=>{
                         const start=animation.delay+(animation.order-1)*animation.stagger;
