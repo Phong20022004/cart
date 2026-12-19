@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./editor-overrides.css";
 
 export const metadata: Metadata = {
   title: "CART — Thiệp mời trực tuyến",
