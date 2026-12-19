@@ -344,16 +344,38 @@ export default function Home() {
   type CustomCanvasObject = {id:string;kind:"text"|"image";content:string;label?:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
-  const TYPOGRAPHY_PRESETS: Array<{id:string;name:string;description:string;sample:string;style:CanvasTextStyle}> = [
-    {id:"classic",name:"Cổ điển",description:"Thanh lịch, trang trọng",sample:"The Wedding",style:{fontSize:34,color:"#76515a",fontFamily:"Cormorant Garamond, serif",displayFont:"Cormorant Garamond, serif",fontWeight:"600",textAlign:"center",verticalAlign:"middle",lineHeight:1.25,letterSpacing:1.2,italic:false,underline:false,opacity:1}},
-    {id:"calligraphy",name:"Thư pháp",description:"Mềm mại, lãng mạn",sample:"Forever Love",style:{fontSize:36,color:"#9b6871",fontFamily:" cursive",displayFont:" cursive",fontWeight:"500",textAlign:"center",verticalAlign:"middle",lineHeight:1.3,letterSpacing:.4,italic:true,underline:false,opacity:1}},
-    {id:"minimal",name:"Tối giản",description:"Gọn gàng, hiện đại",sample:"SAVE THE DATE",style:{fontSize:18,color:"#514b49",fontFamily:"Be Vietnam Pro, sans-serif",displayFont:"Be Vietnam Pro, sans-serif",fontWeight:"600",textAlign:"center",verticalAlign:"middle",lineHeight:1.5,letterSpacing:2.4,italic:false,underline:false,opacity:1}},
-    {id:"luxury",name:"Sang trọng",description:"Tông champagne và vàng",sample:"Our Celebration",style:{fontSize:30,color:"#a17b45",fontFamily:"Playfair Display, Georgia, serif",displayFont:"Playfair Display, Georgia, serif",fontWeight:"500",textAlign:"center",verticalAlign:"middle",lineHeight:1.35,letterSpacing:1.1,italic:false,underline:false,opacity:1}},
-    {id:"modern",name:"Hiện đại",description:"Rõ nét, trẻ trung",sample:"Together",style:{fontSize:28,color:"#40566b",fontFamily:"Montserrat, sans-serif",displayFont:"Montserrat, sans-serif",fontWeight:"700",textAlign:"center",verticalAlign:"middle",lineHeight:1.35,letterSpacing:.2,italic:false,underline:false,opacity:1}}
+  const TYPOGRAPHY_FONTS = [
+    {id:"great-vibes",name:"Great Vibes",family:"'Great Vibes', cursive",category:"Viết tay",sample:"Forever Love"},
+    {id:"dancing-script",name:"Dancing Script",family:"'Dancing Script', cursive",category:"Viết tay",sample:"Our Wedding"},
+    {id:"caveat",name:"Caveat",family:"'Caveat', cursive",category:"Viết tay",sample:"Save the Date"},
+    {id:"allura",name:"Allura",family:"'Allura', cursive",category:"Viết tay",sample:"Together"},
+    {id:"sacramento",name:"Sacramento",family:"'Sacramento', cursive",category:"Viết tay",sample:"The Wedding"},
+    {id:"parisienne",name:"Parisienne",family:"'Parisienne', cursive",category:"Viết tay",sample:"Our Story"},
+    {id:"satisfy",name:"Satisfy",family:"'Satisfy', cursive",category:"Viết tay",sample:"With Love"},
+    {id:"cormorant",name:"Cormorant Garamond",family:"'Cormorant Garamond', serif",category:"Cổ điển",sample:"The Wedding"},
+    {id:"playfair",name:"Playfair Display",family:"'Playfair Display', serif",category:"Cổ điển",sample:"Celebration"},
+    {id:"montserrat",name:"Montserrat",family:"'Montserrat', sans-serif",category:"Hiện đại",sample:"SAVE THE DATE"}
   ];
+  const TYPOGRAPHY_VARIANTS = [
+    {id:"rose",label:"Hồng phấn",color:"#a85f70",size:34,weight:"500",italic:false,spacing:.2},
+    {id:"champagne",label:"Champagne",color:"#a17b45",size:32,weight:"600",italic:false,spacing:.8},
+    {id:"ink",label:"Mực đậm",color:"#39424e",size:30,weight:"700",italic:false,spacing:.1},
+    {id:"romantic",label:"Lãng mạn",color:"#86566d",size:36,weight:"500",italic:true,spacing:.4},
+    {id:"soft",label:"Thanh nhẹ",color:"#8b817b",size:28,weight:"400",italic:false,spacing:1.4}
+  ];
+  const TYPOGRAPHY_PRESETS = TYPOGRAPHY_FONTS.flatMap(font=>TYPOGRAPHY_VARIANTS.map(variant=>({
+    id:font.id+"-"+variant.id,
+    name:(font.category==="Viết tay"?"Viết tay · ":"")+font.name+" · "+variant.label,
+    description:font.category+" • "+variant.label,
+    category:font.category,
+    sample:font.sample,
+    style:{fontSize:font.category==="Hiện đại"?variant.size-8:variant.size,color:variant.color,fontFamily:font.family,displayFont:font.family,fontWeight:variant.weight,textAlign:"center" as const,verticalAlign:"middle" as const,lineHeight:1.3,letterSpacing:variant.spacing,italic:variant.italic,underline:false,opacity:1}
+  })));
   const [favoriteTextStyles,setFavoriteTextStyles]=useState<Record<string,CanvasTextStyle>>({});
   const [favoriteTextStyleName,setFavoriteTextStyleName]=useState("");
   const [selectedFavoriteTextStyle,setSelectedFavoriteTextStyle]=useState("");
+  const [typographySearch,setTypographySearch]=useState("");
+  const [typographyCategory,setTypographyCategory]=useState("Tất cả");
   const [customCanvasObjects,setCustomCanvasObjects]=useState<CustomCanvasObject[]>([]);
   const [customTextSearch,setCustomTextSearch]=useState("");
   const [graphicCategory,setGraphicCategory]=useState<"Tất cả"|GraphicCategory>("Tất cả");
@@ -1894,15 +1916,21 @@ export default function Home() {
                    </div>
                    <small>Áp dụng cho ô chữ đang chọn; nếu chọn nhiều ô chữ, kiểu sẽ áp dụng đồng loạt.</small>
                  </section>
-                 <section className="typography-preset-library" aria-label="Mẫu kiểu chữ có sẵn">
-                   <strong>MẪU KIỂU CHỮ</strong>
-                   <p>Chọn một phong cách để áp dụng cho ô chữ đang chọn hoặc nhóm ô chữ đã chọn.</p>
+                 <section className="typography-preset-library" aria-label="Thư viện 50 mẫu kiểu chữ">
+                   <strong>THƯ VIỆN 50 KIỂU CHỮ</strong>
+                   <p>Gồm 35 mẫu viết tay và 15 mẫu cổ điển, hiện đại. Chọn mẫu để áp dụng cho một hoặc nhiều ô chữ.</p>
+                   <input className="typography-preset-search" type="search" value={typographySearch} onChange={e=>setTypographySearch(e.target.value)} placeholder="Tìm tên phông hoặc kiểu chữ..." aria-label="Tìm kiểu chữ"/>
+                   <div className="typography-preset-filters">
+                     {["Tất cả","Viết tay","Cổ điển","Hiện đại"].map(category=><button type="button" key={category} className={typographyCategory===category?"is-active":""} onClick={()=>setTypographyCategory(category)}>{category}</button>)}
+                   </div>
+                   <div className="typography-preset-count">{TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length} / 50 kiểu chữ</div>
                    <div className="typography-preset-grid">
-                     {TYPOGRAPHY_PRESETS.map(preset=><button type="button" className="typography-preset-card" key={preset.id} onClick={()=>applyTypographyPreset(preset.id)} disabled={!((selectedCanvasItem?.kind==="text")||(selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")))} title={"Áp dụng mẫu "+preset.name}>
-                       <span className={"typography-preset-sample preset-"+preset.id} style={{fontFamily:preset.style.displayFont,color:preset.style.color,fontSize:Math.min(preset.style.fontSize,25),fontWeight:preset.style.fontWeight,fontStyle:preset.style.italic?"italic":"normal",letterSpacing:preset.style.letterSpacing}}>{preset.sample}</span>
+                     {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).map(preset=><button type="button" className="typography-preset-card" key={preset.id} onClick={()=>applyTypographyPreset(preset.id)} disabled={!((selectedCanvasItem?.kind==="text")||(selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")))} title={"Áp dụng mẫu "+preset.name}>
+                       <span className="typography-preset-sample" style={{fontFamily:preset.style.displayFont,color:preset.style.color,fontSize:Math.min(preset.style.fontSize,25),fontWeight:preset.style.fontWeight,fontStyle:preset.style.italic?"italic":"normal",letterSpacing:preset.style.letterSpacing}}>{preset.sample}</span>
                        <b>{preset.name}</b><small>{preset.description}</small>
                      </button>)}
                    </div>
+                   {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length===0&&<p className="typography-preset-empty">Không tìm thấy kiểu chữ phù hợp.</p>}
                  </section>
                  <section className="custom-text-manager" aria-label="Danh sách ô văn bản">
                    <div className="custom-text-manager-heading"><strong>DANH SÁCH Ô VĂN BẢN</strong><span>{customCanvasObjects.filter(item=>item.kind==="text").length} ô</span></div>
