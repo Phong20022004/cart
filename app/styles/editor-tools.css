@@ -440,6 +440,18 @@
     border:0!important;border-radius:0!important;
     -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
   }
-  .preview-card *{break-inside:avoid}
+  /* Allow long invitation sections to flow across printed pages instead of clipping them. */
+  .preview-card section,
+  .preview-card .inside-face{break-inside:auto;page-break-inside:auto}
+  .preview-card h1,
+  .preview-card h2,
+  .preview-card h3{break-after:avoid-page;page-break-after:avoid}
+  .preview-card figure,
+  .preview-card blockquote,
+  .preview-card article,
+  .preview-card .wedding-extra-panel,
+  .preview-card .extra-album-preview figure{break-inside:avoid-page;page-break-inside:avoid}
+  .preview-card img,
+  .preview-card video{max-width:100%!important;height:auto}
   .canvas-item-selected{outline:0!important;box-shadow:none!important}
 }
