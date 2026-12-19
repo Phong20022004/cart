@@ -27,6 +27,8 @@ type Props = {
   onDuplicateGroup: (groupId: string, keys: string[]) => void;
   onToggleGroupHidden: (groupId: string) => void;
   onToggleGroupLocked: (groupId: string) => void;
+  onNudgeGroup: (groupId: string, dx: number, dy: number) => void;
+  onRotateGroup: (groupId: string, delta: number) => void;
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
   locked: Record<string, boolean>;
@@ -36,7 +38,7 @@ type Props = {
   onMoveLayer: (key: string, direction: -1 | 1) => void;
 };
 
-export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, onMergeGroups, onMoveGroup, onDuplicateGroup, onToggleGroupHidden, onToggleGroupLocked, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
+export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, onCreateGroup, onAssignToGroup, onRemoveFromGroup, onMergeGroups, onMoveGroup, onDuplicateGroup, onToggleGroupHidden, onToggleGroupLocked, onNudgeGroup, onRotateGroup, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "visible" | "hidden" | "locked">("all");
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
@@ -98,6 +100,7 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
               <button type="button" className="canvas-layer-group-duplicate" title="Nhân bản toàn bộ nhóm" aria-label="Nhân bản toàn bộ nhóm" onClick={() => onDuplicateGroup(entry.groupId,entry.members.map(item=>item.key))} disabled={entry.members.some(item=>locked[item.key])}>⧉</button>
               <button type="button" className="canvas-layer-group-state" title="Ẩn/hiện toàn bộ nhóm" aria-label="Ẩn/hiện toàn bộ nhóm" onClick={() => onToggleGroupHidden(entry.groupId)}>{items.filter(item=>groups[item.key]===entry.groupId).every(item=>hidden[item.key])?"◉":"◌"}</button>
               <button type="button" className="canvas-layer-group-state" title="Khóa/mở khóa toàn bộ nhóm" aria-label="Khóa/mở khóa toàn bộ nhóm" onClick={() => onToggleGroupLocked(entry.groupId)}>{items.filter(item=>groups[item.key]===entry.groupId).every(item=>locked[item.key])?"🔒":"🔓"}</button>
+              <div className="canvas-layer-group-transform" onClick={event=>event.stopPropagation()}><button type="button" title="Dịch nhóm sang trái 10 px" aria-label="Dịch nhóm sang trái 10 px" disabled={items.filter(item=>groups[item.key]===entry.groupId).some(item=>locked[item.key])} onClick={()=>onNudgeGroup(entry.groupId,-10,0)}>←</button><button type="button" title="Dịch nhóm sang phải 10 px" aria-label="Dịch nhóm sang phải 10 px" disabled={items.filter(item=>groups[item.key]===entry.groupId).some(item=>locked[item.key])} onClick={()=>onNudgeGroup(entry.groupId,10,0)}>→</button><button type="button" title="Dịch nhóm lên 10 px" aria-label="Dịch nhóm lên 10 px" disabled={items.filter(item=>groups[item.key]===entry.groupId).some(item=>locked[item.key])} onClick={()=>onNudgeGroup(entry.groupId,0,-10)}>↑</button><button type="button" title="Dịch nhóm xuống 10 px" aria-label="Dịch nhóm xuống 10 px" disabled={items.filter(item=>groups[item.key]===entry.groupId).some(item=>locked[item.key])} onClick={()=>onNudgeGroup(entry.groupId,0,10)}>↓</button><button type="button" title="Xoay cả nhóm ngược chiều kim đồng hồ 15 độ" aria-label="Xoay cả nhóm ngược chiều kim đồng hồ 15 độ" disabled={items.filter(item=>groups[item.key]===entry.groupId).some(item=>locked[item.key])} onClick={()=>onRotateGroup(entry.groupId,-15)}>↶</button><button type="button" title="Xoay cả nhóm theo chiều kim đồng hồ 15 độ" aria-label="Xoay cả nhóm theo chiều kim đồng hồ 15 độ" disabled={items.filter(item=>groups[item.key]===entry.groupId).some(item=>locked[item.key])} onClick={()=>onRotateGroup(entry.groupId,15)}>↷</button></div>
               <button type="button" className="canvas-layer-group-rename" onClick={() => { setRenamingGroup(entry.groupId); setGroupRenameValue(groupNames[entry.groupId] || "Nhóm vật thể"); }} aria-label="Đổi tên nhóm">✎</button>
               {renamingGroup === entry.groupId && <form className="canvas-layer-group-form" onSubmit={event => { event.preventDefault(); const name = groupRenameValue.trim(); if (name) onRenameGroup(entry.groupId, name.slice(0, 60)); setRenamingGroup(null); }}><input autoFocus maxLength={60} value={groupRenameValue} onChange={event => setGroupRenameValue(event.target.value)} aria-label="Tên nhóm mới" /><button type="submit">Lưu</button><button type="button" onClick={() => setRenamingGroup(null)}>Hủy</button></form>}
             </div>
