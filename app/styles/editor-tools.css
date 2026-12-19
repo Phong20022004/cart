@@ -866,3 +866,5 @@
 
 .canvas-layer-group-transform button:nth-child(7){margin-left:4px}
 .canvas-layer-group-transform button:nth-child(8){font-weight:700}
+
+.canvas-layer-group-opacity-label{font-size:10px;font-weight:700;color:#8b7770;align-self:center;margin-left:5px;white-space:nowrap}.canvas-layer-group-opacity{min-width:38px!important;padding:4px 5px!important;font-size:10px!important;font-weight:700!important;border:1px solid #e8d8d0!important;border-radius:7px!important;background:#fffaf7!important;color:#765d55!important}.canvas-layer-group-opacity:hover{background:#f7e9e3!important;border-color:#c99b8c!important}
