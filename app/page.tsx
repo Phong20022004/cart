@@ -249,7 +249,8 @@ export default function Home() {
   const musicPreviewRef=useRef<HTMLAudioElement>(null);
 
   const [templateShelfCategory,setTemplateShelfCategory]=useState<TemplateShelfCategory>("Tất cả");
-  const [favoriteTemplateIds,setFavoriteTemplateIds]=useState<string[]>([]);\n  const [templateShelfNotice,setTemplateShelfNotice]=useState("");
+  const [favoriteTemplateIds,setFavoriteTemplateIds]=useState<string[]>([]);
+  const [templateShelfNotice,setTemplateShelfNotice]=useState("");
   const [blockCategory,setBlockCategory] = useState<"Tất cả"|InvitationBlockCategory>("Tất cả");
   const [insertedBlocks,setInsertedBlocks] = useState<InsertedInvitationBlock[]>([]);
   const [blockNotice,setBlockNotice] = useState("");
