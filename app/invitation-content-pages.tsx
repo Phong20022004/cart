@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-type Props = { mode: "vertical"; paginate?: false; children: ReactNode };
+type Props = { children: ReactNode };
 
 export default function InvitationContentPages({ children }: Props) {
   return <div className="invitation-content-flow">{children}</div>;
