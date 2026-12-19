@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never> = {
+export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never, TTextStyle = never> = {
   values: Record<string, string>;
   positions: Record<string, { x: number; y: number }>;
   graphicSizes: Record<string, number>;
@@ -15,18 +15,19 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   blocks: TBlock[];
   widgets: TWidget[];
   customObjects: TCustom[];
+  textStyles: Record<string,TTextStyle>;
 };
 
-type HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom> = {
-  past: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>[];
-  future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>[];
+type HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle> = {
+  past: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>[];
+  future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>[];
 };
 
-export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never>(
-  capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>,
+export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never, TTextStyle = never>(
+  capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>,
   restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>) => void,
 ) {
-  const historyRef = useRef<HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom>>({ past: [], future: [] });
+  const historyRef = useRef<HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>>({ past: [], future: [] });
   const lastPushRef = useRef<{ key: string; at: number } | null>(null);
   const [revision, setRevision] = useState(0);
 
