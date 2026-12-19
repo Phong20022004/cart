@@ -803,7 +803,7 @@ export default function Home() {
       restoreBoolean("musicLoopEnabled",setMusicLoopEnabled);
       restoreBoolean("musicShuffleEnabled",setMusicShuffleEnabled);
       setDraftHydratedFor(selected.id);
-    }).catch(()=>{if(!cancelled){setImageLibrary([]);setDraftHydratedFor(selected.id);}});
+    }).catch(()=>{if(!cancelled){setDraftSaveStatus("error");setDraftHydratedFor(null);}});
     return ()=>{cancelled=true;};
   },[selected?.id,draftRestoreNonce]);
   useEffect(()=>{
