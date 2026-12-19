@@ -863,6 +863,22 @@ export default function Home() {
     window.addEventListener("keydown",onCanvasShortcut);
     return ()=>window.removeEventListener("keydown",onCanvasShortcut);
   },[selected,selectedCanvasItem,insertedGraphics,canvasShapes,canvasPositions,canvasRotations,canvasLayers,pushCanvasHistory,setField]);
+  useEffect(()=>{
+    if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
+    const style=canvasTextStyles[selectedCanvasItem.key];
+    if(!style)return;
+    setEditorFontSize(style.fontSize);
+    setEditorTextColor(style.color);
+    setEditorFontFamily(style.fontFamily);
+    setEditorDisplayFont(style.displayFont);
+    setEditorFontWeight(style.fontWeight);
+    setTextAlign(style.textAlign);
+    setEditorLineHeight(style.lineHeight);
+    setEditorLetterSpacing(style.letterSpacing);
+    setEditorItalic(style.italic);
+    setEditorUnderline(style.underline);
+  },[selectedCanvasItem?.key,selectedCanvasItem?.kind,canvasTextStyles]);
+
   const updateSelectedTextStyle=(patch:Partial<CanvasTextStyle>)=>{
     if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
     const key=selectedCanvasItem.key;
