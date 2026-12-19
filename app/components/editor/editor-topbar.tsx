@@ -8,6 +8,7 @@ type Props = {
   onUndo: () => void;
   onRedo: () => void;
   onSave: () => void | Promise<void>;
+  onExportPdf: () => void;
   saveStatus: "idle" | "pending" | "saving" | "saved" | "error";
   onTogglePreview: () => void;
   onClose: () => void;
@@ -21,6 +22,7 @@ export default function EditorTopbar({
   onUndo,
   onRedo,
   onSave,
+  onExportPdf,
   saveStatus,
   onTogglePreview,
   onClose,
@@ -39,6 +41,7 @@ export default function EditorTopbar({
         <button type="button" className="studio-icon-button" onClick={onRedo} disabled={!canRedo} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button>
         <small className="studio-save-status" role="status" aria-live="polite">{saveStatus === "pending" ? "Chờ lưu…" : saveStatus === "saving" ? "Đang lưu…" : saveStatus === "saved" ? "Đã tự động lưu" : saveStatus === "error" ? "Lưu thất bại" : "Tự động lưu"}</small>
         <button type="button" className="studio-save" onClick={() => { void onSave(); }}>💾 Lưu nháp</button>
+        <button type="button" className="studio-icon-button" onClick={onExportPdf} title="In hoặc lưu thiệp thành PDF">⇩ PDF</button>
         <button type="button" className="studio-icon-button" onClick={onTogglePreview} aria-label="Bật/tắt xem trước">◉</button>
         <button type="button" className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button>
         <button type="button" className="close studio-close" onClick={onClose} aria-label="Đóng">×</button>
