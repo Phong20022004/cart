@@ -16,16 +16,11 @@ const TOOLS = [
 type Props = {
   activeTool: string;
   onChange: (tool: string) => void;
-  onAddText: () => void;
 };
 
-export default function EditorToolRail({ activeTool, onChange, onAddText }: Props) {
+export default function EditorToolRail({ activeTool, onChange }: Props) {
   return (
     <nav className="studio-toolrail" aria-label="Công cụ chỉnh sửa">
-      <button type="button" className="studio-toolrail-add-text" onClick={onAddText} title="Thêm ô văn bản" aria-label="Thêm ô văn bản mới">
-        <span aria-hidden="true">＋</span>
-        <small>Thêm chữ</small>
-      </button>
       {TOOLS.map(([id, icon, label]) => (
         <button
           type="button"
