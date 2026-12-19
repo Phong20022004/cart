@@ -2,7 +2,7 @@
 
 export type CanvasLayerItem = {
   key: string;
-  kind: "text" | "image" | "shape" | "graphic";
+  kind: "text" | "image" | "shape" | "graphic" | "block" | "widget";
   label: string;
 };
 
@@ -39,7 +39,7 @@ export default function CanvasLayerManager({
         items.map((item) => (
           <div className={"canvas-layer-row " + (selectedKey === item.key ? "active" : "")} key={item.key}>
             <button type="button" className="canvas-layer-select" onClick={() => onSelect(item)}>
-              <span>{item.kind === "image" ? "▧" : item.kind === "shape" ? "◇" : item.kind === "graphic" ? "✿" : "T"}</span>
+              <span>{item.kind === "image" ? "▧" : item.kind === "shape" ? "◇" : item.kind === "graphic" ? "✿" : item.kind === "block" ? "▤" : item.kind === "widget" ? "▦" : "T"}</span>
               <span>{item.label}</span>
               <small>{layers[item.key] || 1}</small>
             </button>
