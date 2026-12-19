@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-export type CanvasHistorySnapshot<TShape, TGraphic> = {
+export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = never> = {
   values: Record<string, string>;
   positions: Record<string, { x: number; y: number }>;
   rotations: Record<string, number>;
@@ -9,24 +9,36 @@ export type CanvasHistorySnapshot<TShape, TGraphic> = {
   locked: Record<string, boolean>;
   shapes: TShape[];
   graphics: TGraphic[];
+  blocks: TBlock[];
+  widgets: TWidget[];
 };
 
-type HistoryStack<TShape, TGraphic> = {
-  past: CanvasHistorySnapshot<TShape, TGraphic>[];
-  future: CanvasHistorySnapshot<TShape, TGraphic>[];
+type HistoryStack<TShape, TGraphic, TBlock, TWidget> = {
+  past: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>[];
+  future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>[];
 };
 
-export function useCanvasHistory<TShape, TGraphic>(
-  capture: () => CanvasHistorySnapshot<TShape, TGraphic>,
-  restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic>) => void,
+export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never>(
+  capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>,
+  restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>) => void,
 ) {
-  const historyRef = useRef<HistoryStack<TShape, TGraphic>>({ past: [], future: [] });
+  const historyRef = useRef<HistoryStack<TShape, TGraphic, TBlock, TWidget>>({ past: [], future: [] });
+  const lastPushRef = useRef<{ key: string; at: number } | null>(null);
   const [revision, setRevision] = useState(0);
 
-  const push = () => {
+  const push = (coalesceKey?: string) => {
     const history = historyRef.current;
+    const now = Date.now();
+    const previousPush = lastPushRef.current;
+    // Repeated keystrokes in the same field form one undo step, while separate
+    // fields and canvas operations remain independent history entries.
+    if (coalesceKey && previousPush?.key === coalesceKey && now - previousPush.at < 750) {
+      lastPushRef.current = { key: coalesceKey, at: now };
+      return;
+    }
     history.past = [...history.past.slice(-49), capture()];
     history.future = [];
+    lastPushRef.current = coalesceKey ? { key: coalesceKey, at: now } : null;
     setRevision((value) => value + 1);
   };
 
@@ -36,13 +48,15 @@ export function useCanvasHistory<TShape, TGraphic>(
     const current = capture();
     const previous = history.past[history.past.length - 1];
     history.past = history.past.slice(0, -1);
-    history.future = [current, ...history.future];
+    history.future = [current, ...history.future].slice(0, 50);
+    lastPushRef.current = null;
     restore(previous);
     setRevision((value) => value + 1);
   };
 
   const clear = () => {
     historyRef.current = { past: [], future: [] };
+    lastPushRef.current = null;
     setRevision((value) => value + 1);
   };
 
@@ -53,6 +67,7 @@ export function useCanvasHistory<TShape, TGraphic>(
     const next = history.future[0];
     history.future = history.future.slice(1);
     history.past = [...history.past, current].slice(-50);
+    lastPushRef.current = null;
     restore(next);
     setRevision((value) => value + 1);
   };
