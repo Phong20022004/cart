@@ -831,11 +831,20 @@ export default function Home() {
   const [countdownNow, setCountdownNow] = useState(Date.now());
   const birthdayAudioRef = useRef<HTMLAudioElement>(null);
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
+  const [rsvpSubmissions, setRsvpSubmissions] = useState<Array<{name:string;reply:string;message?:string;createdAt?:string;source:string}>>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
   const [guestImportSource, setGuestImportSource] = useState("");
   const [guestImportError, setGuestImportError] = useState("");
   const [guestImporting, setGuestImporting] = useState(false);
+
+  const loadLocalRsvpSubmissions = () => {
+    if (typeof window === "undefined" || !selected?.id) return;
+    const keys=[{key:"cart-rsvp-"+selected.id,source:"Thiệp tốt nghiệp"},{key:"cart-anniversary-rsvp-"+selected.id,source:"Thiệp kỷ niệm"},{key:"cart-wedding-rsvp-"+selected.id,source:"Thiệp cưới"}];
+    const entries=keys.flatMap(({key,source})=>{try{const parsed=JSON.parse(window.localStorage.getItem(key)||"[]");return Array.isArray(parsed)?parsed.filter(item=>item&&typeof item==="object").map(item=>({name:String(item.name||"Khách không tên"),reply:String(item.reply||""),message:String(item.message||""),createdAt:String(item.createdAt||""),source})):[];}catch{return[];}}).sort((x,y)=>(y.createdAt||"").localeCompare(x.createdAt||""));
+    setRsvpSubmissions(entries);return entries;
+  };
+  const exportLocalRsvpSubmissions=()=>{const entries=loadLocalRsvpSubmissions()||[];if(!entries.length){alert("Chưa có phản hồi RSVP được lưu trên trình duyệt này.");return;}const q=(v:string)=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=["Tên khách,Phản hồi,Lời nhắn,Thời gian,Loại thiệp",...entries.map(item=>[item.name,item.reply==="yes"?"Tham dự":item.reply==="no"?"Không tham dự":item.reply,item.message,item.createdAt,item.source].map(q).join(","))].join("\r\n");const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="cart-rsvp-"+selected.id+".csv";link.click();URL.revokeObjectURL(url);};
 
   const visibleTemplates = useMemo(() => {
     const filtered = templates.filter((template) => {
@@ -3000,7 +3009,10 @@ export default function Home() {
                    <label htmlFor="guest-greeting-template">Lời chào dùng chung cho mọi khách</label>
                    <input id="guest-greeting-template" value={greetingTemplate} onChange={e=>setGreetingTemplate(e.target.value)} placeholder="Trân trọng kính mời {guestName}..." />
                    <small>Dùng biến <code>{"{guestName}"}</code> tại vị trí muốn thay bằng tên từng khách. Nội dung còn lại giống hệt nhau.</small>
-                   {guestRows.length>0&&<><label htmlFor="guest-greeting-preview">Xem thử lời chào theo tên khách</label><select id="guest-greeting-preview" value={previewGuestId || guestRows[0].id} onChange={e=>setPreviewGuestId(e.target.value)}>{guestRows.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select><p className="guest-greeting-preview">{personalizedGreeting(previewGuestName)}</p></>}
+                   <div className="guest-table-toolbar"><b>PHẢN HỒI RSVP TRÊN THIẾT BỊ NÀY</b><span>{rsvpSubmissions.length} phản hồi đã đọc</span><button type="button" onClick={loadLocalRsvpSubmissions}>↻ Tải phản hồi</button><button type="button" onClick={exportLocalRsvpSubmissions}>↓ Xuất RSVP CSV</button></div>
+                {rsvpSubmissions.length>0&&<><div className="guest-tracking-summary"><span><b>{rsvpSubmissions.filter(item=>item.reply==="yes").length}</b> Sẽ tham dự</span><span><b>{rsvpSubmissions.filter(item=>item.reply==="no").length}</b> Không tham dự</span><span><b>{rsvpSubmissions.filter(item=>item.message).length}</b> Có lời nhắn</span></div><div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Phản hồi</th><th>Lời nhắn</th><th>Thời gian</th><th>Nguồn</th></tr></thead><tbody>{rsvpSubmissions.map((item,index)=><tr key={item.createdAt+"-"+index}><td><b>{item.name}</b></td><td>{item.reply==="yes"?"Tham dự":item.reply==="no"?"Không tham dự":item.reply||"—"}</td><td>{item.message||"—"}</td><td>{item.createdAt?new Date(item.createdAt).toLocaleString("vi-VN"):"—"}</td><td>{item.source}</td></tr>)}</tbody></table></div></>}
+                <p className="security-note">Chỉ đọc RSVP đã lưu trong localStorage của trình duyệt hiện tại; phản hồi từ thiết bị khách khác chưa tự đồng bộ nếu chưa có backend.</p>
+                {guestRows.length>0&&<><label htmlFor="guest-greeting-preview">Xem thử lời chào theo tên khách</label><select id="guest-greeting-preview" value={previewGuestId || guestRows[0].id} onChange={e=>setPreviewGuestId(e.target.value)}>{guestRows.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select><p className="guest-greeting-preview">{personalizedGreeting(previewGuestName)}</p></>}
                  </div>
                 {guestRows.length>0&&<>
                   <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button></div>
