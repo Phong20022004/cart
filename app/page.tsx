@@ -967,6 +967,7 @@ export default function Home() {
           handle.style.top=(corner.startsWith("top")?bounds.top:bounds.bottom)+"px";
         });
       };
+      const cleanups:Array<()=>void>=[];
       corners.forEach(corner=>{
         const handle=document.createElement("span");
         handle.dataset.groupResizeHandle=corner;
@@ -978,11 +979,13 @@ export default function Home() {
           const bounds=getBounds(),width=Math.max(1,bounds.right-bounds.left),height=Math.max(1,bounds.bottom-bounds.top);
           const centerX=(bounds.left+bounds.right)/2,centerY=(bounds.top+bounds.bottom)/2;
           const bases=entries.map(({item,node})=>({item,node,rect:node.getBoundingClientRect(),position:canvasPositions[item.key]||{x:0,y:0},scale:canvasGroupScales[item.key]||1}));
+          let appliedFactor=1;
           pushCanvasHistory();
           const move=(moveEvent:globalThis.PointerEvent)=>{
             const dx=moveEvent.clientX-event.clientX,dy=moveEvent.clientY-event.clientY;
             const sx=corner.endsWith("left")?-1:1,sy=corner.startsWith("top")?-1:1;
             const factor=Math.max(.2,Math.min(4,1+Math.max(sx*dx/width,sy*dy/height)));
+            appliedFactor=factor;
             bases.forEach(base=>{
               const itemCenterX=base.rect.left+base.rect.width/2,itemCenterY=base.rect.top+base.rect.height/2;
               const x=base.position.x+(itemCenterX-centerX)*(factor-1);
@@ -994,25 +997,18 @@ export default function Home() {
           };
           const up=()=>{
             window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
-            const dx=window.event instanceof PointerEvent?0:0;
-            void dx;
-            const latest=getBounds();
-            const currentWidth=Math.max(1,latest.right-latest.left),currentHeight=Math.max(1,latest.bottom-latest.top);
-            const factor=Math.max(.2,Math.min(4,Math.min(currentWidth/width,currentHeight/height)));
+            const factor=appliedFactor;
             setCanvasGroupScales(current=>({...current,...Object.fromEntries(bases.map(base=>[base.item.key,Math.max(.2,Math.min(4,base.scale*factor))]))}));
-            setCanvasPositions(current=>({...current,...Object.fromEntries(bases.map(base=>{
-              const rect=base.node.getBoundingClientRect(),itemCenterX=rect.left+rect.width/2,itemCenterY=rect.top+rect.height/2;
-              return [base.item.key,{x:Math.round(base.position.x+(itemCenterX-(base.rect.left+base.rect.width/2))-(base.rect.left+base.rect.width/2-centerX)*(factor-1)),y:Math.round(base.position.y+(itemCenterY-(base.rect.top+base.rect.height/2))-(base.rect.top+base.rect.height/2-centerY)*(factor-1))}];
-            }))}));
+            setCanvasPositions(current=>({...current,...Object.fromEntries(bases.map(base=>[base.item.key,{x:Math.round(base.position.x+(base.rect.left+base.rect.width/2-centerX)*(factor-1)),y:Math.round(base.position.y+(base.rect.top+base.rect.height/2-centerY)*(factor-1))}]))}));
           };
           window.addEventListener("pointermove",move);window.addEventListener("pointerup",up,{once:true});window.addEventListener("pointercancel",up,{once:true});
         };
-        handle.addEventListener("pointerdown",down);handles.push(handle);frame.appendChild(handle);
+        handle.addEventListener("pointerdown",down);cleanups.push(()=>handle.removeEventListener("pointerdown",down));handles.push(handle);frame.appendChild(handle);
       });
       place();
       window.addEventListener("scroll",place,true);window.addEventListener("resize",place);
       return ()=>{
-        handles.forEach(handle=>handle.removeEventListener("pointerdown",()=>{}));
+        cleanups.forEach(cleanup=>cleanup());
         window.removeEventListener("scroll",place,true);window.removeEventListener("resize",place);frame.remove();
       };
     }
