@@ -8,7 +8,7 @@ type Props = { values: Record<string,string>; guestName: string; countdownNow: n
 const img = (v:Record<string,string>, ...keys:string[]) => keys.map(k=>v[k]).find(Boolean) || "";
 const dateText = (v:Record<string,string>) => v.date ? new Date(v.date+"T12:00:00").toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}) : "Ngày tổ chức sẽ được cập nhật";
 const parseTimeline = (v:string) => (v||"").split(/\r?\n/).map(x=>x.split("|").map(y=>y.trim())).filter(x=>x.length>1&&x[1]);
-export default function WeddingInvitationPages({values:v,mode,guestName,countdownNow,templateId,textStyles}:Props) {
+export default function WeddingInvitationPages({values:v,guestName,countdownNow,templateId,textStyles}:Props) {
  const [guest,setGuest]=useState(guestName||""),[party,setParty]=useState("2"),[reply,setReply]=useState("yes"),[note,setNote]=useState(""),[giftOpen,setGiftOpen]=useState(false),[feedback,setFeedback]=useState("");
  const textStyle=(group:WeddingTextGroup):CSSProperties=>({fontFamily:textStyles[group].fontFamily,color:textStyles[group].color,fontSize:`${textStyles[group].fontSize*100}%`});
  useEffect(()=>{setGuest(guestName||"");setGiftOpen(false);setFeedback("");},[templateId,guestName]);
