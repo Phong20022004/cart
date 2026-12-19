@@ -1,0 +1,392 @@
+/* ─── CineLove-inspired discovery catalog and wedding LED landing ─── */
+.navbar .logo { font-size:22px; letter-spacing:-1px; font-weight:850; }
+.navbar .logo span { color:#e83e83; }
+.navbar-actions { display:flex; align-items:center; gap:12px; }
+.navbar .menu-trigger {
+  width:40px; height:40px; display:grid; place-items:center;
+  border:1px solid #eee5ec; border-radius:12px; color:#39354a;
+  background:#fff; font-size:19px; text-decoration:none;
+}
+.catalog-tabs { flex-wrap:nowrap; overflow-x:auto; padding:5px 2px 12px; scrollbar-width:thin; }
+.catalog-tabs button { flex:0 0 auto; white-space:nowrap; }
+.catalog-tabs button.active {
+  color:#315f7b; background:#fff; border-color:#9fb5c4;
+  box-shadow:0 3px 10px #263a4a12;
+}
+.template-tools { box-shadow:0 8px 24px #25264a07; }
+.template-filter-controls { gap:10px; }
+.sort-filter select { min-width:120px; }
+.template { position:relative; overflow:hidden; }
+.template-tier {
+  position:absolute; z-index:2; top:12px; right:12px;
+  padding:6px 9px; border-radius:7px; font-size:9px;
+  font-weight:850; letter-spacing:.6px; box-shadow:0 3px 12px #17172a18;
+}
+.template-tier.basic { color:#34313a; background:#fff; }
+.template-tier.premium { color:#fff; background:linear-gradient(135deg,#282633,#4a4658); }
+.service-banner {
+  position:fixed; z-index:30; left:50%; bottom:24px; transform:translateX(-50%);
+  width:min(560px,calc(100vw - 32px)); display:flex; justify-content:space-between;
+  align-items:flex-start; gap:18px; padding:17px 19px; border:1px solid #f4d8e5;
+  border-radius:16px; background:linear-gradient(110deg,#fff,#fff5f9);
+  box-shadow:0 18px 55px #25213a24;
+}
+.service-banner b { color:#2e2b3d; font-size:14px; }
+.service-banner p { margin:5px 0 7px; color:#777486; font-size:12px; }
+.service-banner a { color:#dc397d; font-size:12px; font-weight:800; text-decoration:none; }
+.service-banner>button { width:28px; height:28px; border:0; border-radius:50%; background:#f6e8ee; color:#746778; font-size:20px; cursor:pointer; }
+.support-fab {
+  position:fixed; z-index:29; right:22px; bottom:22px; width:54px; height:54px;
+  display:grid; place-items:center; border-radius:50%; color:#fff; background:#e83e83;
+  box-shadow:0 9px 25px #e83e8350; font-size:25px; text-decoration:none;
+}
+.led-landing {
+  position:relative; overflow:hidden; color:#fff;
+  background:
+    radial-gradient(ellipse at 75% 28%,#4b367e66 0,transparent 34%),
+    radial-gradient(ellipse at 12% 90%,#7a3b7850 0,transparent 35%),
+    linear-gradient(145deg,#100f20,#19162e 55%,#111322);
+  padding:86px clamp(20px,7vw,100px) 70px;
+}
+.led-inner { max-width:1180px; margin:0 auto; }
+.led-copy { max-width:650px; margin:0 auto 40px; text-align:center; }
+.led-breadcrumb { display:inline-block; margin-bottom:22px; color:#b7aecb; font-size:11px; text-decoration:none; }
+.led-kicker { display:block; width:max-content; max-width:100%; margin:0 auto 17px; padding:8px 13px; border:1px solid #c8a9e34a; border-radius:99px; color:#e3b8df; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+.led-copy h2 { margin:0; color:#fff; font:clamp(34px,5vw,58px)/1.08 Georgia,serif; letter-spacing:-1.5px; }
+.led-copy h2 i { color:#f18ab5; font-weight:400; }
+.led-copy>p { max-width:590px; margin:18px auto 24px; color:#c0bbd1; font-size:13px; line-height:1.9; }
+.led-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:11px; }
+.led-primary,.led-secondary { min-height:45px; display:inline-flex; align-items:center; justify-content:center; padding:0 19px; border-radius:10px; font-size:12px; font-weight:800; text-decoration:none; }
+.led-primary { color:#fff; background:linear-gradient(120deg,#ed4b91,#c92d80); box-shadow:0 10px 25px #e83e8338; }
+.led-secondary { color:#fff; border:1px solid #ffffff4a; background:#ffffff0b; }
+.led-stage {
+  position:relative; isolation:isolate; min-height:300px; display:flex; align-items:center; justify-content:center; gap:13px;
+  padding:34px; border:1px solid #b89ce344; border-radius:18px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 80%,#9e5cae55,transparent 55%),linear-gradient(180deg,#16152b,#25203b 68%,#110f20);
+  box-shadow:0 25px 65px #0008,inset 0 0 60px #c18dff12;
+}
+.led-stars { position:absolute; z-index:-1; inset:0; opacity:.8; background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#dcb5ff 1px,transparent 1.5px); background-size:47px 47px,73px 73px; background-position:0 0,19px 25px; }
+.led-main-screen,.led-side-screen {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  border:1px solid #e9c9ff75; background:linear-gradient(145deg,#33284fdd,#17182fef);
+  box-shadow:0 0 30px #bd7cff35,inset 0 0 24px #fff1;
+}
+.led-main-screen { width:58%; min-height:210px; padding:25px 15px; outline:5px solid #d7b7f31c; }
+.led-main-screen small,.led-side-screen small { color:#e8c5df; font-size:8px; letter-spacing:2px; }
+.led-main-screen h3 { margin:13px 0 5px; color:#fff0e8; font:clamp(27px,5vw,48px)/1 Georgia,serif; letter-spacing:4px; text-shadow:0 0 20px #f5c5e8a8; }
+.led-main-screen h3 i { color:#e9a5ca; font-weight:400; }
+.led-main-screen p { color:#d8c4e5; font-size:9px; letter-spacing:2px; }
+.led-main-screen>span { color:#f1c7e5; }
+.led-side-screen { width:18%; min-height:150px; padding:12px 5px; }
+.led-side-screen b { margin:12px 0; color:#f5c4e6; font-size:27px; text-shadow:0 0 18px #eeb1ff; }
+.led-layout-wide .led-side-screen { display:none; }
+.led-layout-wide .led-main-screen { width:88%; min-height:220px; }
+.led-layout-single .led-side-screen { display:none; }
+.led-layout-single .led-main-screen { width:62%; min-height:250px; border-radius:48% 48% 8px 8px; }
+.led-layout-picker { display:flex; justify-content:center; gap:10px; margin:18px auto 42px; }
+.led-layout-picker button { min-width:104px; display:flex; flex-direction:column; align-items:center; gap:5px; padding:10px 13px; border:1px solid #ffffff25; border-radius:10px; color:#bdb5ce; background:#ffffff08; cursor:pointer; font-size:18px; }
+.led-layout-picker button.active { border-color:#c8a5f0; color:#fff; background:#a17bd22b; box-shadow:0 0 0 2px #c8a5f022; }
+.led-layout-picker small { font-size:9px; }
+.led-library-title { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.led-library-title span { color:#d69ac8; font-size:9px; font-weight:800; letter-spacing:2.5px; }
+.led-library-title b { color:#fff; font:26px Georgia,serif; letter-spacing:2px; }
+@media(max-width:640px) {
+ .navbar nav { display:none; }
+ .navbar .login { padding:10px 13px; font-size:11px; }
+ .catalog-tabs { margin-right:-18px; }
+ .template-grid { gap:12px; }
+ .template-art { min-height:190px; }
+ .service-banner { bottom:84px; }
+ .support-fab { width:48px; height:48px; right:15px; bottom:18px; }
+ .led-landing { padding:62px 16px 52px; }
+ .led-stage { min-height:220px; gap:6px; padding:18px 8px; }
+ .led-main-screen { min-height:160px; width:62%; padding:15px 7px; }
+ .led-side-screen { min-height:115px; width:17%; }
+ .led-main-screen h3 { letter-spacing:1px; }
+ .led-layout-picker { gap:6px; }
+ .led-layout-picker button { min-width:0; flex:1; padding:9px 5px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .led-main-screen { animation:led-glow 4s ease-in-out infinite alternate; }
+ @keyframes led-glow { from { box-shadow:0 0 20px #bd7cff24,inset 0 0 20px #fff1; } to { box-shadow:0 0 42px #e9a4ff55,inset 0 0 35px #fff2; } }
+}
+
+
+/* ─── Dedicated invitation identities for all non-wedding categories ─── */
+.preview-card[class*="category-preview-"]:not([class*="category-preview-wedding"]) {
+  --category-accent:var(--ink); --category-soft:color-mix(in srgb,var(--paper),white 34%);
+}
+.preview-card[class*="category-preview-"] .cover-face:not(.wedding-cover) {
+  background:radial-gradient(ellipse at 50% 12%,#ffffffb8,transparent 42%),linear-gradient(155deg,var(--category-soft),var(--paper) 72%);
+  color:var(--category-accent); gap:18px; padding:48px 34px; position:relative;
+}
+.preview-card[class*="category-preview-"] .cover-face:not(.wedding-cover)::before {
+  content:""; position:absolute; inset:18px; border:1px solid color-mix(in srgb,var(--category-accent),transparent 55%);
+  pointer-events:none;
+}
+.category-cover-kicker { font-size:9px; letter-spacing:2.4px; font-weight:850; text-align:center; }
+.category-cover-symbol { font:52px/1 Georgia,serif; color:var(--category-accent); margin:10px 0; }
+.preview-card .cover-face .category-cover-photo,
+.preview-card .cover-face .wedding-cover-photo {
+  display:block; width:min(100%,280px); max-height:210px; object-fit:cover;
+  aspect-ratio:4/3; border-radius:16px; margin:8px auto 12px;
+  border:5px solid rgba(255,255,255,.88); box-shadow:0 12px 28px rgba(35,25,20,.18);
+}
+.preview-card .cover-face .category-cover-photo { width:min(100%,230px); max-height:170px; }
+
+.preview-card .cover-face .category-cover-date { font-size:11px; letter-spacing:1px; font-weight:700; }
+.preview-card .cover-face h2 { max-width:100%; font:clamp(29px,5vw,43px)/1.12 Georgia,serif; text-align:center; color:var(--category-accent); }
+.preview-card .cover-face h3 { font:italic 17px Georgia,serif; color:color-mix(in srgb,var(--category-accent),#333 20%); }
+.category-inside-heading { text-align:center; padding:12px 0 25px; border-bottom:1px solid color-mix(in srgb,var(--category-accent),transparent 75%); }
+.category-inside-heading>span,.category-message>small { font-size:9px; font-weight:850; letter-spacing:2px; }
+.category-inside-heading h2 { margin:15px 0; color:var(--category-accent); font:34px/1.12 Georgia,serif; }
+.category-inside-heading p { max-width:290px; margin:0 auto; font:italic 14px/1.8 Georgia,serif; }
+.category-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; margin:22px 0; }
+.category-detail { min-height:76px; padding:13px 12px; border:1px solid color-mix(in srgb,var(--category-accent),transparent 78%); background:#ffffff70; display:flex; flex-direction:column; justify-content:center; gap:7px; }
+.category-detail small { font-size:8px; letter-spacing:1px; opacity:.7; }
+.category-detail b { font:600 13px/1.5 Georgia,serif; overflow-wrap:anywhere; }
+.category-message { width:100%; padding:17px; background:#ffffff75; border-left:2px solid var(--category-accent); }
+.category-message p { margin:8px 0 0; font:italic 13px/1.8 Georgia,serif; }
+.category-inside-photo { width:100%; max-height:190px; object-fit:cover; margin:15px 0; }
+.category-inside-footer { display:flex; flex-direction:column; align-items:center; gap:9px; margin-top:auto; padding-top:22px; text-align:center; }
+.category-inside-footer span,.category-inside-footer small { font-size:8px; letter-spacing:2px; }
+.category-inside-footer b { font:italic 19px Georgia,serif; }
+.preview-card[class*="category-preview-"]:not([class*="category-preview-wedding"]) .inside-face:not(.wedding-inside) {
+  min-height:560px; height:auto; padding:38px 30px; display:flex; flex-direction:column; justify-content:flex-start;
+  background:linear-gradient(160deg,#fffdf9,var(--category-soft)); color:var(--category-accent);
+}
+.category-preview-birthday { --category-accent:#b64f78; --category-soft:#fff0f5; }
+.category-preview-grand-opening { --category-accent:#a17a35; --category-soft:#f8f0dc; }
+.category-preview-first-birthday { --category-accent:#7794a3; --category-soft:#eff7f8; }
+.category-preview-graduation { --category-accent:#344d73; --category-soft:#edf1f8; }
+.category-preview-anniversary { --category-accent:#a45f68; --category-soft:#f8edef; }
+.category-preview-engagement { --category-accent:#a34f51; --category-soft:#f8e9e6; }
+.category-preview-event { --category-accent:#586a9a; --category-soft:#edf0fa; }
+.category-preview-longevity { --category-accent:#9c6730; --category-soft:#f8efd9; }
+.category-preview-housewarming { --category-accent:#64816c; --category-soft:#edf3e9; }
+
+.template-art.category-birthday { background:radial-gradient(circle at 20% 18%,#fff8 0 8%,transparent 9%),radial-gradient(circle at 82% 78%,#fff8 0 10%,transparent 11%),linear-gradient(145deg,#fff0f5,#eac5d4); }
+.template-art.category-grand-opening { background:linear-gradient(135deg,#fff9e8,#d9bd7b); }
+.template-art.category-first-birthday { background:radial-gradient(circle at 50% 20%,#fff 0 14%,transparent 15%),linear-gradient(145deg,#f3fbfa,#c9e1e3); }
+.template-art.category-graduation { background:linear-gradient(145deg,#edf2fa,#b9c8df); }
+.template-art.category-anniversary { background:linear-gradient(145deg,#fff3ef,#e9c9c8); }
+.template-art.category-engagement { background:linear-gradient(145deg,#fff4ef,#d9aaa0); }
+.template-art.category-event { background:linear-gradient(145deg,#f1f2fb,#c4c9e4); }
+.template-art.category-longevity { background:linear-gradient(145deg,#fff8e4,#e4cb8d); }
+.template-art.category-housewarming { background:linear-gradient(145deg,#f2f7ec,#c4d3b9); }
+.template-art[class*="category-"] .design-title { max-width:85%; }
+@media(max-width:720px) {
+ .preview-card[class*="category-preview-"]:not([class*="category-preview-wedding"]) .inside-face:not(.wedding-inside) { padding:30px 22px; }
+ .category-detail-grid { gap:7px; }
+ .category-detail { padding:10px 8px; }
+}
+
+
+/* Guest list import and guest-to-invitation assignment */
+.guest-manager { margin:28px 0; padding:20px; border:1px solid #e7dfd4; border-radius:12px; background:#fffdf9; }
+.guest-manager-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.guest-manager-head span,.guest-table-toolbar>b { font-size:9px; letter-spacing:1.7px; color:#9b805c; font-weight:800; }
+.guest-manager-head h3 { margin:7px 0; font:22px Georgia,serif; color:#383328; }
+.guest-manager-head p,.guest-format-note,.guest-privacy-note { font-size:11px; line-height:1.65; color:#827d73; }
+.guest-manager-head> b { background:#f2ece2; color:#816b4b; padding:7px 10px; border-radius:20px; font-size:11px; white-space:nowrap; }
+.guest-import-actions { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0 10px; }
+.guest-drive-button,.guest-csv-button { display:inline-flex; align-items:center; justify-content:center; border:1px solid #8a7658; border-radius:7px; background:#8a7658; color:white; padding:10px 14px; font-size:11px; font-weight:700; cursor:pointer; }
+.guest-csv-button { background:white; color:#705c40; }
+.guest-csv-button input { display:none; }
+.guest-drive-button:disabled { opacity:.6; cursor:wait; }
+.guest-import-success,.guest-import-error { margin:9px 0; padding:9px 11px; border-radius:6px; font-size:11px; background:#edf6ed; color:#356b40; }
+.guest-import-error { background:#fff0ef; color:#a13e36; }
+.guest-table-toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 9px; }
+.guest-table-toolbar button { border:1px solid #ded6c9; border-radius:6px; background:white; padding:7px 10px; color:#786344; font-size:10px; }
+.guest-table-wrap { width:100%; overflow:auto; border:1px solid #ece6dd; border-radius:8px; }
+.guest-table { width:100%; min-width:780px; border-collapse:collapse; font-size:10px; text-align:left; }
+.guest-table th { background:#f6f2eb; color:#766d60; font-size:9px; padding:11px 9px; white-space:nowrap; }
+.guest-table td { padding:10px 9px; border-top:1px solid #eee9e1; color:#5e5a52; vertical-align:middle; }
+.guest-table td b { color:#343128; font-size:11px; }
+.guest-table td small { display:block; margin-top:4px; color:#8b857a; }
+.guest-table td select { max-width:180px; border:1px solid #e0d9cf; background:white; padding:7px; border-radius:5px; color:#514a3e; font-size:10px; }
+.guest-table code { color:#8a704d; font-size:10px; white-space:nowrap; }
+.guest-status { display:inline-block; padding:5px 7px; border-radius:20px; background:#f5efe5; color:#856d4a; white-space:nowrap; }
+.guest-remove { border:0; background:transparent; color:#b05b55; font-size:18px; }
+.guest-privacy-note { margin-top:12px; padding:10px; background:#f7f4ee; border-radius:6px; }
+@media(max-width:700px) { .guest-manager { padding:14px; margin:20px 0; } .guest-manager-head h3 { font-size:19px; } }
+
+
+/* Invitation delivery and RSVP tracking dashboard */
+.guest-tracking-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:12px 0; }
+.guest-tracking-summary span { display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid #ece5da; border-radius:7px; background:#fff; color:#827967; font-size:10px; }
+.guest-tracking-summary b { color:#554832; font:600 19px Georgia,serif; }
+.guest-link-pending { display:inline-block; padding:5px 7px; border-radius:5px; background:#f4eee3; color:#8b7048; font-size:10px; white-space:nowrap; }
+.guest-table { min-width:1050px; }
+.guest-table td select { max-width:140px; min-width:112px; }
+@media(max-width:600px) { .guest-tracking-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* Shared greeting with per-guest name substitution */
+.guest-greeting-settings { display:flex; flex-direction:column; gap:8px; margin:15px 0; padding:13px; border:1px solid #e9e1d5; border-radius:8px; background:#fff; }
+.guest-greeting-settings label { color:#65563f; font-size:11px; font-weight:700; }
+.guest-greeting-settings input,.guest-greeting-settings select { width:100%; min-width:0; padding:9px 10px; border:1px solid #e1d9cd; border-radius:6px; background:#fffdf9; color:#4c453b; font:inherit; font-size:12px; }
+.guest-greeting-settings small { color:#898174; font-size:10px; line-height:1.5; }
+.guest-greeting-settings small code { color:#8a704d; font-weight:700; }
+.guest-greeting-preview { margin:0; padding:10px 12px; border-left:2px solid #a98c63; background:#f8f4ed; color:#514638; font:italic 13px/1.6 Georgia,serif; }
+.guest-greeting-cell { min-width:210px; max-width:270px; color:#76634c !important; font:italic 11px/1.5 Georgia,serif; }
+.guest-table { min-width:1250px; }
+
+
+/* ─── CART modern invitation collection: refined card geometry & art direction ─── */
+.template {
+  border:1px solid #e9e5e1; border-radius:16px; background:#fff;
+  box-shadow:0 8px 26px #25213a08; transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.template:hover { transform:translateY(-4px); border-color:#d8c8c0; box-shadow:0 18px 38px #25213a13; }
+.template-art {
+  min-height:250px; border:0; border-radius:13px; isolation:isolate;
+  box-shadow:inset 0 0 0 1px #ffffff8c; overflow:hidden;
+  transition:filter .25s ease,transform .25s ease;
+}
+.template:hover .template-art { filter:saturate(1.06); }
+.template-art::before {
+  content:""; position:absolute; z-index:0; inset:12px;
+  border:1px solid color-mix(in srgb,var(--ink),transparent 48%);
+  border-radius:2px; pointer-events:none; opacity:.8;
+}
+.template-art::after {
+  content:""; position:absolute; z-index:0; width:150px; height:150px;
+  right:-68px; bottom:-78px; border:1px solid color-mix(in srgb,var(--ink),transparent 68%);
+  border-radius:50%; box-shadow:0 0 0 12px color-mix(in srgb,var(--ink),transparent 92%),0 0 0 25px color-mix(in srgb,var(--ink),transparent 95%);
+  pointer-events:none;
+}
+.template-art > span { position:relative; z-index:1; }
+.template-art.variant-0 { background-image:linear-gradient(145deg,#ffffffb8,transparent 48%),linear-gradient(35deg,color-mix(in srgb,var(--paper),#fff 10%),var(--paper)); }
+.template-art.variant-1 { background-image:radial-gradient(ellipse at 50% 0%,#ffffffd9,transparent 58%),linear-gradient(150deg,var(--paper),color-mix(in srgb,var(--paper),var(--ink) 17%)); }
+.template-art.variant-2 { background-image:linear-gradient(115deg,#ffffff80 0 1px,transparent 1px 100%),linear-gradient(160deg,color-mix(in srgb,var(--paper),#fff 22%),var(--paper) 68%,color-mix(in srgb,var(--paper),var(--ink) 16%)); background-size:18px 18px,auto; }
+.template-art.variant-3 { background-image:radial-gradient(circle at 50% 42%,#ffffffa8 0 1px,transparent 2px),linear-gradient(135deg,color-mix(in srgb,var(--paper),#fff 28%),var(--paper)); background-size:24px 24px,auto; }
+.template-art .design-top { letter-spacing:2.2px; font-size:9px; font-weight:800; }
+.template-art .design-ornament { font-size:34px; margin:14px 0; filter:drop-shadow(0 5px 8px #00000012); }
+.template-art .design-title { max-width:82%; font:clamp(21px,2.4vw,29px)/1.14 Georgia,serif; letter-spacing:-.5px; }
+.template-art .design-script { margin-top:8px; font:italic 13px Georgia,serif; opacity:.78; }
+.template-art .design-line { width:48px; height:1px; margin:14px 0; opacity:.6; }
+.template-art .design-bottom { font-size:8px; letter-spacing:2px; }
+.template-info { padding:13px 14px 15px; }
+.template-info h3 { font-size:13px; letter-spacing:-.15px; }
+.template-info p { color:#89838a; }
+.template-info>button { border-radius:8px; padding:8px 10px; background:#f8f5f4; color:#65515a; }
+.template-tier { border-radius:999px; backdrop-filter:blur(10px); }
+.category-cover-kicker { color:var(--category-accent); }
+.category-inside-heading { border-bottom-style:solid; }
+.category-detail { border-radius:9px; box-shadow:0 5px 15px #29213a08; }
+.category-message { border-radius:0 10px 10px 0; }
+.category-inside-footer { letter-spacing:.3px; }
+@media(max-width:640px) {
+  .template-art { min-height:205px; }
+  .template-art::before { inset:9px; }
+  .template-info { padding:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .template,.template-art { transition:none; }
+}
+
+
+/* Anniversary invitation experience */
+.anniversary-letter,.anniversary-guest-card,.anniversary-timeline,.anniversary-gallery,.anniversary-rsvp,.anniversary-thanks{margin:28px auto;padding:24px;max-width:620px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--paper) 88%,white);color:var(--ink);text-align:center;animation:anniversary-rise .8s ease both}
+.anniversary-letter>span,.anniversary-guest-card>span,.anniversary-timeline>span,.anniversary-gallery>span,.anniversary-rsvp>span,.anniversary-thanks>span{display:block;font-size:10px;letter-spacing:.22em;font-weight:700;margin-bottom:12px}
+.anniversary-letter p,.anniversary-thanks p{line-height:1.9;white-space:pre-wrap}
+.anniversary-guest-card{max-width:340px;border:1px dashed var(--ink);padding:22px}
+.anniversary-guest-card>b{display:block;font-family:Georgia,serif;font-size:25px;margin:12px 0}
+.anniversary-guest-card div{font-size:12px;margin:7px 0}
+.anniversary-timeline ol{list-style:none;padding:0;margin:22px auto 0;max-width:440px;text-align:left}
+.anniversary-timeline li{display:grid;grid-template-columns:82px 1fr;gap:14px;padding:13px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.anniversary-timeline li b{font-size:13px}.anniversary-timeline li span{font-size:13px;line-height:1.6}
+.anniversary-gallery-stack{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px auto;flex-wrap:wrap}
+.anniversary-gallery-stack img{width:min(29%,170px);aspect-ratio:3/4;object-fit:cover;border:7px solid white;box-shadow:0 12px 30px #0002;transform:rotate(var(--tilt, -3deg));transition:transform .35s ease}
+.anniversary-gallery-stack img:nth-child(2){--tilt:3deg;transform:translateY(-9px) rotate(3deg)}.anniversary-gallery-stack img:nth-child(3){--tilt:-1deg;transform:rotate(-1deg)}
+.anniversary-gallery-stack img:hover{transform:translateY(-10px) rotate(0) scale(1.04)}
+.anniversary-map-button{display:block;width:max-content;max-width:90%;margin:22px auto;padding:12px 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.08em}
+.anniversary-rsvp{display:grid;gap:12px}.anniversary-rsvp input,.anniversary-rsvp select,.anniversary-rsvp textarea{width:100%;padding:12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:#fff;color:#222;font:inherit}.anniversary-rsvp textarea{min-height:90px;resize:vertical}.anniversary-rsvp button{padding:13px 18px;border:0;background:var(--ink);color:white;cursor:pointer}
+.anniversary-thanks{border:0;background:transparent}.anniversary-audio-control{display:grid;justify-items:center;gap:6px;margin:12px auto}.anniversary-audio-control span{font-size:12px;letter-spacing:.1em}
+@keyframes anniversary-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.anniversary-letter,.anniversary-guest-card,.anniversary-timeline,.anniversary-gallery,.anniversary-rsvp,.anniversary-thanks{animation:none}.anniversary-gallery-stack img{transition:none}}
+
+
+/* ─── Birthday invitation SN2 experience ─── */
+.preview-card.category-preview-birthday {
+  --birthday-ink: var(--ink, #a45d70);
+  background: #fff9f6;
+  color: #654c52;
+  overflow: hidden;
+}
+.category-preview-birthday .cover-face {
+  min-height: 570px;
+  padding: 42px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  background: radial-gradient(circle at 12% 14%, #fff 0 7%, transparent 25%), linear-gradient(145deg, #fff7f0, #f5e2e8 58%, #f8eddb);
+  color: #805a68;
+}
+.birthday-kicker,.birthday-eyebrow { color: var(--birthday-ink); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.birthday-cover-art {
+  width: 190px; height: 190px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: #fff; border: 8px solid #ffffffb8; box-shadow: 0 12px 38px #8c536022; font-size: 78px;
+}
+.birthday-cover-art img { width: 100%; height: 100%; object-fit: cover; }
+.birthday-age { color: #b07a88; font: italic 16px Georgia,serif; letter-spacing: 2px; }
+.category-preview-birthday .cover-face h2 { margin: 0; color: #a45d70; font: 42px/1.08 Georgia,serif; }
+.category-preview-birthday .cover-face h3 { margin: 0; color: #7c5863; font: italic 28px Georgia,serif; }
+.category-preview-birthday .cover-face p { max-width: 330px; line-height: 1.8; }
+.birthday-cover-date { color: #9c6a78; font-size: 12px; letter-spacing: 1px; }
+.birthday-open-hint { margin-top: 12px; font-size: 9px; letter-spacing: 2px; animation: birthday-bob 1.8s ease-in-out infinite; }
+.category-preview-birthday .inside-face { min-height: 0; padding: 26px 22px 38px; display: flex; flex-direction: column; gap: 20px; background: linear-gradient(180deg,#fffaf7,#fff 42%,#fff7f2); color: #6e5559; }
+.birthday-section { width: 100%; padding: 22px 16px; border-radius: 18px; background: #fff; border: 1px solid #f2e4e5; box-shadow: 0 8px 24px #8c53600c; text-align: center; }
+.birthday-section h2 { margin: 8px 0 14px; color: #925e6d; font: 26px Georgia,serif; }
+.birthday-countdown { background: linear-gradient(135deg,#fff0f2,#fff8eb); }
+.birthday-countdown-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin-top: 16px; }
+.birthday-countdown-grid div { padding: 12px 3px; border-radius: 12px; background: #fff; border: 1px solid #f2dfe4; }
+.birthday-countdown-grid b { display: block; color: #a45d70; font: 27px Georgia,serif; font-variant-numeric: tabular-nums; }
+.birthday-countdown-grid small { color: #987b82; font-size: 10px; }
+.birthday-calendar-card { max-width: 260px; margin: auto; padding: 18px; border: 1px solid #efd8dd; border-radius: 14px; background: #fff9fa; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.birthday-calendar-card b { text-transform: capitalize; color: #9a6c79; }
+.birthday-calendar-card strong { display: grid; place-items: center; width: 82px; height: 82px; border-radius: 50%; background: #a45d70; color: #fff; font: 34px Georgia,serif; }
+.birthday-calendar-card span { color: #8b747b; font-size: 12px; }
+.birthday-story { white-space: pre-wrap; line-height: 1.8; }
+.birthday-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
+.birthday-gallery:empty { display: none; }
+.birthday-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 15px #50303a16; }
+.birthday-location p,.birthday-contact p { line-height: 1.7; }
+.birthday-action-link,.birthday-contact a { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; padding: 11px 16px; border-radius: 999px; color: #fff; background: #a45d70; text-decoration: none; font-size: 12px; font-weight: 750; }
+.birthday-heart-button,.birthday-interactions form button,.birthday-music-toggle {
+  border: 0; border-radius: 999px; padding: 11px 18px; background: #a45d70; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.birthday-heart-button { background: #f5e1e7; color: #a34360; }
+.birthday-interactions form { display: grid; gap: 9px; margin-top: 14px; }
+.birthday-interactions textarea { min-height: 76px; width: 100%; padding: 12px; border: 1px solid #ecd9df; border-radius: 12px; resize: vertical; font: inherit; }
+.birthday-wish-list { display: grid; gap: 7px; margin-top: 12px; text-align: left; }
+.birthday-wish-list p { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff4f5; color: #805c67; font-size: 12px; line-height: 1.6; animation: birthday-rise .35s ease both; }
+.birthday-music-toggle:disabled { opacity: .45; cursor: not-allowed; }
+.preview-actions:has(.birthday-music-toggle) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; }
+.preview-actions:has(.birthday-music-toggle) small { width: 100%; color: #8b8490; font-size: 10px; text-align: center; }
+@keyframes birthday-rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes birthday-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media(max-width:600px) {
+  .category-preview-birthday .cover-face { min-height: 510px; padding: 32px 20px; }
+  .birthday-cover-art { width: 155px; height: 155px; }
+  .category-preview-birthday .cover-face h2 { font-size: 34px; }
+  .category-preview-birthday .inside-face { padding: 18px 12px 28px; }
+  .birthday-section { padding: 18px 12px; }
+  .birthday-countdown-grid { gap: 5px; }
+  .birthday-countdown-grid b { font-size: 22px; }
+  .birthday-gallery img { height: 120px; }
+}
+
+
+.category-preview-birthday .birthday-section { animation: birthday-rise .65s ease both; }
+.birthday-heart-pop { display: inline-block; color: #df5576; font-size: 30px; line-height: 1; animation: birthday-float-heart 1.15s ease-out both; pointer-events: none; }
+@keyframes birthday-float-heart {
+  0% { opacity: 0; transform: translateY(12px) scale(.5) rotate(-12deg); }
+  18% { opacity: 1; transform: translateY(0) scale(1.2) rotate(8deg); }
+  100% { opacity: 0; transform: translateY(-54px) scale(.8) rotate(18deg); }
+}
+
