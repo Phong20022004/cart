@@ -600,7 +600,7 @@ export default function Home() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedTimelineKeyframes, selectedTimelineObjects, canvasObjectKeyframes, selectedCanvasItem, canvasLocked, selectedKeyframeClipboard, timelineElapsed, pushCanvasHistory]);
+  }, [selectedTimelineKeyframes, selectedTimelineObjects, canvasObjectKeyframes, selectedCanvasItem, canvasLocked, selectedKeyframeClipboard, timelineElapsed]);
 
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))),...Object.values(canvasObjectKeyframes).flat().map(frame=>frame.time+250));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
