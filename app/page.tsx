@@ -831,6 +831,7 @@ export default function Home() {
   const [countdownNow, setCountdownNow] = useState(Date.now());
   const birthdayAudioRef = useRef<HTMLAudioElement>(null);
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
+  const [selectedGuestIds, setSelectedGuestIds] = useState<string[]>([]);
   const [rsvpSubmissions, setRsvpSubmissions] = useState<Array<{name:string;reply:string;message?:string;createdAt?:string;source:string}>>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
@@ -2085,6 +2086,32 @@ export default function Home() {
     window.print();
   }
   
+  async function copyBulkGuestInvitations() {
+    if (!selected || !selectedGuestIds.length) return;
+    const guests = guestRows.filter(guest => selectedGuestIds.includes(guest.id));
+    if (!guests.length) return;
+    try {
+      await persistCurrentDraft(true);
+      const baseUrl = new URL(window.location.href);
+      baseUrl.hash = "preview";
+      const messages = guests.map((guest, index) => {
+        const url = new URL(baseUrl.toString());
+        url.searchParams.set("guest", guest.name);
+        url.searchParams.set("invite", guest.inviteCode);
+        return (index + 1) + ". " + guest.name + "\\n" + personalizedGreeting(guest.name) + "\\n" + url.toString() + (guest.email ? "\\nEmail: " + guest.email : "") + (guest.phone ? "\\nĐiện thoại: " + guest.phone : "");
+      });
+      const content = "LỜI MỜI CÁ NHÂN HÓA · " + (designName.trim() || selected.name) + "\\n\\n" + messages.join("\\n\\n--------------------\\n\\n");
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(content);
+        alert("Đã sao chép " + guests.length + " lời mời cá nhân hóa. Hãy gửi nội dung cho từng khách qua kênh bạn sử dụng. Link hiện vẫn là link xem trước cục bộ, chưa phải link công khai.");
+      } else {
+        window.prompt("Sao chép danh sách lời mời (mỗi khách có nội dung và link riêng):", content);
+      }
+    } catch {
+      alert("Không thể tạo hoặc sao chép lời mời. Hãy thử lại.");
+    }
+  }
+
   async function copyGuestPreviewLink(guest: GuestRecord) {
     if (!selected) return;
     const url = new URL(window.location.href);
@@ -3055,10 +3082,18 @@ export default function Home() {
                 {guestRows.length>0&&<><label htmlFor="guest-greeting-preview">Xem thử lời chào theo tên khách</label><select id="guest-greeting-preview" value={previewGuestId || guestRows[0].id} onChange={e=>setPreviewGuestId(e.target.value)}>{guestRows.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select><p className="guest-greeting-preview">{personalizedGreeting(previewGuestName)}</p></>}
                  </div>
                 {guestRows.length>0&&<>
+                  <div className="guest-table-toolbar" style={{flexWrap:"wrap",gap:8}}>
+                    <b>MỜI KHÁCH HÀNG LOẠT</b>
+                    <span>{selectedGuestIds.length}/{guestRows.length} khách được chọn</span>
+                    <button type="button" onClick={()=>setSelectedGuestIds(guestRows.map(guest=>guest.id))}>Chọn tất cả</button>
+                    <button type="button" onClick={()=>setSelectedGuestIds([])} disabled={!selectedGuestIds.length}>Bỏ chọn</button>
+                    <button type="button" onClick={()=>void copyBulkGuestInvitations()} disabled={!selectedGuestIds.length}>✉ Tạo & sao chép {selectedGuestIds.length||""} lời mời</button>
+                  </div>
+                  <p className="guest-privacy-note">Mỗi khách sẽ nhận lời chào và mã xem trước riêng. Thao tác này chỉ tạo nội dung để bạn gửi thủ công, không tự gửi email/Zalo và không đánh dấu khách là đã gửi.</p>
                   <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button></div>
                    <div className="guest-tracking-summary"><span><b>{guestRows.filter(g=>g.sentStatus==="Đã gửi").length}</b> Đã gửi</span><span><b>{guestRows.filter(g=>g.openedStatus==="Đã mở").length}</b> Đã mở</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Tham dự").length}</b> Tham dự</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Không tham dự").length}</b> Không tham dự</span></div>
                   <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp dùng chung</th><th>Lời chào cá nhân hóa</th><th>Đường dẫn mở thiệp</th><th>Đã gửi</th><th>Đã mở</th><th>Xác nhận tham dự</th><th></th></tr></thead><tbody>
-                    {guestRows.map(guest=><tr key={guest.id}><td><b>{guest.name}</b></td><td>{guest.email||"—"}<small>{guest.phone}</small></td><td>{guest.group||"—"}</td><td><span className="guest-shared-template">{selected?.name || templates.find(t=>t.id===guest.templateId)?.name || guest.templateId}</span><small>Đồng bộ toàn bộ khách</small></td><td className="guest-greeting-cell">{personalizedGreeting(guest.name)}</td><td><span className="guest-link-pending">Link xem trước</span><small>Mã: {guest.inviteCode}</small><button type="button" className="guest-copy-link" onClick={()=>void copyGuestPreviewLink(guest)}>Sao chép link riêng</button></td><td><select aria-label={"Trạng thái gửi "+guest.name} value={guest.sentStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,sentStatus:e.target.value as GuestRecord["sentStatus"]}:item))}><option>Chưa gửi</option><option>Đã gửi</option></select></td><td><select aria-label={"Trạng thái mở "+guest.name} value={guest.openedStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,openedStatus:e.target.value as GuestRecord["openedStatus"]}:item))}><option>Chưa mở</option><option>Đã mở</option></select></td><td><select aria-label={"Xác nhận tham dự "+guest.name} value={guest.rsvpStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,rsvpStatus:e.target.value as GuestRecord["rsvpStatus"]}:item))}><option>Chưa phản hồi</option><option>Tham dự</option><option>Không tham dự</option></select></td><td><button type="button" className="guest-remove" aria-label={"Xóa "+guest.name} onClick={()=>setGuestRows(old=>old.filter(item=>item.id!==guest.id))}>×</button></td></tr>)}
+                    {guestRows.map(guest=><tr key={guest.id}><td><label style={{display:"inline-flex",alignItems:"center",gap:6}}><input type="checkbox" aria-label={"Chọn lời mời cho "+guest.name} checked={selectedGuestIds.includes(guest.id)} onChange={event=>setSelectedGuestIds(old=>event.target.checked?[...old.filter(id=>id!==guest.id),guest.id]:old.filter(id=>id!==guest.id))}/><b>{guest.name}</b></label></td><td>{guest.email||"—"}<small>{guest.phone}</small></td><td>{guest.group||"—"}</td><td><span className="guest-shared-template">{selected?.name || templates.find(t=>t.id===guest.templateId)?.name || guest.templateId}</span><small>Đồng bộ toàn bộ khách</small></td><td className="guest-greeting-cell">{personalizedGreeting(guest.name)}</td><td><span className="guest-link-pending">Link xem trước</span><small>Mã: {guest.inviteCode}</small><button type="button" className="guest-copy-link" onClick={()=>void copyGuestPreviewLink(guest)}>Sao chép link riêng</button></td><td><select aria-label={"Trạng thái gửi "+guest.name} value={guest.sentStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,sentStatus:e.target.value as GuestRecord["sentStatus"]}:item))}><option>Chưa gửi</option><option>Đã gửi</option></select></td><td><select aria-label={"Trạng thái mở "+guest.name} value={guest.openedStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,openedStatus:e.target.value as GuestRecord["openedStatus"]}:item))}><option>Chưa mở</option><option>Đã mở</option></select></td><td><select aria-label={"Xác nhận tham dự "+guest.name} value={guest.rsvpStatus} onChange={e=>setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,rsvpStatus:e.target.value as GuestRecord["rsvpStatus"]}:item))}><option>Chưa phản hồi</option><option>Tham dự</option><option>Không tham dự</option></select></td><td><button type="button" className="guest-remove" aria-label={"Xóa "+guest.name} onClick={()=>setGuestRows(old=>old.filter(item=>item.id!==guest.id))}>×</button></td></tr>)}
                   </tbody></table></div>
                   <p className="guest-privacy-note">Mẫu thiệp được đồng bộ cho toàn bộ khách; mật mã cấu hình bên dưới cũng dùng chung. Các trạng thái gửi/mở/RSVP hiện có thể cập nhật thủ công và xuất báo cáo. Có thể tạo link xem trước kèm tên từng khách để kiểm tra lời chào cá nhân hóa; link này chưa phải thiệp công khai vì bản nháp vẫn lưu cục bộ. Theo dõi lượt mở và nhận RSVP từ điện thoại khách cần backend, cơ sở dữ liệu và trang thiệp công khai.</p>
                 </>}
