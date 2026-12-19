@@ -629,6 +629,12 @@ export default function Home() {
     if (!selected) return;
     setGuestRows((old) => old.map((guest) => guest.templateId === selected.id ? guest : { ...guest, templateId: selected.id }));
   }, [selected?.id]);
+  useEffect(() => {
+    selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+    selectedCanvasElementRef.current=null;
+    setSelectedCanvasItem(null);
+    setCanvasPositions({});
+  }, [selected?.id]);
 
   useEffect(() => {
     if (!selected || !values.date) return;
@@ -724,7 +730,9 @@ export default function Home() {
     if(!textElement || !textElement.textContent?.trim()) return;
     const content=textElement.innerText.trim();
     const match=Object.entries(values).find(([,value])=>typeof value==="string" && value.trim().length>0 && value.trim()===content);
+    const fallbackKeys:Record<string,string>={[selected.name]:"title","Cô dâu":"bride","Chú rể":"groom","Tên cô dâu":"bride","Tên chú rể":"groom","Tên tân cử nhân":"graduate","Happy Birthday":"title","Tên nhân vật chính":"celebrant"};
     if(match) selectCanvasElement(textElement,match[0],"text");
+    else if(fallbackKeys[content]) selectCanvasElement(textElement,fallbackKeys[content],"text");
   }
   function handleCanvasDoubleClick(event:React.MouseEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
