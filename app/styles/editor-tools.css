@@ -469,3 +469,13 @@
 .canvas-item-delete{position:absolute!important;top:-13px!important;right:-13px!important;z-index:1000!important;display:grid!important;place-items:center!important;width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#d93648!important;color:#fff!important;font:700 18px/1 Arial,sans-serif!important;box-shadow:0 2px 8px #0003!important;cursor:pointer!important;touch-action:manipulation!important}
 .canvas-item-delete:hover{background:#b91c31!important;transform:scale(1.08)}
 .graphic-selection-tools input[type=range],.canvas-shape-inspector input[type=range]{width:100%;accent-color:#a96065}
+
+
+/* Canva-like transform frame for every selected canvas element. */
+.canvas-resize-handle{position:absolute;z-index:1200;display:block;width:12px;height:12px;border:2px solid #fff;border-radius:3px;background:#4389e8;box-shadow:0 1px 5px #172b4d55;touch-action:none;pointer-events:auto}
+.canvas-resize-left{left:-7px;top:50%;transform:translate(-50%,-50%);cursor:ew-resize}
+.canvas-resize-right{right:-7px;top:50%;transform:translate(50%,-50%);cursor:ew-resize}
+.canvas-resize-top{left:50%;top:-7px;transform:translate(-50%,-50%);cursor:ns-resize}
+.canvas-resize-bottom{left:50%;bottom:-7px;transform:translate(-50%,50%);cursor:ns-resize}
+.canvas-resize-bottom-left{left:-8px;bottom:-8px;width:15px;height:15px;border-radius:50%;background:#2563eb;transform:translate(-50%,50%);cursor:nesw-resize}
+.canvas-item-selected{outline:1px solid #4389e8!important;outline-offset:2px}
