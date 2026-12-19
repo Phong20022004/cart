@@ -537,6 +537,7 @@ export default function Home() {
   const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
   const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement;groupKeys:string[];groupOrigins:Record<string,{x:number;y:number}>}|null>(null);
   const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
+  const [canvasAlignmentGuides,setCanvasAlignmentGuides]=useState<{x:number|null;y:number|null}>({x:null,y:null});
   const [canvasGraphicSizes,setCanvasGraphicSizes]=useState<Record<string,number>>({});
   const [canvasGraphicColors,setCanvasGraphicColors]=useState<Record<string,string>>({});
   const [canvasElementSizes,setCanvasElementSizes]=useState<Record<string,{width:number;height:number}>>({});
@@ -1035,19 +1036,20 @@ export default function Home() {
       const moving=drag.element.getBoundingClientRect();
       const movingX=[moving.left,moving.left+moving.width/2,moving.right];
       const movingY=[moving.top,moving.top+moving.height/2,moving.bottom];
-      let bestX=7,bestY=7,offsetX=0,offsetY=0;
+      let bestX=7,bestY=7,offsetX=0,offsetY=0,guideX:number|null=null,guideY:number|null=null;
       card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(peer=>{
         const peerKey=peer.dataset.canvasEditKey||"";
         if(drag.groupKeys.includes(peerKey)||peer===drag.element)return;
         const peerRect=peer.getBoundingClientRect();
         const peerX=[peerRect.left,peerRect.left+peerRect.width/2,peerRect.right];
         const peerY=[peerRect.top,peerRect.top+peerRect.height/2,peerRect.bottom];
-        movingX.forEach(a=>peerX.forEach(b=>{const delta=b-a;if(Math.abs(delta)<bestX){bestX=Math.abs(delta);offsetX=delta;}}));
-        movingY.forEach(a=>peerY.forEach(b=>{const delta=b-a;if(Math.abs(delta)<bestY){bestY=Math.abs(delta);offsetY=delta;}}));
+        movingX.forEach(a=>peerX.forEach(b=>{const delta=b-a;if(Math.abs(delta)<bestX){bestX=Math.abs(delta);offsetX=delta;guideX=b;}}));
+        movingY.forEach(a=>peerY.forEach(b=>{const delta=b-a;if(Math.abs(delta)<bestY){bestY=Math.abs(delta);offsetY=delta;guideY=b;}}));
       });
       if(bestX<7){x+=offsetX;snappedX=true;}
       if(bestY<7){y+=offsetY;snappedY=true;}
-    }
+      setCanvasAlignmentGuides({x:bestX<7?guideX:null,y:bestY<7?guideY:null});
+    }else setCanvasAlignmentGuides({x:null,y:null});
     // Snap to an 8px grid for repeatable placement; hold Alt for free movement.
     if(!event.altKey){if(!snappedX)x=Math.round(x/8)*8;if(!snappedY)y=Math.round(y/8)*8;}
     drag.x=x;drag.y=y;
@@ -1066,6 +1068,7 @@ export default function Home() {
     const deltaX=drag.x-drag.originX,deltaY=drag.y-drag.originY;
     setCanvasPositions(old=>({...old,...Object.fromEntries(drag.groupKeys.map(groupKey=>{const origin=drag.groupOrigins[groupKey]||{x:0,y:0};return [groupKey,{x:origin.x+deltaX,y:origin.y+deltaY}];}))}));
     canvasDragRef.current=null;
+    setCanvasAlignmentGuides({x:null,y:null});
   }
   useEffect(()=>{
     const onCanvasShortcut=(event:KeyboardEvent)=>{
@@ -2131,6 +2134,8 @@ export default function Home() {
 
   return (
     <main>
+      {canvasAlignmentGuides.x!==null&&<div aria-hidden="true" style={{position:"fixed",left:canvasAlignmentGuides.x,top:0,bottom:0,width:1,borderLeft:"1px dashed #e05b78",pointerEvents:"none",zIndex:99999}}/>}
+      {canvasAlignmentGuides.y!==null&&<div aria-hidden="true" style={{position:"fixed",top:canvasAlignmentGuides.y,left:0,right:0,height:1,borderTop:"1px dashed #e05b78",pointerEvents:"none",zIndex:99999}}/>}
       <header className="navbar">
         <a className="logo" href="#">CART<span>✦</span></a>
         <nav aria-label="Main navigation"><a href="#templates">Mẫu thiệp</a><a href="#led">Màn hình LED</a><a href="#features">Tính năng</a></nav>
