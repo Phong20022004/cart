@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = never> = {
+export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never> = {
   values: Record<string, string>;
   positions: Record<string, { x: number; y: number }>;
   graphicSizes: Record<string, number>;
@@ -14,6 +14,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   graphics: TGraphic[];
   blocks: TBlock[];
   widgets: TWidget[];
+  customObjects: TCustom[];
 };
 
 type HistoryStack<TShape, TGraphic, TBlock, TWidget> = {
@@ -21,7 +22,7 @@ type HistoryStack<TShape, TGraphic, TBlock, TWidget> = {
   future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>[];
 };
 
-export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never>(
+export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never>(
   capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>,
   restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>) => void,
 ) {
