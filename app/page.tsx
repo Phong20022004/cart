@@ -638,6 +638,8 @@ export default function Home() {
     const canvasRect=card?.getBoundingClientRect();
     let x=drag.originX+event.clientX-drag.startX,y=drag.originY+event.clientY-drag.startY;
     if(canvasRect){const centerX=rect.left+rect.width/2,centerY=rect.top+rect.height/2;const canvasCenterX=canvasRect.left+canvasRect.width/2,canvasCenterY=canvasRect.top+canvasRect.height/2;const dx=canvasCenterX-centerX,dy=canvasCenterY-centerY;if(Math.abs(dx)<7)x+=dx;if(Math.abs(dy)<7)y+=dy;}
+    // Snap to an 8px grid for repeatable placement; hold Alt for free movement.
+    if(!event.altKey){x=Math.round(x/8)*8;y=Math.round(y/8)*8;}
     drag.x=x;drag.y=y;drag.element.style.translate=x+"px "+y+"px";
   }
   function handleCanvasPointerUp() {
