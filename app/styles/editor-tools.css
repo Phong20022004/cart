@@ -870,3 +870,6 @@
 .canvas-layer-group-opacity-label{font-size:10px;font-weight:700;color:#8b7770;align-self:center;margin-left:5px;white-space:nowrap}.canvas-layer-group-opacity{min-width:38px!important;padding:4px 5px!important;font-size:10px!important;font-weight:700!important;border:1px solid #e8d8d0!important;border-radius:7px!important;background:#fffaf7!important;color:#765d55!important}.canvas-layer-group-opacity:hover{background:#f7e9e3!important;border-color:#c99b8c!important}
 
 .canvas-layer-group-reset{margin-left:4px!important;padding:4px 7px!important;border:1px solid #d8c1b6!important;border-radius:7px!important;background:#fff!important;color:#795b50!important;font-size:10px!important;font-weight:700!important;white-space:nowrap}.canvas-layer-group-reset:hover{background:#f6e9e2!important;border-color:#bd9181!important}
+
+
+.canvas-layer-group-text-color{width:28px;height:26px;padding:2px;border:1px solid #d9c9b8;border-radius:7px;background:#fff;cursor:pointer;vertical-align:middle}.canvas-layer-group-text-color:disabled{opacity:.35;cursor:not-allowed}
