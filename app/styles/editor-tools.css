@@ -579,3 +579,13 @@
   .editor-workspace .studio-tool-title{margin:-13px -13px 2px;padding:13px;border-radius:13px 13px 0 0}
   .editor-workspace .studio-tool-title>b{font-size:19px}
 }
+
+
+.canvas-multi-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:10px 12px;margin:0 0 10px;border:1px solid #d9c4a9;border-radius:8px;background:linear-gradient(135deg,#fffdf9,#f7efe5);box-shadow:0 4px 14px #4a30200d}
+.canvas-multi-toolbar>b{font-size:11px;color:#6d4934;margin-right:4px}
+.canvas-multi-toolbar>span{font-size:10px;color:#8a7668}
+.canvas-multi-toolbar button{min-height:30px;padding:6px 10px;border:1px solid #dfd1c3;border-radius:5px;background:#fff;color:#654b3c;font-size:10px;font-weight:650;cursor:pointer}
+.canvas-multi-toolbar button:hover{border-color:#b88d68;background:#fbf4eb}
+.canvas-multi-toolbar .canvas-multi-clear{margin-left:auto;background:#f8f3ee}
+.canvas-item-multi-selected{outline:1px dashed #b27b4d!important;outline-offset:3px}
+@media(max-width:760px){.canvas-multi-toolbar{position:sticky;top:0;z-index:20}.canvas-multi-toolbar .canvas-multi-clear{margin-left:0}}
