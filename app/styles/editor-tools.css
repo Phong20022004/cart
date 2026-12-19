@@ -832,3 +832,9 @@
 .canvas-layer-group-assign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
 .canvas-layer-group-assign select{min-width:0;font-weight:400}
 .canvas-layer-group-tools .canvas-layer-remove-group{justify-self:start;background:#fff;border-color:#eadbd0;color:#8a6656}
+
+
+/* Drag layers into groups and merge group headers */
+.canvas-layer-group[draggable="true"]{cursor:grab}
+.canvas-layer-group.is-dragging{opacity:.55;border-style:dashed}
+.canvas-layer-group[draggable="true"]:hover{border-color:#c8a58b}
