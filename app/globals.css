@@ -7314,3 +7314,71 @@ footer .logo span { color:#b7a5ff; }
 .inserted-block-couple{display:block;margin:12px 0;color:#986c70;font:italic 24px Georgia,serif}
 .inserted-invitation-block>p{max-width:440px;margin:14px auto;line-height:1.8;font:italic 15px Georgia,serif}
 @media(max-width:600px){.invitation-block-library{padding:9px 6px}.invitation-block-grid{gap:7px}.block-card-preview{min-height:96px}.inserted-invitation-block{margin:12px auto}}
+
+
+/* Interactive wedding widgets library */
+.invitation-widgets-library{display:grid;gap:14px;padding:4px 0 18px;color:#4b3c3a}
+.widget-library-heading{padding:18px;border-radius:18px;background:linear-gradient(135deg,#fff4ef,#fffaf2);border:1px solid #f0d9d0}
+.widget-library-heading>span{font-size:9px;letter-spacing:.18em;color:#b87978;font-weight:800}
+.widget-library-heading h3{font-family:Georgia,serif;font-size:25px;margin:7px 0}
+.widget-library-heading p{font-size:12px;line-height:1.6;color:#806d68;margin:0 0 8px}
+.widget-library-heading>b{font-size:11px;color:#a35e60}
+.widget-category-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 7px}
+.widget-category-tabs button{white-space:nowrap;border:1px solid #eadbd5;border-radius:999px;background:#fff;padding:7px 10px;font-size:10px;color:#735f5a}
+.widget-category-tabs button.active{background:#a95e62;color:#fff;border-color:#a95e62}
+.widget-category-tabs small{margin-left:5px;opacity:.75}
+.invitation-widget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.invitation-widget-card{min-width:0;display:flex;align-items:flex-start;flex-direction:column;gap:6px;text-align:left;padding:12px;border:1px solid #eaded7;border-radius:14px;background:#fff;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.invitation-widget-card:hover{transform:translateY(-2px);border-color:#c98e88;box-shadow:0 7px 20px #8c5b4b12}
+.invitation-widget-card.is-added{opacity:.62;background:#f7f4f1;cursor:not-allowed}
+.widget-icon{width:34px;height:34px;border:1.5px solid #493d3b;border-radius:11px;display:grid;place-items:center;font-size:20px;background:#fff0ec;color:#9d565c}
+.invitation-widget-card:nth-child(4n+2) .widget-icon{background:#fff4d9;color:#8d713c}
+.invitation-widget-card:nth-child(4n+3) .widget-icon{background:#e9f3ed;color:#507a66}
+.invitation-widget-card:nth-child(4n) .widget-icon{background:#f1eafa;color:#765c91}
+.invitation-widget-card>b{font-size:12px;line-height:1.35;color:#453936}
+.invitation-widget-card>small{font-size:10px;line-height:1.45;color:#8b7b75;min-height:29px}
+.invitation-widget-card>em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.04em;color:#a45f61;margin-top:2px}
+.widget-library-notice,.widget-library-foot{font-size:11px;line-height:1.55;padding:10px 12px;border-radius:10px;background:#fff5ed;color:#8b6258}
+.widget-library-foot{background:#f7f3ef;color:#887c75}
+.inserted-invitation-widget{position:relative;margin:20px auto;padding:34px 22px;max-width:100%;text-align:center;background:linear-gradient(145deg,#fffaf4,#fff);border:1px solid #eadbd0;border-radius:20px;box-shadow:0 12px 35px #7053480c;color:#5d4a45;overflow:hidden}
+.inserted-invitation-widget h3{font-family:Georgia,serif;font-size:clamp(19px,4vw,27px);font-weight:500;color:#8d5d63;margin:9px 0 18px}
+.inserted-widget-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#b58c79}
+.inserted-widget-remove{position:absolute;right:10px;top:10px;border:1px solid #eadbd0;border-radius:50%;width:26px;height:26px;background:#fff;color:#9c7770;cursor:pointer}
+.inserted-invitation-widget a{display:inline-block;color:#a65e61;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.widget-calendar{max-width:310px;margin:auto;padding:18px;border:1px solid #eadbd0;border-radius:15px;background:#fff}
+.widget-calendar>b{display:block;text-transform:capitalize;margin-bottom:14px;color:#8c5d61}
+.widget-calendar-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.widget-calendar-days>*{font-size:11px;padding:5px 0;font-style:normal}
+.widget-calendar-days small{font-weight:800;color:#b18a7a}
+.widget-calendar-days .is-wedding-day{border-radius:50%;background:#b96870;color:#fff;font-weight:800}
+.widget-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:auto}
+.widget-countdown>div{padding:13px 4px;border-radius:13px;background:#f8eee9;border:1px solid #edddd5}
+.widget-countdown b{display:block;font-family:Georgia,serif;font-size:clamp(23px,5vw,34px);color:#9e5f63}
+.widget-countdown small{font-size:10px;color:#806d67}
+.widget-timeline{list-style:none;text-align:left;max-width:360px;margin:0 auto;padding:0}
+.widget-timeline li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #eee3dc;font-size:13px}
+.widget-timeline li b{color:#a45e62}
+.widget-rsvp{display:grid;gap:10px;max-width:400px;margin:auto;text-align:left}
+.widget-rsvp input,.widget-rsvp select,.widget-rsvp textarea{width:100%;padding:12px;border:1px solid #e5d8d0;border-radius:10px;background:#fff;color:#574944;font:inherit;font-size:13px}
+.widget-rsvp textarea{min-height:90px;resize:vertical}
+.widget-rsvp button{padding:12px 18px;border:0;border-radius:999px;background:#a96065;color:white;font-weight:700;cursor:pointer}
+.widget-rsvp>small{font-size:11px;color:#63836d}
+.widget-guest-greeting{font-family:Georgia,serif;font-size:19px;line-height:1.8}
+.widget-gift-qr{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.widget-gift-qr>div{display:grid;gap:6px;justify-items:center;font-size:11px}
+.widget-gift-qr img{width:130px;height:130px;object-fit:contain;background:#fff;padding:6px;border:1px solid #eee}
+.widget-gift-qr small{color:#88766f}
+.widget-guestbook-entries p{padding:10px;background:#fff7f1;border-radius:10px;font-family:Georgia,serif}
+.widget-photo-gallery{max-width:520px;margin:auto}
+.widget-photo-gallery>img{width:100%;max-height:420px;object-fit:cover;border-radius:14px}
+.widget-photo-gallery>div{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px}
+.widget-photo-gallery button{width:32px;height:32px;border:1px solid #eadbd0;border-radius:50%;background:white;color:#9d6062}
+.widget-envelope{display:grid;justify-items:center;gap:10px;padding:25px;background:#fbf0e8;border-radius:16px}
+.widget-envelope>span{font-size:46px;color:#b36e70}
+.widget-envelope>b{font-family:Georgia,serif;font-size:24px;color:#9d6668}
+.widget-envelope small{font-size:11px;color:#806f68}
+.widget-particles{font-size:27px;letter-spacing:.12em;color:#b77b80;animation:widget-sparkle 3s ease-in-out infinite}
+.widget-particles small{display:block;font-size:11px;letter-spacing:0;color:#8c7c74;margin-top:14px}
+@keyframes widget-sparkle{50%{transform:translateY(-5px);opacity:.65}}
+@media(max-width:520px){.inserted-invitation-widget{padding:28px 15px;margin:14px auto}.invitation-widget-grid{gap:7px}.invitation-widget-card{padding:10px}.widget-countdown{gap:5px}}
+@media(prefers-reduced-motion:reduce){.widget-particles{animation:none}.invitation-widget-card{transition:none}}
