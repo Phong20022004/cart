@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type FormEvent, type FocusEvent, type PointerEvent } from "react";
 import WeddingInvitationPages from "./wedding-invitation-pages";
 import InvitationContentPages from "./invitation-content-pages";
 
@@ -566,7 +566,7 @@ export default function Home() {
   const [activeTool, setActiveTool] = useState("text");
   const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image";label:string}|null>(null);
   const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
-  const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;element:HTMLElement}|null>(null);
+  const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement}|null>(null);
   const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
   const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [editorPage, setEditorPage] = useState(1);
@@ -710,7 +710,7 @@ export default function Home() {
     setActiveTool(kind==="image"?"image":"text");
     if(kind==="image") setCanvasItemWidth(Math.round(element.getBoundingClientRect().width));
   }
-  function handleCanvasClick(event:React.MouseEvent<HTMLDivElement>) {
+  function handleCanvasClick(event:MouseEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
     if(target.closest("button,a,input,textarea,select,video,iframe,[contenteditable=true]")) return;
     const image=target.closest("img") as HTMLImageElement|null;
@@ -735,34 +735,32 @@ export default function Home() {
     const selection=window.getSelection();
     if(selection){const range=document.createRange();range.selectNodeContents(editable);range.collapse(false);selection.removeAllRanges();selection.addRange(range);}
   }
-  function handleCanvasInput(event:React.FormEvent<HTMLDivElement>) {
+  function handleCanvasInput(event:FormEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
     const key=target.dataset.canvasEditKey;
-    if(key && target.isContentEditable) setField(key,target.innerText);
+    if(key && target.isContentEditable) target.dataset.canvasPendingValue=target.innerText;
   }
-  function handleCanvasBlur(event:React.FocusEvent<HTMLDivElement>) {
+  function handleCanvasBlur(event:FocusEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
     const key=target.dataset.canvasEditKey;
     if(key && target.isContentEditable){setField(key,target.innerText);target.contentEditable="false";}
   }
-  function handleCanvasPointerDown(event:React.PointerEvent<HTMLDivElement>) {
+  function handleCanvasPointerDown(event:PointerEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
     const element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
     if(!element || !selectedCanvasItem || element.dataset.canvasEditKey!==selectedCanvasItem.key || element.isContentEditable || target.closest("button,a")) return;
     const position=canvasPositions[selectedCanvasItem.key]||{x:0,y:0};
-    canvasDragRef.current={key:selectedCanvasItem.key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,element};
+    canvasDragRef.current={key:selectedCanvasItem.key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,x:position.x,y:position.y,element};
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function handleCanvasPointerMove(event:React.PointerEvent<HTMLDivElement>) {
     const drag=canvasDragRef.current;if(!drag)return;
     const x=drag.originX+event.clientX-drag.startX,y=drag.originY+event.clientY-drag.startY;
-    drag.element.style.translate=x+"px "+y+"px";
+    drag.x=x;drag.y=y;drag.element.style.translate=x+"px "+y+"px";
   }
   function handleCanvasPointerUp() {
     const drag=canvasDragRef.current;if(!drag)return;
-    const x=drag.originX+(Number(drag.element.style.translate.split(" ")[0].replace("px",""))||drag.originX)-drag.originX;
-    const y=drag.originY+(Number(drag.element.style.translate.split(" ")[1]?.replace("px",""))||drag.originY)-drag.originY;
-    setCanvasPositions(old=>({...old,[drag.key]:{x,y}}));
+    setCanvasPositions(old=>({...old,[drag.key]:{x:drag.x,y:drag.y}}));
     canvasDragRef.current=null;
   }
   useEffect(()=>{
@@ -1019,7 +1017,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,editorFontFamily,editorDisplayFont,editorFontWeight,editorBackground,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
+          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" disabled>↶ Hoàn tác</button><button className="studio-icon-button" disabled>↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,editorFontFamily,editorDisplayFont,editorFontWeight,editorBackground,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>☁ Lưu</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
           <div className="studio-toolrail">{[["text","T","Chữ"],["image","▧","Hình ảnh"],["graphics","✿","Đồ họa"],["effects","✧","Hiệu ứng"],["music","♫","Âm thanh"],["widgets","⊞","Tiện ích"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa, hình khối & nền",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng"} as Record<string,string>)[activeTool]}</b></div>
