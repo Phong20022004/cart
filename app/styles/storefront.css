@@ -1,0 +1,171 @@
+/* ─── Homepage art direction: Midnight Orchid × Coral ─── */
+/* Scoped to the storefront; invitation editor styling remains unchanged. */
+.navbar {
+  background:rgba(255,255,255,.92);
+  border-bottom:1px solid #e9e8f2;
+  box-shadow:0 5px 24px #25264a08;
+}
+.navbar .logo { color:#20213e; }
+.navbar .logo span { color:#f07872; }
+.navbar nav a { color:#656984; font-weight:650; }
+.navbar nav a:hover { color:#e46f70; }
+.navbar .login {
+  color:#fff; border:1px solid #292b50;
+  background:#292b50; box-shadow:0 7px 18px #292b5020;
+}
+.navbar .login:hover { background:#ef7774; border-color:#ef7774; }
+.hero {
+  min-height:660px; position:relative; isolation:isolate; overflow:hidden;
+  color:#fff; padding:90px clamp(24px,9vw,140px);
+  background:
+    radial-gradient(ellipse at 78% 18%,#6555a9 0,transparent 34%),
+    radial-gradient(ellipse at 5% 100%,#3b467d 0,transparent 38%),
+    linear-gradient(118deg,#171a38 0%,#24264d 52%,#34315f 100%);
+}
+.hero:before {
+  content:""; position:absolute; z-index:-1; width:540px; height:540px;
+  right:-190px; top:-230px; border-radius:50%;
+  border:1px solid #ffffff25;
+  box-shadow:0 0 0 38px #ffffff08,0 0 0 82px #ffffff06,0 0 0 130px #ffffff04;
+}
+.hero:after {
+  content:""; position:absolute; z-index:-1; width:230px; height:230px;
+  left:43%; bottom:-170px; border-radius:50%;
+  background:#f0787225; filter:blur(12px);
+}
+.hero .eyebrow { color:#ffaaa1; }
+.hero .eyebrow-dot { background:#ff8981; box-shadow:0 0 0 5px #ff898125; }
+.hero h1 {
+  color:#fff; font:clamp(46px,5.2vw,74px)/1.07 Georgia,"Times New Roman",serif;
+  letter-spacing:-2.4px; text-shadow:0 5px 30px #0b0d2530;
+}
+.hero h1 i { color:#ff9b91; }
+.hero-content>p { color:#d0d2e4; max-width:470px; font-size:14px; line-height:1.95; }
+.hero .primary {
+  color:#292746; background:linear-gradient(110deg,#ffc0a8,#ff8d83);
+  box-shadow:0 12px 28px #f0787240; font-weight:800;
+}
+.hero .primary:hover { box-shadow:0 16px 34px #f0787260; }
+.hero-secondary { color:#f1eefa; border-color:#ffffff65; }
+.hero-secondary:hover { color:#ffaaa1; border-color:#ffaaa1; }
+.hero-stats { color:#c2c5dc; }
+.hero-stats b { color:#fff; font-size:30px; }
+.hero-stats b span { color:#ff9b91; }
+.hero-art-note { color:#f4c2b9; letter-spacing:2.2px; }
+.hero-card-back {
+  border:1px solid #a9a1d4; color:#514b7b;
+  background:linear-gradient(145deg,#dcd8f4,#b9b4df);
+  box-shadow:0 24px 55px #0c102b55;
+}
+.hero-card-back b { color:#4b4775; }
+.invitation-card {
+  color:#8b6484; border:1px solid #f0d6d0; outline:7px solid #ffffff16;
+  background:
+    radial-gradient(circle at 80% 15%,#ffe2dc 0,transparent 28%),
+    linear-gradient(150deg,#fffdf9,#f8e9eb);
+  box-shadow:0 35px 80px #090d2d60;
+  transform:rotate(-2deg);
+}
+.invitation-card:before { border-color:#e6c4ce; }
+.invitation-card h2 { color:#72547f; font-size:39px; }
+.hero-card-kicker { color:#b47a86; }
+.hero-flower { color:#e77f82; text-shadow:0 7px 22px #e77f8240; }
+.hero-card-rule { background:#e69a91; }
+.invitation-card p,.invitation-card small { color:#9a7b8b; }
+.hero-floating-tag {
+  border:1px solid #ffffff35; border-radius:12px;
+  background:#fffdf8; box-shadow:0 20px 45px #080b2850;
+}
+.hero-floating-tag>span { color:#ef7774; }
+.hero-floating-tag b { color:#292b50; }
+.hero-floating-tag small { color:#89869c; }
+.trust-strip {
+  position:relative; z-index:2; padding:25px clamp(24px,10vw,150px);
+  background:#fff; border-bottom:1px solid #ecebf4;
+  box-shadow:0 12px 30px #27284b08;
+}
+.trust-strip>div { border-color:#ecebf4; }
+.trust-strip span { color:#e77c78; }
+.trust-strip b { color:#292b50; font-family:Georgia,serif; }
+.trust-strip small { color:#85899e; }
+.templates {
+  background:
+    radial-gradient(ellipse at 0 0,#eeedff 0,transparent 33%),
+    linear-gradient(180deg,#fafaff 0%,#fff 62%);
+}
+.templates .eyebrow { color:#8174c2; }
+.templates .section-heading h2 { color:#252747; }
+.templates .section-subtitle { color:#7b8099; }
+.catalog-total b { color:#e47b78; }
+.category-pills button { border-color:#e3e2ef; color:#626782; }
+.category-pills button:hover { border-color:#aaa1e2; color:#7567b8; }
+.category-pills button.active {
+  background:linear-gradient(110deg,#35365f,#59518c);
+  border-color:#46436f; box-shadow:0 7px 18px #34345d30;
+}
+.template-tools {
+  border-color:#e8e7f2; background:#f8f8fd; border-radius:15px;
+}
+.search-wrap { border-color:#e5e3f0; border-radius:10px; }
+.search-wrap:focus-within { border-color:#9b90d3; box-shadow:0 0 0 3px #9b90d320; }
+.search-wrap>span { color:#e47b78; }
+.template-filter-controls { color:#777d98; }
+.sort-filter select { border-color:#e3e2ef; color:#4e5272; border-radius:8px; }
+.template { border-color:#e9e7f1; box-shadow:0 8px 25px #25264a0a; }
+.template:hover { border-color:#d9b5c4; box-shadow:0 18px 42px #36335f18; }
+.template-info h3 { color:#292b50; }
+.template-info button { color:#d66f73; }
+.template-featured { background:#fff0ed; color:#d36f73; }
+.features {
+  background:
+    radial-gradient(ellipse at 90% 10%,#f7dfe2 0,transparent 28%),
+    linear-gradient(130deg,#f0effb,#f9f4f3);
+}
+.features .eyebrow { color:#8174c2; }
+.features h2 { color:#252747; }
+.features h2 i { color:#df7777; }
+.features-intro>p { color:#737994; }
+.feature-card { border-color:#e5e2f0; background:#ffffffd9; }
+.feature-card span,.feature-number { color:#887bc6; }
+.feature-symbol { background:linear-gradient(145deg,#eeebff,#ffe9e5); color:#d97578; }
+.feature-card h3 { color:#292b50; }
+.feature-card p { color:#737994; }
+.closing-cta {
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 0,#62589a 0,transparent 38%),
+    radial-gradient(ellipse at 90% 100%,#874d73 0,transparent 34%),
+    linear-gradient(120deg,#1b1d3d,#29284f);
+}
+.closing-cta:before {
+  content:""; position:absolute; width:420px; height:420px; right:-190px; top:-260px;
+  border:1px solid #ffffff30; border-radius:50%;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;
+}
+.closing-cta .eyebrow { color:#ffaaa1; }
+.closing-cta h2 { color:#fff; }
+.closing-cta h2 i { color:#ff9b91; }
+.closing-cta .primary {
+  color:#292746; background:linear-gradient(110deg,#ffc0a8,#ff8d83);
+}
+footer { background:#15172f; }
+footer .logo span { color:#ff8b83; }
+@media(max-width:900px) {
+ .hero { min-height:0; padding-top:72px; padding-bottom:72px; }
+}
+@media(max-width:720px) {
+ .hero { padding:62px 22px 48px; }
+ .hero h1 { font-size:clamp(40px,9vw,52px); }
+ .hero-art-note { right:4%; }
+ .hero-floating-tag { right:0; }
+ .trust-strip { background:#fff; }
+ .templates { background:linear-gradient(180deg,#f5f4ff,#fff 65%); }
+ .closing-cta { padding:76px 22px; }
+}
+@media(max-width:420px) {
+ .hero { padding-top:52px; }
+ .hero-stats b { font-size:26px; }
+ .hero-art { margin-top:12px; }
+}
+
+
