@@ -848,3 +848,9 @@
 /* Duplicate grouped objects */
 .canvas-layer-group-duplicate{width:25px;height:25px;padding:0;border:1px solid #eadbd0;border-radius:6px;background:#fff;color:#85634f;font-size:14px;cursor:pointer}
 .canvas-layer-group-duplicate:hover{background:#f6ebe3;border-color:#d8bda8}
+
+
+/* Group-wide visibility and lock controls */
+.canvas-layer-group-state{width:25px;height:25px;padding:0;border:1px solid #eadbd0;border-radius:6px;background:#fff;color:#85634f;font-size:12px;cursor:pointer}
+.canvas-layer-group-state:hover{background:#f6ebe3;border-color:#d8bda8}
+.canvas-layer-group-state:focus-visible,.canvas-layer-group-duplicate:focus-visible{outline:2px solid #b78362;outline-offset:2px}
