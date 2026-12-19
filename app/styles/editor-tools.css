@@ -510,3 +510,72 @@
 .editor-form.canvas-inspecting-text .canvas-text-format-panel {
   display: flex;
 }
+
+
+/* CART editor UI refresh: calm ivory workspace, clear hierarchy and compact controls. */
+.editor-workspace .editor-form{
+  box-sizing:border-box;padding:18px;border:1px solid #eee5dc;border-radius:18px;
+  background:linear-gradient(180deg,#fffefa 0%,#fff 100%);box-shadow:0 10px 28px rgba(65,43,29,.055);gap:13px;
+}
+.editor-workspace .studio-tool-title{
+  position:sticky;top:0;z-index:8;display:grid;gap:5px;margin:-18px -18px 3px;
+  padding:17px 18px 14px;border-bottom:1px solid #eee5dc;border-radius:18px 18px 0 0;
+  background:rgba(255,253,249,.96);backdrop-filter:blur(12px);
+}
+.editor-workspace .studio-tool-title>span{color:#a78669;font-size:9px;font-weight:800;letter-spacing:.18em}
+.editor-workspace .studio-tool-title>b{color:#493b34;font:600 21px/1.25 Georgia,serif;letter-spacing:-.02em}
+.editor-workspace .editor-category-intro,.editor-workspace .editor-fields-group,
+.editor-workspace .canvas-selection-inspector,.editor-workspace .canvas-text-format-panel{
+  box-sizing:border-box;padding:14px;border:1px solid #eee5dc;border-radius:13px;background:#fff;
+}
+.editor-workspace .editor-category-intro{background:linear-gradient(135deg,#fbf4ec,#fffaf5)}
+.editor-workspace .editor-category-intro>span,.editor-workspace .editor-fields-group>h3{
+  color:#9b745c;font-size:9px;font-weight:800;letter-spacing:.13em;
+}
+.editor-workspace .editor-category-intro>p,.editor-workspace .editor-fields-group>p{
+  margin:6px 0 0;color:#82736a;font-size:11px;line-height:1.65;
+}
+.editor-workspace .editor-fields-group>h3{margin:0}
+.editor-workspace .editor-form>label,.editor-workspace .editor-fields-group .field>label,
+.editor-workspace .canvas-selection-inspector>label,.editor-workspace .canvas-text-format-panel>label{
+  display:block;margin:4px 0 6px;color:#6e5b50;font-size:10px;font-weight:700;
+}
+.editor-workspace .editor-form input:not([type="range"]):not([type="color"]):not([type="file"]),
+.editor-workspace .editor-form textarea,.editor-workspace .editor-form select{
+  box-sizing:border-box;width:100%;min-height:39px;padding:10px 11px;border:1px solid #e8ded4;
+  border-radius:9px;outline:none;background:#fff;color:#4d4039;font:12px/1.5 "Be Vietnam Pro",Arial,sans-serif;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.editor-workspace .editor-form textarea{min-height:88px;resize:vertical}
+.editor-workspace .editor-form input:focus,.editor-workspace .editor-form textarea:focus,.editor-workspace .editor-form select:focus{
+  border-color:#b58c70;background:#fffdfa;box-shadow:0 0 0 3px rgba(181,140,112,.13);
+}
+.editor-workspace .canvas-selection-inspector{
+  display:grid;gap:9px;border-color:#d9c2a9;background:linear-gradient(145deg,#fffaf3,#fff);
+  box-shadow:0 7px 20px rgba(88,59,35,.06);
+}
+.editor-workspace .canvas-selection-inspector>b{color:#986d4e;font-size:9px;font-weight:850;letter-spacing:.12em}
+.editor-workspace .canvas-selection-inspector>span{overflow-wrap:anywhere;color:#4e3c34;font:600 16px/1.35 Georgia,serif}
+.editor-workspace .canvas-text-edit-hint{color:#9a887b;font-size:9px;line-height:1.5}
+.editor-workspace .canvas-text-format-panel{display:grid;gap:9px}
+.editor-workspace .canvas-text-format-panel>b{margin-bottom:2px;color:#986d4e;font-size:9px;font-weight:850;letter-spacing:.12em}
+.editor-workspace .canvas-text-format-panel input[type="range"]{width:100%;accent-color:#a87959}
+.editor-workspace .canvas-text-format-panel input[type="color"]{
+  width:48px;height:34px;padding:2px;border:1px solid #e8ded4;border-radius:8px;background:#fff;
+}
+.editor-workspace .editor-page-tabs{display:flex;gap:7px;padding:4px;border:1px solid #eee5dc;border-radius:11px;background:#faf6f1}
+.editor-workspace .editor-page-tabs button{
+  flex:1;display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;
+  border:1px solid transparent;border-radius:8px;background:transparent;color:#88766b;text-align:left;
+}
+.editor-workspace .editor-page-tabs button.active{
+  border-color:#e6d8ca;background:#fff;color:#76543e;box-shadow:0 2px 8px rgba(66,45,28,.06);
+}
+.editor-workspace .editor-page-tabs button>span{color:#b18b6b;font:700 11px Georgia,serif}
+.editor-workspace .editor-page-tabs button>small{overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.editor-workspace .canvas-text-format-panel .text-readability-note{margin:4px 0}
+@media(max-width:700px){
+  .editor-workspace .editor-form{padding:13px;border-radius:13px}
+  .editor-workspace .studio-tool-title{margin:-13px -13px 2px;padding:13px;border-radius:13px 13px 0 0}
+  .editor-workspace .studio-tool-title>b{font-size:19px}
+}
