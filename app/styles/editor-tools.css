@@ -603,4 +603,4 @@
 
 .canvas-group-rotate-handle{position:fixed;z-index:100002;display:grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid #2878e8;border-radius:50%;background:#fff;color:#246ac2;font:700 19px/1 Arial,sans-serif;transform:translate(-50%,-50%);box-shadow:0 1px 5px #0002;cursor:grab;touch-action:none;pointer-events:auto}
 .canvas-group-rotate-handle:active{background:#2878e8;color:#fff;cursor:grabbing}
-.canvas-group-selection-frame:after{content:"";position:fixed;left:50%;top:-14px;height:13px;border-left:1px solid #2878e8;pointer-events:none}
+.canvas-group-selection-frame:after{content:"";position:absolute;left:50%;top:-14px;height:13px;border-left:1px solid #2878e8;pointer-events:none}
