@@ -714,6 +714,7 @@ export default function Home() {
   const [imageLibrary,setImageLibrary]=useState<string[]>([]);
   const [draftHydratedFor,setDraftHydratedFor]=useState<string|null>(null);
   const [draftSaveStatus,setDraftSaveStatus]=useState<"idle"|"saving"|"saved"|"error">("idle");
+  const draftWriteQueueRef=useRef<Promise<void>>(Promise.resolve());
   const draftSnapshot=useMemo(()=>({designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
@@ -807,7 +808,8 @@ export default function Home() {
     let cancelled=false;
     const timeout=window.setTimeout(()=>{
       setDraftSaveStatus("saving");
-      void writeDraft(draftKey(selected.id),draftSnapshot).then(()=>{
+      draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(()=>writeDraft(draftKey(selected.id),draftSnapshot));
+      void draftWriteQueueRef.current.then(()=>{
         if(!cancelled)setDraftSaveStatus("saved");
       }).catch(()=>{
         if(!cancelled)setDraftSaveStatus("error");
@@ -874,17 +876,24 @@ export default function Home() {
   }
 
 
-  async function handleSaveDraft() {
-    if (!selected) return;
+  async function persistCurrentDraft(showConfirmation=false) {
+    if (!selected || draftHydratedFor!==selected.id) return;
     setDraftSaveStatus("saving");
+    const key=draftKey(selected.id);
+    draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(()=>writeDraft(key,draftSnapshot));
     try {
-      await writeDraft(draftKey(selected.id), draftSnapshot);
+      await draftWriteQueueRef.current;
       setDraftSaveStatus("saved");
-      alert("Đã lưu bản nháp trên thiết bị này.");
+      if(showConfirmation)alert("Đã lưu bản nháp trên thiết bị này.");
     } catch (error) {
       setDraftSaveStatus("error");
       alert(error instanceof Error ? error.message : "Không thể lưu bản nháp.");
+      throw error;
     }
+  }
+
+  async function handleSaveDraft() {
+    try { await persistCurrentDraft(true); } catch { /* Keep the editor open so the user can retry. */ }
   }
 
   function openEditor(template: Template) {
@@ -1028,7 +1037,13 @@ export default function Home() {
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="CART_guest_invitation_mapping.csv";a.click();URL.revokeObjectURL(url);
   }
 
-  function closeEditor() { setSelected(null); }
+  async function closeEditor() {
+    if(selected && draftHydratedFor===selected.id) {
+      try { await persistCurrentDraft(false); }
+      catch { return; }
+    }
+    setSelected(null);
+  }
 
   return (
     <main>
