@@ -546,6 +546,7 @@ export default function Home() {
   const timelineElapsedRef=useRef(0);
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
+  const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const timelineDragRef=useRef<{key:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
@@ -2108,6 +2109,33 @@ export default function Home() {
                       <span style={{display:"flex",justifyContent:"space-between"}}><b>THANH TUA THỜI GIAN</b><span>Kéo để xem tại bất kỳ thời điểm nào</span></span>
                       <input aria-label="Tua đến thời điểm trong timeline" type="range" min="0" max={timelineDurationMs} step="10" value={Math.min(timelineElapsed,timelineDurationMs)} onChange={event=>setTimelineElapsed(Number(event.target.value))} style={{width:"100%",accentColor:"#a66f75"}}/>
                     </label>
+                    <div style={{display:"grid",gap:7,marginTop:10,padding:9,border:"1px solid rgba(166,111,117,.25)",borderRadius:9,background:"rgba(166,111,117,.045)"}}>
+                      <b style={{fontSize:12}}>SAO CHÉP & ÁP DỤNG HIỆU ỨNG</b>
+                      <small>Chọn nhiều vật thể trên thiệp hoặc trong danh sách lớp để áp dụng cùng một cấu hình chuyển động.</small>
+                      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                        <button type="button" disabled={!selectedCanvasItem||!canvasObjectAnimations[selectedCanvasItem.key]||canvasObjectAnimations[selectedCanvasItem.key].type==="none"} onClick={()=>selectedCanvasItem&&canvasObjectAnimations[selectedCanvasItem.key]&&setAnimationClipboard({...canvasObjectAnimations[selectedCanvasItem.key]})}>Sao chép hiệu ứng</button>
+                        <button type="button" disabled={!animationClipboard||(!selectedCanvasItems.length&&!selectedCanvasItem)} onClick={()=>{
+                          const targets=selectedCanvasItems.length?selectedCanvasItems:(selectedCanvasItem?[selectedCanvasItem]:[]);
+                          const editable=targets.filter(item=>!canvasLocked[item.key]);
+                          if(!editable.length||!animationClipboard)return;
+                          pushCanvasHistory("animation-bulk-paste");
+                          setCanvasObjectAnimations(old=>({...old,...Object.fromEntries(editable.map(item=>[item.key,{...animationClipboard}]))}));
+                        }}>Dán cho vật thể đã chọn ({selectedCanvasItems.length|| (selectedCanvasItem?1:0)})</button>
+                        <button type="button" disabled={!animationClipboard||selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>{
+                          if(!animationClipboard)return;
+                          pushCanvasHistory("animation-bulk-stagger");
+                          setCanvasObjectAnimations(old=>({...old,...Object.fromEntries(selectedCanvasItems.map((item,index)=>[item.key,{...animationClipboard,order:index+1,delay:animationClipboard.delay,stagger:Math.max(100,animationClipboard.stagger||250)}]))}));
+                        }}>Áp dụng tuần tự</button>
+                        <button type="button" disabled={!selectedCanvasItems.length&&!selectedCanvasItem} onClick={()=>{
+                          const targets=selectedCanvasItems.length?selectedCanvasItems:(selectedCanvasItem?[selectedCanvasItem]:[]);
+                          const editable=targets.filter(item=>!canvasLocked[item.key]&&canvasObjectAnimations[item.key]);
+                          if(!editable.length)return;
+                          pushCanvasHistory("animation-bulk-clear");
+                          setCanvasObjectAnimations(old=>{const next={...old};editable.forEach(item=>delete next[item.key]);return next;});
+                        }}>Xóa hiệu ứng đã chọn</button>
+                      </div>
+                      <small>{animationClipboard?"Đã sao chép: "+animationClipboard.type+" · "+animationClipboard.duration+" ms":"Chưa có hiệu ứng được sao chép."} {selectedCanvasItems.some(item=>canvasLocked[item.key])?"· Vật thể đang khóa sẽ được bỏ qua.":""}</small>
+                    </div>
                     <div style={{display:"flex",alignItems:"center",gap:6,marginTop:10,fontSize:12}}>
                       <b style={{marginRight:"auto"}}>TỶ LỆ THỜI GIAN</b>
                       <button type="button" aria-label="Thu nhỏ timeline" disabled={timelineZoom<=0.5} onClick={()=>setTimelineZoom(value=>Math.max(0.5,Number((value/1.25).toFixed(2))))}>−</button>
