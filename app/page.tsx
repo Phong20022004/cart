@@ -783,11 +783,16 @@ export default function Home() {
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element||!selectedCanvasItem)return;
-    document.querySelectorAll("[data-canvas-resize-handle]").forEach(handle=>handle.remove());
+    document.querySelectorAll("[data-canvas-resize-handle],[data-canvas-selection-frame]").forEach(handle=>handle.remove());
+    const frame=document.createElement("div");
+    frame.dataset.canvasSelectionFrame="true";
+    frame.className="canvas-selection-frame";
+    document.body.appendChild(frame);
     const handles=["left","right","top","bottom","bottom-left"];
     const nodes:HTMLElement[]=[];
     const placeHandles=()=>{
       const rect=element.getBoundingClientRect();
+      frame.style.left=rect.left+"px";frame.style.top=rect.top+"px";frame.style.width=rect.width+"px";frame.style.height=rect.height+"px";
       nodes.forEach(node=>{
         const kind=node.dataset.canvasResizeHandle;
         let left=rect.left+rect.width/2,top=rect.top+rect.height/2;
@@ -831,12 +836,17 @@ export default function Home() {
       };
       handle.addEventListener("pointerdown",down);
       cleanups.push(()=>handle.removeEventListener("pointerdown",down));
-      nodes.push(handle);document.body.appendChild(handle);
+      nodes.push(handle);frame.appendChild(handle);
     });
     placeHandles();
     window.addEventListener("scroll",placeHandles,true);
     window.addEventListener("resize",placeHandles);
-    return ()=>{cleanups.forEach(cleanup=>cleanup());window.removeEventListener("scroll",placeHandles,true);window.removeEventListener("resize",placeHandles);nodes.forEach(node=>node.remove());};
+    const removeButton=document.createElement("button");
+    removeButton.type="button";removeButton.className="canvas-selection-delete";removeButton.textContent="×";removeButton.title="Xóa đối tượng đang chọn";removeButton.setAttribute("aria-label","Xóa đối tượng đang chọn");
+    removeButton.addEventListener("pointerdown",event=>event.stopPropagation());
+    removeButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();deleteSelectedCanvasObject(selectedCanvasItem.key,selectedCanvasItem.kind);});
+    frame.appendChild(removeButton);
+    return ()=>{cleanups.forEach(cleanup=>cleanup());window.removeEventListener("scroll",placeHandles,true);window.removeEventListener("resize",placeHandles);frame.remove();};
   },[selectedCanvasItem,canvasLocked,canvasPositions,canvasElementSizes]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
@@ -1080,9 +1090,13 @@ export default function Home() {
   }
 
   function deleteCanvasDecoration(key:string,kind:"graphic"|"shape") {
+    deleteSelectedCanvasObject(key,kind);
+  }
+  function deleteSelectedCanvasObject(key:string,kind:"text"|"image"|"graphic"|"shape") {
     pushCanvasHistory();
     if(kind==="graphic")setInsertedGraphics(items=>items.filter(item=>item.id!==key));
-    else setCanvasShapes(items=>items.filter(item=>item.id!==key));
+    else if(kind==="shape")setCanvasShapes(items=>items.filter(item=>item.id!==key));
+    else setField(key,"");
     setCanvasPositions(items=>{const next={...items};delete next[key];return next;});
     setCanvasGraphicSizes(items=>{const next={...items};delete next[key];return next;});
     setCanvasElementSizes(items=>{const next={...items};delete next[key];return next;});
