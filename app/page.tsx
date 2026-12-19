@@ -344,6 +344,9 @@ export default function Home() {
   type CustomCanvasObject = {id:string;kind:"text"|"image";content:string;label?:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
+  const [favoriteTextStyles,setFavoriteTextStyles]=useState<Record<string,CanvasTextStyle>>({});
+  const [favoriteTextStyleName,setFavoriteTextStyleName]=useState("");
+  const [selectedFavoriteTextStyle,setSelectedFavoriteTextStyle]=useState("");
   const [customCanvasObjects,setCustomCanvasObjects]=useState<CustomCanvasObject[]>([]);
   const [customTextSearch,setCustomTextSearch]=useState("");
   const [graphicCategory,setGraphicCategory]=useState<"Tất cả"|GraphicCategory>("Tất cả");
@@ -890,6 +893,33 @@ export default function Home() {
     setEditorUnderline(style.underline);
   },[selectedCanvasItem?.key,selectedCanvasItem?.kind,canvasTextStyles]);
 
+  const saveFavoriteTextStyle=()=>{
+    const key=selectedCanvasItem?.key;
+    if(!key)return;
+    const current=canvasTextStyles[key];
+    if(!current)return;
+    const name=favoriteTextStyleName.trim()||"Kiểu chữ "+(Object.keys(favoriteTextStyles).length+1);
+    pushCanvasHistory();
+    setFavoriteTextStyles(old=>({...old,[name]:{...current}}));
+    setSelectedFavoriteTextStyle(name);
+    setFavoriteTextStyleName("");
+  };
+  const applyFavoriteTextStyle=(name:string)=>{
+    const style=favoriteTextStyles[name];
+    if(!style)return;
+    const targets=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")
+      ?selectedCanvasItems.map(item=>item.key)
+      :selectedCanvasItem?.kind==="text"?[selectedCanvasItem.key]:[];
+    if(!targets.length)return;
+    pushCanvasHistory();
+    setCanvasTextStyles(old=>({...old,...Object.fromEntries(targets.map(key=>[key,{...style}]))}));
+    setSelectedFavoriteTextStyle(name);
+  };
+  const deleteFavoriteTextStyle=(name:string)=>{
+    pushCanvasHistory();
+    setFavoriteTextStyles(old=>{const next={...old};delete next[name];return next;});
+    if(selectedFavoriteTextStyle===name)setSelectedFavoriteTextStyle("");
+  };
   const updateSelectedTextStyle=(patch:Partial<CanvasTextStyle>)=>{
     if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
     const multiText=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text");
@@ -1278,7 +1308,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -1293,6 +1323,7 @@ export default function Home() {
       const restoreObject=<T,>(key:string,setter:(value:T)=>void)=>{const value=draft[key];if(value&&typeof value==="object"&&!Array.isArray(value))setter(value as T);};
       const restoreArray=<T,>(key:string,setter:(value:T[])=>void)=>{const value=draft[key];if(Array.isArray(value))setter(value as T[]);};
       restoreObject<Record<string,CanvasTextStyle>>("canvasTextStyles",setCanvasTextStyles);
+      restoreObject<Record<string,CanvasTextStyle>>("favoriteTextStyles",setFavoriteTextStyles);
       restoreString("designName",setDesignName);
       restoreObject<Record<string,string>>("values",value=>setValues(Object.fromEntries(Object.entries(value).filter(([,item])=>typeof item==="string"))));
       restoreBoolean("passwordEnabled",setPasswordEnabled);
@@ -1822,6 +1853,21 @@ export default function Home() {
               {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
                <section className="image-design-controls canvas-text-format-panel">
                  <b>ĐỊNH DẠNG CHỮ</b>
+                 <section className="favorite-text-style-panel" aria-label="Kiểu chữ yêu thích">
+                   <strong>KIỂU CHỮ YÊU THÍCH</strong>
+                   <div className="favorite-text-style-save">
+                     <input type="text" value={favoriteTextStyleName} onChange={e=>setFavoriteTextStyleName(e.target.value)} placeholder="Đặt tên kiểu chữ..." aria-label="Tên kiểu chữ yêu thích"/>
+                     <button type="button" onClick={saveFavoriteTextStyle} disabled={!selectedCanvasItem?.kind||selectedCanvasItem.kind!=="text"||!canvasTextStyles[selectedCanvasItem.key]}>☆ Lưu kiểu</button>
+                   </div>
+                   <div className="favorite-text-style-apply">
+                     <select aria-label="Chọn kiểu chữ yêu thích" value={selectedFavoriteTextStyle} onChange={e=>{setSelectedFavoriteTextStyle(e.target.value);applyFavoriteTextStyle(e.target.value);}} disabled={!Object.keys(favoriteTextStyles).length}>
+                       <option value="">Chọn kiểu chữ đã lưu</option>
+                       {Object.keys(favoriteTextStyles).map(name=><option key={name} value={name}>{name}</option>)}
+                     </select>
+                     <button type="button" onClick={()=>selectedFavoriteTextStyle&&deleteFavoriteTextStyle(selectedFavoriteTextStyle)} disabled={!selectedFavoriteTextStyle}>Xóa</button>
+                   </div>
+                   <small>Áp dụng cho ô chữ đang chọn; nếu chọn nhiều ô chữ, kiểu sẽ áp dụng đồng loạt.</small>
+                 </section>
                  <section className="custom-text-manager" aria-label="Danh sách ô văn bản">
                    <div className="custom-text-manager-heading"><strong>DANH SÁCH Ô VĂN BẢN</strong><span>{customCanvasObjects.filter(item=>item.kind==="text").length} ô</span></div>
                    <input className="custom-text-manager-search" type="search" value={customTextSearch} onChange={e=>setCustomTextSearch(e.target.value)} placeholder="Tìm theo tên hoặc nội dung ô chữ..." aria-label="Tìm ô văn bản"/>
