@@ -549,7 +549,7 @@ export default function Home() {
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
-  const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number}>>>({});
+  const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string}>>>({});
   const keyframeDragRef=useRef<{key:string;frameId:string;pointerId:number;startX:number;startTime:number;trackWidth:number}|null>(null);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const timelineDragRef=useRef<{key:string;effectId?:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
@@ -1223,9 +1223,28 @@ export default function Home() {
       const x=mix(before.x,after.x),y=mix(before.y,after.y);
       const rotation=mix(before.rotation,after.rotation);
       const opacity=mix(before.opacity,after.opacity);
+      const interpolateColor=(a?:string,b?:string)=>{
+        if(!a||!b)return undefined;
+        const parse=(value:string)=>{
+          const hex=value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+          if(hex){const raw=hex[1].length===3?hex[1].split("").map(char=>char+char).join(""):hex[1];return [parseInt(raw.slice(0,2),16),parseInt(raw.slice(2,4),16),parseInt(raw.slice(4,6),16)];}
+          const rgb=value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+          return rgb?[Number(rgb[1]),Number(rgb[2]),Number(rgb[3])]:null;
+        };
+        const ca=parse(a),cb=parse(b);if(!ca||!cb)return undefined;
+        return "rgb("+ca.map((value,index)=>Math.round(mix(value,cb[index]))).join(", ")+")";
+      };
+      const width=before.width!==undefined&&after.width!==undefined?mix(before.width,after.width):undefined;
+      const height=before.height!==undefined&&after.height!==undefined?mix(before.height,after.height):undefined;
+      const color=interpolateColor(before.color,after.color);
+      const backgroundColor=interpolateColor(before.backgroundColor,after.backgroundColor);
       node.style.translate=x+"px "+y+"px";
       node.style.rotate=rotation+"deg";
       node.style.opacity=String(Math.max(0,Math.min(1,opacity)));
+      if(width!==undefined)node.style.width=Math.max(1,width)+"px";
+      if(height!==undefined)node.style.height=Math.max(1,height)+"px";
+      if(color)node.style.color=color;
+      if(backgroundColor)node.style.backgroundColor=backgroundColor;
     });
   },[timelineElapsed,canvasObjectKeyframes,previewOpened]);
 
@@ -2172,9 +2191,11 @@ export default function Home() {
                         <button type="button" disabled={!selectedCanvasItem||!!canvasLocked[selectedCanvasItem.key]} onClick={()=>{
                           if(!selectedCanvasItem)return;
                           const node=document.querySelector<HTMLElement>(`[data-canvas-edit-key="${CSS.escape(selectedCanvasItem.key)}"]`);
-                          const opacity=node?Number(getComputedStyle(node).opacity):1;
+                          const computed=node?getComputedStyle(node):null;
+                          const opacity=computed?Number(computed.opacity):1;
+                          const rect=node?.getBoundingClientRect();
                           pushCanvasHistory("save-keyframe:"+selectedCanvasItem.key);
-                          const frame={id:`kf-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,time:Math.round(timelineElapsed),x:canvasPositions[selectedCanvasItem.key]?.x||0,y:canvasPositions[selectedCanvasItem.key]?.y||0,rotation:canvasRotations[selectedCanvasItem.key]||0,opacity:Number.isFinite(opacity)?opacity:1};
+                          const frame={id:`kf-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,time:Math.round(timelineElapsed),x:canvasPositions[selectedCanvasItem.key]?.x||0,y:canvasPositions[selectedCanvasItem.key]?.y||0,rotation:canvasRotations[selectedCanvasItem.key]||0,opacity:Number.isFinite(opacity)?opacity:1,width:rect?.width,height:rect?.height,color:computed?.color,backgroundColor:computed?.backgroundColor};
                           setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:[...(old[selectedCanvasItem.key]||[]).filter(item=>item.time!==frame.time),frame].sort((a,b)=>a.time-b.time)}));
                         }}>＋ Lưu keyframe tại {Math.round(timelineElapsed)} ms</button>
                         <span style={{fontSize:11}}>{selectedCanvasItem?(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length:0} mốc của vật thể đang chọn</span>
@@ -2193,7 +2214,7 @@ export default function Home() {
                       </div>}
                       {selectedCanvasItem&&(canvasObjectKeyframes[selectedCanvasItem.key]||[]).map(frame=><div key={frame.id} style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",fontSize:12}}>
                         <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(frame.time);}}>{frame.time} ms</button>
-                        <span>X: {Math.round(frame.x)} · Y: {Math.round(frame.y)} · Xoay: {Math.round(frame.rotation)}°</span>
+                        <span>X: {Math.round(frame.x)} · Y: {Math.round(frame.y)} · Xoay: {Math.round(frame.rotation)}° · {frame.width?Math.round(frame.width)+"×"+Math.round(frame.height||0)+" px":"kích thước gốc"}</span>
                         <button type="button" aria-label="Xóa keyframe" onClick={()=>{pushCanvasHistory("delete-keyframe:"+selectedCanvasItem.key);setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:old[selectedCanvasItem.key].filter(item=>item.id!==frame.id)}));}}>×</button>
                       </div>)}
                       <small>Kéo các chấm trên Keyframe Track để chỉnh thời điểm; bấm chấm để tua Playhead đến mốc tương ứng.</small>
