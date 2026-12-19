@@ -688,3 +688,25 @@
 }
 
 
+
+
+/* Invitation outer page edges are frameless; decorative borders inside the artwork remain intact. */
+.preview-card,
+.preview-card>.cover-face,
+.preview-card>.inside-face,
+.preview-card>.wip-page,
+.preview-card>.generic-invitation-page,
+.preview-card .wip-vertical-pages>.wip-page,
+.preview-card .generic-invitation-vertical-flow>.generic-invitation-vertical-page{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.preview-card:before,
+.preview-card>.cover-face:before,
+.preview-card>.cover-face:after,
+.preview-card>.inside-face:before,
+.preview-card>.inside-face:after{
+  display:none!important;
+  content:none!important;
+}
