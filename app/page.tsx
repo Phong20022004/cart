@@ -1126,6 +1126,15 @@ export default function Home() {
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   const [imageTargetKey,setImageTargetKey]=useState("photo");
   const [imageLibrary,setImageLibrary]=useState<string[]>([]);
+  useEffect(()=>{
+    if(!selected?.id)return;
+    try{
+      const raw=window.localStorage.getItem("cart-draft-"+selected.id);
+      if(!raw){setImageLibrary([]);return;}
+      const draft=JSON.parse(raw) as {imageLibrary?:unknown};
+      setImageLibrary(Array.isArray(draft.imageLibrary)?draft.imageLibrary.filter((item):item is string=>typeof item==="string").slice(0,10):[]);
+    }catch{setImageLibrary([]);}
+  },[selected?.id]);
   async function handleImageLibraryUpload(fileList:FileList|null){
     const files=Array.from(fileList||[]).filter(file=>["image/jpeg","image/png","image/webp"].includes(file.type));
     if(!files.length){alert("Vui lòng chọn ảnh JPG, PNG hoặc WebP.");return;}
