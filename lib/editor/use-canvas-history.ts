@@ -16,6 +16,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   groupScales: Record<string,number>;
   groupOpacities: Record<string,number>;
   groupBorders?: Record<string,{color:string;width:number;style:"solid"|"dashed"|"dotted";radius:number}>;
+  objectBorders?: Record<string,{color:string;width:number;style:"solid"|"dashed"|"dotted";radius:number}>;
   shapes: TShape[];
   graphics: TGraphic[];
   blocks: TBlock[];
