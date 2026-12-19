@@ -7382,3 +7382,6 @@ footer .logo span { color:#b7a5ff; }
 @keyframes widget-sparkle{50%{transform:translateY(-5px);opacity:.65}}
 @media(max-width:520px){.inserted-invitation-widget{padding:28px 15px;margin:14px auto}.invitation-widget-grid{gap:7px}.invitation-widget-card{padding:10px}.widget-countdown{gap:5px}}
 @media(prefers-reduced-motion:reduce){.widget-particles{animation:none}.invitation-widget-card{transition:none}}
+
+.widget-map-embed{display:block;width:100%;height:230px;border:0;border-radius:14px;margin:14px auto}
+.widget-youtube iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#211}
