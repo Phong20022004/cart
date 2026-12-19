@@ -594,3 +594,9 @@
 .canvas-multi-toolbar button:disabled:hover{background:inherit;color:inherit}
 .canvas-multi-toolbar>span{font-size:11px;font-weight:800;letter-spacing:.04em;color:#927d68;margin-left:5px}
 @media(max-width:720px){.canvas-multi-toolbar{align-items:stretch;gap:7px}.canvas-multi-toolbar>span{width:100%;margin:5px 0 0}.canvas-multi-toolbar button{flex:1 1 auto;min-height:36px}}
+
+.canvas-group-selection-frame{border:1px dashed #2878e8;background:#2878e808}
+.canvas-group-resize-handle{position:fixed;z-index:100001;width:12px;height:12px;border:1px solid #2878e8;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #fff8;transform:translate(-50%,-50%);touch-action:none;pointer-events:auto}
+.canvas-group-resize-top-left,.canvas-group-resize-bottom-right{cursor:nwse-resize}
+.canvas-group-resize-top-right,.canvas-group-resize-bottom-left{cursor:nesw-resize}
+.canvas-group-resize-handle:hover{background:#2878e8;box-shadow:0 0 0 3px #2878e822}
