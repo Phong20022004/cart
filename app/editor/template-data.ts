@@ -1,10 +1,12 @@
+import type { CSSProperties } from "react";
+
 export type CategoryId =
   | "wedding" | "birthday" | "grand-opening" | "first-birthday"
   | "graduation" | "anniversary" | "engagement" | "event"
   | "longevity" | "housewarming" | "congratulations";
 
 export type Field = { key: string; label: string; placeholder: string; type?: string };
-type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--category-accent"?: string; "--font-scale": number; [key: `--text-${string}`]: string | number };
+export type CSSVars = CSSProperties & { "--paper": string; "--ink": string; "--category-accent"?: string; "--font-scale": number; [key: `--text-${string}`]: string | number };
 type CategoryInfo = {
   id: CategoryId; name: string; subtitle: string; count: number;
   fields: Field[]; defaultTitle: string; defaultHost: string;
