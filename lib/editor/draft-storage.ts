@@ -54,10 +54,22 @@ export async function readDraft<T>(key: string): Promise<T | null> {
   // An IndexedDB read error is not the same as an empty draft. Propagate it
   // so autosave cannot overwrite an existing but temporarily unreadable draft.
   if (typeof indexedDB !== "undefined") {
-    return await readFromIndexedDb<T>(key);
+    // A failed IndexedDB read must propagate; only a confirmed missing key
+    // permits migration from the legacy localStorage store.
+    const stored = await readFromIndexedDb<T>(key);
+    if (stored !== null) return stored;
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (!raw) return null;
+      const legacy = JSON.parse(raw) as T;
+      await writeToIndexedDb(key, legacy);
+      window.localStorage.removeItem(key);
+      return legacy;
+    } catch (error) {
+      throw new Error("Không thể khôi phục bản nháp cũ. "+(error instanceof Error ? error.message : "Dữ liệu không hợp lệ."));
+    }
   }
 
-  // Legacy fallback is only used where IndexedDB is unavailable.
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return null;
@@ -132,6 +144,18 @@ export async function restoreDraftVersion<T>(key: string, versionId: string): Pr
   const versions = await listDraftVersions<T>(key);
   const version = versions.find((item) => item.id === versionId);
   if (!version) return null;
+
+  // Preserve the current working draft as a recovery point before replacing it.
+  const current = await readDraft<T>(key);
+  if (current !== null) {
+    const backup: DraftVersion<T> = {
+      id: "before-restore-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+      createdAt: Date.now(),
+      value: current,
+    };
+    await writeToIndexedDb(key + "-versions", [backup, ...versions].slice(0, VERSION_LIMIT));
+  }
+
   await writeDraft(key, version.value);
   return version.value;
 }
