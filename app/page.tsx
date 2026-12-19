@@ -907,7 +907,7 @@ export default function Home() {
     if (tooLarge) { alert("Mỗi ảnh tối đa 8 MB. Vui lòng chọn ảnh nhẹ hơn."); return; }
     try {
       const dataUrls = await Promise.all(limited.map(compressImageToDataUrl));
-      setField(key, multiple ? [...existing, ...dataUrls].slice(0, 10).join("\n") : dataUrls[0]);
+      if(key.startsWith("custom-image-")){pushCanvasHistory();setCustomCanvasObjects(items=>items.map(item=>item.id===key?{...item,content:dataUrls[0]}:item));}else setField(key, multiple ? [...existing, ...dataUrls].slice(0, 10).join("\n") : dataUrls[0]);
     } catch {
       alert("Không thể tải ảnh này. Hãy thử lại với định dạng JPG, PNG hoặc WebP.");
     }
