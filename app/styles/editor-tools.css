@@ -492,3 +492,8 @@
 .canvas-resize-bottom-left{left:0;top:100%;width:14px;height:14px;border-radius:50%;background:#2878e8;transform:translate(-50%,-50%);cursor:nesw-resize}
 .canvas-selection-delete{position:absolute;right:0;top:0;transform:translate(50%,-50%);width:22px;height:22px;padding:0;border:1px solid #fff;border-radius:50%;background:#e5484d;color:#fff;font:700 17px/19px Arial,sans-serif;pointer-events:auto;cursor:pointer;box-shadow:0 1px 5px #0003}
 .canvas-selection-delete:hover{background:#c92d38}
+
+/* User-created canvas elements and true element resizing */
+.custom-canvas-text{min-width:80px;max-width:90%;padding:8px 12px;color:#4b3538;background:#fffdf8cc;border:1px dashed #c8a8a0;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;cursor:move;}
+.custom-canvas-image{width:240px;height:160px;max-width:none;object-fit:cover;cursor:move;}
+.preview-card [data-canvas-edit-key]{transform-origin:center center;}
