@@ -863,3 +863,6 @@
 .canvas-layer-group-transform button:disabled{opacity:.38;cursor:not-allowed}
 .canvas-layer-group-transform button:nth-child(5){margin-left:auto}
 .canvas-layer-group-transform button:focus-visible{outline:2px solid #b78362;outline-offset:2px}
+
+.canvas-layer-group-transform button:nth-child(7){margin-left:4px}
+.canvas-layer-group-transform button:nth-child(8){font-weight:700}
