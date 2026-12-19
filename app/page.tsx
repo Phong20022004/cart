@@ -549,6 +549,7 @@ export default function Home() {
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
+  const [selectedTimelineObjects,setSelectedTimelineObjects]=useState<string[]>([]);
   const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"}>>>({});
   const keyframeDragRef=useRef<{key:string;frameId:string;pointerId:number;startX:number;startTime:number;trackWidth:number}|null>(null);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
@@ -2189,6 +2190,17 @@ export default function Home() {
                     <div style={{display:"grid",gap:8,marginTop:10,padding:9,border:"1px solid rgba(166,111,117,.3)",borderRadius:9,background:"rgba(166,111,117,.06)"}}>
                       <b style={{fontSize:12}}>KEYFRAME · MỐC CHUYỂN ĐỘNG</b>
                       <small>Chọn vật thể, đặt Playhead đến thời điểm mong muốn rồi lưu trạng thái vị trí và góc xoay làm một mốc.</small>
+                      <div style={{display:"grid",gap:7,padding:8,border:"1px solid rgba(166,111,117,.22)",borderRadius:8,background:"#fff"}}>
+                        <b style={{fontSize:11}}>CHỌN NHIỀU VẬT THỂ - ĐỒNG BỘ TIMELINE</b>
+                        <div style={{display:"flex",gap:6,flexWrap:"wrap"}}><button type="button" onClick={()=>setSelectedTimelineObjects(canvasLayerItems.filter(item=>(canvasObjectKeyframes[item.key]||[]).length>0).map(item=>item.key))}>Chọn tất cả có keyframe</button><button type="button" onClick={()=>setSelectedTimelineObjects([])}>Bỏ chọn</button><span>Đã chọn: {selectedTimelineObjects.length}</span></div>
+                        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:5,maxHeight:130,overflowY:"auto"}}>{canvasLayerItems.filter(item=>(canvasObjectKeyframes[item.key]||[]).length>0).map(item=><label key={item.key} style={{display:"flex",alignItems:"center",gap:6,fontSize:11}}><input type="checkbox" checked={selectedTimelineObjects.includes(item.key)} onChange={event=>setSelectedTimelineObjects(old=>event.target.checked?[...old,item.key]:old.filter(key=>key!==item.key))}/><span>{item.label||item.key}</span></label>)}</div>
+                        <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                          <button type="button" disabled={!selectedTimelineObjects.length} onClick={()=>{pushCanvasHistory("bulk-keyframe-shift");setCanvasObjectKeyframes(old=>{const next={...old};selectedTimelineObjects.forEach(key=>{next[key]=(next[key]||[]).map(frame=>({...frame,time:Math.min(60000,frame.time+100)}));});return next;});}}>Đẩy tất cả +100 ms</button>
+                          <button type="button" disabled={!selectedTimelineObjects.length} onClick={()=>{pushCanvasHistory("bulk-keyframe-shift");setCanvasObjectKeyframes(old=>{const next={...old};selectedTimelineObjects.forEach(key=>{next[key]=(next[key]||[]).map(frame=>({...frame,time:Math.max(0,frame.time-100)}));});return next;});}}>Lùi tất cả -100 ms</button>
+                          <button type="button" disabled={selectedTimelineObjects.length<2} onClick={()=>{pushCanvasHistory("align-keyframe-starts");setCanvasObjectKeyframes(old=>{const starts=selectedTimelineObjects.map(key=>(old[key]||[]).length?Math.min(...old[key].map(frame=>frame.time)):Infinity);const target=Math.min(...starts);if(!Number.isFinite(target))return old;const next={...old};selectedTimelineObjects.forEach(key=>{const frames=old[key]||[];if(frames.length){const offset=target-Math.min(...frames.map(frame=>frame.time));next[key]=frames.map(frame=>({...frame,time:Math.max(0,frame.time+offset)}));}});return next;});}}>Căn đầu mốc cùng thời điểm</button>
+                          <button type="button" disabled={!selectedTimelineObjects.length} onClick={()=>{pushCanvasHistory("align-keyframes-playhead");setCanvasObjectKeyframes(old=>{const next={...old};selectedTimelineObjects.forEach(key=>{const frames=old[key]||[];if(frames.length){const offset=Math.round(timelineElapsed)-Math.min(...frames.map(frame=>frame.time));next[key]=frames.map(frame=>({...frame,time:Math.max(0,Math.min(60000,frame.time+offset))}));}});return next;});}}>Đưa mốc đầu đến Playhead</button>
+                        </div><small>Thao tác áp dụng cho toàn bộ keyframe của các vật thể đã chọn.</small>
+                      </div>
                       <div style={{display:"flex",gap:7,alignItems:"center",flexWrap:"wrap"}}>
                         <button type="button" disabled={!selectedCanvasItem||!!canvasLocked[selectedCanvasItem.key]} onClick={()=>{
                           if(!selectedCanvasItem)return;
