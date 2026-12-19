@@ -499,6 +499,8 @@ export default function Home() {
       setCanvasHidden(snapshot.hidden);
       setCanvasLocked(snapshot.locked);
       setCanvasGroups(snapshot.groups||{});
+      setCanvasGroupNames(snapshot.groupNames||{});
+      setCanvasLayerNames(snapshot.layerNames||{});
       setCanvasGroupScales(snapshot.groupScales||{});
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
