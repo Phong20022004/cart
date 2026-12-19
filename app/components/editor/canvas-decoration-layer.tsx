@@ -10,7 +10,9 @@ type CanvasDecorationLayerProps = {
   positions: Record<string, { x: number; y: number }>;
   rotations: Record<string, number>;
   layers: Record<string, number>;
+  graphicSizes: Record<string, number>;
   stickers: GraphicSticker[];
+  onDelete: (key: string, kind: "graphic" | "shape") => void;
 };
 
 const SHAPE_LABELS: Record<CanvasShape["type"], string> = {
@@ -28,7 +30,9 @@ export default function CanvasDecorationLayer({
   positions,
   rotations,
   layers,
+  graphicSizes,
   stickers,
+  onDelete,
 }: CanvasDecorationLayerProps) {
   return (
     <>
@@ -43,6 +47,7 @@ export default function CanvasDecorationLayer({
           color: sticker.color,
           zIndex: layers[entry.id] || 3,
           rotate: (rotations[entry.id] || 0) + "deg",
+          fontSize: (graphicSizes[entry.id] || 44) + "px",
           translate: (positions[entry.id]?.x || 0) + "px " + (positions[entry.id]?.y || 0) + "px",
         };
         return (
@@ -54,6 +59,7 @@ export default function CanvasDecorationLayer({
             style={style}
           >
             {sticker.glyph}
+            {selectedKey === entry.id && <button type="button" className="canvas-item-delete" aria-label={"Xóa "+sticker.name} title="Xóa chi tiết" onPointerDown={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();onDelete(entry.id,"graphic");}}>×</button>}
           </div>
         );
       })}
@@ -80,7 +86,9 @@ export default function CanvasDecorationLayer({
             aria-label={SHAPE_LABELS[shape.type]}
             className={"canvas-inserted-shape shape-type-" + shape.type + (selectedKey === shape.id ? " canvas-item-selected" : "")}
             style={style}
-          />
+          >
+            {selectedKey === shape.id && <button type="button" className="canvas-item-delete" aria-label={"Xóa "+SHAPE_LABELS[shape.type]} title="Xóa chi tiết" onPointerDown={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();onDelete(shape.id,"shape");}}>×</button>}
+          </div>
         );
       })}
     </>
