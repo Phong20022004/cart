@@ -74,11 +74,21 @@ export async function readDraft<T>(key: string): Promise<T | null> {
 }
 
 export async function writeDraft(key: string, value: unknown): Promise<void> {
-  try {
-    await writeToIndexedDb(key, value);
-    return;
-  } catch {
-    if (typeof window === "undefined") throw new Error("Kho lưu trữ chỉ khả dụng trong trình duyệt.");
+  if (typeof window === "undefined") {
+    throw new Error("Kho lưu trữ chỉ khả dụng trong trình duyệt.");
+  }
+
+  // IndexedDB is the primary store. Do not duplicate large image/audio payloads
+  // into localStorage when IndexedDB is full: that fallback usually fails too
+  // and can make the browser's synchronous storage unresponsive.
+  if (typeof indexedDB !== "undefined") {
+    try {
+      await writeToIndexedDb(key, value);
+      return;
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "Lỗi không xác định";
+      throw new Error("Không thể lưu bản nháp vào bộ nhớ thiết bị. "+reason+" Hãy giảm dung lượng ảnh hoặc âm thanh rồi thử lại.");
+    }
   }
 
   try {
