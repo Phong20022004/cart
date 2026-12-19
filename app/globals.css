@@ -7061,3 +7061,41 @@ footer .logo span { color:#b7a5ff; }
   .category-editorial-theme .anniversary-timeline li{grid-template-columns:68px 1fr;gap:8px}
   .category-editorial-theme .birthday-gallery img{height:135px}
 }
+
+
+/* CART: render the invitation as one continuous document, with only the outer
+   preview area scrolling. Individual content sections must never scroll. */
+.preview-stage.wedding-scroll-stage{
+  height:590px!important;
+  min-height:590px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  scrollbar-width:thin;
+}
+.preview-card.wedding-vertical .inside-face,
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.inside-face{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overscroll-behavior:auto!important;
+}
+.preview-card.wedding-vertical .wip-vertical-pages,
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page,
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .invitation-content-flow,
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip) .invitation-content-flow>*{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overscroll-behavior:auto!important;
+}
+.preview-card.wedding-vertical .wip-vertical-pages>.wip-page{
+  flex:0 0 auto!important;
+}
+.preview-card.presentation-vertical:not(.category-preview-wedding):not(.wedding-flip)>.cover-face,
+.preview-card.wedding-vertical>.cover-face{
+  flex:0 0 auto;
+}
