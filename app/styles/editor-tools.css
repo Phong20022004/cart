@@ -854,3 +854,12 @@
 .canvas-layer-group-state{width:25px;height:25px;padding:0;border:1px solid #eadbd0;border-radius:6px;background:#fff;color:#85634f;font-size:12px;cursor:pointer}
 .canvas-layer-group-state:hover{background:#f6ebe3;border-color:#d8bda8}
 .canvas-layer-group-state:focus-visible,.canvas-layer-group-duplicate:focus-visible{outline:2px solid #b78362;outline-offset:2px}
+
+
+/* Group transform shortcuts */
+.canvas-layer-group-transform{grid-column:1/-1;display:flex;align-items:center;gap:5px;padding:6px 2px 1px;border-top:1px solid #eadbd0}
+.canvas-layer-group-transform button{width:29px;height:27px;padding:0;border:1px solid #e6d5c7;border-radius:6px;background:#fff;color:#76533f;font-size:13px;cursor:pointer}
+.canvas-layer-group-transform button:hover:not(:disabled){background:#f3e6dc;border-color:#c9a88e}
+.canvas-layer-group-transform button:disabled{opacity:.38;cursor:not-allowed}
+.canvas-layer-group-transform button:nth-child(5){margin-left:auto}
+.canvas-layer-group-transform button:focus-visible{outline:2px solid #b78362;outline-offset:2px}
