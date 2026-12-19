@@ -545,13 +545,13 @@ export default function Home() {
   }, [selected, previewOpened, weddingMode, layoutMode, graduationLayout]);
 
   const setField = (key: string, value: string) => { if(values[key]!==value)pushCanvasHistory("field:"+key); setValues((old) => ({ ...old, [key]: value })); };
-  function selectCanvasElement(element:HTMLElement,key:string,kind:"text"|"image"|"shape"|"graphic"|"block"|"widget") {
+  function selectCanvasElement(element:HTMLElement,key:string,kind:"text"|"image"|"shape"|"graphic"|"block"|"widget",preserveMulti=false) {
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     element.classList.add("canvas-item-selected");
     element.dataset.canvasEditKey=key;
     selectedCanvasElementRef.current=element;
     setSelectedCanvasItem({key,kind,label:kind==="image"?"Ảnh · "+key:key});
-    setSelectedCanvasItems([{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
+    if(!preserveMulti)setSelectedCanvasItems([{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
     setActiveTool(kind==="image"?"image":kind==="graphic"?"graphics":kind==="shape"?"shapes":"text");
     if(kind==="image") setCanvasItemWidth(Math.round(element.offsetWidth||element.getBoundingClientRect().width));
     else if(kind==="shape"){const shape=canvasShapes.find(item=>item.id===key);if(shape){setShapeWidth(shape.width);setShapeHeight(shape.height);setShapeColor(shape.color);}}
@@ -679,7 +679,7 @@ export default function Home() {
     const key=element.dataset.canvasEditKey||"";
     if(!key||canvasLocked[key]||canvasHidden[key])return;
     const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
-    selectCanvasElement(element,key,kind);
+    selectCanvasElement(element,key,kind,event.shiftKey);
     if(event.shiftKey){
       setSelectedCanvasItems(current=>current.some(item=>item.key===key)?current:[...current,{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
       return;
@@ -834,6 +834,13 @@ export default function Home() {
       if(canvasLocked[key]) node.contentEditable="false";
     });
   },[canvasHidden,canvasLocked,canvasLayerItems,selected,values,previewOpened]);
+  useEffect(()=>{
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    const nodes=Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]"));
+    nodes.forEach(node=>node.classList.toggle("canvas-item-multi-selected",selectedCanvasItems.some(item=>item.key===node.dataset.canvasEditKey)));
+    return ()=>nodes.forEach(node=>node.classList.remove("canvas-item-multi-selected"));
+  },[selectedCanvasItems,selected,previewOpened,values]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element||!selectedCanvasItem)return;
