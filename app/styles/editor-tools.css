@@ -675,3 +675,9 @@
 .canvas-multi-text-toolbar select{max-width:100px;height:30px;padding:3px 5px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-size:11px}
 .canvas-multi-text-toolbar>button{min-height:30px;padding:4px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;font-size:11px;cursor:pointer}
 .canvas-multi-text-toolbar>button[aria-pressed="true"]{border-color:#4b83c8;background:#e4efff;color:#174b89}
+
+.custom-text-manager-search{width:100%;min-height:36px;padding:8px 10px;border:1px solid #dbe2ea;border-radius:8px;background:#fff;color:#334155;font:inherit;font-size:12px;outline:none}
+.custom-text-manager-search:focus,.custom-text-manager-name:focus{border-color:#6b9bd8;box-shadow:0 0 0 2px #3b82f61a}
+.custom-text-manager-name{width:100%;min-width:54px;max-width:112px;min-height:30px;padding:5px 6px;border:1px solid transparent;border-radius:6px;background:#f8fafc;color:#475569;font:600 10px inherit;outline:none}
+.custom-text-manager-name:hover{border-color:#dbe2ea;background:#fff}
+@media(max-width:720px){.custom-text-manager-item{flex-wrap:wrap}.custom-text-manager-item .custom-text-manager-select{flex:1 1 100%}.custom-text-manager-name{flex:1 1 auto;max-width:none}}
