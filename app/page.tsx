@@ -39,6 +39,7 @@ import {
 } from "./editor/catalogs";
 
 
+type GuestInviteHistoryEntry = { id:string; guestId:string; guestName:string; action:"queue-started"|"share-opened"|"sent-confirmed"|"skipped"|"queue-stopped"; detail:string; createdAt:string };
 type GuestRecord = {
   id: string; name: string; email: string; phone: string; group: string;
   templateId: string; inviteCode: string;
@@ -835,6 +836,7 @@ export default function Home() {
   const [guestInviteQueue, setGuestInviteQueue] = useState<string[]>([]);
   const [guestInviteQueueIndex, setGuestInviteQueueIndex] = useState(0);
   const [guestInviteQueueNotice, setGuestInviteQueueNotice] = useState("");
+  const [guestInviteHistory, setGuestInviteHistory] = useState<GuestInviteHistoryEntry[]>([]);
   const [rsvpSubmissions, setRsvpSubmissions] = useState<Array<{name:string;reply:string;message?:string;createdAt?:string;source:string}>>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
@@ -1845,7 +1847,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupNames,canvasGroupScales,canvasGroupOpacities,canvasGroupBorders,canvasObjectBorders,canvasObjectShadows,canvasGroupShadows,canvasObjectAnimations,canvasObjectAnimationExtras,canvasObjectKeyframes,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasGroupOpacities,canvasObjectAnimations,canvasObjectAnimationExtras,canvasObjectKeyframes,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,guestInviteHistory,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupNames,canvasGroupScales,canvasGroupOpacities,canvasGroupBorders,canvasObjectBorders,canvasObjectShadows,canvasGroupShadows,canvasObjectAnimations,canvasObjectAnimationExtras,canvasObjectKeyframes,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,guestInviteHistory,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasGroupOpacities,canvasObjectAnimations,canvasObjectAnimationExtras,canvasObjectKeyframes,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -1916,6 +1918,7 @@ export default function Home() {
       restoreString("rsvpEmail",setRsvpEmail);
       restoreString("rsvpDeadline",setRsvpDeadline);
       restoreArray<GuestRecord>("guestRows",setGuestRows);
+      restoreArray<GuestInviteHistoryEntry>("guestInviteHistory",setGuestInviteHistory);
       restoreString("greetingTemplate",setGreetingTemplate);
       restoreObject<WeddingTextStyles>("weddingTextStyles",setWeddingTextStyles);
       restoreObject<Record<string,{x:number;y:number}>>("canvasPositions",setCanvasPositions);
@@ -2089,6 +2092,10 @@ export default function Home() {
     window.print();
   }
   
+  function addGuestInviteHistory(guest:GuestRecord,action:GuestInviteHistoryEntry["action"],detail:string) {
+    setGuestInviteHistory(old=>[{id:"history-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),guestId:guest.id,guestName:guest.name,action,detail,createdAt:new Date().toISOString()},...old].slice(0,500));
+  }
+
   function startGuestInviteQueue() {
     const queue = guestRows.filter(guest => selectedGuestIds.includes(guest.id) && guest.sentStatus !== "Đã gửi").map(guest => guest.id);
     if (!queue.length) {
@@ -2098,6 +2105,7 @@ export default function Home() {
     setGuestInviteQueue(queue);
     setGuestInviteQueueIndex(0);
     setGuestInviteQueueNotice("Đã tạo hàng đợi " + queue.length + " khách chưa gửi.");
+    queue.forEach(id=>{const guest=guestRows.find(item=>item.id===id);if(guest)addGuestInviteHistory(guest,"queue-started","Được thêm vào hàng đợi gửi.");});
   }
 
   function getGuestInvitationUrl(guest: GuestRecord) {
@@ -2118,6 +2126,7 @@ export default function Home() {
       await persistCurrentDraft(true);
       if (navigator.share) {
         await navigator.share({title:"Lời mời · "+title,text:message,url});
+        addGuestInviteHistory(guest,"share-opened","Đã mở trình chia sẻ; chưa xác nhận giao thành công.");
         setGuestInviteQueueNotice("Đã mở trình chia sẻ cho "+guest.name+". Việc này chưa xác nhận người nhận đã nhận được lời mời; hãy nhấn Xác nhận đã gửi sau khi bạn hoàn tất gửi.");
 
       } else if (navigator.clipboard?.writeText) {
@@ -2142,6 +2151,7 @@ export default function Home() {
     const guest=guestRows.find(item=>item.id===guestId);
     if(!guest)return;
     setGuestRows(old=>old.map(item=>item.id===guestId?{...item,sentStatus:"Đã gửi"}:item));
+    addGuestInviteHistory(guest,"sent-confirmed","Người dùng xác nhận đã gửi lời mời.");
     setGuestInviteQueueNotice("Đã xác nhận gửi cho "+guest.name+".");
     setGuestInviteQueueIndex(index=>index+1);
   }
@@ -2150,11 +2160,14 @@ export default function Home() {
     const guestId=guestInviteQueue[guestInviteQueueIndex];
     const guest=guestRows.find(item=>item.id===guestId);
     if(!guest)return;
+    addGuestInviteHistory(guest,"skipped","Bỏ qua trong hàng đợi; trạng thái gửi được giữ nguyên.");
     setGuestInviteQueueNotice("Đã bỏ qua "+guest.name+". Trạng thái gửi vẫn được giữ nguyên.");
     setGuestInviteQueueIndex(index=>index+1);
   }
 
   function stopGuestInviteQueue() {
+    const remaining=guestRows.filter(guest=>guestInviteQueue.slice(guestInviteQueueIndex).includes(guest.id));
+    remaining.forEach(guest=>addGuestInviteHistory(guest,"queue-stopped","Hàng đợi dừng trước khi xử lý khách này."));
     setGuestInviteQueue([]);
     setGuestInviteQueueIndex(0);
     setGuestInviteQueueNotice("Đã dừng hàng đợi. Trạng thái các khách chưa xử lý được giữ nguyên.");
@@ -3174,6 +3187,7 @@ export default function Home() {
                     <p className="guest-privacy-note">Mở trình chia sẻ hoặc sao chép nội dung không đồng nghĩa lời mời đã được gửi thành công. Chỉ nhấn Xác nhận đã gửi sau khi bạn hoàn tất gửi; Bỏ qua khách này sẽ giữ nguyên trạng thái.</p>
                   </section>}
 
+                  <details className="guest-invite-history" style={{border:"1px solid #eadfda",borderRadius:12,padding:12,margin:"12px 0",background:"#fff"}}><summary style={{cursor:"pointer",fontWeight:700}}>LỊCH SỬ XỬ LÝ LỜI MỜI · {guestInviteHistory.length} hoạt động</summary>{guestInviteHistory.length?<div style={{maxHeight:260,overflowY:"auto",marginTop:10}}><ol style={{paddingLeft:22,margin:0}}>{guestInviteHistory.slice(0,100).map(entry=><li key={entry.id} style={{padding:"6px 0"}}><b>{entry.guestName}</b> · {entry.action==="queue-started"?"Thêm vào hàng đợi":entry.action==="share-opened"?"Mở trình chia sẻ":entry.action==="sent-confirmed"?"Xác nhận đã gửi":entry.action==="skipped"?"Bỏ qua":"Dừng hàng đợi"}<small style={{display:"block",opacity:.7}}>{new Date(entry.createdAt).toLocaleString("vi-VN")} · {entry.detail}</small></li>)}</ol></div>:<p className="guest-privacy-note">Chưa có hoạt động. Lịch sử sẽ được lưu cùng bản nháp hiện tại trên trình duyệt.</p>}</details>
                   <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button></div>
                    <div className="guest-tracking-summary"><span><b>{guestRows.filter(g=>g.sentStatus==="Đã gửi").length}</b> Đã gửi</span><span><b>{guestRows.filter(g=>g.openedStatus==="Đã mở").length}</b> Đã mở</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Tham dự").length}</b> Tham dự</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Không tham dự").length}</b> Không tham dự</span></div>
                   <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp dùng chung</th><th>Lời chào cá nhân hóa</th><th>Đường dẫn mở thiệp</th><th>Đã gửi</th><th>Đã mở</th><th>Xác nhận tham dự</th><th></th></tr></thead><tbody>
