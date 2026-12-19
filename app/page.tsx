@@ -10,7 +10,7 @@ import CanvasDecorationLayer from "./components/editor/canvas-decoration-layer";
 import CanvasLayerManager from "./components/editor/canvas-layer-manager";
 import { compressImageToDataUrl } from "../lib/editor/image-processing";
 import { useCanvasHistory } from "../lib/editor/use-canvas-history";
-import { draftKey, readDraft, writeDraft } from "../lib/editor/draft-storage";
+import { draftKey, readDraft, writeDraft, listDraftVersions, saveDraftVersion, restoreDraftVersion, type DraftVersion } from "../lib/editor/draft-storage";
 import {
   categories,
   categoryHeroImages,
@@ -715,6 +715,9 @@ export default function Home() {
   const [draftHydratedFor,setDraftHydratedFor]=useState<string|null>(null);
   const [draftSaveStatus,setDraftSaveStatus]=useState<"idle"|"pending"|"saving"|"saved"|"error">("idle");
   const draftWriteQueueRef=useRef<Promise<void>>(Promise.resolve());
+  const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
+  const [showDraftHistory,setShowDraftHistory]=useState(false);
+  const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
   const draftSnapshot=useMemo(()=>({designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
@@ -802,14 +805,14 @@ export default function Home() {
       setDraftHydratedFor(selected.id);
     }).catch(()=>{if(!cancelled){setImageLibrary([]);setDraftHydratedFor(selected.id);}});
     return ()=>{cancelled=true;};
-  },[selected?.id]);
+  },[selected?.id,draftRestoreNonce]);
   useEffect(()=>{
     if(!selected?.id||draftHydratedFor!==selected.id)return;
     let cancelled=false;
     setDraftSaveStatus("pending");
     const timeout=window.setTimeout(()=>{
       setDraftSaveStatus("saving");
-      draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(()=>writeDraft(draftKey(selected.id),draftSnapshot));
+      draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(async()=>{await saveDraftVersion(draftKey(selected.id),draftSnapshot);await writeDraft(draftKey(selected.id),draftSnapshot);});
       void draftWriteQueueRef.current.then(()=>{
         if(!cancelled)setDraftSaveStatus("saved");
       }).catch(()=>{
@@ -818,6 +821,12 @@ export default function Home() {
     },1000);
     return ()=>{cancelled=true;window.clearTimeout(timeout);};
   },[selected?.id,draftHydratedFor,draftSnapshot]);
+  useEffect(()=>{
+    if(!selected?.id||draftHydratedFor!==selected.id)return;
+    let cancelled=false;
+    void listDraftVersions<Record<string,unknown>>(draftKey(selected.id)).then(items=>{if(!cancelled)setDraftVersions(items);});
+    return ()=>{cancelled=true;};
+  },[selected?.id,draftHydratedFor,draftSaveStatus]);
   useEffect(()=>{
     if(draftSaveStatus!=="pending"&&draftSaveStatus!=="saving"&&draftSaveStatus!=="error")return;
     const warnBeforeLeaving=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue="";};
@@ -887,7 +896,7 @@ export default function Home() {
     if (!selected || draftHydratedFor!==selected.id) return;
     setDraftSaveStatus("saving");
     const key=draftKey(selected.id);
-    draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(()=>writeDraft(key,draftSnapshot));
+    draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(async()=>{await saveDraftVersion(key,draftSnapshot);await writeDraft(key,draftSnapshot);});
     try {
       await draftWriteQueueRef.current;
       setDraftSaveStatus("saved");
@@ -897,6 +906,20 @@ export default function Home() {
       alert(error instanceof Error ? error.message : "Không thể lưu bản nháp.");
       throw error;
     }
+  }
+
+  async function handleRestoreDraftVersion(versionId:string) {
+    if(!selected)return;
+    const confirmed=window.confirm("Khôi phục phiên bản này? Nội dung hiện tại sẽ được thay bằng bản đã chọn.");
+    if(!confirmed)return;
+    try {
+      const restored=await restoreDraftVersion<Record<string,unknown>>(draftKey(selected.id),versionId);
+      if(!restored)throw new Error("Không tìm thấy phiên bản này.");
+      setDraftSaveStatus("saved");
+      setDraftRestoreNonce(value=>value+1);
+      setShowDraftHistory(false);
+      alert("Đã khôi phục phiên bản bản nháp.");
+    } catch(error) { alert(error instanceof Error?error.message:"Không thể khôi phục phiên bản."); }
   }
 
   async function handleSaveDraft() {
@@ -1142,7 +1165,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <EditorTopbar title={designName || selected.name} subtitle={selectedCategory.subtitle} canUndo={canvasHistoryRef.current.past.length>0} canRedo={canvasHistoryRef.current.future.length>0} onUndo={undoCanvas} onRedo={redoCanvas} onSave={handleSaveDraft} saveStatus={draftSaveStatus} onTogglePreview={()=>setPreviewOpened(value=>!value)} onClose={closeEditor} />
+          <EditorTopbar title={designName || selected.name} subtitle={selectedCategory.subtitle} canUndo={canvasHistoryRef.current.past.length>0} canRedo={canvasHistoryRef.current.future.length>0} onUndo={undoCanvas} onRedo={redoCanvas} onSave={handleSaveDraft} saveStatus={draftSaveStatus} onTogglePreview={()=>setPreviewOpened(value=>!value)} onClose={closeEditor} />\n          <div className="draft-history-toolbar"><button type="button" className="studio-icon-button" onClick={()=>setShowDraftHistory(value=>!value)}>↶ Phiên bản ({draftVersions.length})</button>{showDraftHistory&&<section className="draft-history-panel" aria-label="Lịch sử bản nháp"><header><b>Lịch sử phiên bản</b><button type="button" onClick={()=>setShowDraftHistory(false)} aria-label="Đóng lịch sử">×</button></header>{draftVersions.length===0?<p>Chưa có phiên bản khôi phục. Các mốc sẽ được tạo khi bản nháp được lưu.</p>:draftVersions.map(version=><article key={version.id}><span>{new Date(version.createdAt).toLocaleString("vi-VN")}</span><button type="button" onClick={()=>void handleRestoreDraftVersion(version.id)}>Khôi phục</button></article>)}</section>}</div>
           <EditorToolRail activeTool={activeTool} onChange={setActiveTool} />
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
