@@ -7214,3 +7214,45 @@ footer .logo span { color:#b7a5ff; }
 .canvas-layer-row>.canvas-layer-select>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
 .canvas-layer-row>.canvas-layer-select>small{text-align:right;color:#8291a0;font-size:10px}
 .canvas-layer-row>button:not(.canvas-layer-select){font-size:14px}
+
+
+/* CART invitation opening effects */
+.opening-effects-panel{display:flex;flex-direction:column;gap:12px;margin:12px 0;padding:13px;border:1px solid #e8d9d0;border-radius:12px;background:linear-gradient(145deg,#fffaf6,#f7f0e9)}
+.opening-effects-panel h3{margin:5px 0;color:#633b40;font:600 19px Georgia,serif}
+.opening-effects-panel p{margin:0;color:#806e68;font-size:11px;line-height:1.55}
+.opening-effect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opening-effect-grid button{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:2px 8px;min-height:62px;padding:9px;border:1px solid #eadfd8;border-radius:9px;background:#fff;color:#634b48;text-align:left;cursor:pointer}
+.opening-effect-grid button.active{border-color:#a65b62;background:#fff0ef;box-shadow:inset 3px 0 #a65b62}
+.opening-effect-grid button>span{grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f7e9e5;color:#9b5960;font-size:17px}
+.opening-effect-grid button>b{font-size:11px}.opening-effect-grid button>small{font-size:9px;color:#8c7c75}
+.opening-effect-footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.opening-effect-footer>span{font-size:10px;color:#8a7770}
+.opening-remove{padding:8px 12px;border:1px solid #d8b7ad;border-radius:7px;background:#fff;color:#8b4248;font-size:11px;font-weight:650;cursor:pointer}
+.invitation-opening-overlay{position:absolute;z-index:80;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;padding:22px;background:radial-gradient(circle at 50% 15%,rgba(255,239,224,.25),transparent 40%),#3c1820;color:#fff;text-align:center}
+.opening-cover-card,.opening-photo-card,.opening-letter-card,.opening-envelope-card,.opening-voice-card,.opening-curtain-card,.opening-door-card,.opening-photobooth-card{width:min(100%,440px);padding:34px 24px;border:1px solid rgba(226,190,143,.72);border-radius:5px;background:#671f2b;color:#fff8ed;box-shadow:0 22px 65px #16090c80}
+.opening-cover-card,.opening-photo-card{min-height:min(68vh,620px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:15px;background-size:cover;background-position:center}
+.opening-cover-card>span,.opening-photo-card>span,.opening-curtain-card>span,.opening-photobooth-card>span{font-size:10px;letter-spacing:.22em}
+.opening-cover-card h2,.opening-photo-card h2,.opening-letter-card h2,.opening-envelope-card h2,.opening-voice-card h2,.opening-curtain-card h2,.opening-door-card h2,.opening-photobooth-card h2{margin:8px 0;font:500 clamp(25px,5vw,39px) Georgia,serif}
+.opening-cover-card p{letter-spacing:.12em;font-size:11px}
+.invitation-opening-overlay button:not(.opening-skip){padding:12px 22px;border:1px solid #e8c995;border-radius:3px;background:#f0d7ad;color:#54242b;font-size:11px;font-weight:750;letter-spacing:.1em;cursor:pointer}
+.opening-skip{padding:8px 13px;border:1px solid #ffffff70;border-radius:30px;background:#ffffff16;color:#fff;font-size:11px;cursor:pointer}
+.opening-envelope-card{position:relative;padding-top:70px;background:linear-gradient(145deg,#f7e8d2,#d8b98f);color:#65313b}
+.opening-envelope-flap{position:absolute;top:12px;left:calc(50% - 26px);display:grid;place-items:center;width:52px;height:52px;border:1px solid #a87945;border-radius:50%;background:#8f2637;color:#f6dba9;font-size:23px}
+.opening-letter-card{background:linear-gradient(145deg,#5b1726,#8b3440);border:5px double #d5b078}
+.opening-letter-card p{max-width:340px;margin:20px auto;line-height:1.8;font:italic 15px Georgia,serif}
+.opening-voice{background:radial-gradient(circle at 50% 30%,#6b6a72,#15161d 70%)}
+.opening-voice-card{background:linear-gradient(160deg,#353642,#191a24);border:1px solid #777987;border-radius:22px}
+.opening-avatar{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(145deg,#d6a9a2,#743e4a);font-size:38px}
+.opening-voice-card>span{font-size:10px;letter-spacing:.2em;color:#d6c4c1}.opening-voice-card p{color:#d8d2d1}
+.opening-call-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.opening-call-actions button{padding:9px 12px!important;border-radius:22px!important;font-size:10px!important;letter-spacing:0!important}
+.opening-curtain{background:linear-gradient(90deg,#58101e 0 18%,#8c2635 18% 35%,#3d111c 35% 65%,#8c2635 65% 82%,#58101e 82%)}
+.opening-curtain-card{background:linear-gradient(145deg,#762233,#3c111c);border-radius:3px}
+.opening-door{background:linear-gradient(90deg,#2c1715 0 50%,#5b3525 50%);}.opening-door-card{background:linear-gradient(145deg,#6b4937,#251b1b)}
+.opening-photo-card{animation:opening-photo-drift 8s ease-in-out infinite alternate}
+@keyframes opening-photo-drift{from{background-position:48% 45%;transform:scale(.985)}to{background-position:52% 55%;transform:scale(1)}}
+.opening-photobooth-card{background:#f8eee3;color:#5d3335}
+.opening-photo-strip{display:flex;gap:8px;margin:20px 0}.opening-photo-strip>div{flex:1;aspect-ratio:3/4;border:5px solid white;background-size:cover;background-position:center;box-shadow:0 3px 12px #5c333333}
+.opening-intro{background:linear-gradient(145deg,#f7e9d9,#7a3d43)}
+@media(max-width:600px){.opening-effects-panel{padding:10px}.opening-effect-grid{grid-template-columns:1fr}.invitation-opening-overlay{padding:14px}.opening-cover-card,.opening-photo-card{min-height:62vh}}
+@media(prefers-reduced-motion:reduce){.opening-photo-card{animation:none}}
