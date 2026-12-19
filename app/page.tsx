@@ -13,6 +13,7 @@ import {
   SUPPLEMENTAL_DEMO_IMAGES,
   templates,
   type CategoryId,
+  type CSSVars,
   type Field,
   type Template,
 } from "./editor/template-data";
