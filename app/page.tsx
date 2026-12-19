@@ -620,6 +620,41 @@ function fieldSection(category:string,key:string):string {
 }
 const INVITATION_EFFECTS = [{"id":"petals","name":"Cánh hoa rơi","glyph":"🌸","kind":"fall"},{"id":"rose","name":"Hoa hồng nở","glyph":"🌹","kind":"fall"},{"id":"leaves","name":"Lá mùa thu","glyph":"🍂","kind":"fall"},{"id":"butterfly","name":"Bướm bay","glyph":"🦋","kind":"glide"},{"id":"birds","name":"Chim én bay","glyph":"🐦","kind":"glide"},{"id":"doves","name":"Chim bồ câu","glyph":"🕊️","kind":"glide"},{"id":"hearts","name":"Trái tim bay","glyph":"♡","kind":"rise"},{"id":"kiss","name":"Dấu son môi","glyph":"💋","kind":"sparkle"},{"id":"rings","name":"Nhẫn cưới","glyph":"💍","kind":"sparkle"},{"id":"gold-dust","name":"Bụi vàng","glyph":"✨","kind":"sparkle"},{"id":"ribbons","name":"Ruy-băng","glyph":"🎀","kind":"fall"},{"id":"envelope","name":"Phong thư","glyph":"💌","kind":"glide"},{"id":"coins","name":"Đồng xu","glyph":"🪙","kind":"fall"},{"id":"ingots","name":"Thỏi vàng","glyph":"金","kind":"rise"},{"id":"lanterns","name":"Đèn lồng","glyph":"🏮","kind":"glide"},{"id":"red-envelopes","name":"Bao lì xì","glyph":"🧧","kind":"fall"},{"id":"peach","name":"Hoa đào","glyph":"🌸","kind":"fall"},{"id":"apricot","name":"Hoa mai","glyph":"🌼","kind":"fall"},{"id":"firecrackers","name":"Pháo Tết","glyph":"🧨","kind":"burst"},{"id":"zodiac","name":"Linh vật con giáp","glyph":"🐉","kind":"glide"},{"id":"confetti","name":"Pháo giấy","glyph":"🎊","kind":"burst"},{"id":"balloons","name":"Bóng bay","glyph":"🎈","kind":"rise"},{"id":"party","name":"Kèn tiệc","glyph":"🥳","kind":"burst"},{"id":"cake","name":"Bánh sinh nhật","glyph":"🎂","kind":"rise"},{"id":"candles","name":"Nến lung linh","glyph":"🕯️","kind":"sparkle"},{"id":"teddy","name":"Gấu bông","glyph":"🧸","kind":"glide"},{"id":"bubbles","name":"Bong bóng","glyph":"🫧","kind":"rise"},{"id":"plane","name":"Máy bay giấy","glyph":"🛩️","kind":"glide"},{"id":"cap","name":"Mũ tốt nghiệp","glyph":"🎓","kind":"rise"},{"id":"diploma","name":"Bằng tốt nghiệp","glyph":"📜","kind":"fall"},{"id":"books","name":"Trang sách","glyph":"📖","kind":"glide"},{"id":"champagne","name":"Champagne","glyph":"🥂","kind":"glide"},{"id":"keys","name":"Chùm chìa khóa","glyph":"🔑","kind":"rise"},{"id":"snow","name":"Bông tuyết","glyph":"❄️","kind":"fall"},{"id":"reindeer","name":"Tuần lộc","glyph":"🦌","kind":"glide"},{"id":"bats","name":"Dơi Halloween","glyph":"🦇","kind":"glide"},{"id":"pumpkin","name":"Bí ngô","glyph":"🎃","kind":"sparkle"},{"id":"stars","name":"Sao lấp lánh","glyph":"⭐","kind":"sparkle"},{"id":"fireflies","name":"Đom đóm phát sáng","glyph":"✨","kind":"glide"},{"id":"feathers","name":"Lông vũ bay","glyph":"🪶","kind":"fall"},{"id":"rainbow","name":"Cầu vồng","glyph":"🌈","kind":"rise"},{"id":"snowman","name":"Người tuyết","glyph":"⛄","kind":"fall"},{"id":"christmas-tree","name":"Cây thông Noel","glyph":"🎄","kind":"sparkle"},{"id":"gift-box","name":"Hộp quà","glyph":"🎁","kind":"rise"},{"id":"music-notes","name":"Nốt nhạc","glyph":"🎵","kind":"glide"},{"id":"sparkler","name":"Que pháo sáng","glyph":"🎇","kind":"burst"},{"id":"medals","name":"Huy chương","glyph":"🏅","kind":"rise"},{"id":"trophy","name":"Cúp chiến thắng","glyph":"🏆","kind":"sparkle"},{"id":"clover","name":"Cỏ bốn lá","glyph":"🍀","kind":"fall"},{"id":"seashells","name":"Vỏ sò biển","glyph":"🐚","kind":"glide"}] as const;
 
+async function compressImageToDataUrl(file: File): Promise<string> {
+  if (file.size > 8 * 1024 * 1024) throw new Error("Ảnh gốc vượt quá 8 MB.");
+  if (typeof createImageBitmap !== "function") {
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Không đọc được ảnh."));
+      reader.onerror = () => reject(new Error("Không đọc được ảnh."));
+      reader.readAsDataURL(file);
+    });
+  }
+  const bitmap = await createImageBitmap(file);
+  try {
+    const maxEdge = 1280;
+    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Không thể xử lý ảnh.");
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    let blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Không thể nén ảnh.")), "image/webp", 0.72));
+    if (blob.size > 700 * 1024) {
+      blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Không thể nén ảnh.")), "image/webp", 0.56));
+    }
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Không thể đọc ảnh sau khi nén."));
+      reader.onerror = () => reject(new Error("Không thể đọc ảnh sau khi nén."));
+      reader.readAsDataURL(blob);
+    });
+  } finally {
+    bitmap.close();
+  }
+}
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<CategoryId | "all">("all");
   const [selected, setSelected] = useState<Template | null>(null);
@@ -1081,45 +1116,27 @@ export default function Home() {
     const tooLarge = limited.find((file) => file.size > 8 * 1024 * 1024);
     if (tooLarge) { alert("Mỗi ảnh tối đa 8 MB. Vui lòng chọn ảnh nhẹ hơn."); return; }
     try {
-      const dataUrls = await Promise.all(limited.map((file) => new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Không đọc được ảnh."));
-        reader.onerror = () => reject(new Error("Không đọc được ảnh."));
-        reader.readAsDataURL(file);
-      })));
+      const dataUrls = await Promise.all(limited.map(compressImageToDataUrl));
       setField(key, multiple ? [...existing, ...dataUrls].slice(0, 10).join("\n") : dataUrls[0]);
     } catch {
       alert("Không thể tải ảnh này. Hãy thử lại với định dạng JPG, PNG hoặc WebP.");
     }
   }
 
-  const IMAGE_LIBRARY_KEYS=Array.from({length:10},(_,index)=>"extraPhoto"+(index+1));
-  const imageLibraryItems=IMAGE_LIBRARY_KEYS.map(key=>({key,src:values[key]||""})).filter(item=>!!item.src);
+  const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   const [imageTargetKey,setImageTargetKey]=useState("photo");
+  const [imageLibrary,setImageLibrary]=useState<string[]>([]);
   async function handleImageLibraryUpload(fileList:FileList|null){
-    const files=Array.from(fileList||[]).filter(file=>file.type.startsWith("image/"));
-    if(!files.length)return;
-    const existingCount=IMAGE_LIBRARY_KEYS.filter(key=>!!values[key]).length;
-    const available=10-existingCount;
+    const files=Array.from(fileList||[]).filter(file=>["image/jpeg","image/png","image/webp"].includes(file.type));
+    if(!files.length){alert("Vui lòng chọn ảnh JPG, PNG hoặc WebP.");return;}
+    const available=10-imageLibrary.length;
     if(available<=0){alert("Thư viện đã đủ 10 ảnh. Hãy xóa ảnh cũ trước khi tải thêm.");return;}
-    if(files.length>available){alert("Thư viện chỉ còn "+available+" vị trí. Chỉ có thể tải thêm tối đa "+available+" ảnh.");return;}
-    const tooLarge=files.find(file=>file.size>8*1024*1024);
-    if(tooLarge){alert("Mỗi ảnh tối đa 8 MB. Vui lòng chọn ảnh nhẹ hơn.");return;}
+    if(files.length>available){alert("Thư viện chỉ còn "+available+" vị trí. Vui lòng chọn ít ảnh hơn.");return;}
+    if(files.some(file=>file.size>8*1024*1024)){alert("Mỗi ảnh gốc tối đa 8 MB.");return;}
     try{
-      const dataUrls=await Promise.all(files.map(file=>new Promise<string>((resolve,reject)=>{
-        const reader=new FileReader();
-        reader.onload=()=>typeof reader.result==="string"?resolve(reader.result):reject(new Error("Không đọc được ảnh."));
-        reader.onerror=()=>reject(new Error("Không đọc được ảnh."));
-        reader.readAsDataURL(file);
-      })));
-      pushCanvasHistory();
-      setValues(old=>{
-        const next={...old};
-        const emptyKeys=IMAGE_LIBRARY_KEYS.filter(key=>!next[key]);
-        dataUrls.forEach((url,index)=>{next[emptyKeys[index]]=url;});
-        return next;
-      });
-    }catch{alert("Không thể tải một hoặc nhiều ảnh. Hãy thử lại với JPG, PNG hoặc WebP.");}
+      const dataUrls=await Promise.all(files.map(compressImageToDataUrl));
+      setImageLibrary(current=>[...current,...dataUrls].slice(0,10));
+    }catch(error){alert(error instanceof Error?error.message:"Không thể tải hoặc nén ảnh. Hãy thử định dạng JPG, PNG hoặc WebP.");}
   }
 
   async function handleAudioSelection(key: string, fileList: FileList | null) {
@@ -1332,7 +1349,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" onClick={undoCanvas} disabled={!canvasHistoryRef.current.past.length} title="Hoàn tác (Ctrl/Cmd+Z)">↶ Hoàn tác</button><button className="studio-icon-button" onClick={redoCanvas} disabled={!canvasHistoryRef.current.future.length} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button><button className="studio-save" onClick={() => {window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,musicTrackName,musicLoopEnabled,musicShuffleEnabled}));alert("Đã lưu bản nháp trên trình duyệt này.");}}>💾 Lưu nháp</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
+          <div className="studio-topbar"><a className="studio-brand" href="#" onClick={(e) => {e.preventDefault();closeEditor();}}>CART<span>✦</span></a><div className="studio-document"><b>{designName || selected.name}</b><small>Bản nháp · {selectedCategory.subtitle}</small></div><div className="studio-top-actions"><button className="studio-icon-button" onClick={undoCanvas} disabled={!canvasHistoryRef.current.past.length} title="Hoàn tác (Ctrl/Cmd+Z)">↶ Hoàn tác</button><button className="studio-icon-button" onClick={redoCanvas} disabled={!canvasHistoryRef.current.future.length} title="Làm lại (Ctrl/Cmd+Shift+Z)">↷ Làm lại</button><button className="studio-save" onClick={() => {try{window.localStorage.setItem("cart-draft-"+selected.id,JSON.stringify({designName,values,passwordEnabled,password,hint,layoutMode,weddingMode,textAlign,fontScale,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}));alert("Đã lưu bản nháp trên trình duyệt này.");}catch{alert("Không đủ dung lượng trình duyệt để lưu bản nháp. Hãy giảm dung lượng ảnh/âm thanh rồi thử lại.");}}}}>💾 Lưu nháp</button><button className="studio-icon-button" onClick={() => setPreviewOpened(v=>!v)}>◉</button><button className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button><button className="close studio-close" onClick={closeEditor} aria-label="Đóng">×</button></div></div>
           <div className="studio-toolrail">{[["templates","▧","Mẫu"],["text","T","Chữ"],["image","▧","Hình ảnh"],["shapes","◇","Hình"],["layers","▤","Lớp"],["blocks","▦","Khối mẫu"],["graphics","✿","Đồ họa"],["effects","✧","Hiệu ứng"],["music","♫","Âm thanh"],["widgets","⊞","Tiện ích"]].map(([id,icon,label])=><button key={id} className={activeTool===id?"active":""} onClick={()=>setActiveTool(id)} title={label}><span>{icon}</span><small>{label}</small></button>)}</div>
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
@@ -1366,7 +1383,7 @@ export default function Home() {
                   <section className="image-library-manager">
                     <label className="image-library-upload"><span>＋</span><b>Tải ảnh lên</b><small>JPG, PNG, WebP · tối đa 8 MB/ảnh · tối đa 10 ảnh</small><input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>{void handleImageLibraryUpload(e.currentTarget.files);e.currentTarget.value="";}}/></label>
                     <label className="image-library-target">Chọn vị trí muốn sử dụng ảnh<select value={imageTargetKey} onChange={e=>setImageTargetKey(e.target.value)}>{[{key:"coverPhoto",label:"Ảnh bìa"},{key:"photo",label:"Ảnh chính bên trong thiệp"}].map(item=><option key={item.key} value={item.key}>{item.label}</option>)}</select></label>
-                    {imageLibraryItems.length===0?<div className="image-library-empty"><span>▧</span><b>Chưa có ảnh nào</b><small>Tải ảnh lên để tạo thư viện riêng cho thiệp.</small></div>:<div className="image-library-grid">{imageLibraryItems.map((item,index)=><article className="image-library-card" key={item.key}><button type="button" className="image-library-use" onClick={()=>{pushCanvasHistory();setField(imageTargetKey,item.src);setGraphicNotice("");}} title="Dùng ảnh tại vị trí đã chọn"><img src={item.src} alt={"Ảnh thư viện "+(index+1)}/><span>Dùng ảnh</span></button><div><b>Ảnh {index+1}</b><button type="button" onClick={()=>{pushCanvasHistory();setField(item.key,"");}}>Xóa</button></div></article>)}</div>}
+                    {imageLibraryItems.length===0?<div className="image-library-empty"><span>▧</span><b>Chưa có ảnh nào</b><small>Tải ảnh lên để tạo thư viện riêng cho thiệp.</small></div>:<div className="image-library-grid">{imageLibraryItems.map((item,index)=><article className="image-library-card" key={item.key}><button type="button" className="image-library-use" onClick={()=>{pushCanvasHistory();setField(imageTargetKey,item.src);setGraphicNotice("");}} title="Dùng ảnh tại vị trí đã chọn"><img src={item.src} alt={"Ảnh thư viện "+(index+1)}/><span>Dùng ảnh</span></button><div><b>Ảnh {index+1}</b><button type="button" onClick={()=>setImageLibrary(current=>current.filter((_,i)=>i!==item.index))}>Xóa</button></div></article>)}</div>}
                     <p className="image-library-tip">Chọn ảnh trong thư viện rồi nhấn “Dùng ảnh” để thay ảnh tại vị trí đã chọn. Ảnh gốc của từng vị trí khác vẫn được giữ nguyên.</p>
                   </section>
                   <div className="image-design-heading"><b>VỊ TRÍ ẢNH TRÊN THIỆP</b><small>Thay ảnh cho từng khung độc lập bên dưới.</small></div>
