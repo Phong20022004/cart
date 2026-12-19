@@ -101,3 +101,43 @@ export async function writeDraft(key: string, value: unknown): Promise<void> {
 export function draftKey(designId: string): string {
   return "cart-draft-" + designId;
 }
+
+
+export type DraftVersion<T = Record<string, unknown>> = {
+  id: string;
+  createdAt: number;
+  value: T;
+};
+
+const VERSION_LIMIT = 5;
+
+export async function listDraftVersions<T>(key: string): Promise<DraftVersion<T>[]> {
+  try {
+    const versions = await readFromIndexedDb<DraftVersion<T>[]>(key + "-versions");
+    return Array.isArray(versions) ? versions : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveDraftVersion<T>(key: string, value: T): Promise<void> {
+  const existing = await listDraftVersions<T>(key);
+  const latest = existing[0];
+  // Avoid creating nearly identical recovery points during repeated saves.
+  if (latest && Date.now() - latest.createdAt < 60_000) return;
+  const version: DraftVersion<T> = {
+    id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+    createdAt: Date.now(),
+    value,
+  };
+  const next = [version, ...existing].slice(0, VERSION_LIMIT);
+  await writeToIndexedDb(key + "-versions", next);
+}
+
+export async function restoreDraftVersion<T>(key: string, versionId: string): Promise<T | null> {
+  const versions = await listDraftVersions<T>(key);
+  const version = versions.find((item) => item.id === versionId);
+  if (!version) return null;
+  await writeDraft(key, version.value);
+  return version.value;
+}
