@@ -19,7 +19,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
 
 type HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom> = {
   past: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>[];
-  future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget>[];
+  future: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>[];
 };
 
 export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never>(
