@@ -497,3 +497,6 @@
 .custom-canvas-text{min-width:80px;max-width:90%;padding:8px 12px;color:#4b3538;background:#fffdf8cc;border:1px dashed #c8a8a0;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;cursor:move;}
 .custom-canvas-image{width:240px;height:160px;max-width:none;object-fit:cover;cursor:move;}
 .preview-card [data-canvas-edit-key]{transform-origin:center center;}
+
+/* Make intrinsic inline elements obey the real resize dimensions. */
+.canvas-item-selected{display:block!important;min-width:0!important;min-height:0!important;max-width:none!important;box-sizing:border-box!important;}
