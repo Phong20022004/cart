@@ -704,3 +704,14 @@
 .typography-preset-card>b{color:#614d3d;font-size:11px}
 .typography-preset-card>small{color:#958477;font-size:9px}
 @media(max-width:420px){.typography-preset-grid{grid-template-columns:1fr}}
+
+
+/* Expanded 50-style typography library */
+.typography-preset-search{width:100%;min-width:0;padding:9px 10px;border:1px solid #e6d9cc;border-radius:8px;background:#fff;font-size:11px;color:#51483f}
+.typography-preset-filters{display:flex;flex-wrap:wrap;gap:5px}
+.typography-preset-filters button{padding:6px 9px;border:1px solid #e7dbcf;border-radius:20px;background:#fff;color:#786858;font-size:10px;cursor:pointer}
+.typography-preset-filters button.is-active{border-color:#a77d5d;background:#f5e9dc;color:#67472f;font-weight:700}
+.typography-preset-count{color:#9a8878;font-size:10px}
+.typography-preset-card{min-height:100px}
+.typography-preset-card>b{overflow-wrap:anywhere}
+.typography-preset-empty{margin:0;padding:12px;text-align:center;color:#9a8878;font-size:11px}
