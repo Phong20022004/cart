@@ -325,7 +325,7 @@ export default function Home() {
     setEditorBackground(template.palette);
     setInvitationTextStyles(DEFAULT_INVITATION_TEXT_STYLES);
     setWeddingTextStyles(DEFAULT_WEDDING_TEXT_STYLES);
-    setCanvasPositions({});setCanvasRotations({});setCanvasLayers({});setCanvasShapes([]);setInsertedGraphics([]);
+    setCanvasPositions({});setCanvasGraphicSizes({});setCanvasRotations({});setCanvasLayers({});setCanvasShapes([]);setInsertedGraphics([]);
     setInsertedBlocks([]);setInsertedWidgets([]);
     setSelectedCanvasItem(null);
     setDesignName(template.name+" · "+template.id.toUpperCase());
@@ -334,6 +334,7 @@ export default function Home() {
   const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
   const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement}|null>(null);
   const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
+  const [canvasGraphicSizes,setCanvasGraphicSizes]=useState<Record<string,number>>({});
   const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [canvasRotations, setCanvasRotations] = useState<Record<string,number>>({});
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
@@ -351,6 +352,7 @@ export default function Home() {
     () => ({
       values: { ...values },
       positions: { ...canvasPositions },
+      graphicSizes: { ...canvasGraphicSizes },
       rotations: { ...canvasRotations },
       layers: { ...canvasLayers },
       hidden: { ...canvasHidden },
@@ -363,6 +365,7 @@ export default function Home() {
     (snapshot) => {
       setValues(snapshot.values);
       setCanvasPositions(snapshot.positions);
+      setCanvasGraphicSizes(snapshot.graphicSizes || {});
       setCanvasRotations(snapshot.rotations);
       setCanvasLayers(snapshot.layers);
       setCanvasHidden(snapshot.hidden);
@@ -625,10 +628,16 @@ export default function Home() {
   }
   function handleCanvasPointerDown(event:PointerEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
+    if(target.closest("button,a,input,textarea,select,[contenteditable=true]")) return;
     const element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
-    if(!element || !selectedCanvasItem || element.dataset.canvasEditKey!==selectedCanvasItem.key || canvasLocked[selectedCanvasItem.key] || canvasHidden[selectedCanvasItem.key] || element.isContentEditable || target.closest("button,a")) return;
-    const position=canvasPositions[selectedCanvasItem.key]||{x:0,y:0};
-    canvasDragRef.current={key:selectedCanvasItem.key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,x:position.x,y:position.y,element};
+    if(!element) return;
+    const key=element.dataset.canvasEditKey||"";
+    if(!key||canvasLocked[key]||canvasHidden[key])return;
+    const kind=element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
+    selectCanvasElement(element,key,kind);
+    if(element.isContentEditable)return;
+    const position=canvasPositions[key]||{x:0,y:0};
+    canvasDragRef.current={key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,x:position.x,y:position.y,element};
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function handleCanvasPointerMove(event:React.PointerEvent<HTMLDivElement>) {
@@ -709,7 +718,7 @@ export default function Home() {
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
-    if(selectedCanvasItem.kind==="graphic"){element.style.width="";element.style.height="";element.style.maxWidth="";}
+    if(selectedCanvasItem.kind==="graphic"){element.style.fontSize=(canvasGraphicSizes[selectedCanvasItem.key]||44)+"px";element.style.width="";element.style.height="";element.style.maxWidth="";}
     else if(selectedCanvasItem.kind==="shape"){const shape=canvasShapes.find(item=>item.id===selectedCanvasItem.key);if(shape){element.style.width=shape.width+"px";element.style.height=shape.height+"px";element.style.background=shape.color;}}
     else if(selectedCanvasItem.kind==="text"){
       if(editorFontSize) element.style.fontSize=editorFontSize+"px";
@@ -726,7 +735,7 @@ export default function Home() {
       element.style.maxWidth="none";
       element.style.height="auto";
     }
-  },[selectedCanvasItem,editorFontSize,editorTextColor,editorFontFamily,editorFontWeight,textAlign,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,canvasItemWidth,canvasShapes]);
+  },[selectedCanvasItem,editorFontSize,editorTextColor,editorFontFamily,editorFontWeight,textAlign,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,canvasItemWidth,canvasGraphicSizes,canvasShapes]);
   useEffect(()=>{
     if(!selectedCanvasItem)return;
     const position=canvasPositions[selectedCanvasItem.key];
@@ -778,7 +787,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -849,6 +858,7 @@ export default function Home() {
       restoreString("greetingTemplate",setGreetingTemplate);
       restoreObject<WeddingTextStyles>("weddingTextStyles",setWeddingTextStyles);
       restoreObject<Record<string,{x:number;y:number}>>("canvasPositions",setCanvasPositions);
+      restoreObject<Record<string,number>>("canvasGraphicSizes",setCanvasGraphicSizes);
       restoreObject<Record<string,number>>("canvasRotations",setCanvasRotations);
       restoreObject<Record<string,number>>("canvasLayers",setCanvasLayers);
       restoreObject<Record<string,boolean>>("canvasHidden",setCanvasHidden);
