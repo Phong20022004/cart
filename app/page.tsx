@@ -2485,7 +2485,6 @@ export default function Home() {
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectShadows[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectShadows(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Xóa bóng riêng</button>
                 </div>
-                </div>
                 <div className="canvas-quick-actions">
                   <button type="button" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&& (pushCanvasHistory(),setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.min(999,(old[selectedCanvasItem.key]||1)+1)})))}>Đưa lên trước ↑</button>
                   <button type="button" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&& (pushCanvasHistory(),setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.max(0,(old[selectedCanvasItem.key]||1)-1)})))}>Đưa ra sau ↓</button>
