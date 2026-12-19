@@ -500,7 +500,7 @@ export default function Home() {
     const stage = previewScrollRef.current;
     const card = stage?.querySelector(".preview-card");
     if (!stage || !card) return;
-    const targets = Array.from(card.querySelectorAll(".cover-face > *, .inside-face > *, .preview-card section > h1, .preview-card section > h2, .preview-card section > h3, .preview-card section > p, .preview-card section > small, .preview-card section > li, .preview-card section > figure, .preview-card section > blockquote, .preview-card section > article, .preview-card .wedding-extra-panel, .preview-card .extra-album-preview > figure, .preview-card img"));
+    const targets = Array.from(card.querySelectorAll<HTMLElement>(".cover-face > *, .inside-face > *, .preview-card section > h1, .preview-card section > h2, .preview-card section > h3, .preview-card section > p, .preview-card section > small, .preview-card section > li, .preview-card section > figure, .preview-card section > blockquote, .preview-card section > article, .preview-card .wedding-extra-panel, .preview-card .extra-album-preview > figure, .preview-card img"));
     targets.forEach((el, index) => {
       el.classList.add("scroll-reveal-item");
       if (el.matches("img, figure img")) el.classList.add("reveal-image");
