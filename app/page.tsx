@@ -770,7 +770,8 @@ export default function Home() {
       element.style.lineHeight=String(savedStyle?.lineHeight??editorLineHeight);
       element.style.letterSpacing=(savedStyle?.letterSpacing??editorLetterSpacing)+"px";
       element.style.fontStyle=(savedStyle?.italic??editorItalic)?"italic":"normal";
-      element.style.textDecoration=(savedStyle?.underline??editorUnderline)?"underline":"none";\n      element.style.opacity=String(savedStyle?.opacity??1);
+      element.style.textDecoration=(savedStyle?.underline??editorUnderline)?"underline":"none";
+      element.style.opacity=String(savedStyle?.opacity??1);
     } else {
       element.style.width=canvasItemWidth+"px";
       element.style.maxWidth="none";
