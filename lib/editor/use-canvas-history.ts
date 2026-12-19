@@ -4,6 +4,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   values: Record<string, string>;
   positions: Record<string, { x: number; y: number }>;
   graphicSizes: Record<string, number>;
+  graphicColors: Record<string, string>;
   elementSizes: Record<string, { width: number; height: number }>;
   rotations: Record<string, number>;
   layers: Record<string, number>;
