@@ -712,12 +712,17 @@ export default function Home() {
 
   const [imageTargetKey,setImageTargetKey]=useState("photo");
   const [imageLibrary,setImageLibrary]=useState<string[]>([]);
+  const [draftHydratedFor,setDraftHydratedFor]=useState<string|null>(null);
+  const [draftSaveStatus,setDraftSaveStatus]=useState<"idle"|"saving"|"saved"|"error">("idle");
+  const draftSnapshot=useMemo(()=>({designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
     let cancelled=false;
+    setDraftHydratedFor(null);
     void readDraft<Record<string, unknown>>(draftKey(selected.id)).then(draft=>{
-      if(cancelled||!draft)return;
+      if(cancelled)return;
+      if(!draft){setDraftHydratedFor(selected.id);return;}
       const restoreString=(key:string,setter:(value:string)=>void)=>{if(typeof draft[key]==="string")setter(draft[key] as string);};
       const restoreBoolean=(key:string,setter:(value:boolean)=>void)=>{if(typeof draft[key]==="boolean")setter(draft[key] as boolean);};
       const restoreNumber=(key:string,setter:(value:number)=>void)=>{if(typeof draft[key]==="number"&&Number.isFinite(draft[key]))setter(draft[key] as number);};
@@ -793,9 +798,23 @@ export default function Home() {
       restoreString("musicTrackName",setMusicTrackName);
       restoreBoolean("musicLoopEnabled",setMusicLoopEnabled);
       restoreBoolean("musicShuffleEnabled",setMusicShuffleEnabled);
-    }).catch(()=>{if(!cancelled)setImageLibrary([]);});
+      setDraftHydratedFor(selected.id);
+    }).catch(()=>{if(!cancelled){setImageLibrary([]);setDraftHydratedFor(selected.id);}});
     return ()=>{cancelled=true;};
   },[selected?.id]);
+  useEffect(()=>{
+    if(!selected?.id||draftHydratedFor!==selected.id)return;
+    let cancelled=false;
+    const timeout=window.setTimeout(()=>{
+      setDraftSaveStatus("saving");
+      void writeDraft(draftKey(selected.id),draftSnapshot).then(()=>{
+        if(!cancelled)setDraftSaveStatus("saved");
+      }).catch(()=>{
+        if(!cancelled)setDraftSaveStatus("error");
+      });
+    },1000);
+    return ()=>{cancelled=true;window.clearTimeout(timeout);};
+  },[selected?.id,draftHydratedFor,draftSnapshot]);
   async function handleImageLibraryUpload(fileList:FileList|null){
     const files=Array.from(fileList||[]).filter(file=>["image/jpeg","image/png","image/webp"].includes(file.type));
     if(!files.length){alert("Vui lòng chọn ảnh JPG, PNG hoặc WebP.");return;}
@@ -858,7 +877,7 @@ export default function Home() {
   async function handleSaveDraft() {
     if (!selected) return;
     try {
-      await writeDraft(draftKey(selected.id), { designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled });
+      await writeDraft(draftKey(selected.id), draftSnapshot);
       alert("Đã lưu bản nháp trên thiết bị này.");
     } catch (error) {
       alert(error instanceof Error ? error.message : "Không thể lưu bản nháp.");
