@@ -540,6 +540,7 @@ export default function Home() {
   const [canvasObjectBorders,setCanvasObjectBorders]=useState<Record<string,{color:string;width:number;style:"solid"|"dashed"|"dotted";radius:number}>>({});
   const [canvasObjectShadows,setCanvasObjectShadows]=useState<Record<string,{enabled:boolean;color:string;opacity:number;blur:number;spread:number;offsetX:number;offsetY:number}>>({});
   const [canvasGroupShadows,setCanvasGroupShadows]=useState<Record<string,{enabled:boolean;color:string;opacity:number;blur:number;spread:number;offsetX:number;offsetY:number}>>({});
+  const [canvasObjectAnimations,setCanvasObjectAnimations]=useState<Record<string,{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number}>>({});
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -567,7 +568,8 @@ export default function Home() {
       groupBorders: {...canvasGroupBorders},
       objectBorders: {...canvasObjectBorders},
       objectShadows: {...canvasObjectShadows},
-      groupShadows: {...canvasGroupShadows}, 
+      groupShadows: {...canvasGroupShadows},
+      objectAnimations: {...canvasObjectAnimations}, 
       shapes: [...canvasShapes],
       graphics: [...insertedGraphics],
       blocks: [...insertedBlocks],
@@ -594,6 +596,7 @@ export default function Home() {
       setCanvasObjectBorders(snapshot.objectBorders||{});
       setCanvasObjectShadows(snapshot.objectShadows||{});
       setCanvasGroupShadows(snapshot.groupShadows||{});
+      setCanvasObjectAnimations(snapshot.objectAnimations||{});
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
       setInsertedBlocks(snapshot.blocks);
@@ -1152,6 +1155,35 @@ export default function Home() {
     if(patch.underline!==undefined)setEditorUnderline(patch.underline);
   };
   useEffect(()=>{
+    if(typeof document==="undefined")return;
+    const styleId="cinelove-canvas-object-animations";
+    let style=document.getElementById(styleId) as HTMLStyleElement|null;
+    if(!style){style=document.createElement("style");style.id=styleId;style.textContent=`
+      @keyframes cinelove-fade{from{opacity:0}to{opacity:1}}
+      @keyframes cinelove-slide-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes cinelove-slide-left{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+      @keyframes cinelove-zoom{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+      @keyframes cinelove-bounce{0%{opacity:0;transform:translateY(24px)}65%{opacity:1;transform:translateY(-8px)}100%{transform:translateY(0)}}
+      @keyframes cinelove-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      @media(prefers-reduced-motion:reduce){[data-canvas-edit-key]{animation:none!important}}
+    `;document.head.appendChild(style);}
+    const nodes=document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]");
+    nodes.forEach(node=>{
+      const key=node.dataset.canvasEditKey||"";
+      const config=canvasObjectAnimations[key];
+      node.style.animation="none";
+      if(!config||config.type==="none")return;
+      const names:Record<string,string>={fade:"cinelove-fade","slide-up":"cinelove-slide-up","slide-left":"cinelove-slide-left",zoom:"cinelove-zoom",bounce:"cinelove-bounce",float:"cinelove-float"};
+      const name=names[config.type];if(!name)return;
+      node.style.animationName=name;
+      node.style.animationDuration=Math.max(100,Math.min(10000,config.duration))+"ms";
+      node.style.animationDelay=Math.max(0,Math.min(30000,config.delay))+"ms";
+      node.style.animationIterationCount=String(Math.max(1,Math.min(10,config.iterations)));
+      node.style.animationFillMode="both";
+      node.style.animationTimingFunction=config.type==="bounce"?"cubic-bezier(.2,.8,.2,1)":"ease";
+    });
+  },[canvasObjectAnimations,previewOpened]);
+  useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
     if(selectedCanvasItem.kind==="graphic"){element.style.fontSize=(canvasGraphicSizes[selectedCanvasItem.key]||44)+"px";element.style.width="";element.style.height="";element.style.maxWidth="";}
@@ -1529,7 +1561,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupNames,canvasGroupScales,canvasGroupOpacities,canvasGroupBorders,canvasObjectBorders,canvasObjectShadows,canvasGroupShadows,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasGroupOpacities,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupNames,canvasGroupScales,canvasGroupOpacities,canvasGroupBorders,canvasObjectBorders,canvasObjectShadows,canvasGroupShadows,canvasObjectAnimations,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[customFonts,canvasTextStyles,favoriteTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasLayerNames,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasGroupOpacities,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -2025,6 +2057,17 @@ export default function Home() {
                     <label>Bo góc<input type="number" min="0" max="100" step="1" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} value={selectedCanvasItem?canvasObjectBorders[selectedCanvasItem.key]?.radius||0:0} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-border:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectBorders(old=>({...old,[selectedCanvasItem.key]:{color:old[selectedCanvasItem.key]?.color||"#c49a57",width:old[selectedCanvasItem.key]?.width??1,style:old[selectedCanvasItem.key]?.style||"solid",radius:Math.max(0,Math.min(100,Number(e.target.value)||0))}}))}/></label>
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectBorders[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectBorders(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Dùng lại viền nhóm / mặc định</button>
+                <div className="canvas-object-border-controls" aria-label="Chuyển động vật thể">
+                  <b>HIỆU ỨNG CHUYỂN ĐỘNG</b>
+                  <div className="canvas-quick-controls-grid">
+                    <label>Kiểu hiệu ứng<select aria-label="Kiểu chuyển động vật thể" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} value={selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]?.type||"none":"none"} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-animation:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectAnimations(old=>({...old,[selectedCanvasItem.key]:{type:e.target.value as "none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float",duration:old[selectedCanvasItem.key]?.duration??700,delay:old[selectedCanvasItem.key]?.delay??0,iterations:old[selectedCanvasItem.key]?.iterations??1}}))}><option value="none">Không có</option><option value="fade">Mờ dần xuất hiện</option><option value="slide-up">Trượt lên</option><option value="slide-left">Trượt từ phải sang trái</option><option value="zoom">Phóng to xuất hiện</option><option value="bounce">Nảy nhẹ</option><option value="float">Bay nhẹ liên tục</option></select></label>
+                    <label>Thời lượng (ms)<input type="number" min="100" max="10000" step="100" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])||!canvasObjectAnimations[selectedCanvasItem.key]||canvasObjectAnimations[selectedCanvasItem.key].type==="none"} value={selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]?.duration??700:700} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-animation:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectAnimations(old=>({...old,[selectedCanvasItem.key]:{type:old[selectedCanvasItem.key]?.type||"fade",duration:Math.max(100,Math.min(10000,Number(e.target.value)||100)),delay:old[selectedCanvasItem.key]?.delay??0,iterations:old[selectedCanvasItem.key]?.iterations??1}}))}/></label>
+                    <label>Độ trễ (ms)<input type="number" min="0" max="30000" step="100" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])||!canvasObjectAnimations[selectedCanvasItem.key]||canvasObjectAnimations[selectedCanvasItem.key].type==="none"} value={selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]?.delay??0:0} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-animation:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectAnimations(old=>({...old,[selectedCanvasItem.key]:{type:old[selectedCanvasItem.key]?.type||"fade",duration:old[selectedCanvasItem.key]?.duration??700,delay:Math.max(0,Math.min(30000,Number(e.target.value)||0)),iterations:old[selectedCanvasItem.key]?.iterations??1}}))}/></label>
+                    <label>Số lần lặp<input type="number" min="1" max="10" step="1" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])||!canvasObjectAnimations[selectedCanvasItem.key]||canvasObjectAnimations[selectedCanvasItem.key].type==="none"} value={selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]?.iterations??1:1} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-animation:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectAnimations(old=>({...old,[selectedCanvasItem.key]:{type:old[selectedCanvasItem.key]?.type||"fade",duration:old[selectedCanvasItem.key]?.duration??700,delay:old[selectedCanvasItem.key]?.delay??0,iterations:Math.max(1,Math.min(10,Number(e.target.value)||1))}}))}/></label>
+                  </div>
+                  <button type="button" disabled={!selectedCanvasItem||!canvasObjectAnimations[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectAnimations(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Xóa hiệu ứng riêng</button>
+                  <small>Hiệu ứng chạy khi thiệp được mở; thiết bị bật giảm chuyển động sẽ tự tắt hoạt ảnh.</small>
+                </div>
                 <div className="canvas-object-border-controls" aria-label="Đổ bóng vật thể">
                   <b>ĐỔ BÓNG RIÊNG</b>
                   <label className="canvas-shadow-toggle"><input type="checkbox" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} checked={Boolean(selectedCanvasItem&&canvasObjectShadows[selectedCanvasItem.key]?.enabled)} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-shadow:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectShadows(old=>({...old,[selectedCanvasItem.key]:{enabled:e.target.checked,color:old[selectedCanvasItem.key]?.color||"#49372d",opacity:old[selectedCanvasItem.key]?.opacity??28,blur:old[selectedCanvasItem.key]?.blur??14,spread:old[selectedCanvasItem.key]?.spread??0,offsetX:old[selectedCanvasItem.key]?.offsetX??0,offsetY:old[selectedCanvasItem.key]?.offsetY??6}}))}/> Bật đổ bóng</label>
