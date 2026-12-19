@@ -589,3 +589,8 @@
 .canvas-multi-toolbar .canvas-multi-clear{margin-left:auto;background:#f8f3ee}
 .canvas-item-multi-selected{outline:1px dashed #b27b4d!important;outline-offset:3px}
 @media(max-width:760px){.canvas-multi-toolbar{position:sticky;top:0;z-index:20}.canvas-multi-toolbar .canvas-multi-clear{margin-left:0}}
+
+.canvas-multi-toolbar button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.canvas-multi-toolbar button:disabled:hover{background:inherit;color:inherit}
+.canvas-multi-toolbar>span{font-size:11px;font-weight:800;letter-spacing:.04em;color:#927d68;margin-left:5px}
+@media(max-width:720px){.canvas-multi-toolbar{align-items:stretch;gap:7px}.canvas-multi-toolbar>span{width:100%;margin:5px 0 0}.canvas-multi-toolbar button{flex:1 1 auto;min-height:36px}}
