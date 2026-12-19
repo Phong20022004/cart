@@ -1028,9 +1028,28 @@ export default function Home() {
     const rect=drag.element.getBoundingClientRect();
     const canvasRect=card?.getBoundingClientRect();
     let x=drag.originX+event.clientX-drag.startX,y=drag.originY+event.clientY-drag.startY;
-    if(canvasRect){const centerX=rect.left+rect.width/2,centerY=rect.top+rect.height/2;const canvasCenterX=canvasRect.left+canvasRect.width/2,canvasCenterY=canvasRect.top+canvasRect.height/2;const dx=canvasCenterX-centerX,dy=canvasCenterY-centerY;if(Math.abs(dx)<7)x+=dx;if(Math.abs(dy)<7)y+=dy;}
+    let snappedX=false,snappedY=false;
+    if(canvasRect){const centerX=rect.left+rect.width/2,centerY=rect.top+rect.height/2;const canvasCenterX=canvasRect.left+canvasRect.width/2,canvasCenterY=canvasRect.top+canvasRect.height/2;const dx=canvasCenterX-centerX,dy=canvasCenterY-centerY;if(Math.abs(dx)<7){x+=dx;snappedX=true;}if(Math.abs(dy)<7){y+=dy;snappedY=true;}}
+    // Smart alignment: snap the dragged object's edges and center to nearby objects.
+    if(!event.altKey&&card){
+      const moving=drag.element.getBoundingClientRect();
+      const movingX=[moving.left,moving.left+moving.width/2,moving.right];
+      const movingY=[moving.top,moving.top+moving.height/2,moving.bottom];
+      let bestX=7,bestY=7,offsetX=0,offsetY=0;
+      card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(peer=>{
+        const peerKey=peer.dataset.canvasEditKey||"";
+        if(drag.groupKeys.includes(peerKey)||peer===drag.element)return;
+        const peerRect=peer.getBoundingClientRect();
+        const peerX=[peerRect.left,peerRect.left+peerRect.width/2,peerRect.right];
+        const peerY=[peerRect.top,peerRect.top+peerRect.height/2,peerRect.bottom];
+        movingX.forEach(a=>peerX.forEach(b=>{const delta=b-a;if(Math.abs(delta)<bestX){bestX=Math.abs(delta);offsetX=delta;}}));
+        movingY.forEach(a=>peerY.forEach(b=>{const delta=b-a;if(Math.abs(delta)<bestY){bestY=Math.abs(delta);offsetY=delta;}}));
+      });
+      if(bestX<7){x+=offsetX;snappedX=true;}
+      if(bestY<7){y+=offsetY;snappedY=true;}
+    }
     // Snap to an 8px grid for repeatable placement; hold Alt for free movement.
-    if(!event.altKey){x=Math.round(x/8)*8;y=Math.round(y/8)*8;}
+    if(!event.altKey){if(!snappedX)x=Math.round(x/8)*8;if(!snappedY)y=Math.round(y/8)*8;}
     drag.x=x;drag.y=y;
     const deltaX=x-drag.originX,deltaY=y-drag.originY;
     drag.groupKeys.forEach(groupKey=>{
