@@ -247,8 +247,9 @@ export default function Home() {
   const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}|null>(null);
   const [selectedCanvasItems,setSelectedCanvasItems]=useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const duplicateCanvasGroup=(groupId:string,keys:string[])=>{
-    const sourceKeys=keys.filter(key=>canvasGroups[key]===groupId&&!canvasLocked[key]);
-    if(sourceKeys.length===0)return;
+    const groupKeys=keys.filter(key=>canvasGroups[key]===groupId);
+    if(groupKeys.length===0||groupKeys.some(key=>canvasLocked[key]))return;
+    const sourceKeys=groupKeys;
     const newGroupId="group-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
     const keyMap:Record<string,string>={};
     const customCopies:CustomCanvasObject[]=[];
@@ -286,9 +287,10 @@ export default function Home() {
         keyMap[key]=id;customCopies.push({id,kind,content,label:(canvasLayerNames[key]|| (kind==="text"?"Văn bản":"Ảnh"))+" - bản sao"});
       }
     });
-    Object.entries(keyMap).forEach(([oldKey,newKey])=>{
+    Object.entries({...keyMap}).forEach(([oldKey,newKey])=>{
       if(oldKey.startsWith("__block:")||oldKey.startsWith("__widget:")){
         const oldId=oldKey.slice(oldKey.indexOf(":")+1),newId=newKey.slice(newKey.indexOf(":")+1);
+        sourceKeys.filter(key=>key.startsWith("__part:")&&key.includes(":"+oldId+":")).forEach(key=>{keyMap[key]=key.replace(":"+oldId+":",":"+newId+":");});
         Object.keys(canvasTextStyles).filter(key=>key.includes(":"+oldId+":")).forEach(key=>{keyMap[key]=key.replace(":"+oldId+":",":"+newId+":");});
       }
     });
