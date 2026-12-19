@@ -367,7 +367,7 @@ export default function Home() {
     };
     window.addEventListener("keydown",onKeyDown);
     return ()=>window.removeEventListener("keydown",onKeyDown);
-  },[historyRevision,selected]);
+  },[historyRevision,selected,undoCanvas,redoCanvas]);
 
   const [editorPage, setEditorPage] = useState(1);
   const [editorFontSize, setEditorFontSize] = useState(18);
