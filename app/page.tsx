@@ -633,7 +633,22 @@ export default function Home() {
   function handleCanvasPointerDown(event:PointerEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
     if(target.closest("button,a,input,textarea,select,[contenteditable=true],[data-canvas-resize-handle]")) return;
-    const element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
+    let element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
+    if(!element){
+      const image=target.closest("img") as HTMLImageElement|null;
+      if(image){
+        const src=image.getAttribute("src")||image.src;
+        const match=Object.entries(values).find(([,value])=>typeof value==="string"&&value.length>0&&(value===src||value===image.src));
+        if(match){element=image;element.dataset.canvasEditKey=match[0];}
+      }else{
+        const textElement=target.closest("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote") as HTMLElement|null;
+        const content=textElement?.innerText.trim()||"";
+        const match=Object.entries(values).find(([,value])=>typeof value==="string"&&value.trim().length>0&&value.trim()===content);
+        const fallbackKeys:Record<string,string>={[selected?.name||""]:"title","Cô dâu":"bride","Chú rể":"groom","Tên cô dâu":"bride","Tên chú rể":"groom","Tên tân cử nhân":"graduate","Happy Birthday":"title","Tên nhân vật chính":"celebrant"};
+        const key=match?.[0]||fallbackKeys[content];
+        if(textElement&&key){element=textElement;element.dataset.canvasEditKey=key;}
+      }
+    }
     if(!element) return;
     const key=element.dataset.canvasEditKey||"";
     if(!key||canvasLocked[key]||canvasHidden[key])return;
