@@ -693,7 +693,7 @@ export default function Home() {
     };
     window.addEventListener("keydown",onCanvasShortcut);
     return ()=>window.removeEventListener("keydown",onCanvasShortcut);
-  },[selected,selectedCanvasItem,insertedGraphics,canvasShapes,canvasPositions,canvasRotations,canvasLayers,pushCanvasHistory]);
+  },[selected,selectedCanvasItem,insertedGraphics,canvasShapes,canvasPositions,canvasRotations,canvasLayers,pushCanvasHistory,setField]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
