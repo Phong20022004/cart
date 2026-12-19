@@ -1165,7 +1165,7 @@ export default function Home() {
     const mediaKeys=new Set(["photo","photo2","photo3","gallery","brideQr","groomQr","audio"]);
     setValues(current=>Object.fromEntries(Object.entries(current).map(([key,value])=>[
       key,
-      mediaKeys.has(key)||/^data:(image|audio)\\//i.test(value) ? value : ""
+      mediaKeys.has(key)||/^data:(?:image|audio)\//i.test(value) ? value : ""
     ])));
     setCustomCanvasObjects(items=>items.filter(item=>item.kind==="image"));
     setSelectedCanvasItem(null);
