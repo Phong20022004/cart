@@ -2274,6 +2274,31 @@ export default function Home() {
                           const frame={id:`kf-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,time:Math.round(timelineElapsed),x:canvasPositions[selectedCanvasItem.key]?.x||0,y:canvasPositions[selectedCanvasItem.key]?.y||0,rotation:canvasRotations[selectedCanvasItem.key]||0,opacity:Number.isFinite(opacity)?opacity:1,width:rect?.width,height:rect?.height,color:computed?.color,backgroundColor:computed?.backgroundColor,easing:"ease-in-out" as const};
                           setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:[...(old[selectedCanvasItem.key]||[]).filter(item=>item.time!==frame.time),frame].sort((a,b)=>a.time-b.time)}));
                         }}>＋ Lưu keyframe tại {Math.round(timelineElapsed)} ms</button>
+                        <button type="button" disabled={!selectedCanvasItem||!!canvasLocked[selectedCanvasItem.key]||(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length<2} title="Tạo quỹ đạo cong từ keyframe đầu đến cuối" onClick={()=>{
+                          if(!selectedCanvasItem)return;
+                          const key=selectedCanvasItem.key;
+                          const frames=[...(canvasObjectKeyframes[key]||[])].sort((a,b)=>a.time-b.time);
+                          if(frames.length<2)return;
+                          const first=frames[0],last=frames[frames.length-1];
+                          const span=last.time-first.time;
+                          if(span<4)return;
+                          pushCanvasHistory("create-arc-motion-path:"+key);
+                          const arcId=Date.now();
+                          const arcFrames=[0.25,0.5,0.75].map((t,index)=>({
+                            id:"arc-"+arcId+"-"+index,
+                            time:Math.round(first.time+span*t),
+                            x:first.x+(last.x-first.x)*t,
+                            y:first.y+(last.y-first.y)*t-Math.sin(Math.PI*t)*90,
+                            rotation:first.rotation+(last.rotation-first.rotation)*t,
+                            opacity:first.opacity+(last.opacity-first.opacity)*t,
+                            width:first.width!==undefined&&last.width!==undefined?first.width+(last.width-first.width)*t:undefined,
+                            height:first.height!==undefined&&last.height!==undefined?first.height+(last.height-first.height)*t:undefined,
+                            easing:"ease-in-out" as const
+                          }));
+                          setCanvasObjectKeyframes(old=>({...old,[key]:[...(old[key]||[]),...arcFrames].sort((a,b)=>a.time-b.time)}));
+                          setTimelinePlaying(false);
+                          recordTimelineAction("create-arc-motion-path");
+                        }}>⌁ Tạo đường chuyển động cong</button>
                         <span style={{fontSize:11}}>{selectedCanvasItem?(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length:0} mốc của vật thể đang chọn</span>
                         <button type="button" disabled={!selectedCanvasItem||(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length===0} onClick={()=>{if(!selectedCanvasItem)return;setKeyframeClipboard({frames:(canvasObjectKeyframes[selectedCanvasItem.key]||[]).map(frame=>({...frame})),animation:canvasObjectAnimations[selectedCanvasItem.key],extras:(canvasObjectAnimationExtras[selectedCanvasItem.key]||[]).map(effect=>({...effect}))});}}>Sao chép chuyển động</button>
                         <button type="button" disabled={!selectedCanvasItem||!keyframeClipboard||!!canvasLocked[selectedCanvasItem.key]} onClick={()=>{if(!selectedCanvasItem||!keyframeClipboard)return;const key=selectedCanvasItem.key;pushCanvasHistory("paste-motion:"+key);setCanvasObjectKeyframes(old=>({...old,[key]:keyframeClipboard.frames.map(frame=>({...frame,id:"kf-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)}))}));if(keyframeClipboard.animation)setCanvasObjectAnimations(old=>({...old,[key]:{...keyframeClipboard.animation!}}));setCanvasObjectAnimationExtras(old=>({...old,[key]:keyframeClipboard.extras.map(effect=>({...effect,id:"fx-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)}))}));setTimelinePlaying(false);setTimelineElapsed(0);}}>Dán vào vật thể đang chọn</button>
