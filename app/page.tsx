@@ -2118,9 +2118,8 @@ export default function Home() {
       await persistCurrentDraft(true);
       if (navigator.share) {
         await navigator.share({title:"Lời mời · "+title,text:message,url});
-        setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,sentStatus:"Đã gửi"}:item));
-        setGuestInviteQueueNotice("Đã chia sẻ lời mời cho "+guest.name+".");
-        setGuestInviteQueueIndex(index=>index+1);
+        setGuestInviteQueueNotice("Đã mở trình chia sẻ cho "+guest.name+". Việc này chưa xác nhận người nhận đã nhận được lời mời; hãy nhấn Xác nhận đã gửi sau khi bạn hoàn tất gửi.");
+
       } else if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(message);
         setGuestInviteQueueNotice("Đã sao chép lời mời của "+guest.name+". Hãy gửi cho khách, sau đó nhấn Xác nhận đã gửi để chuyển người tiếp theo.");
@@ -2144,6 +2143,14 @@ export default function Home() {
     if(!guest)return;
     setGuestRows(old=>old.map(item=>item.id===guestId?{...item,sentStatus:"Đã gửi"}:item));
     setGuestInviteQueueNotice("Đã xác nhận gửi cho "+guest.name+".");
+    setGuestInviteQueueIndex(index=>index+1);
+  }
+
+  function skipQueuedGuest() {
+    const guestId=guestInviteQueue[guestInviteQueueIndex];
+    const guest=guestRows.find(item=>item.id===guestId);
+    if(!guest)return;
+    setGuestInviteQueueNotice("Đã bỏ qua "+guest.name+". Trạng thái gửi vẫn được giữ nguyên.");
     setGuestInviteQueueIndex(index=>index+1);
   }
 
@@ -3162,9 +3169,9 @@ export default function Home() {
                       <b>HÀNG ĐỢI GỬI LỜI MỜI</b>
                       <span>{Math.min(guestInviteQueueIndex+1,guestInviteQueue.length)} / {guestInviteQueue.length}</span>
                     </div>
-                    {guestInviteQueueIndex<guestInviteQueue.length?(()=>{const current=guestRows.find(item=>item.id===guestInviteQueue[guestInviteQueueIndex]);return current?<><h4 style={{margin:"10px 0 4px"}}>{current.name}</h4><p>{personalizedGreeting(current.name)}</p><small>{current.email||current.phone||"Chưa có thông tin liên hệ"}</small><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}><button type="button" onClick={()=>void shareCurrentQueuedGuest()}>↗ Chia sẻ lời mời</button><button type="button" onClick={confirmQueuedGuestSent}>✓ Xác nhận đã gửi & tiếp theo</button><button type="button" onClick={stopGuestInviteQueue}>Dừng hàng đợi</button></div></>:<p>Không tìm thấy khách hiện tại.</p>;})():<><b>Đã xử lý hết hàng đợi!</b><button type="button" onClick={stopGuestInviteQueue}>Đóng hàng đợi</button></>}
+                    {guestInviteQueueIndex<guestInviteQueue.length?(()=>{const current=guestRows.find(item=>item.id===guestInviteQueue[guestInviteQueueIndex]);return current?<><h4 style={{margin:"10px 0 4px"}}>{current.name}</h4><p>{personalizedGreeting(current.name)}</p><small>{current.email||current.phone||"Chưa có thông tin liên hệ"}</small><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}><button type="button" onClick={()=>void shareCurrentQueuedGuest()}>↗ Chia sẻ lời mời</button><button type="button" onClick={confirmQueuedGuestSent}>✓ Xác nhận đã gửi & tiếp theo</button><button type="button" onClick={skipQueuedGuest}>Bỏ qua khách này</button><button type="button" onClick={stopGuestInviteQueue}>Dừng hàng đợi</button></div></>:<p>Không tìm thấy khách hiện tại.</p>;})():<><b>Đã xử lý hết hàng đợi!</b><button type="button" onClick={stopGuestInviteQueue}>Đóng hàng đợi</button></>}
                     {guestInviteQueueNotice&&<p className="guest-privacy-note" role="status">{guestInviteQueueNotice}</p>}
-                    <p className="guest-privacy-note">Chia sẻ thành công qua trình chia sẻ của thiết bị sẽ tự đánh dấu Đã gửi. Nếu chỉ sao chép nội dung, bạn cần tự gửi rồi nhấn xác nhận. Hủy chia sẻ không làm thay đổi trạng thái.</p>
+                    <p className="guest-privacy-note">Mở trình chia sẻ hoặc sao chép nội dung không đồng nghĩa lời mời đã được gửi thành công. Chỉ nhấn Xác nhận đã gửi sau khi bạn hoàn tất gửi; Bỏ qua khách này sẽ giữ nguyên trạng thái.</p>
                   </section>}
 
                   <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button></div>
