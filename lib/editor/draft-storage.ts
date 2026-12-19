@@ -49,27 +49,21 @@ async function writeToIndexedDb(key: string, value: unknown): Promise<void> {
 }
 
 export async function readDraft<T>(key: string): Promise<T | null> {
-  try {
-    const stored = await readFromIndexedDb<T>(key);
-    if (stored !== null) return stored;
-  } catch {
-    // Fall back to legacy localStorage when IndexedDB is unavailable.
+  if (typeof window === "undefined") return null;
+
+  // An IndexedDB read error is not the same as an empty draft. Propagate it
+  // so autosave cannot overwrite an existing but temporarily unreadable draft.
+  if (typeof indexedDB !== "undefined") {
+    return await readFromIndexedDb<T>(key);
   }
 
-  if (typeof window === "undefined") return null;
+  // Legacy fallback is only used where IndexedDB is unavailable.
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return null;
-    const legacy = JSON.parse(raw) as T;
-    try {
-      await writeToIndexedDb(key, legacy);
-      window.localStorage.removeItem(key);
-    } catch {
-      // Keep the legacy copy if migration cannot complete.
-    }
-    return legacy;
+    return JSON.parse(raw) as T;
   } catch {
-    return null;
+    throw new Error("Không thể đọc bản nháp cũ từ bộ nhớ trình duyệt.");
   }
 }
 
