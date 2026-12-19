@@ -1158,6 +1158,21 @@ export default function Home() {
     }
   }
 
+  const clearAllInvitationText=()=>{
+    const confirmed=window.confirm("Xóa toàn bộ nội dung chữ trên thiệp? Ảnh, hình khối và đồ họa sẽ được giữ lại. Bạn có thể dùng Hoàn tác để khôi phục.");
+    if(!confirmed)return;
+    pushCanvasHistory();
+    const mediaKeys=new Set(["photo","photo2","photo3","gallery","brideQr","groomQr","audio"]);
+    setValues(current=>Object.fromEntries(Object.entries(current).map(([key,value])=>[
+      key,
+      mediaKeys.has(key)||/^data:(image|audio)\\//i.test(value) ? value : ""
+    ])));
+    setCustomCanvasObjects(items=>items.filter(item=>item.kind==="image"));
+    setSelectedCanvasItem(null);
+    setSelectedCanvasItems([]);
+    selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+    selectedCanvasElementRef.current=null;
+  };
   const addCustomTextObject=()=>{
     const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
     pushCanvasHistory();
@@ -1727,7 +1742,7 @@ export default function Home() {
                 </div>}
                 <footer className="music-manager-foot">Lưu ý: file nhạc tải lên được lưu trong dữ liệu bản nháp của trình duyệt. Hãy ưu tiên file nhẹ, chất lượng tốt và có quyền sử dụng hợp pháp.</footer>
               </section>}
-              {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button></section>
+              {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
                <section className="image-design-controls canvas-text-format-panel">
                  <b>ĐỊNH DẠNG CHỮ</b>
                  <div className="canvas-text-size-row">
