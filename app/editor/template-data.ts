@@ -12,6 +12,8 @@ type CategoryInfo = {
   fields: Field[]; defaultTitle: string; defaultHost: string;
 };
 
+type WeddingMode = "vertical";
+
 export type Template = {
   id: string; category: CategoryId; name: string; description: string;
   style: number; palette: string; featured: boolean; premium: boolean; weddingMode?: WeddingMode;
@@ -28,7 +30,7 @@ const BRIDE_NAME_SUGGESTIONS = [
   "Hoàng Yến Nhi", "Đỗ Bảo Ngọc",
 ] as const;
 
-const categories: CategoryInfo[] = [
+export const categories: CategoryInfo[] = [
   { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Phong & Thảo",
     fields: [
       { key: "bride", label: "Tên cô dâu", placeholder: "Nguyễn ..." },
@@ -176,7 +178,7 @@ const categories: CategoryInfo[] = [
     ] },
 ].filter((category) => ["wedding", "birthday", "graduation", "anniversary", "event", "congratulations"].includes(category.id));
 
-const SUPPLEMENTAL_DEMO_IMAGES = [
+export const SUPPLEMENTAL_DEMO_IMAGES = [
   "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
   "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85",
   "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85",
@@ -189,7 +191,7 @@ const SUPPLEMENTAL_DEMO_IMAGES = [
   "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85",
 ] as const;
 
-const categoryHeroImages: Partial<Record<CategoryId, string>> = {
+export const categoryHeroImages: Partial<Record<CategoryId, string>> = {
   wedding: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
   birthday: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85",
   graduation: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85",
@@ -198,7 +200,7 @@ const categoryHeroImages: Partial<Record<CategoryId, string>> = {
   congratulations: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85",
 };
 
-const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
+export const demoByCategory: Partial<Record<CategoryId, Record<string, string>>> = {
   wedding: {
     title: "Lễ thành hôn · Phong & Thảo",
     host: "Phong & Thảo",
@@ -348,7 +350,7 @@ const names: Partial<Record<CategoryId, string[]>> = {
   congratulations: ["Golden Achievement", "You Did It!", "Proud of You", "Champagne Success", "Bright Future", "A Star Is Born", "Royal Laurel", "Confetti Celebration", "Emerald Milestone", "Blue Horizon", "Elegant Congratulations", "Modern Success", "New Heights", "Bloom & Shine", "The Big Win", "Silver Prestige", "Sunrise of Success", "Bold & Brilliant", "Pearl Excellence", "Trophy Moment", "Career Milestone", "Grand Applause", "Forever Inspiring", "The Celebration Edit", "Botanical Congratulations", "Champagne Cheers", "Modern Confetti", "Proud Moment", "Floral Applause", "Golden Script", "Minimal Joy", "Retro Celebration", "Starlight Congrats", "Pearl Achievement", "The Good News Gazette", "Sunflower Wishes", "Royal Blue Toast"],
 };
 
-const templates: Template[] = categories.flatMap((category) =>
+export const templates: Template[] = categories.flatMap((category) =>
   (names[category.id] ?? []).slice(0, category.id === "wedding" ? 50 : 37).map((name, index) => ({
     id: category.id === "wedding" && index < 6 ? "W0" + (index + 1) : category.id + "-" + (index + 1),
     category: category.id,
