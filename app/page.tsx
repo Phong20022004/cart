@@ -442,6 +442,28 @@ export default function Home() {
     changes.forEach(entry=>{entry.node.style.translate=entry.x+"px "+entry.y+"px";});
     setCanvasPositions(current=>{const next={...current};changes.forEach(entry=>{next[entry.key]={x:entry.x,y:entry.y};});return next;});
   };
+  const alignSelectedCanvasToSafeEdge=(edge:"left"|"right"|"top"|"bottom")=>{
+    const card=previewScrollRef.current?.querySelector(".preview-card") as HTMLElement|null;
+    if(!card)return;
+    const selection=selectedCanvasItems.length?selectedCanvasItems:(selectedCanvasItem?[selectedCanvasItem]:[]);
+    const entries=selection.filter(item=>!canvasLocked[item.key]).map(item=>({item,node:Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")).find(node=>node.dataset.canvasEditKey===item.key)})).filter((entry):entry is {item:typeof selection[number];node:HTMLElement}=>Boolean(entry.node));
+    if(!entries.length)return;
+    const bounds=card.getBoundingClientRect();
+    const safeLeft=bounds.left+bounds.width*safeAreaMargin/100;
+    const safeRight=bounds.right-bounds.width*safeAreaMargin/100;
+    const safeTop=bounds.top+bounds.height*safeAreaMargin/100;
+    const safeBottom=bounds.bottom-bounds.height*safeAreaMargin/100;
+    const changes=entries.map(({item,node})=>{
+      const rect=node.getBoundingClientRect();
+      const delta=edge==="left"?safeLeft-rect.left:edge==="right"?safeRight-rect.right:edge==="top"?safeTop-rect.top:safeBottom-rect.bottom;
+      const position=canvasPositions[item.key]||{x:0,y:0};
+      return {key:item.key,node,x:Math.round(position.x+(edge==="left"||edge==="right"?delta:0)),y:Math.round(position.y+(edge==="top"||edge==="bottom"?delta:0)),changed:Math.abs(delta)>.5};
+    }).filter(entry=>entry.changed);
+    if(!changes.length)return;
+    pushCanvasHistory();
+    changes.forEach(entry=>{entry.node.style.translate=entry.x+"px "+entry.y+"px";});
+    setCanvasPositions(current=>{const next={...current};changes.forEach(entry=>{next[entry.key]={x:entry.x,y:entry.y};});return next;});
+  };
   const distributeSelectedCanvasCenters=(axis:"horizontal"|"vertical")=>{
     if(selectedCanvasItems.length<3||selectedCanvasItems.some(item=>canvasLocked[item.key]))return;
     const card=previewScrollRef.current?.querySelector(".preview-card");if(!card)return;
@@ -2969,7 +2991,7 @@ export default function Home() {
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
             <div className="preview-column">
-              <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b><div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}><button type="button" onClick={()=>setSafeAreaVisible(value=>!value)} aria-pressed={safeAreaVisible}>{safeAreaVisible?"Ẩn vùng an toàn":"Hiện vùng an toàn"}</button><label style={{fontSize:12}}>Lề <select aria-label="Lề vùng an toàn" value={safeAreaMargin} onChange={event=>setSafeAreaMargin(Number(event.target.value))}><option value={5}>5%</option><option value={8}>8%</option><option value={10}>10%</option><option value={12}>12%</option></select></label><button type="button" onClick={moveSelectedCanvasIntoSafeArea} disabled={!(selectedCanvasItems.length?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[]).some(item=>!canvasLocked[item.key])} title="Di chuyển vật thể đang chọn vào trong lề an toàn">Đưa vào vùng an toàn</button></div></div>
+              <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b><div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}><button type="button" onClick={()=>setSafeAreaVisible(value=>!value)} aria-pressed={safeAreaVisible}>{safeAreaVisible?"Ẩn vùng an toàn":"Hiện vùng an toàn"}</button><label style={{fontSize:12}}>Lề <select aria-label="Lề vùng an toàn" value={safeAreaMargin} onChange={event=>setSafeAreaMargin(Number(event.target.value))}><option value={5}>5%</option><option value={8}>8%</option><option value={10}>10%</option><option value={12}>12%</option></select></label><button type="button" onClick={moveSelectedCanvasIntoSafeArea} disabled={!(selectedCanvasItems.length?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[]).some(item=>!canvasLocked[item.key])} title="Di chuyển vật thể đang chọn vào trong lề an toàn">Đưa vào vùng an toàn</button><button type="button" onClick={()=>alignSelectedCanvasToSafeEdge("left")} disabled={!(selectedCanvasItems.length?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[]).some(item=>!canvasLocked[item.key])} title="Căn mép trái theo vùng an toàn">Lề trái</button><button type="button" onClick={()=>alignSelectedCanvasToSafeEdge("right")} disabled={!(selectedCanvasItems.length?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[]).some(item=>!canvasLocked[item.key])} title="Căn mép phải theo vùng an toàn">Lề phải</button><button type="button" onClick={()=>alignSelectedCanvasToSafeEdge("top")} disabled={!(selectedCanvasItems.length?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[]).some(item=>!canvasLocked[item.key])} title="Căn mép trên theo vùng an toàn">Lề trên</button><button type="button" onClick={()=>alignSelectedCanvasToSafeEdge("bottom")} disabled={!(selectedCanvasItems.length?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[]).some(item=>!canvasLocked[item.key])} title="Căn mép dưới theo vùng an toàn">Lề dưới</button></div></div>
               {selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")&&<div className="canvas-multi-text-toolbar" role="toolbar" aria-label="Định dạng nhiều ô chữ">
                 <strong>ĐỊNH DẠNG {selectedCanvasItems.length} Ô CHỮ</strong>
                 <label>Cỡ chữ <input aria-label="Cỡ chữ cho các ô đang chọn" type="number" min="8" max="120" value={editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/></label>
