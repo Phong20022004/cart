@@ -1400,7 +1400,7 @@ export default function Home() {
     card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{
       const key=node.dataset.canvasEditKey||"";
       const border=canvasObjectBorders[key]||canvasGroupBorders[key];
-      node.style.borderColor=border?.color||"";node.style.borderWidth=border?.width?border.width+"px":"";node.style.borderStyle=border?.style||"";node.style.borderRadius=border?.radius?border.radius+"px":"";
+      node.style.borderColor=border?.color||"";node.style.borderWidth=border&&border.width!==undefined?border.width+"px":"";node.style.borderStyle=border?.style||"";node.style.borderRadius=border&&border.radius!==undefined?border.radius+"px":"";
       node.style.scale=canvasGroupScales[key]&&canvasGroupScales[key]!==1?String(canvasGroupScales[key]):"";
       const opacity=canvasGroupOpacities[key]??1;
       if(node.dataset.canvasGroupFilterBase===undefined)node.dataset.canvasGroupFilterBase=node.style.filter||"";
