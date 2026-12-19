@@ -537,7 +537,7 @@ export default function Home() {
     else {
       const style=window.getComputedStyle(element);
       const channels=style.color.match(/\d+/g);
-      if(channels?.length>=3) setEditorTextColor("#"+channels.slice(0,3).map(value=>Number(value).toString(16).padStart(2,"0")).join(""));
+      if(channels && channels.length>=3) setEditorTextColor("#"+channels.slice(0,3).map(value=>Number(value).toString(16).padStart(2,"0")).join(""));
       setEditorFontSize(Math.max(10,Math.min(72,Math.round(parseFloat(style.fontSize)||18))));
       setEditorFontFamily(style.fontFamily||"inherit");
       setEditorFontWeight(style.fontWeight||"400");
