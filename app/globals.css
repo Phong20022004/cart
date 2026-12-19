@@ -7385,3 +7385,44 @@ footer .logo span { color:#b7a5ff; }
 
 .widget-map-embed{display:block;width:100%;height:230px;border:0;border-radius:14px;margin:14px auto}
 .widget-youtube iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#211}
+
+/* Template browser inside the invitation editor */
+.editor-template-shelf{display:grid;gap:13px;padding-bottom:20px}
+.template-shelf-header{padding:17px;border-radius:17px;background:linear-gradient(140deg,#fff3ed,#fffaf1);border:1px solid #efddd3}
+.template-shelf-header>span{font-size:9px;letter-spacing:.18em;color:#b57978;font-weight:800}
+.template-shelf-header h3{font-family:Georgia,serif;font-size:24px;color:#634b47;margin:7px 0}
+.template-shelf-header p{font-size:11px;line-height:1.55;color:#87736d;margin:0 0 8px}
+.template-shelf-header>b{font-size:10px;color:#a26062}
+.template-shelf-filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 7px}
+.template-shelf-filters button{flex:0 0 auto;border:1px solid #eadbd3;background:#fff;border-radius:999px;padding:7px 10px;font-size:10px;color:#765f59}
+.template-shelf-filters button.active{background:#a85f64;color:#fff;border-color:#a85f64}
+.editor-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.editor-template-card{min-width:0;overflow:hidden;border:1px solid #eaded7;border-radius:13px;background:#fff;box-shadow:0 4px 14px #604b3d0a}
+.editor-template-art{position:relative;aspect-ratio:3/4;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 10px;text-align:center;color:var(--template-accent);background:var(--template-paper);isolation:isolate}
+.editor-template-art:before{content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--template-accent) 48%,transparent);pointer-events:none;z-index:-1}
+.editor-template-art:after{content:"";position:absolute;width:135%;height:42%;left:-18%;bottom:-18%;border-radius:50%;background:color-mix(in srgb,var(--template-accent) 10%,transparent);z-index:-1}
+.editor-template-art-kicker{font-size:7px;letter-spacing:.2em;text-transform:uppercase}
+.editor-template-art-flower{font-size:28px;line-height:1}
+.editor-template-art strong{max-width:100%;font-family:Georgia,serif;font-size:clamp(13px,3vw,20px);font-weight:500;line-height:1.15}
+.editor-template-art i{font-family:Georgia,serif;font-size:10px}
+.editor-template-art small{font-size:7px;letter-spacing:.16em}
+.editor-template-art-wedding{background:linear-gradient(145deg,#fff9ee,#f3e3d0)}
+.editor-template-art-wedding.editor-template-art-1{background:linear-gradient(145deg,#f4e6ca,#fff8e9)}
+.editor-template-art-wedding.editor-template-art-2{background:linear-gradient(145deg,#9b3d38,#6e242b);color:#f5dca8}
+.editor-template-art-wedding.editor-template-art-3{background:linear-gradient(145deg,#f8eadb,#dba4a0)}
+.editor-template-art-wedding.editor-template-art-4{background:linear-gradient(145deg,#e1e6d8,#f7f2e8)}
+.editor-template-art-wedding.editor-template-art-5{background:linear-gradient(145deg,#fffdf6,#e8d7c6)}
+.editor-template-art-birthday{background:linear-gradient(145deg,#ffe8ed,#fff4da)}
+.editor-template-art-graduation{background:linear-gradient(145deg,#e8e2d5,#fffaf0)}
+.editor-template-art-event{background:linear-gradient(145deg,#e4eaf0,#fff)}
+.editor-template-art-anniversary{background:linear-gradient(145deg,#f3e5e3,#fff8f0)}
+.template-favorite-heart{position:absolute;right:13px;top:13px;z-index:2;width:29px;height:29px;border:1px solid #fff9;border-radius:50%;background:#ffffffd9;color:#8d5558;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #00000012}
+.template-favorite-heart.is-favorite{background:#a95560;color:#fff;border-color:#a95560}
+.template-premium-ribbon{position:absolute;left:0;top:14px;padding:5px 8px;background:#8b7658;color:#fff;font-size:8px;font-weight:800;letter-spacing:.1em}
+.editor-template-card-info{display:grid;gap:5px;padding:9px}
+.editor-template-card-info>b{font-size:11px;line-height:1.35;color:#4f403b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:29px}
+.editor-template-card-info>small{font-size:9px;color:#98847c}
+.editor-template-card-info>button{border:0;border-radius:8px;background:#a96065;color:white;padding:8px 5px;font-size:10px;font-weight:700;cursor:pointer}
+.editor-template-card-info>button:disabled{background:#e9e2dc;color:#8b7b70;cursor:not-allowed}
+.template-shelf-empty,.template-shelf-notice{padding:12px;border-radius:10px;background:#fff4ec;color:#89645c;font-size:11px;line-height:1.5}
+@media(max-width:420px){.editor-template-grid{gap:8px}.editor-template-art{padding:12px 7px}.editor-template-card-info{padding:8px}}
