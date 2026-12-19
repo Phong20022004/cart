@@ -738,6 +738,7 @@ export default function Home() {
       restoreString("password",setPassword);
       restoreString("hint",setHint);
       restoreString("layoutMode",value=>setLayoutMode(value as typeof layoutMode));
+      restoreBoolean("autoScroll",setAutoScroll);
       restoreString("weddingMode",value=>setWeddingMode(value as WeddingMode));
       restoreString("textAlign",value=>setTextAlign(value as typeof textAlign));
       restoreNumber("fontScale",setFontScale);
@@ -853,7 +854,7 @@ export default function Home() {
   async function handleSaveDraft() {
     if (!selected) return;
     try {
-      await writeDraft(draftKey(selected.id), { designName,values,passwordEnabled,password,hint,showExtra,layoutMode,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled });
+      await writeDraft(draftKey(selected.id), { designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled });
       alert("Đã lưu bản nháp trên thiết bị này.");
     } catch (error) {
       alert(error instanceof Error ? error.message : "Không thể lưu bản nháp.");
