@@ -25,7 +25,7 @@ type HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle> = {
 
 export function useCanvasHistory<TShape, TGraphic, TBlock = never, TWidget = never, TCustom = never, TTextStyle = never>(
   capture: () => CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>,
-  restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom>) => void,
+  restore: (snapshot: CanvasHistorySnapshot<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>) => void,
 ) {
   const historyRef = useRef<HistoryStack<TShape, TGraphic, TBlock, TWidget, TCustom, TTextStyle>>({ past: [], future: [] });
   const lastPushRef = useRef<{ key: string; at: number } | null>(null);
