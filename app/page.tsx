@@ -550,9 +550,10 @@ export default function Home() {
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
   const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number}>>>({});
+  const keyframeDragRef=useRef<{key:string;frameId:string;pointerId:number;startX:number;startTime:number;trackWidth:number}|null>(null);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const timelineDragRef=useRef<{key:string;effectId?:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
-  const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))));
+  const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))),...Object.values(canvasObjectKeyframes).flat().map(frame=>frame.time+250));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -2172,17 +2173,30 @@ export default function Home() {
                           if(!selectedCanvasItem)return;
                           const node=document.querySelector<HTMLElement>(`[data-canvas-edit-key="${CSS.escape(selectedCanvasItem.key)}"]`);
                           const opacity=node?Number(getComputedStyle(node).opacity):1;
+                          pushCanvasHistory("save-keyframe:"+selectedCanvasItem.key);
                           const frame={id:`kf-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,time:Math.round(timelineElapsed),x:canvasPositions[selectedCanvasItem.key]?.x||0,y:canvasPositions[selectedCanvasItem.key]?.y||0,rotation:canvasRotations[selectedCanvasItem.key]||0,opacity:Number.isFinite(opacity)?opacity:1};
                           setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:[...(old[selectedCanvasItem.key]||[]).filter(item=>item.time!==frame.time),frame].sort((a,b)=>a.time-b.time)}));
                         }}>＋ Lưu keyframe tại {Math.round(timelineElapsed)} ms</button>
                         <span style={{fontSize:11}}>{selectedCanvasItem?(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length:0} mốc của vật thể đang chọn</span>
                       </div>
+                      {selectedCanvasItem&&(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length>0&&<div style={{display:"grid",gap:5}}>
+                        <b style={{fontSize:11}}>KEYFRAME TRACK · KÉO CHẤM ĐỂ ĐỔI THỜI ĐIỂM</b>
+                        <div
+                          onPointerMove={event=>{const drag=keyframeDragRef.current;if(!drag||drag.pointerId!==event.pointerId)return;const delta=(event.clientX-drag.startX)/Math.max(1,drag.trackWidth)*timelineDurationMs;const time=Math.max(0,Math.min(60000,Math.round((drag.startTime+delta)/10)*10));setCanvasObjectKeyframes(old=>({...old,[drag.key]:(old[drag.key]||[]).map(frame=>frame.id===drag.frameId?{...frame,time}:frame).sort((a,b)=>a.time-b.time)}));}}
+                          onPointerUp={event=>{if(keyframeDragRef.current?.pointerId===event.pointerId)keyframeDragRef.current=null;}}
+                          onPointerCancel={()=>{keyframeDragRef.current=null;}}
+                          style={{height:30,position:"relative",borderRadius:7,background:"linear-gradient(90deg,rgba(166,111,117,.08),rgba(166,111,117,.16))",border:"1px solid rgba(166,111,117,.25)",touchAction:"none"}}
+                        >
+                          {(canvasObjectKeyframes[selectedCanvasItem.key]||[]).map(frame=><button key={frame.id} type="button" title={"Keyframe "+frame.time+" ms · kéo để di chuyển"} onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(frame.time);}} onPointerDown={event=>{event.stopPropagation();event.preventDefault();const track=event.currentTarget.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);pushCanvasHistory("move-keyframe:"+selectedCanvasItem.key);keyframeDragRef.current={key:selectedCanvasItem.key,frameId:frame.id,pointerId:event.pointerId,startX:event.clientX,startTime:frame.time,trackWidth:rect.width};}} style={{position:"absolute",left:(Math.min(100,frame.time/timelineDurationMs*100))+"%",top:5,width:12,height:18,padding:0,transform:"translateX(-50%)",borderRadius:4,border:"1px solid #fff",background:"#a66f75",cursor:"ew-resize",zIndex:2}} />)}
+                        </div>
+                        <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"#8b7774"}}><span>0 ms</span><span>{timelineDurationMs} ms</span></div>
+                      </div>}
                       {selectedCanvasItem&&(canvasObjectKeyframes[selectedCanvasItem.key]||[]).map(frame=><div key={frame.id} style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",fontSize:12}}>
                         <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(frame.time);}}>{frame.time} ms</button>
                         <span>X: {Math.round(frame.x)} · Y: {Math.round(frame.y)} · Xoay: {Math.round(frame.rotation)}°</span>
-                        <button type="button" aria-label="Xóa keyframe" onClick={()=>setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:old[selectedCanvasItem.key].filter(item=>item.id!==frame.id)}))}>×</button>
+                        <button type="button" aria-label="Xóa keyframe" onClick={()=>{pushCanvasHistory("delete-keyframe:"+selectedCanvasItem.key);setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:old[selectedCanvasItem.key].filter(item=>item.id!==frame.id)}));}}>×</button>
                       </div>)}
-                      <small>Keyframe hiện được lưu trong phiên chỉnh sửa hiện tại; chưa đồng bộ vào bản nháp hoặc lịch sử Undo/Redo.</small>
+                      <small>Kéo các chấm trên Keyframe Track để chỉnh thời điểm; bấm chấm để tua Playhead đến mốc tương ứng.</small>
                     </div>
                     <div style={{display:"grid",gap:7,marginTop:10,padding:9,border:"1px solid rgba(166,111,117,.25)",borderRadius:9,background:"rgba(166,111,117,.045)"}}>
                       <b style={{fontSize:12}}>SAO CHÉP & ÁP DỤNG HIỆU ỨNG</b>
