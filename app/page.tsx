@@ -246,6 +246,79 @@ export default function Home() {
   };
   const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}|null>(null);
   const [selectedCanvasItems,setSelectedCanvasItems]=useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
+  const duplicateCanvasGroup=(groupId:string,keys:string[])=>{
+    const sourceKeys=keys.filter(key=>canvasGroups[key]===groupId&&!canvasLocked[key]);
+    if(sourceKeys.length===0)return;
+    const newGroupId="group-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
+    const keyMap:Record<string,string>={};
+    const customCopies:CustomCanvasObject[]=[];
+    const shapeCopies:CanvasShape[]=[];
+    const graphicCopies:InsertedGraphic[]=[];
+    const blockCopies:InsertedInvitationBlock[]=[];
+    const widgetCopies:InsertedInvitationWidget[]=[];
+    const newGroupKeys:string[]=[];
+    const makeId=(prefix:string)=>prefix+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+    sourceKeys.forEach(key=>{
+      if(key.startsWith("custom-")){
+        const source=customCanvasObjects.find(item=>item.id===key);
+        if(!source)return;
+        const id=makeId(source.kind==="text"?"custom-text-":"custom-image-");
+        keyMap[key]=id;customCopies.push({...source,id,label:(source.label|| (source.kind==="text"?"Ô văn bản":"Ảnh"))+" - bản sao"});
+      }else if(key.startsWith("shape-")){
+        const source=canvasShapes.find(item=>item.id===key);if(!source)return;
+        const id=makeId("shape-");keyMap[key]=id;shapeCopies.push({...source,id});
+      }else if(key.startsWith("graphic-")){
+        const source=insertedGraphics.find(item=>item.id===key);if(!source)return;
+        const id=makeId("graphic-");keyMap[key]=id;graphicCopies.push({...source,id});
+      }else if(key.startsWith("__block:")){
+        const oldId=key.slice("__block:".length),source=insertedBlocks.find(item=>item.instanceId===oldId);if(!source)return;
+        const id=makeId("block-");keyMap[key]="__block:"+id;blockCopies.push({...source,instanceId:id});
+      }else if(key.startsWith("__widget:")){
+        const oldId=key.slice("__widget:".length),source=insertedWidgets.find(item=>item.instanceId===oldId);if(!source)return;
+        const id=makeId("widget-");keyMap[key]="__widget:"+id;widgetCopies.push({...source,instanceId:id});
+      }else if(!key.startsWith("__part:")&&!key.startsWith("__auto:")){
+        const kind=canvasLayerItems.find(item=>item.key===key)?.kind;
+        if(kind!=="text"&&kind!=="image")return;
+        const id=makeId(kind==="text"?"custom-text-":"custom-image-");
+        const node=previewScrollRef.current?.querySelector<HTMLElement>('[data-canvas-edit-key="'+CSS.escape(key)+'"]');
+        const content=kind==="text"?(values[key]??node?.innerText??""):(values[key]??(node instanceof HTMLImageElement?node.currentSrc:node?.getAttribute("src")??""));
+        if(!content)return;
+        keyMap[key]=id;customCopies.push({id,kind,content,label:(canvasLayerNames[key]|| (kind==="text"?"Văn bản":"Ảnh"))+" - bản sao"});
+      }
+    });
+    Object.entries(keyMap).forEach(([oldKey,newKey])=>{
+      if(oldKey.startsWith("__block:")||oldKey.startsWith("__widget:")){
+        const oldId=oldKey.slice(oldKey.indexOf(":")+1),newId=newKey.slice(newKey.indexOf(":")+1);
+        Object.keys(canvasTextStyles).filter(key=>key.includes(":"+oldId+":")).forEach(key=>{keyMap[key]=key.replace(":"+oldId+":",":"+newId+":");});
+      }
+    });
+    Object.keys(keyMap).forEach(key=>{if(key.startsWith("__part:")||key.startsWith("__auto:"))return;newGroupKeys.push(keyMap[key]);});
+    if(!newGroupKeys.length)return;
+    pushCanvasHistory();
+    setCustomCanvasObjects(current=>[...current,...customCopies]);
+    setCanvasShapes(current=>[...current,...shapeCopies]);
+    setInsertedGraphics(current=>[...current,...graphicCopies]);
+    setInsertedBlocks(current=>[...current,...blockCopies]);
+    setInsertedWidgets(current=>[...current,...widgetCopies]);
+    const maxLayer=Math.max(1,...Object.values(canvasLayers));
+    setCanvasGroups(current=>({...current,...Object.fromEntries(newGroupKeys.map(key=>[key,newGroupId]))}));
+    setCanvasGroupNames(current=>({...current,[newGroupId]:(canvasGroupNames[groupId]||"Nhóm vật thể")+" - bản sao"}));
+    setCanvasPositions(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>!oldKey.startsWith("__part:")&&!oldKey.startsWith("__auto:")).map(([oldKey,newKey])=>[newKey,{x:(current[oldKey]?.x||0)+28,y:(current[oldKey]?.y||0)+28}]))}));
+    setCanvasRotations(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>!oldKey.startsWith("__part:")&&!oldKey.startsWith("__auto:")).map(([oldKey,newKey])=>[newKey,current[oldKey]||0]))}));
+    setCanvasLayers(current=>({...current,...Object.fromEntries(newGroupKeys.map((key,index)=>[key,maxLayer+index+1]))}));
+    setCanvasHidden(current=>({...current,...Object.fromEntries(newGroupKeys.map(key=>[key,false]))}));
+    setCanvasLocked(current=>({...current,...Object.fromEntries(newGroupKeys.map(key=>[key,false]))}));
+    setCanvasLayerNames(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>!oldKey.startsWith("__part:")&&!oldKey.startsWith("__auto:")).map(([oldKey,newKey])=>[newKey,(current[oldKey]||canvasLayerItems.find(item=>item.key===oldKey)?.label||"Vật thể")+" - bản sao"]))}));
+    setCanvasGraphicSizes(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>oldKey.startsWith("graphic-")).map(([oldKey,newKey])=>[newKey,current[oldKey]||44]))}));
+    setCanvasGraphicColors(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>oldKey.startsWith("graphic-")&&current[oldKey]).map(([oldKey,newKey])=>[newKey,current[oldKey]]))}));
+    setCanvasElementSizes(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>!oldKey.startsWith("__")).map(([oldKey,newKey])=>[newKey,{...(current[oldKey]||{width:280,height:80})}]))}));
+    setCanvasTextStyles(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>current[oldKey]).map(([oldKey,newKey])=>[newKey,{...current[oldKey]}]))}));
+    setCanvasGroupScales(current=>({...current,[newGroupId]:canvasGroupScales[groupId]||1}));
+    setSelectedCanvasItems(newGroupKeys.map(key=>({key,kind:key.startsWith("shape-")?"shape":key.startsWith("graphic-")?"graphic":key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":customCopies.find(item=>item.id===key)?.kind||"text",label:canvasLayerNames[key]||"Bản sao"})));
+    setSelectedCanvasItem(null);
+    setActiveTool("layers");
+    setGraphicNotice("Đã nhân bản nhóm thành một nhóm độc lập. Bản sao được đặt lệch 28px để dễ nhận biết.");
+  };
   const groupSelectedCanvasItems=()=>{
     if(selectedCanvasItems.length<2)return;
     const groupId="group-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);
@@ -2158,6 +2231,7 @@ export default function Home() {
                 onAssignToGroup={(keys,groupId)=>{if(!keys.length||!groupId)return;pushCanvasHistory();setCanvasGroups(current=>({...current,...Object.fromEntries(keys.map(key=>[key,groupId]))}));}}
                 onRemoveFromGroup={(keys)=>{const removable=keys.filter(key=>canvasGroups[key]);if(!removable.length)return;pushCanvasHistory();setCanvasGroups(current=>Object.fromEntries(Object.entries(current).filter(([key])=>!removable.includes(key))));}}
                 onMergeGroups={(sourceGroupId,targetGroupId)=>{if(!sourceGroupId||!targetGroupId||sourceGroupId===targetGroupId)return;pushCanvasHistory();setCanvasGroups(current=>Object.fromEntries(Object.entries(current).map(([key,groupId])=>[key,groupId===sourceGroupId?targetGroupId:groupId])));setCanvasGroupNames(current=>{const next={...current};delete next[sourceGroupId];return next;});}}
+                onDuplicateGroup={(groupId,keys)=>duplicateCanvasGroup(groupId,keys)}
                 onMoveGroup={(groupId,direction)=>{const ordered=[...canvasLayerItems].sort((a,b)=>(canvasLayers[b.key]??1)-(canvasLayers[a.key]??1));const members=ordered.filter(item=>canvasGroups[item.key]===groupId);if(!members.length||members.some(item=>canvasLocked[item.key]))return;const memberKeys=new Set(members.map(item=>item.key));const firstIndex=ordered.findIndex(item=>memberKeys.has(item.key));const lastIndex=ordered.map(item=>item.key).reduce((last,key,index)=>memberKeys.has(key)?index:last,-1);const remaining=ordered.filter(item=>!memberKeys.has(item.key));let insertAt=0;if(direction===-1){const previous=ordered.slice(0,firstIndex).reverse().find(item=>!memberKeys.has(item.key));insertAt=previous?remaining.findIndex(item=>item.key===previous.key):0;}else{const next=ordered.slice(lastIndex+1).find(item=>!memberKeys.has(item.key));insertAt=next?remaining.findIndex(item=>item.key===next.key)+1:remaining.length;}const reordered=[...remaining.slice(0,insertAt),...members,...remaining.slice(insertAt)];if(reordered.every((item,index)=>item.key===ordered[index]?.key))return;pushCanvasHistory();setCanvasLayers(current=>({...current,...Object.fromEntries(reordered.map((item,index)=>[item.key,reordered.length-index]))}));}}
                 onSelectGroup={(keys)=>{const selected=canvasLayerItems.filter(item=>keys.includes(item.key));setSelectedCanvasItems(selected);if(selected[0]){const card=previewScrollRef.current?.querySelector(".preview-card");const node=Array.from(card?.querySelectorAll("[data-canvas-edit-key]")||[]).find(element=>(element as HTMLElement).dataset.canvasEditKey===selected[0].key) as HTMLElement|undefined;if(node)selectCanvasElement(node,selected[0].key,selected[0].kind,true);}}}
                 onReorder={(sourceKey,targetKey) => { if(canvasLocked[sourceKey]||canvasLocked[targetKey])return; const ordered=[...canvasLayerItems].sort((a,b)=>(canvasLayers[b.key]??1)-(canvasLayers[a.key]??1)); const from=ordered.findIndex(item=>item.key===sourceKey),to=ordered.findIndex(item=>item.key===targetKey); if(from<0||to<0)return; const [moved]=ordered.splice(from,1); ordered.splice(to,0,moved); pushCanvasHistory(); setCanvasLayers(current=>({...current,...Object.fromEntries(ordered.map((item,index)=>[item.key,ordered.length-index]))})); }}
