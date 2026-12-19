@@ -256,6 +256,27 @@ export default function Home() {
     setCanvasGroups(current=>({...current,...Object.fromEntries(selectedCanvasItems.map(item=>[item.key,groupId]))}));
     setSelectedCanvasItems([...selectedCanvasItems]);
   };
+  const scaleSelectedCanvasGroup=(factor:number)=>{
+    if(selectedCanvasItems.length<2||!Number.isFinite(factor)||factor<=0)return;
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    const entries=selectedCanvasItems.map(item=>({item,node:Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")).find(node=>node.dataset.canvasEditKey===item.key)})).filter((entry):entry is {item:typeof selectedCanvasItems[number];node:HTMLElement}=>Boolean(entry.node));
+    if(entries.length<2)return;
+    const rects=entries.map(entry=>entry.node.getBoundingClientRect());
+    const centerX=(Math.min(...rects.map(rect=>rect.left))+Math.max(...rects.map(rect=>rect.right)))/2;
+    const centerY=(Math.min(...rects.map(rect=>rect.top))+Math.max(...rects.map(rect=>rect.bottom)))/2;
+    pushCanvasHistory();
+    setCanvasPositions(current=>{
+      const next={...current};
+      entries.forEach(({item},index)=>{
+        const rect=rects[index],position=current[item.key]||{x:0,y:0};
+        const itemCenterX=rect.left+rect.width/2,itemCenterY=rect.top+rect.height/2;
+        next[item.key]={x:Math.round(position.x+(itemCenterX-centerX)*(factor-1)),y:Math.round(position.y+(itemCenterY-centerY)*(factor-1))};
+      });
+      return next;
+    });
+    setCanvasGroupScales(current=>({...current,...Object.fromEntries(entries.map(({item})=>[item.key,Math.max(.2,Math.min(4,(current[item.key]||1)*factor))]))}));
+  };
   const ungroupSelectedCanvasItems=()=>{
     if(!selectedCanvasItems.length)return;
     const groupIds=new Set(selectedCanvasItems.map(item=>canvasGroups[item.key]).filter(Boolean));
@@ -389,6 +410,7 @@ export default function Home() {
   const [canvasHidden, setCanvasHidden] = useState<Record<string,boolean>>({});
   const [canvasLocked, setCanvasLocked] = useState<Record<string,boolean>>({});
   const [canvasGroups,setCanvasGroups]=useState<Record<string,string>>({});
+  const [canvasGroupScales,setCanvasGroupScales]=useState<Record<string,number>>({});
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -409,6 +431,7 @@ export default function Home() {
       hidden: { ...canvasHidden },
       locked: { ...canvasLocked },
       groups: {...canvasGroups},
+      groupScales: {...canvasGroupScales},
       shapes: [...canvasShapes],
       graphics: [...insertedGraphics],
       blocks: [...insertedBlocks],
@@ -427,6 +450,7 @@ export default function Home() {
       setCanvasHidden(snapshot.hidden);
       setCanvasLocked(snapshot.locked);
       setCanvasGroups(snapshot.groups||{});
+      setCanvasGroupScales(snapshot.groupScales||{});
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
       setInsertedBlocks(snapshot.blocks);
@@ -985,6 +1009,14 @@ export default function Home() {
     return ()=>{cleanups.forEach(cleanup=>cleanup());window.removeEventListener("scroll",placeHandles,true);window.removeEventListener("resize",placeHandles);frame.remove();};
   },[selectedCanvasItem,canvasLocked,canvasPositions,canvasElementSizes]);
   useEffect(()=>{
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{
+      const key=node.dataset.canvasEditKey||"";
+      node.style.scale=canvasGroupScales[key]&&canvasGroupScales[key]!==1?String(canvasGroupScales[key]):"";
+    });
+  },[canvasGroupScales,selected,previewOpened]);
+  useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem)return;
     element.style.rotate=(canvasRotations[selectedCanvasItem.key]||0)+"deg";
@@ -1039,7 +1071,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasGroupScales,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -1119,6 +1151,7 @@ export default function Home() {
       restoreObject<Record<string,boolean>>("canvasHidden",setCanvasHidden);
       restoreObject<Record<string,boolean>>("canvasLocked",setCanvasLocked);
       restoreObject<Record<string,string>>("canvasGroups",setCanvasGroups);
+      restoreObject<Record<string,number>>("canvasGroupScales",setCanvasGroupScales);
       restoreArray<CanvasShape>("canvasShapes",setCanvasShapes);
       restoreArray<InsertedGraphic>("insertedGraphics",setInsertedGraphics);
       restoreString("openingEffect",value=>setOpeningEffect(value as typeof openingEffect));
@@ -1297,6 +1330,7 @@ export default function Home() {
     setCanvasHidden({});
     setCanvasLocked({});
     setCanvasGroups({});
+    setCanvasGroupScales({});
     setCanvasShapes([]);
     setInsertedGraphics([]);
     setInsertedBlocks([]);
@@ -1714,7 +1748,7 @@ export default function Home() {
             </div>
             <div className="preview-column">
               <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>
-              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><button type="button" onClick={groupSelectedCanvasItems} disabled={selectedCanvasItems.length<2}>Nhóm</button><button type="button" onClick={ungroupSelectedCanvasItems} disabled={!selectedCanvasItems.some(item=>canvasGroups[item.key])}>Tách nhóm</button><span>Phân bố:</span><button type="button" onClick={()=>distributeSelectedCanvasItems("horizontal")} disabled={selectedCanvasItems.length<3}>Ngang đều</button><button type="button" onClick={()=>distributeSelectedCanvasItems("vertical")} disabled={selectedCanvasItems.length<3}>Dọc đều</button><button type="button" onClick={toggleSelectedCanvasLocks}>{selectedCanvasItems.every(item=>canvasLocked[item.key])?"Mở khóa nhóm":"Khóa nhóm"}</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
+              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><button type="button" onClick={groupSelectedCanvasItems} disabled={selectedCanvasItems.length<2}>Nhóm</button><button type="button" onClick={()=>scaleSelectedCanvasGroup(.9)} disabled={selectedCanvasItems.length<2}>Thu nhỏ nhóm</button><button type="button" onClick={()=>scaleSelectedCanvasGroup(1.1)} disabled={selectedCanvasItems.length<2}>Phóng to nhóm</button><button type="button" onClick={ungroupSelectedCanvasItems} disabled={!selectedCanvasItems.some(item=>canvasGroups[item.key])}>Tách nhóm</button><span>Phân bố:</span><button type="button" onClick={()=>distributeSelectedCanvasItems("horizontal")} disabled={selectedCanvasItems.length<3}>Ngang đều</button><button type="button" onClick={()=>distributeSelectedCanvasItems("vertical")} disabled={selectedCanvasItems.length<3}>Dọc đều</button><button type="button" onClick={toggleSelectedCanvasLocks}>{selectedCanvasItems.every(item=>canvasLocked[item.key])?"Mở khóa nhóm":"Khóa nhóm"}</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onPointerDown={event=>{if(!particleEffectsEnabled||!event.isPrimary)return;const rect=event.currentTarget.getBoundingClientRect();setTapBurst({x:Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100)),y:Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100)),id:Date.now()});}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-theme={particleTheme === "auto" ? selected.category : particleTheme} data-style={selected.style} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
                 {(() => {
