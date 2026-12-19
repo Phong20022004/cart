@@ -1,17 +1,16 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import "./wedding-invitation-pages.css";
 
 type WeddingTextGroup = "couple" | "family" | "event" | "message" | "other";
 type WeddingTextStyles = Record<WeddingTextGroup,{fontFamily:string;color:string;fontSize:number}>;
-type Props = { values: Record<string,string>; mode: "vertical"; guestName: string; countdownNow: number; templateId: string; textStyles: WeddingTextStyles };
+type Props = { values: Record<string,string>; guestName: string; countdownNow: number; templateId: string; textStyles: WeddingTextStyles };
 const img = (v:Record<string,string>, ...keys:string[]) => keys.map(k=>v[k]).find(Boolean) || "";
 const dateText = (v:Record<string,string>) => v.date ? new Date(v.date+"T12:00:00").toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}) : "Ngày tổ chức sẽ được cập nhật";
 const parseTimeline = (v:string) => (v||"").split(/\r?\n/).map(x=>x.split("|").map(y=>y.trim())).filter(x=>x.length>1&&x[1]);
 export default function WeddingInvitationPages({values:v,mode,guestName,countdownNow,templateId,textStyles}:Props) {
  const [guest,setGuest]=useState(guestName||""),[party,setParty]=useState("2"),[reply,setReply]=useState("yes"),[note,setNote]=useState(""),[giftOpen,setGiftOpen]=useState(false),[feedback,setFeedback]=useState("");
  const textStyle=(group:WeddingTextGroup):CSSProperties=>({fontFamily:textStyles[group].fontFamily,color:textStyles[group].color,fontSize:`${textStyles[group].fontSize*100}%`});
- const touchStartX=useRef<number|null>(null);
  useEffect(()=>{setGuest(guestName||"");setGiftOpen(false);setFeedback("");},[templateId,guestName]);
  const extra=(n:number)=>img(v,"extraPhoto"+n);
  const photo3=extra(1),photo5Top=extra(4),photo5Bottom=extra(5),photo6Left=extra(6),photo6Right=extra(7),photo7Background=extra(8);
