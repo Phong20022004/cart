@@ -249,6 +249,21 @@ export default function Home() {
   };
   const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}|null>(null);
   const [selectedCanvasItems,setSelectedCanvasItems]=useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
+  const groupSelectedCanvasItems=()=>{
+    if(selectedCanvasItems.length<2)return;
+    const groupId="group-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);
+    pushCanvasHistory();
+    setCanvasGroups(current=>({...current,...Object.fromEntries(selectedCanvasItems.map(item=>[item.key,groupId]))}));
+    setSelectedCanvasItems([...selectedCanvasItems]);
+  };
+  const ungroupSelectedCanvasItems=()=>{
+    if(!selectedCanvasItems.length)return;
+    const groupIds=new Set(selectedCanvasItems.map(item=>canvasGroups[item.key]).filter(Boolean));
+    if(!groupIds.size)return;
+    pushCanvasHistory();
+    setCanvasGroups(current=>Object.fromEntries(Object.entries(current).filter(([,groupId])=>!groupIds.has(groupId))));
+    setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);
+  };
   const alignSelectedCanvasItems=(alignment:"left"|"center"|"right"|"top"|"middle"|"bottom")=>{
     if(selectedCanvasItems.length<2)return;
     const card=previewScrollRef.current?.querySelector(".preview-card");
@@ -362,7 +377,7 @@ export default function Home() {
     setTemplateShelfNotice("Đã áp dụng mẫu mới. Tên, ngày cưới, địa điểm và nội dung sự kiện được giữ nguyên; bố cục, phong cách và các khối chèn thêm đã được làm mới.");
   };
   const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
-  const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement}|null>(null);
+  const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement;groupKeys:string[];groupOrigins:Record<string,{x:number;y:number}>}|null>(null);
   const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
   const [canvasGraphicSizes,setCanvasGraphicSizes]=useState<Record<string,number>>({});
   const [canvasGraphicColors,setCanvasGraphicColors]=useState<Record<string,string>>({});
@@ -373,6 +388,7 @@ export default function Home() {
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
   const [canvasHidden, setCanvasHidden] = useState<Record<string,boolean>>({});
   const [canvasLocked, setCanvasLocked] = useState<Record<string,boolean>>({});
+  const [canvasGroups,setCanvasGroups]=useState<Record<string,string>>({});
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -392,6 +408,7 @@ export default function Home() {
       layers: { ...canvasLayers },
       hidden: { ...canvasHidden },
       locked: { ...canvasLocked },
+      groups: {...canvasGroups},
       shapes: [...canvasShapes],
       graphics: [...insertedGraphics],
       blocks: [...insertedBlocks],
@@ -409,6 +426,7 @@ export default function Home() {
       setCanvasLayers(snapshot.layers);
       setCanvasHidden(snapshot.hidden);
       setCanvasLocked(snapshot.locked);
+      setCanvasGroups(snapshot.groups||{});
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
       setInsertedBlocks(snapshot.blocks);
@@ -714,14 +732,29 @@ export default function Home() {
     const key=element.dataset.canvasEditKey||"";
     if(!key||canvasLocked[key]||canvasHidden[key])return;
     const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
-    selectCanvasElement(element,key,kind,event.shiftKey);
+    const groupId=canvasGroups[key];
+    if(groupId&&!event.shiftKey){
+      const groupItems=Object.entries(canvasGroups).filter(([,id])=>id===groupId).map(([groupKey])=>canvasLayerItems.find(item=>item.key===groupKey)).filter((item):item is typeof canvasLayerItems[number]=>Boolean(item));
+      if(groupItems.length>1){
+        setSelectedCanvasItems(groupItems);
+        setSelectedCanvasItem({key,kind,label:"Nhóm · "+groupItems.length+" đối tượng"});
+      }
+    }
+    selectCanvasElement(element,key,kind,event.shiftKey||Boolean(groupId));
+    if(groupId&&!event.shiftKey){
+      const groupKeys=Object.entries(canvasGroups).filter(([,id])=>id===groupId).map(([groupKey])=>groupKey);
+      const groupItems=groupKeys.map(groupKey=>canvasLayerItems.find(item=>item.key===groupKey)).filter((item):item is typeof canvasLayerItems[number]=>Boolean(item));
+      if(groupItems.length>1)setSelectedCanvasItems(groupItems);
+    }
     if(event.shiftKey){
       setSelectedCanvasItems(current=>current.some(item=>item.key===key)?current:[...current,{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
       return;
     }
     if(element.isContentEditable)return;
     const position=canvasPositions[key]||{x:0,y:0};
-    canvasDragRef.current={key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,x:position.x,y:position.y,element};
+    const groupKeys=canvasGroups[key]?Object.entries(canvasGroups).filter(([,id])=>id===canvasGroups[key]).map(([groupKey])=>groupKey):[key];
+    const groupOrigins=Object.fromEntries(groupKeys.map(groupKey=>[groupKey,canvasPositions[groupKey]||{x:0,y:0}]));
+    canvasDragRef.current={key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,x:position.x,y:position.y,element,groupKeys,groupOrigins};
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function handleCanvasPointerMove(event:React.PointerEvent<HTMLDivElement>) {
@@ -733,14 +766,21 @@ export default function Home() {
     if(canvasRect){const centerX=rect.left+rect.width/2,centerY=rect.top+rect.height/2;const canvasCenterX=canvasRect.left+canvasRect.width/2,canvasCenterY=canvasRect.top+canvasRect.height/2;const dx=canvasCenterX-centerX,dy=canvasCenterY-centerY;if(Math.abs(dx)<7)x+=dx;if(Math.abs(dy)<7)y+=dy;}
     // Snap to an 8px grid for repeatable placement; hold Alt for free movement.
     if(!event.altKey){x=Math.round(x/8)*8;y=Math.round(y/8)*8;}
-    drag.x=x;drag.y=y;drag.element.style.translate=x+"px "+y+"px";
+    drag.x=x;drag.y=y;
+    const deltaX=x-drag.originX,deltaY=y-drag.originY;
+    drag.groupKeys.forEach(groupKey=>{
+      const node=Array.from(card?.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")||[]).find(item=>item.dataset.canvasEditKey===groupKey);
+      const origin=drag.groupOrigins[groupKey]||{x:0,y:0};
+      if(node)node.style.translate=(origin.x+deltaX)+"px "+(origin.y+deltaY)+"px";
+    });
     const frame=document.querySelector<HTMLElement>("[data-canvas-selection-frame]");
     if(frame){const moved=drag.element.getBoundingClientRect();frame.style.left=moved.left+"px";frame.style.top=moved.top+"px";frame.style.width=moved.width+"px";frame.style.height=moved.height+"px";frame.querySelectorAll<HTMLElement>("[data-canvas-resize-handle]").forEach(handle=>{const side=handle.dataset.canvasResizeHandle;handle.style.left=(side==="left"||side==="bottom-left"?moved.left:side==="right"?moved.right:moved.left+moved.width/2)+"px";handle.style.top=(side==="top"?moved.top:side==="bottom"||side==="bottom-left"?moved.bottom:moved.top+moved.height/2)+"px";});}
   }
   function handleCanvasPointerUp() {
     const drag=canvasDragRef.current;if(!drag)return;
     if(drag.x!==drag.originX || drag.y!==drag.originY)pushCanvasHistory();
-    setCanvasPositions(old=>({...old,[drag.key]:{x:drag.x,y:drag.y}}));
+    const deltaX=drag.x-drag.originX,deltaY=drag.y-drag.originY;
+    setCanvasPositions(old=>({...old,...Object.fromEntries(drag.groupKeys.map(groupKey=>{const origin=drag.groupOrigins[groupKey]||{x:0,y:0};return [groupKey,{x:origin.x+deltaX,y:origin.y+deltaY}];}))}));
     canvasDragRef.current=null;
   }
   useEffect(()=>{
@@ -999,7 +1039,7 @@ export default function Home() {
   const [draftVersions,setDraftVersions]=useState<DraftVersion<Record<string,unknown>>[]>([]);
   const [showDraftHistory,setShowDraftHistory]=useState(false);
   const [draftRestoreNonce,setDraftRestoreNonce]=useState(0);
-  const draftSnapshot=useMemo(()=>({canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
+  const draftSnapshot=useMemo(()=>({canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasGroups,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,customCanvasObjects,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled}),[canvasTextStyles,designName,values,passwordEnabled,password,hint,showExtra,layoutMode,autoScroll,weddingMode,graduationLayout,textAlign,fontScale,editorFontSize,editorTextColor,editorDecoration,editorShape,selectedEffects,shapeColor,shapeWidth,shapeHeight,canvasItemWidth,zoom,editorFontFamily,editorDisplayFont,editorFontWeight,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,editorBackground,backgroundMode,backgroundTab,backgroundColorA,backgroundColorB,backgroundGradientDirection,backgroundImage,invitationTextStyles,particleEffectsEnabled,particleIntensity,particleMotion,particleTrigger,particleSpeed,particleTheme,imageFrameStyle,imageTilt,imageArrangement,imageOffsetX,imageOffsetY,visibility,rsvpEnabled,rsvpEmail,rsvpDeadline,guestRows,greetingTemplate,weddingTextStyles,canvasPositions,canvasGraphicSizes,canvasGraphicColors,canvasElementSizes,canvasRotations,canvasLayers,canvasHidden,canvasLocked,canvasShapes,insertedGraphics,openingEffect,insertedBlocks,insertedWidgets,imageLibrary,musicTrackName,musicLoopEnabled,musicShuffleEnabled]);
   const imageLibraryItems=imageLibrary.map((src,index)=>({key:"library-"+index,src,index}));
   useEffect(()=>{
     if(!selected?.id)return;
@@ -1078,6 +1118,7 @@ export default function Home() {
       restoreObject<Record<string,number>>("canvasLayers",setCanvasLayers);
       restoreObject<Record<string,boolean>>("canvasHidden",setCanvasHidden);
       restoreObject<Record<string,boolean>>("canvasLocked",setCanvasLocked);
+      restoreObject<Record<string,string>>("canvasGroups",setCanvasGroups);
       restoreArray<CanvasShape>("canvasShapes",setCanvasShapes);
       restoreArray<InsertedGraphic>("insertedGraphics",setInsertedGraphics);
       restoreString("openingEffect",value=>setOpeningEffect(value as typeof openingEffect));
@@ -1255,6 +1296,7 @@ export default function Home() {
     setCanvasLayers({});
     setCanvasHidden({});
     setCanvasLocked({});
+    setCanvasGroups({});
     setCanvasShapes([]);
     setInsertedGraphics([]);
     setInsertedBlocks([]);
@@ -1672,7 +1714,7 @@ export default function Home() {
             </div>
             <div className="preview-column">
               <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>
-              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><span>Phân bố:</span><button type="button" onClick={()=>distributeSelectedCanvasItems("horizontal")} disabled={selectedCanvasItems.length<3}>Ngang đều</button><button type="button" onClick={()=>distributeSelectedCanvasItems("vertical")} disabled={selectedCanvasItems.length<3}>Dọc đều</button><button type="button" onClick={toggleSelectedCanvasLocks}>{selectedCanvasItems.every(item=>canvasLocked[item.key])?"Mở khóa nhóm":"Khóa nhóm"}</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
+              {selectedCanvasItems.length>1&&<div className="canvas-multi-toolbar" role="toolbar" aria-label="Căn chỉnh các đối tượng đã chọn"><b>{selectedCanvasItems.length} đối tượng đang chọn</b><span>Căn chỉnh:</span><button type="button" onClick={()=>alignSelectedCanvasItems("left")}>Trái</button><button type="button" onClick={()=>alignSelectedCanvasItems("center")}>Giữa ngang</button><button type="button" onClick={()=>alignSelectedCanvasItems("right")}>Phải</button><button type="button" onClick={()=>alignSelectedCanvasItems("top")}>Trên</button><button type="button" onClick={()=>alignSelectedCanvasItems("middle")}>Giữa dọc</button><button type="button" onClick={()=>alignSelectedCanvasItems("bottom")}>Dưới</button><button type="button" onClick={groupSelectedCanvasItems} disabled={selectedCanvasItems.length<2}>Nhóm</button><button type="button" onClick={ungroupSelectedCanvasItems} disabled={!selectedCanvasItems.some(item=>canvasGroups[item.key])}>Tách nhóm</button><span>Phân bố:</span><button type="button" onClick={()=>distributeSelectedCanvasItems("horizontal")} disabled={selectedCanvasItems.length<3}>Ngang đều</button><button type="button" onClick={()=>distributeSelectedCanvasItems("vertical")} disabled={selectedCanvasItems.length<3}>Dọc đều</button><button type="button" onClick={toggleSelectedCanvasLocks}>{selectedCanvasItems.every(item=>canvasLocked[item.key])?"Mở khóa nhóm":"Khóa nhóm"}</button><button type="button" className="canvas-multi-clear" onClick={()=>{setSelectedCanvasItems(selectedCanvasItem?[selectedCanvasItem]:[]);}}>Bỏ chọn nhiều</button></div>}
               <div ref={previewScrollRef} className={"preview-stage " + (weddingMode === "vertical" && selected.category === "wedding" ? "wedding-scroll-stage" : "") + (previewOpened ? " is-opened" : "")} onPointerDown={event=>{if(!particleEffectsEnabled||!event.isPrimary)return;const rect=event.currentTarget.getBoundingClientRect();setTapBurst({x:Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100)),y:Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100)),id:Date.now()});}} style={{transform:"scale("+zoom/100+")",transformOrigin:"top center"}}>
                 <div className={"invitation-atmosphere " + (particleEffectsEnabled && (particleTrigger === "always" || previewOpened) ? "effects-enabled" : "effects-disabled")} data-category={selected.category} data-theme={particleTheme === "auto" ? selected.category : particleTheme} data-style={selected.style} data-intensity={particleIntensity} data-speed={particleSpeed} aria-hidden="true">
                 {(() => {
