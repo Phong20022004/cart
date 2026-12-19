@@ -392,3 +392,35 @@
 .draft-history-panel>p{font-size:13px;color:#746b63;line-height:1.6}
 .draft-history-panel article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #f0ebe5;font-size:12px}
 .draft-history-panel article button{flex:none;border:1px solid #d9c7b3;background:#fbf7f2;color:#684b34;border-radius:8px;padding:7px 10px;cursor:pointer}
+
+
+/* Responsive editor refinements and clearer focus states. */
+.studio-topbar button:focus-visible,
+.studio-toolrail button:focus-visible,
+.editor-form button:focus-visible,
+.editor-form input:focus-visible,
+.editor-form select:focus-visible,
+.editor-form textarea:focus-visible,
+.preview-actions button:focus-visible{
+  outline:3px solid #3989c9;
+  outline-offset:2px;
+}
+.draft-history-toolbar{position:relative;z-index:30}
+.draft-history-panel{max-width:min(420px,calc(100vw - 24px));max-height:min(60vh,520px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:700px){
+  .editor-workspace>.studio-topbar{position:sticky;top:0;z-index:60;flex-wrap:wrap;gap:7px;padding:8px 10px}
+  .editor-workspace .studio-document{min-width:0;flex:1}
+  .editor-workspace .studio-document b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .editor-workspace .studio-top-actions{width:100%;display:flex;align-items:center;gap:5px;overflow-x:auto;padding-bottom:2px}
+  .editor-workspace .studio-top-actions>*{flex:0 0 auto}
+  .editor-workspace .studio-save-status{white-space:nowrap}
+  .editor-workspace>.editor-body{padding:9px;gap:10px}
+  .editor-workspace .preview-stage{min-height:360px}
+  .editor-workspace .draft-history-toolbar{position:sticky;top:0;z-index:35;background:#fff}
+  .editor-workspace .draft-history-panel{position:fixed;left:12px;right:12px;top:110px;width:auto;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .editor-workspace *,
+  .editor-workspace *::before,
+  .editor-workspace *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
