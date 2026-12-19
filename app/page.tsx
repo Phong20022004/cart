@@ -660,7 +660,8 @@ export default function Home() {
       setCanvasObjectBorders(snapshot.objectBorders||{});
       setCanvasObjectShadows(snapshot.objectShadows||{});
       setCanvasGroupShadows(snapshot.groupShadows||{});
-      setCanvasObjectAnimations(snapshot.objectAnimations||{});\n       setCanvasObjectAnimationExtras(Object.fromEntries(Object.entries(snapshot.objectAnimationExtras||{}).map(([key,effects])=>[key,(effects as Array<unknown>).map((effect,index)=>typeof effect==="string"?{id:"migrated-"+key+"-"+index,type:effect as "fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float",duration:700,delay:0,iterations:1}:effect)])));
+      setCanvasObjectAnimations(snapshot.objectAnimations||{});
+      setCanvasObjectAnimationExtras(Object.fromEntries(Object.entries(snapshot.objectAnimationExtras||{}).map(([key,effects])=>[key,(effects as Array<unknown>).map((effect,index)=>typeof effect==="string"?{id:"migrated-"+key+"-"+index,type:effect as "fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float",duration:700,delay:0,iterations:1}:effect)])));
       setCanvasObjectKeyframes(snapshot.objectKeyframes||{});
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
