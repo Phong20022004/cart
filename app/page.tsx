@@ -47,6 +47,13 @@ type WeddingMode = "vertical";
 type WeddingTextGroup = "couple" | "family" | "event" | "message" | "other";
 type WeddingTextStyle = { fontFamily: string; color: string; fontSize: number };
 type WeddingTextStyles = Record<WeddingTextGroup, WeddingTextStyle>;
+const DEFAULT_WEDDING_TEXT_STYLES: WeddingTextStyles = {
+  couple: { fontFamily: "Cormorant Garamond, serif", color: "#79545b", fontSize: 1 },
+  family: { fontFamily: "Be Vietnam Pro, sans-serif", color: "#765d55", fontSize: 1 },
+  event: { fontFamily: "Be Vietnam Pro, sans-serif", color: "#68544d", fontSize: 1 },
+  message: { fontFamily: "Lora, serif", color: "#8a6269", fontSize: 1 },
+  other: { fontFamily: "Be Vietnam Pro, sans-serif", color: "#514b49", fontSize: 1 },
+};
 type InvitationTextGroup = "general" | "personOne" | "personTwo" | "family" | "time" | "venue" | "invitation" | "timeline" | "gallery" | "rsvp" | "gift" | "closing";
 type InvitationTextStyle = { fontFamily: string; color: string; fontSize: number; fontWeight: string; textAlign: "left" | "center" | "right" };
 type InvitationTextStyles = Record<InvitationTextGroup, InvitationTextStyle>;
@@ -370,7 +377,7 @@ export default function Home() {
   const [editorTextColor, setEditorTextColor] = useState("#354b5e");
   const [editorFontFamily, setEditorFontFamily] = useState("inherit");
   const [editorDisplayFont, setEditorDisplayFont] = useState("Georgia, serif");
-  const [weddingTextStyles, setWeddingTextStyles] = useState<WeddingTextStyles>({couple:{fontFamily:"Cormorant Garamond, serif",color:"#79545b",fontSize:1},family:{fontFamily:"Be Vietnam Pro, sans-serif",color:"#765d55",fontSize:1},event:{fontFamily:"Be Vietnam Pro, sans-serif",color:"#68544d",fontSize:1},message:{fontFamily:"Lora, serif",color:"#8a6269",fontSize:1},other:{fontFamily:"Be Vietnam Pro, sans-serif",color:"#514b49",fontSize:1}});
+  const [weddingTextStyles, setWeddingTextStyles] = useState<WeddingTextStyles>(DEFAULT_WEDDING_TEXT_STYLES);
   const [editorFontWeight, setEditorFontWeight] = useState("400");
   const [editorLineHeight,setEditorLineHeight]=useState(1.5);
   const [editorLetterSpacing,setEditorLetterSpacing]=useState(0);
