@@ -15,6 +15,7 @@ type CanvasLayerManagerProps = {
   onSelect: (item: CanvasLayerItem) => void;
   onToggleHidden: (key: string) => void;
   onToggleLocked: (key: string) => void;
+  onMoveLayer: (key: string, direction: -1 | 1) => void;
 };
 
 export default function CanvasLayerManager({
@@ -26,6 +27,7 @@ export default function CanvasLayerManager({
   onSelect,
   onToggleHidden,
   onToggleLocked,
+  onMoveLayer,
 }: CanvasLayerManagerProps) {
   return (
     <section className="canvas-layers-panel">
@@ -49,6 +51,8 @@ export default function CanvasLayerManager({
             >
               {hidden[item.key] ? "◉" : "◌"}
             </button>
+            <button type="button" title="Đưa lớp ra sau" aria-label="Đưa lớp ra sau" onClick={() => onMoveLayer(item.key, -1)}>↓</button>
+            <button type="button" title="Đưa lớp lên trước" aria-label="Đưa lớp lên trước" onClick={() => onMoveLayer(item.key, 1)}>↑</button>
             <button
               type="button"
               title={locked[item.key] ? "Mở khóa lớp" : "Khóa lớp"}
