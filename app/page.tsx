@@ -606,6 +606,18 @@ export default function Home() {
     insertedBlocks.forEach((entry,index)=>{const item=INVITATION_BLOCK_TEMPLATES.find(template=>template.id===entry.templateId);if(item)found.push({key:"__block:"+entry.instanceId,kind:"block",label:"Khối · "+item.name+" "+(index+1)});});
     Array.from(card.querySelectorAll<HTMLElement>('[data-canvas-edit-key^="__part:"]')).forEach(node=>{const key=node.dataset.canvasEditKey||"";const label=node.innerText?.trim()||node.getAttribute("aria-label")||"Thành phần";if(key)found.push({key,kind:"text",label:label.slice(0,42)});});
     insertedWidgets.forEach((entry,index)=>{const item=INVITATION_WIDGETS.find(widget=>widget.id===entry.widgetId);if(item)found.push({key:"__widget:"+entry.instanceId,kind:"widget",label:"Tiện ích · "+(item.name||item.id)+" "+(index+1)});});
+  useEffect(()=>{
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{
+      const key=node.dataset.canvasEditKey||"";
+      const saved=values[key];
+      if(typeof saved!=="string"||!key.startsWith("__"))return;
+      if(node.tagName==="IMG"&&saved.startsWith("data:image/"))(node as HTMLImageElement).src=saved;
+      else if(node.tagName!=="IMG"&&!node.children.length&&saved!==node.textContent)node.textContent=saved;
+    });
+  },[values,selected,previewOpened,insertedBlocks,insertedWidgets]);
+
     const unique=new Map<string,{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>();
     found.forEach(item=>{if(!unique.has(item.key))unique.set(item.key,item);});
     setCanvasLayerItems(Array.from(unique.values()));
