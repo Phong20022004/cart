@@ -758,3 +758,9 @@
 .text-add-object-card small{font-size:10px;line-height:1.45;color:#95857a}
 .text-add-object-card button{flex-shrink:0}
 @media(max-width:520px){.canvas-quick-controls-heading{align-items:flex-start;flex-direction:column}.canvas-quick-controls-heading span{max-width:100%}.text-add-object-card{align-items:flex-start;flex-direction:column}}
+
+
+.canvas-quick-multi{display:grid;gap:8px;padding-top:11px;border-top:1px solid #eee5dd}
+.canvas-quick-multi>b{font-size:10px;letter-spacing:.07em;color:#806b5e}
+.canvas-quick-multi>small{font-size:10px;line-height:1.5;color:#99897e}
+.canvas-quick-multi .canvas-quick-actions button:disabled{opacity:.38;cursor:not-allowed}
