@@ -832,6 +832,9 @@ export default function Home() {
   const birthdayAudioRef = useRef<HTMLAudioElement>(null);
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
   const [selectedGuestIds, setSelectedGuestIds] = useState<string[]>([]);
+  const [guestInviteQueue, setGuestInviteQueue] = useState<string[]>([]);
+  const [guestInviteQueueIndex, setGuestInviteQueueIndex] = useState(0);
+  const [guestInviteQueueNotice, setGuestInviteQueueNotice] = useState("");
   const [rsvpSubmissions, setRsvpSubmissions] = useState<Array<{name:string;reply:string;message?:string;createdAt?:string;source:string}>>([]);
   const [greetingTemplate, setGreetingTemplate] = useState("Trân trọng kính mời {guestName} đến chung vui cùng chúng tôi.");
   const [previewGuestId, setPreviewGuestId] = useState("");
@@ -2086,6 +2089,70 @@ export default function Home() {
     window.print();
   }
   
+  function startGuestInviteQueue() {
+    const queue = guestRows.filter(guest => selectedGuestIds.includes(guest.id) && guest.sentStatus !== "Đã gửi").map(guest => guest.id);
+    if (!queue.length) {
+      alert("Không còn khách chưa gửi trong danh sách đã chọn.");
+      return;
+    }
+    setGuestInviteQueue(queue);
+    setGuestInviteQueueIndex(0);
+    setGuestInviteQueueNotice("Đã tạo hàng đợi " + queue.length + " khách chưa gửi.");
+  }
+
+  function getGuestInvitationUrl(guest: GuestRecord) {
+    const url = new URL(window.location.href);
+    url.hash = "preview";
+    url.searchParams.set("guest", guest.name);
+    url.searchParams.set("invite", guest.inviteCode);
+    return url.toString();
+  }
+
+  async function shareCurrentQueuedGuest() {
+    const guest = guestRows.find(item => item.id === guestInviteQueue[guestInviteQueueIndex]);
+    if (!guest || !selected) return;
+    const url = getGuestInvitationUrl(guest);
+    const title = designName.trim() || selected.name;
+    const message = personalizedGreeting(guest.name) + "\\n\\n" + title + "\\n" + url;
+    try {
+      await persistCurrentDraft(true);
+      if (navigator.share) {
+        await navigator.share({title:"Lời mời · "+title,text:message,url});
+        setGuestRows(old=>old.map(item=>item.id===guest.id?{...item,sentStatus:"Đã gửi"}:item));
+        setGuestInviteQueueNotice("Đã chia sẻ lời mời cho "+guest.name+".");
+        setGuestInviteQueueIndex(index=>index+1);
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(message);
+        setGuestInviteQueueNotice("Đã sao chép lời mời của "+guest.name+". Hãy gửi cho khách, sau đó nhấn Xác nhận đã gửi để chuyển người tiếp theo.");
+      } else {
+        window.prompt("Sao chép lời mời dành cho "+guest.name+":",message);
+        setGuestInviteQueueNotice("Hãy gửi lời mời cho "+guest.name+", sau đó xác nhận để chuyển người tiếp theo.");
+      }
+    } catch(error) {
+      if(error instanceof Error && error.name==="AbortError") {
+        setGuestInviteQueueNotice("Bạn đã hủy chia sẻ. Khách này vẫn chưa được đánh dấu đã gửi.");
+        return;
+      }
+      alert("Không thể chia sẻ lời mời. Hãy thử lại hoặc sao chép thủ công.");
+    }
+  }
+
+  function confirmQueuedGuestSent() {
+    const guestId=guestInviteQueue[guestInviteQueueIndex];
+    if(!guestId)return;
+    const guest=guestRows.find(item=>item.id===guestId);
+    if(!guest)return;
+    setGuestRows(old=>old.map(item=>item.id===guestId?{...item,sentStatus:"Đã gửi"}:item));
+    setGuestInviteQueueNotice("Đã xác nhận gửi cho "+guest.name+".");
+    setGuestInviteQueueIndex(index=>index+1);
+  }
+
+  function stopGuestInviteQueue() {
+    setGuestInviteQueue([]);
+    setGuestInviteQueueIndex(0);
+    setGuestInviteQueueNotice("Đã dừng hàng đợi. Trạng thái các khách chưa xử lý được giữ nguyên.");
+  }
+
   async function copyBulkGuestInvitations() {
     if (!selected || !selectedGuestIds.length) return;
     const guests = guestRows.filter(guest => selectedGuestIds.includes(guest.id));
@@ -3088,8 +3155,18 @@ export default function Home() {
                     <button type="button" onClick={()=>setSelectedGuestIds(guestRows.map(guest=>guest.id))}>Chọn tất cả</button>
                     <button type="button" onClick={()=>setSelectedGuestIds([])} disabled={!selectedGuestIds.length}>Bỏ chọn</button>
                     <button type="button" onClick={()=>void copyBulkGuestInvitations()} disabled={!selectedGuestIds.length}>✉ Tạo & sao chép {selectedGuestIds.length||""} lời mời</button>
+                    <button type="button" onClick={startGuestInviteQueue} disabled={!selectedGuestIds.some(id=>guestRows.some(guest=>guest.id===id&&guest.sentStatus!=="Đã gửi"))}>▶ Bắt đầu hàng đợi gửi</button>
                   </div>
-                  <p className="guest-privacy-note">Mỗi khách sẽ nhận lời chào và mã xem trước riêng. Thao tác này chỉ tạo nội dung để bạn gửi thủ công, không tự gửi email/Zalo và không đánh dấu khách là đã gửi.</p>
+                  <p className="guest-privacy-note">Mỗi khách sẽ nhận lời chào và mã xem trước riêng. Thao tác này chỉ tạo nội dung để bạn gửi thủ công, không tự gửi email/Zalo và không đánh dấu khách là đã gửi.</p>                  {guestInviteQueue.length>0&&<section className="guest-queue-panel" style={{border:"1px solid #e7d9d5",borderRadius:12,padding:14,margin:"12px 0",background:"#fffaf8"}}>
+                    <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap"}}>
+                      <b>HÀNG ĐỢI GỬI LỜI MỜI</b>
+                      <span>{Math.min(guestInviteQueueIndex+1,guestInviteQueue.length)} / {guestInviteQueue.length}</span>
+                    </div>
+                    {guestInviteQueueIndex<guestInviteQueue.length?(()=>{const current=guestRows.find(item=>item.id===guestInviteQueue[guestInviteQueueIndex]);return current?<><h4 style={{margin:"10px 0 4px"}}>{current.name}</h4><p>{personalizedGreeting(current.name)}</p><small>{current.email||current.phone||"Chưa có thông tin liên hệ"}</small><div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}><button type="button" onClick={()=>void shareCurrentQueuedGuest()}>↗ Chia sẻ lời mời</button><button type="button" onClick={confirmQueuedGuestSent}>✓ Xác nhận đã gửi & tiếp theo</button><button type="button" onClick={stopGuestInviteQueue}>Dừng hàng đợi</button></div></>:<p>Không tìm thấy khách hiện tại.</p>;})():<><b>Đã xử lý hết hàng đợi!</b><button type="button" onClick={stopGuestInviteQueue}>Đóng hàng đợi</button></>}
+                    {guestInviteQueueNotice&&<p className="guest-privacy-note" role="status">{guestInviteQueueNotice}</p>}
+                    <p className="guest-privacy-note">Chia sẻ thành công qua trình chia sẻ của thiết bị sẽ tự đánh dấu Đã gửi. Nếu chỉ sao chép nội dung, bạn cần tự gửi rồi nhấn xác nhận. Hủy chia sẻ không làm thay đổi trạng thái.</p>
+                  </section>}
+
                   <div className="guest-table-toolbar"><b>BẢNG PHÁT THIỆP & THEO DÕI KHÁCH MỜI</b><button type="button" onClick={exportGuestAssignments}>↓ Xuất báo cáo CSV</button></div>
                    <div className="guest-tracking-summary"><span><b>{guestRows.filter(g=>g.sentStatus==="Đã gửi").length}</b> Đã gửi</span><span><b>{guestRows.filter(g=>g.openedStatus==="Đã mở").length}</b> Đã mở</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Tham dự").length}</b> Tham dự</span><span><b>{guestRows.filter(g=>g.rsvpStatus==="Không tham dự").length}</b> Không tham dự</span></div>
                   <div className="guest-table-wrap"><table className="guest-table"><thead><tr><th>Khách mời</th><th>Liên hệ</th><th>Nhóm</th><th>Mẫu thiệp dùng chung</th><th>Lời chào cá nhân hóa</th><th>Đường dẫn mở thiệp</th><th>Đã gửi</th><th>Đã mở</th><th>Xác nhận tham dự</th><th></th></tr></thead><tbody>
