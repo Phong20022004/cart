@@ -876,10 +876,13 @@ export default function Home() {
 
   async function handleSaveDraft() {
     if (!selected) return;
+    setDraftSaveStatus("saving");
     try {
       await writeDraft(draftKey(selected.id), draftSnapshot);
+      setDraftSaveStatus("saved");
       alert("Đã lưu bản nháp trên thiết bị này.");
     } catch (error) {
+      setDraftSaveStatus("error");
       alert(error instanceof Error ? error.message : "Không thể lưu bản nháp.");
     }
   }
@@ -1117,7 +1120,7 @@ export default function Home() {
 
       {selected && selectedCategory && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEditor(); }}>
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-          <EditorTopbar title={designName || selected.name} subtitle={selectedCategory.subtitle} canUndo={canvasHistoryRef.current.past.length>0} canRedo={canvasHistoryRef.current.future.length>0} onUndo={undoCanvas} onRedo={redoCanvas} onSave={handleSaveDraft} onTogglePreview={()=>setPreviewOpened(value=>!value)} onClose={closeEditor} />
+          <EditorTopbar title={designName || selected.name} subtitle={selectedCategory.subtitle} canUndo={canvasHistoryRef.current.past.length>0} canRedo={canvasHistoryRef.current.future.length>0} onUndo={undoCanvas} onRedo={redoCanvas} onSave={handleSaveDraft} saveStatus={draftSaveStatus} onTogglePreview={()=>setPreviewOpened(value=>!value)} onClose={closeEditor} />
           <EditorToolRail activeTool={activeTool} onChange={setActiveTool} />
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
