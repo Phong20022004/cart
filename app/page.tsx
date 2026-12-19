@@ -5,6 +5,7 @@ import WeddingInvitationPages from "./wedding-invitation-pages";
 import InvitationContentPages from "./invitation-content-pages";
 import EditorImageLibrary from "./components/editor/editor-image-library";
 import { compressImageToDataUrl } from "../lib/editor/image-processing";
+import { useCanvasHistory } from "../lib/editor/use-canvas-history";
 import { readDraft, writeDraft } from "../lib/editor/draft-storage";
 import {
   categories,
@@ -329,13 +330,34 @@ export default function Home() {
   const [canvasHidden, setCanvasHidden] = useState<Record<string,boolean>>({});
   const [canvasLocked, setCanvasLocked] = useState<Record<string,boolean>>({});
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape";label:string}>>([]);
-  type CanvasHistorySnapshot = {values:Record<string,string>;positions:Record<string,{x:number;y:number}>;rotations:Record<string,number>;layers:Record<string,number>;hidden:Record<string,boolean>;locked:Record<string,boolean>;shapes:CanvasShape[];graphics:InsertedGraphic[]};
-  const canvasHistoryRef = useRef<{past:CanvasHistorySnapshot[];future:CanvasHistorySnapshot[]}>({past:[],future:[]});
-  const [historyRevision,setHistoryRevision] = useState(0);
-  const captureCanvasSnapshot = ():CanvasHistorySnapshot => ({values:{...values},positions:{...canvasPositions},rotations:{...canvasRotations},layers:{...canvasLayers},hidden:{...canvasHidden},locked:{...canvasLocked},shapes:[...canvasShapes],graphics:[...insertedGraphics]});
-  const pushCanvasHistory = () => {const history=canvasHistoryRef.current;history.past=[...history.past.slice(-49),captureCanvasSnapshot()];history.future=[];setHistoryRevision(v=>v+1);};
-  const undoCanvas = () => {const history=canvasHistoryRef.current;if(!history.past.length)return;const current=captureCanvasSnapshot();const previous=history.past[history.past.length-1];history.past=history.past.slice(0,-1);history.future=[current,...history.future];setValues(previous.values);setCanvasPositions(previous.positions);setCanvasRotations(previous.rotations);setCanvasLayers(previous.layers);setCanvasHidden(previous.hidden);setCanvasLocked(previous.locked);setCanvasShapes(previous.shapes);setInsertedGraphics(previous.graphics);setHistoryRevision(v=>v+1);};
-  const redoCanvas = () => {const history=canvasHistoryRef.current;if(!history.future.length)return;const current=captureCanvasSnapshot();const next=history.future[0];history.future=history.future.slice(1);history.past=[...history.past,current];setValues(next.values);setCanvasPositions(next.positions);setCanvasRotations(next.rotations);setCanvasLayers(next.layers);setCanvasHidden(next.hidden);setCanvasLocked(next.locked);setCanvasShapes(next.shapes);setInsertedGraphics(next.graphics);setHistoryRevision(v=>v+1);};
+  const {
+    historyRef: canvasHistoryRef,
+    revision: historyRevision,
+    push: pushCanvasHistory,
+    undo: undoCanvas,
+    redo: redoCanvas,
+  } = useCanvasHistory<CanvasShape, InsertedGraphic>(
+    () => ({
+      values: { ...values },
+      positions: { ...canvasPositions },
+      rotations: { ...canvasRotations },
+      layers: { ...canvasLayers },
+      hidden: { ...canvasHidden },
+      locked: { ...canvasLocked },
+      shapes: [...canvasShapes],
+      graphics: [...insertedGraphics],
+    }),
+    (snapshot) => {
+      setValues(snapshot.values);
+      setCanvasPositions(snapshot.positions);
+      setCanvasRotations(snapshot.rotations);
+      setCanvasLayers(snapshot.layers);
+      setCanvasHidden(snapshot.hidden);
+      setCanvasLocked(snapshot.locked);
+      setCanvasShapes(snapshot.shapes);
+      setInsertedGraphics(snapshot.graphics);
+    },
+  );
   useEffect(()=>{
     const onKeyDown=(event:KeyboardEvent)=>{
       if(!(event.metaKey||event.ctrlKey)||event.key.toLowerCase()!=="z")return;
