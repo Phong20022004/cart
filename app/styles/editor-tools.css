@@ -736,3 +736,25 @@
 .custom-font-remove{width:30px;height:30px;border:1px solid #ead8d4;border-radius:6px;background:#fff8f7;color:#a15358;font-size:18px;cursor:pointer}
 .custom-font-notice{padding:8px;border-radius:6px;background:#f3ebe5;color:#78534b!important;font-size:10px!important}
 .custom-font-storage-note{color:#94847d;font-size:9px;line-height:1.5}
+
+
+/* Persistent canvas controls: visible before selection, editable only after selection. */
+.canvas-quick-controls{margin:0 0 16px;padding:14px;border:1px solid #e8e0d9;border-radius:14px;background:#fffdfa;display:grid;gap:12px}
+.canvas-quick-controls-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;color:#66564d}
+.canvas-quick-controls-heading span{font-size:11px;letter-spacing:0;color:#9b8b80;font-weight:500;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.canvas-quick-controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.canvas-quick-controls-grid label{display:grid;gap:5px;font-size:11px;color:#77685e}
+.canvas-quick-controls-grid input[type=number]{width:100%;min-width:0;padding:8px;border:1px solid #e7ded6;border-radius:8px;background:white;color:#493d36}
+.canvas-quick-controls-grid .canvas-quick-rotation{grid-column:1/-1}
+.canvas-quick-controls-grid input[type=range]{width:100%;accent-color:#ad806c}
+.canvas-quick-actions{display:flex;flex-wrap:wrap;gap:7px}
+.canvas-quick-actions button{border:1px solid #e8ded5;border-radius:8px;padding:7px 9px;background:#fff;color:#66564d;font-size:11px;cursor:pointer}
+.canvas-quick-actions button:disabled,.canvas-quick-controls input:disabled{opacity:.42;cursor:not-allowed}
+.canvas-quick-actions .canvas-quick-delete{color:#a34f4f}
+.canvas-quick-hint{font-size:10px;line-height:1.55;color:#9a8b81}
+.text-add-object-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:13px;border:1px solid #eadbd2;border-radius:12px;background:#fffaf6}
+.text-add-object-card>div{display:grid;gap:4px}
+.text-add-object-card b{font-size:11px;color:#6d5146}
+.text-add-object-card small{font-size:10px;line-height:1.45;color:#95857a}
+.text-add-object-card button{flex-shrink:0}
+@media(max-width:520px){.canvas-quick-controls-heading{align-items:flex-start;flex-direction:column}.canvas-quick-controls-heading span{max-width:100%}.text-add-object-card{align-items:flex-start;flex-direction:column}}
