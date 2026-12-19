@@ -13,6 +13,7 @@ import {
   demoByCategory,
   SUPPLEMENTAL_DEMO_IMAGES,
   templates,
+  palettes,
   type CategoryId,
   type CSSVars,
   type Field,
