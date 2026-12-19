@@ -549,7 +549,7 @@ export default function Home() {
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
-  const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string}>>>({});
+  const [canvasObjectKeyframes,setCanvasObjectKeyframes]=useState<Record<string,Array<{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"}>>>({});
   const keyframeDragRef=useRef<{key:string;frameId:string;pointerId:number;startX:number;startTime:number;trackWidth:number}|null>(null);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const timelineDragRef=useRef<{key:string;effectId?:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
@@ -1218,8 +1218,9 @@ export default function Home() {
       const span=after.time-before.time;
       const raw=span>0?(timelineElapsed-before.time)/span:0;
       const progress=Math.max(0,Math.min(1,raw));
-      const smooth=progress*progress*(3-2*progress);
-      const mix=(a:number,b:number)=>a+(b-a)*smooth;
+      const easing=after.easing||"ease-in-out";
+      const eased=easing==="linear"?progress:easing==="ease-in"?progress*progress:easing==="ease-out"?1-Math.pow(1-progress,2):progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+      const mix=(a:number,b:number)=>a+(b-a)*eased;
       const x=mix(before.x,after.x),y=mix(before.y,after.y);
       const rotation=mix(before.rotation,after.rotation);
       const opacity=mix(before.opacity,after.opacity);
@@ -2195,7 +2196,7 @@ export default function Home() {
                           const opacity=computed?Number(computed.opacity):1;
                           const rect=node?.getBoundingClientRect();
                           pushCanvasHistory("save-keyframe:"+selectedCanvasItem.key);
-                          const frame={id:`kf-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,time:Math.round(timelineElapsed),x:canvasPositions[selectedCanvasItem.key]?.x||0,y:canvasPositions[selectedCanvasItem.key]?.y||0,rotation:canvasRotations[selectedCanvasItem.key]||0,opacity:Number.isFinite(opacity)?opacity:1,width:rect?.width,height:rect?.height,color:computed?.color,backgroundColor:computed?.backgroundColor};
+                          const frame={id:`kf-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,time:Math.round(timelineElapsed),x:canvasPositions[selectedCanvasItem.key]?.x||0,y:canvasPositions[selectedCanvasItem.key]?.y||0,rotation:canvasRotations[selectedCanvasItem.key]||0,opacity:Number.isFinite(opacity)?opacity:1,width:rect?.width,height:rect?.height,color:computed?.color,backgroundColor:computed?.backgroundColor,easing:"ease-in-out" as const};
                           setCanvasObjectKeyframes(old=>({...old,[selectedCanvasItem.key]:[...(old[selectedCanvasItem.key]||[]).filter(item=>item.time!==frame.time),frame].sort((a,b)=>a.time-b.time)}));
                         }}>＋ Lưu keyframe tại {Math.round(timelineElapsed)} ms</button>
                         <span style={{fontSize:11}}>{selectedCanvasItem?(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length:0} mốc của vật thể đang chọn</span>
