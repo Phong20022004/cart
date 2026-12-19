@@ -2387,25 +2387,30 @@ export default function Home() {
     };
     const header=["Thời gian","Mã khách","Tên khách","Hoạt động","Chi tiết"];
     const lines=[header,...guestInviteHistory.map(entry=>[
-      new Date(entry.createdAt).toISOString(),
+      new Date(entry.createdAt).toLocaleString("vi-VN"),
       entry.guestId,
       entry.guestName,
-      actionLabels[entry.action],
+      actionLabels[entry.action]||String(entry.action),
       entry.detail
     ])];
-    // Chặn CSV formula injection từ tên khách và nội dung hoạt động.
+    // Chặn CSV formula injection và escape dấu ngoặc kép theo chuẩn CSV.
     const safeCsvCell=(value:unknown)=>{
       const cell=String(value??"");
-      return /^[\\s]*[=+@-]/.test(cell)?"'"+cell:cell;
+      return /^[\s]*[=+\-@]/.test(cell)?"'"+cell:cell;
     };
-    const csv="\\uFEFF"+lines.map(line=>line.map(value=>'"'+safeCsvCell(value).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const csv=String.fromCharCode(0xfeff)+lines
+      .map(line=>line.map(value=>'"'+safeCsvCell(value).replace(/"/g,'""')+'"').join(","))
+      .join(String.fromCharCode(13,10));
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
     const url=URL.createObjectURL(blob);
     const link=document.createElement("a");
     link.href=url;
     link.download="CART_guest_invitation_history.csv";
+    link.style.display="none";
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
 
   async function closeEditor() {
