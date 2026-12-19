@@ -1127,7 +1127,7 @@ export default function Home() {
           if(fromRight)width=Math.max(24,drag.width+dx);
           if(fromTop){height=Math.max(24,drag.height-dy);y=drag.position.y+drag.height-height;}
           if(fromBottom)height=Math.max(24,drag.height+dy);
-          drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow="hidden";if(drag.element.tagName==="IMG"){(drag.element as HTMLImageElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
+          drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.classList.contains("custom-canvas-text")?"visible":"hidden";if(drag.element.tagName==="IMG"){(drag.element as HTMLImageElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           setCanvasElementSizes(old=>({...old,[drag.key]:{width:Math.round(width),height:Math.round(height)}}));
           if(x!==drag.position.x||y!==drag.position.y)setCanvasPositions(old=>({...old,[drag.key]:{x:Math.round(x),y:Math.round(y)}}));
           placeHandles();
@@ -1772,6 +1772,14 @@ export default function Home() {
               {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
                <section className="image-design-controls canvas-text-format-panel">
                  <b>ĐỊNH DẠNG CHỮ</b>
+                 {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="canvas-text-size-row">
+                   <label htmlFor="custom-text-width">Chiều rộng khung chữ · {canvasElementSizes[selectedCanvasItem.key]?.width||280}px</label>
+                   <input id="custom-text-width" type="number" min="40" max="1600" step="10" value={canvasElementSizes[selectedCanvasItem.key]?.width||280} onFocus={()=>pushCanvasHistory("text-width:"+selectedCanvasItem.key)} onChange={e=>{const width=Math.max(40,Math.min(1600,Number(e.target.value)||40));setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width,height:old[selectedCanvasItem.key]?.height||80}}));}}/>
+                   <input aria-label="Thanh trượt chiều rộng khung chữ" type="range" min="40" max="1000" step="5" value={Math.min(1000,canvasElementSizes[selectedCanvasItem.key]?.width||280)} onPointerDown={()=>pushCanvasHistory("text-width:"+selectedCanvasItem.key)} onChange={e=>setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width:Number(e.target.value),height:old[selectedCanvasItem.key]?.height||80}}))}/>
+                   <label htmlFor="custom-text-height">Chiều cao khung chữ · {canvasElementSizes[selectedCanvasItem.key]?.height||80}px</label>
+                   <input id="custom-text-height" type="number" min="24" max="1200" step="10" value={canvasElementSizes[selectedCanvasItem.key]?.height||80} onFocus={()=>pushCanvasHistory("text-height:"+selectedCanvasItem.key)} onChange={e=>{const height=Math.max(24,Math.min(1200,Number(e.target.value)||24));setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width:old[selectedCanvasItem.key]?.width||280,height}}));}}/>
+                   <input aria-label="Thanh trượt chiều cao khung chữ" type="range" min="24" max="600" step="5" value={Math.min(600,canvasElementSizes[selectedCanvasItem.key]?.height||80)} onPointerDown={()=>pushCanvasHistory("text-height:"+selectedCanvasItem.key)} onChange={e=>setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width:old[selectedCanvasItem.key]?.width||280,height:Number(e.target.value)}}))}/>
+                 </div>}
                  <div className="canvas-text-size-row">
                    <label htmlFor="canvas-font-size">Cỡ chữ · {editorFontSize}px</label>
                    <input id="canvas-font-size" type="number" min="8" max="120" step="1" value={editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/>
