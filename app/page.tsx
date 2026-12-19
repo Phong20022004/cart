@@ -1225,6 +1225,23 @@ export default function Home() {
     setSelectedCanvasItems([]);
     setActiveTool("text");
   };
+  const removeCustomTextObject=(key:string)=>{
+    if(!key.startsWith("custom-text-"))return;
+    pushCanvasHistory();
+    setCustomCanvasObjects(items=>items.filter(item=>item.id!==key));
+    setCanvasTextStyles(current=>{const next={...current};delete next[key];return next;});
+    setCanvasElementSizes(current=>{const next={...current};delete next[key];return next;});
+    setCanvasPositions(current=>{const next={...current};delete next[key];return next;});
+    setCanvasRotations(current=>{const next={...current};delete next[key];return next;});
+    setCanvasLayers(current=>{const next={...current};delete next[key];return next;});
+    setCanvasLocked(current=>{const next={...current};delete next[key];return next;});
+    if(selectedCanvasItem?.key===key){setSelectedCanvasItem(null);setSelectedCanvasItems([]);selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");selectedCanvasElementRef.current=null;}
+  };
+  const changeCustomTextLayer=(key:string,direction:"up"|"down")=>{
+    const current=canvasLayers[key]??3;
+    pushCanvasHistory();
+    setCanvasLayers(items=>({...items,[key]:Math.max(1,Math.min(999,(items[key]??3)+(direction==="up"?1:-1)))}));
+  };
   const toggleSelectedTextLock=()=>{
     const key=selectedCanvasItem?.key;
     if(!key?.startsWith("custom-text-"))return;
@@ -1796,6 +1813,19 @@ export default function Home() {
               {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
                <section className="image-design-controls canvas-text-format-panel">
                  <b>ĐỊNH DẠNG CHỮ</b>
+                 <section className="custom-text-manager" aria-label="Danh sách ô văn bản">
+                   <div className="custom-text-manager-heading"><strong>DANH SÁCH Ô VĂN BẢN</strong><span>{customCanvasObjects.filter(item=>item.kind==="text").length} ô</span></div>
+                   {customCanvasObjects.filter(item=>item.kind==="text").length===0
+                     ? <p className="custom-text-manager-empty">Chưa có ô văn bản riêng. Nhấn “Thêm ô văn bản” để bắt đầu.</p>
+                     : customCanvasObjects.filter(item=>item.kind==="text").map((item,index)=><div className={"custom-text-manager-item "+(selectedCanvasItem?.key===item.id?"is-selected":"")} key={item.id}>
+                         <button type="button" className="custom-text-manager-select" onClick={()=>{setSelectedCanvasItem({key:item.id,kind:"text",label:"Ô văn bản "+(index+1)});setSelectedCanvasItems([]);setActiveTool("text");}} title="Chọn ô văn bản">
+                           <span className="custom-text-manager-index">{index+1}</span><span className="custom-text-manager-preview">{item.content.trim()||"Ô văn bản trống"}</span>
+                         </button>
+                         <button type="button" aria-label={"Đưa ô chữ "+(index+1)+" lên trên"} title="Đưa lên trên" onClick={()=>changeCustomTextLayer(item.id,"up")}>↑</button>
+                         <button type="button" aria-label={"Đưa ô chữ "+(index+1)+" xuống dưới"} title="Đưa xuống dưới" onClick={()=>changeCustomTextLayer(item.id,"down")}>↓</button>
+                         <button type="button" aria-label={"Xóa ô chữ "+(index+1)} title="Xóa ô chữ" onClick={()=>removeCustomTextObject(item.id)}>×</button>
+                       </div>)}
+                 </section>
                  {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="text-format-toggle-row">
                    <button type="button" onClick={duplicateCustomTextObject}>＋ Nhân bản ô chữ</button>
                    <button type="button" onClick={toggleSelectedTextLock}>{canvasLocked[selectedCanvasItem.key]?"Mở khóa ô chữ":"Khóa ô chữ"}</button>
