@@ -500,3 +500,13 @@
 
 /* Make intrinsic inline elements obey the real resize dimensions. */
 .canvas-item-selected{display:block!important;min-width:0!important;min-height:0!important;max-width:none!important;box-sizing:border-box!important;}
+
+
+/* Focus the inspector on the selected canvas object type. */
+.editor-form.canvas-inspecting-text > :not(.studio-tool-title):not(.canvas-selection-inspector):not(.canvas-text-format-panel),
+.editor-form.canvas-inspecting-image > :not(.studio-tool-title):not(.canvas-image-selection-panel) {
+  display: none !important;
+}
+.editor-form.canvas-inspecting-text .canvas-text-format-panel {
+  display: flex;
+}
