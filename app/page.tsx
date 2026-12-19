@@ -715,6 +715,15 @@ export default function Home() {
     setSelectedCanvasItem({key,kind,label:kind==="image"?"Ảnh · "+key:key});
     setActiveTool(kind==="image"?"image":"text");
     if(kind==="image") setCanvasItemWidth(Math.round(element.getBoundingClientRect().width));
+    else {
+      const style=window.getComputedStyle(element);
+      const channels=style.color.match(/\d+/g);
+      if(channels?.length>=3) setEditorTextColor("#"+channels.slice(0,3).map(value=>Number(value).toString(16).padStart(2,"0")).join(""));
+      setEditorFontSize(Math.max(10,Math.min(72,Math.round(parseFloat(style.fontSize)||18))));
+      setEditorFontFamily(style.fontFamily||"inherit");
+      setEditorFontWeight(style.fontWeight||"400");
+      setTextAlign((["left","center","right"].includes(style.textAlign)?style.textAlign:"center") as "left"|"center"|"right");
+    }
   }
   function handleCanvasClick(event:MouseEvent<HTMLDivElement>) {
     const target=event.target as HTMLElement;
