@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export type CanvasLayerItem = {
   key: string;
@@ -15,6 +15,10 @@ type Props = {
   onToggleSelection: (item: CanvasLayerItem) => void;
   onRename: (key: string, name: string) => void;
   onReorder: (sourceKey: string, targetKey: string) => void;
+  groups: Record<string, string>;
+  groupNames: Record<string, string>;
+  onRenameGroup: (groupId: string, name: string) => void;
+  onSelectGroup: (keys: string[]) => void;
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
   locked: Record<string, boolean>;
@@ -24,12 +28,15 @@ type Props = {
   onMoveLayer: (key: string, direction: -1 | 1) => void;
 };
 
-export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
+export default function CanvasLayerManager({ items, selectedKey, selectedKeys, onToggleSelection, onRename, onReorder, groups, groupNames, onRenameGroup, onSelectGroup, layers, hidden, locked, onSelect, onToggleHidden, onToggleLocked, onMoveLayer }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "visible" | "hidden" | "locked">("all");
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [dragKey, setDragKey] = useState<string | null>(null);
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const [renamingGroup, setRenamingGroup] = useState<string | null>(null);
+  const [groupRenameValue, setGroupRenameValue] = useState("");
   const labels: Record<CanvasLayerItem["kind"], string> = { text: "Chữ", image: "Ảnh", shape: "Hình", graphic: "Nhãn dán", block: "Khối", widget: "Tiện ích" };
   const visibleItems = useMemo(() => items.filter(item => {
     const matches = (item.label + " " + labels[item.kind]).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase());
@@ -46,9 +53,20 @@ export default function CanvasLayerManager({ items, selectedKey, selectedKeys, o
         <button type="button" className={filter === "hidden" ? "active" : ""} onClick={() => setFilter("hidden")}>Đang ẩn</button>
         <button type="button" className={filter === "locked" ? "active" : ""} onClick={() => setFilter("locked")}>Đang khóa</button>
       </div>
-      <small className="canvas-layer-help">Chọn lớp để chỉnh sửa. Tích ô vuông để chọn nhiều lớp; kéo một lớp lên lớp khác để đổi thứ tự. Có thể đổi tên từng lớp.</small>
+      <small className="canvas-layer-help">Các vật thể cùng nhóm được gom lại. Có thể thu gọn nhóm, chọn cả nhóm hoặc đổi tên nhóm.</small>
       {visibleItems.length === 0 ? <p className="canvas-layer-empty">{items.length === 0 ? "Chưa nhận diện được vật thể nào trên thiệp." : "Không tìm thấy vật thể phù hợp."}</p> : (
-        <div className="canvas-layer-list">{visibleItems.map(item => (
+        <div className="canvas-layer-list">{groupedEntries.map(entry => entry.type === "group" ? (
+          <div className="canvas-layer-group" key={"group-"+entry.groupId}>
+            <button type="button" className="canvas-layer-group-toggle" onClick={() => setCollapsedGroups(current=>({...current,[entry.groupId]:!current[entry.groupId]}))}>
+              <span>{collapsedGroups[entry.groupId] ? "▸" : "▾"}</span><b>{groupNames[entry.groupId] || "Nhóm vật thể"}</b><small>{entry.members.length} lớp</small>
+            </button>
+            <button type="button" className="canvas-layer-group-select" onClick={() => onSelectGroup(entry.members.map(item=>item.key))}>Chọn nhóm</button>
+            <button type="button" className="canvas-layer-group-rename" onClick={() => {setRenamingGroup(entry.groupId);setGroupRenameValue(groupNames[entry.groupId] || "Nhóm vật thể");}} aria-label="Đổi tên nhóm">✎</button>
+            {renamingGroup===entry.groupId && <form className="canvas-layer-group-form" onSubmit={event=>{event.preventDefault();const name=groupRenameValue.trim();if(name)onRenameGroup(entry.groupId,name.slice(0,60));setRenamingGroup(null);}}><input autoFocus maxLength={60} value={groupRenameValue} onChange={event=>setGroupRenameValue(event.target.value)} aria-label="Tên nhóm mới"/><button type="submit">Lưu</button><button type="button" onClick={()=>setRenamingGroup(null)}>Hủy</button></form>}
+          </div>
+        ) : (
+          <React.Fragment key={entry.item.key}>
+          <div className="canvas-layer-entry">
           <div className="canvas-layer-entry" key={item.key}>
           <div className={"canvas-layer-row " + (selectedKey === item.key ? "active " : "") + (selectedKeys.includes(item.key) ? "multi-selected " : "") + (hidden[item.key] ? "is-hidden " : "") + (locked[item.key] ? "is-locked" : "")} draggable={!locked[item.key]} onDragStart={event => { setDragKey(item.key); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", item.key); }} onDragOver={event => { if (dragKey && dragKey !== item.key) event.preventDefault(); }} onDrop={event => { event.preventDefault(); const source = dragKey || event.dataTransfer.getData("text/plain"); if (source && source !== item.key) onReorder(source, item.key); setDragKey(null); }} onDragEnd={() => setDragKey(null)}>
             <input className="canvas-layer-check" type="checkbox" checked={selectedKeys.includes(item.key)} onChange={() => onToggleSelection(item)} aria-label={"Chọn nhiều lớp " + item.label} />
