@@ -341,10 +341,11 @@ export default function Home() {
     pushCanvasHistory();
     setCanvasLocked(current=>({...current,...Object.fromEntries(selectedCanvasItems.map(item=>[item.key,!allLocked]))}));
   };
-  type CustomCanvasObject = {id:string;kind:"text"|"image";content:string};
+  type CustomCanvasObject = {id:string;kind:"text"|"image";content:string;label?:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
   const [customCanvasObjects,setCustomCanvasObjects]=useState<CustomCanvasObject[]>([]);
+  const [customTextSearch,setCustomTextSearch]=useState("");
   const [graphicCategory,setGraphicCategory]=useState<"Tất cả"|GraphicCategory>("Tất cả");
   const [expandedGraphicCategories,setExpandedGraphicCategories]=useState<GraphicCategory[]>([]);
   const [insertedGraphics,setInsertedGraphics]=useState<InsertedGraphic[]>([]);
@@ -1210,7 +1211,7 @@ export default function Home() {
   const addCustomTextObject=()=>{
     const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
     pushCanvasHistory();
-    setCustomCanvasObjects(items=>[...items,{id,kind:"text",content:"Nhập nội dung văn bản"}]);
+    setCustomCanvasObjects(items=>[...items,{id,kind:"text",label:"Ô văn bản mới",content:"Nhập nội dung văn bản"}]);
     setCanvasElementSizes(current=>({...current,[id]:{width:280,height:80}}));
     setCanvasTextStyles(current=>({...current,[id]:{fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:"top",lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:1}}));
     setSelectedCanvasItem({key:id,kind:"text",label:"Ô văn bản mới"});
@@ -1223,7 +1224,7 @@ export default function Home() {
     if(!source)return;
     const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
     pushCanvasHistory();
-    setCustomCanvasObjects(items=>[...items,{...source,id,content:source.content}]);
+    setCustomCanvasObjects(items=>[...items,{...source,id,label:(source.label||"Ô văn bản")+" - bản sao",content:source.content}]);
     setCanvasElementSizes(current=>({...current,[id]:{...(current[key]||{width:280,height:80})}}));
     setCanvasTextStyles(current=>({...current,...(current[key]?{[id]:{...current[key]}}:{})}));
     setCanvasPositions(current=>({...current,[id]:{x:(current[key]?.x||0)+24,y:(current[key]?.y||0)+24}}));
@@ -1823,12 +1824,14 @@ export default function Home() {
                  <b>ĐỊNH DẠNG CHỮ</b>
                  <section className="custom-text-manager" aria-label="Danh sách ô văn bản">
                    <div className="custom-text-manager-heading"><strong>DANH SÁCH Ô VĂN BẢN</strong><span>{customCanvasObjects.filter(item=>item.kind==="text").length} ô</span></div>
-                   {customCanvasObjects.filter(item=>item.kind==="text").length===0
-                     ? <p className="custom-text-manager-empty">Chưa có ô văn bản riêng. Nhấn “Thêm ô văn bản” để bắt đầu.</p>
-                     : customCanvasObjects.filter(item=>item.kind==="text").map((item,index)=><div className={"custom-text-manager-item "+(selectedCanvasItem?.key===item.id?"is-selected":"")} key={item.id}>
-                         <button type="button" className="custom-text-manager-select" onClick={()=>{setSelectedCanvasItem({key:item.id,kind:"text",label:"Ô văn bản "+(index+1)});setSelectedCanvasItems([]);setActiveTool("text");}} title="Chọn ô văn bản">
+                   <input className="custom-text-manager-search" type="search" value={customTextSearch} onChange={e=>setCustomTextSearch(e.target.value)} placeholder="Tìm theo tên hoặc nội dung ô chữ..." aria-label="Tìm ô văn bản"/>
+                   {customCanvasObjects.filter(item=>item.kind==="text" && ((item.label||"").toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase())||item.content.toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase()))).length===0
+                     ? <p className="custom-text-manager-empty">{customCanvasObjects.some(item=>item.kind==="text")?"Không tìm thấy ô văn bản phù hợp.":"Chưa có ô văn bản riêng. Nhấn “Thêm ô văn bản” để bắt đầu."}</p>
+                     : customCanvasObjects.filter(item=>item.kind==="text" && ((item.label||"").toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase())||item.content.toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase()))).map((item,index)=><div className={"custom-text-manager-item "+(selectedCanvasItem?.key===item.id?"is-selected":"")} key={item.id}>
+                         <button type="button" className="custom-text-manager-select" onClick={()=>{setSelectedCanvasItem({key:item.id,kind:"text",label:item.label||"Ô văn bản "+(index+1)});setSelectedCanvasItems([]);setActiveTool("text");}} title="Chọn ô văn bản">
                            <span className="custom-text-manager-index">{index+1}</span><span className="custom-text-manager-preview">{item.content.trim()||"Ô văn bản trống"}</span>
                          </button>
+                         <input className="custom-text-manager-name" type="text" value={item.label||"Ô văn bản "+(index+1)} aria-label={"Đổi tên ô văn bản "+(index+1)} onFocus={()=>pushCanvasHistory("text-label:"+item.id)} onChange={e=>setCustomCanvasObjects(items=>items.map(object=>object.id===item.id?{...object,label:e.target.value}:object))} />
                          <button type="button" aria-label={"Đưa ô chữ "+(index+1)+" lên trên"} title="Đưa lên trên" onClick={()=>changeCustomTextLayer(item.id,"up")}>↑</button>
                          <button type="button" aria-label={"Đưa ô chữ "+(index+1)+" xuống dưới"} title="Đưa xuống dưới" onClick={()=>changeCustomTextLayer(item.id,"down")}>↓</button>
                          <button type="button" aria-label={"Xóa ô chữ "+(index+1)} title="Xóa ô chữ" onClick={()=>removeCustomTextObject(item.id)}>×</button>
