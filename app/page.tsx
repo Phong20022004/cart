@@ -1213,6 +1213,13 @@ export default function Home() {
                   pushCanvasHistory();
                   setCanvasLocked((old) => ({ ...old, [key]: !old[key] }));
                 }}
+                onMoveLayer={(key, direction) => {
+                  pushCanvasHistory();
+                  setCanvasLayers((old) => ({
+                    ...old,
+                    [key]: Math.max(0, (old[key] || 1) + direction),
+                  }));
+                }}
               />}
               {activeTool === "widgets" && <section className="invitation-widgets-library" aria-label="Tiện ích thiệp cưới">
                 <div className="widget-library-heading"><span>INTERACTIVE WIDGETS</span><h3>Tiện ích</h3><p>Bấm để chèn hoặc kéo thả vào thiệp. Gói Miễn phí: mỗi tiện ích chỉ thêm một lần.</p><b>{insertedWidgets.length}/{INVITATION_WIDGETS.length} tiện ích đã dùng</b></div>
