@@ -2333,6 +2333,18 @@ export default function Home() {
                         </div>
                         <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"#8b7774"}}><span>0 ms</span><span>{timelineDurationMs} ms</span></div>
                       </div>}
+                      {selectedCanvasItem&&(canvasObjectKeyframes[selectedCanvasItem.key]||[]).length>1&&<div style={{display:"grid",gap:6,padding:9,border:"1px solid rgba(166,111,117,.28)",borderRadius:8,background:"#fff"}}>
+                        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><b style={{fontSize:11}}>⌁ BẢN ĐỒ QUỸ ĐẠO CHUYỂN ĐỘNG</b><small style={{color:"#806b69"}}>Bấm vào điểm để tua đến keyframe</small></div>
+                        {(()=>{const frames=[...(canvasObjectKeyframes[selectedCanvasItem.key]||[])].sort((a,b)=>a.time-b.time);const minX=Math.min(...frames.map(frame=>frame.x)),maxX=Math.max(...frames.map(frame=>frame.x)),minY=Math.min(...frames.map(frame=>frame.y)),maxY=Math.max(...frames.map(frame=>frame.y));const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);const points=frames.map(frame=>({frame,x:18+((frame.x-minX)/spanX)*284,y:112-((frame.y-minY)/spanY)*88}));return <svg viewBox="0 0 320 132" role="img" aria-label="Bản đồ đường đi của vật thể qua các keyframe" style={{width:"100%",height:150,border:"1px solid rgba(166,111,117,.16)",borderRadius:7,background:"linear-gradient(#fff,#fff9f8)"}}>
+                          {[0,1,2,3].map(line=><line key={"grid-"+line} x1="12" x2="308" y1={16+line*32} y2={16+line*32} stroke="#eadede" strokeDasharray="3 4"/> )}
+                          <polyline points={points.map(point=>point.x+","+point.y).join(" ")} fill="none" stroke="#a66f75" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          {points.map((point,index)=><g key={point.frame.id} onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(point.frame.time);}} style={{cursor:"pointer"}}>
+                            <circle cx={point.x} cy={point.y} r={timelineElapsed===point.frame.time?7:5} fill={index===0?"#4b8b70":index===points.length-1?"#bd8050":"#a66f75"} stroke="#fff" strokeWidth="2"/>
+                            <text x={point.x} y={Math.max(10,point.y-10)} textAnchor="middle" fontSize="8" fill="#76545a">{index+1}</text>
+                          </g>)}
+                        </svg>})()}
+                        <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"#806b69"}}><span>● Bắt đầu</span><span>● Các điểm trung gian</span><span>● Kết thúc</span></div>
+                      </div>}
                       {selectedCanvasItem&&(canvasObjectKeyframes[selectedCanvasItem.key]||[]).map(frame=><div key={frame.id} style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",fontSize:12}}>
                         <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(frame.time);}}>{frame.time} ms</button>
                         <span>X: {Math.round(frame.x)} · Y: {Math.round(frame.y)} · Xoay: {Math.round(frame.rotation)}° · {frame.width?Math.round(frame.width)+"×"+Math.round(frame.height||0)+" px":"kích thước gốc"}</span>
