@@ -768,8 +768,22 @@ export default function Home() {
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element||!selectedCanvasItem)return;
-    element.querySelectorAll("[data-canvas-resize-handle]").forEach(handle=>handle.remove());
+    document.querySelectorAll("[data-canvas-resize-handle]").forEach(handle=>handle.remove());
     const handles=["left","right","top","bottom","bottom-left"];
+    const nodes:HTMLElement[]=[];
+    const placeHandles=()=>{
+      const rect=element.getBoundingClientRect();
+      nodes.forEach(node=>{
+        const kind=node.dataset.canvasResizeHandle;
+        let left=rect.left+rect.width/2,top=rect.top+rect.height/2;
+        if(kind==="left")left=rect.left;
+        if(kind==="right")left=rect.right;
+        if(kind==="top")top=rect.top;
+        if(kind==="bottom")top=rect.bottom;
+        if(kind==="bottom-left"){left=rect.left;top=rect.bottom;}
+        node.style.position="fixed";node.style.left=left+"px";node.style.top=top+"px";node.style.right="auto";node.style.bottom="auto";
+      });
+    };
     const cleanups:Array<()=>void>=[];
     handles.forEach(handleName=>{
       const handle=document.createElement("span");
@@ -795,15 +809,19 @@ export default function Home() {
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.maxWidth="none";drag.element.style.boxSizing="border-box";drag.element.style.translate=x+"px "+y+"px";
           setCanvasElementSizes(old=>({...old,[drag.key]:{width:Math.round(width),height:Math.round(height)}}));
           if(x!==drag.position.x||y!==drag.position.y)setCanvasPositions(old=>({...old,[drag.key]:{x:Math.round(x),y:Math.round(y)}}));
+          placeHandles();
         };
         const up=()=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);resizeDragRef.current=null;};
         window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
       };
       handle.addEventListener("pointerdown",down);
       cleanups.push(()=>handle.removeEventListener("pointerdown",down));
-      element.appendChild(handle);
+      nodes.push(handle);document.body.appendChild(handle);
     });
-    return ()=>{cleanups.forEach(cleanup=>cleanup());element.querySelectorAll("[data-canvas-resize-handle]").forEach(handle=>handle.remove());};
+    placeHandles();
+    window.addEventListener("scroll",placeHandles,true);
+    window.addEventListener("resize",placeHandles);
+    return ()=>{cleanups.forEach(cleanup=>cleanup());window.removeEventListener("scroll",placeHandles,true);window.removeEventListener("resize",placeHandles);nodes.forEach(node=>node.remove());};
   },[selectedCanvasItem,canvasLocked,canvasPositions,canvasElementSizes]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
