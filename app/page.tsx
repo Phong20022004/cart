@@ -1216,7 +1216,7 @@ export default function Home() {
         animation.currentTime=timelineElapsed;
       });
     });
-  },[timelineElapsed,timelineRunToken,canvasObjectAnimations,previewOpened]);
+  },[timelineElapsed,timelineRunToken,canvasObjectAnimations,canvasObjectAnimationExtras,previewOpened]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
@@ -2123,6 +2123,17 @@ export default function Home() {
                       <span style={{display:"flex",justifyContent:"space-between"}}><b>THANH TUA THỜI GIAN</b><span>Kéo để xem tại bất kỳ thời điểm nào</span></span>
                       <input aria-label="Tua đến thời điểm trong timeline" type="range" min="0" max={timelineDurationMs} step="10" value={Math.min(timelineElapsed,timelineDurationMs)} onChange={event=>setTimelineElapsed(Number(event.target.value))} style={{width:"100%",accentColor:"#a66f75"}}/>
                     </label>
+                    <div style={{display:"flex",alignItems:"center",gap:7,flexWrap:"wrap",marginTop:8,padding:8,border:"1px solid rgba(166,111,117,.25)",borderRadius:8}}>
+                      <b style={{fontSize:11,letterSpacing:".04em"}}>PLAYHEAD</b>
+                      <button type="button" aria-label="Lùi 100 mili giây" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(value=>Math.max(0,value-100));}}>−100 ms</button>
+                      <button type="button" aria-label="Lùi 10 mili giây" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(value=>Math.max(0,value-10));}}>−10 ms</button>
+                      <label style={{display:"flex",alignItems:"center",gap:5,fontSize:12}}>Vị trí (ms)
+                        <input aria-label="Vị trí playhead theo mili giây" type="number" min="0" max={timelineDurationMs} step="10" value={Math.round(timelineElapsed)} onChange={event=>{setTimelinePlaying(false);setTimelineElapsed(Math.max(0,Math.min(timelineDurationMs,Number(event.target.value)||0)));}} style={{width:100}}/>
+                      </label>
+                      <button type="button" aria-label="Tiến 10 mili giây" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(value=>Math.min(timelineDurationMs,value+10));}}>+10 ms</button>
+                      <button type="button" aria-label="Tiến 100 mili giây" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(value=>Math.min(timelineDurationMs,value+100));}}>+100 ms</button>
+                      <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(value=>Math.min(timelineDurationMs,Math.ceil(value/1000)*1000));}}>Đến giây kế tiếp</button>
+                    </div>
                     <div style={{display:"grid",gap:7,marginTop:10,padding:9,border:"1px solid rgba(166,111,117,.25)",borderRadius:9,background:"rgba(166,111,117,.045)"}}>
                       <b style={{fontSize:12}}>SAO CHÉP & ÁP DỤNG HIỆU ỨNG</b>
                       <small>Chọn nhiều vật thể trên thiệp hoặc trong danh sách lớp để áp dụng cùng một cấu hình chuyển động.</small>
