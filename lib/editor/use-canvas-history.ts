@@ -18,6 +18,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   groupBorders?: Record<string,{color:string;width:number;style:"solid"|"dashed"|"dotted";radius:number}>;
   objectBorders?: Record<string,{color:string;width:number;style:"solid"|"dashed"|"dotted";radius:number}>;
   objectShadows?: Record<string,{enabled:boolean;color:string;opacity:number;blur:number;spread:number;offsetX:number;offsetY:number}>;
+  groupShadows?: Record<string,{enabled:boolean;color:string;opacity:number;blur:number;spread:number;offsetX:number;offsetY:number}>;
   shapes: TShape[];
   graphics: TGraphic[];
   blocks: TBlock[];
