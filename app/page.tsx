@@ -545,6 +545,8 @@ export default function Home() {
   const [timelineElapsed,setTimelineElapsed]=useState(0);
   const timelineElapsedRef=useRef(0);
   const [timelineRunToken,setTimelineRunToken]=useState(0);
+  const [timelineZoom,setTimelineZoom]=useState(1);
+  const timelineDragRef=useRef<{key:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
@@ -2106,6 +2108,13 @@ export default function Home() {
                       <span style={{display:"flex",justifyContent:"space-between"}}><b>THANH TUA THỜI GIAN</b><span>Kéo để xem tại bất kỳ thời điểm nào</span></span>
                       <input aria-label="Tua đến thời điểm trong timeline" type="range" min="0" max={timelineDurationMs} step="10" value={Math.min(timelineElapsed,timelineDurationMs)} onChange={event=>setTimelineElapsed(Number(event.target.value))} style={{width:"100%",accentColor:"#a66f75"}}/>
                     </label>
+                    <div style={{display:"flex",alignItems:"center",gap:6,marginTop:10,fontSize:12}}>
+                      <b style={{marginRight:"auto"}}>TỶ LỆ THỜI GIAN</b>
+                      <button type="button" aria-label="Thu nhỏ timeline" disabled={timelineZoom<=0.5} onClick={()=>setTimelineZoom(value=>Math.max(0.5,Number((value/1.25).toFixed(2))))}>−</button>
+                      <span style={{minWidth:42,textAlign:"center"}}>{Math.round(timelineZoom*100)}%</span>
+                      <button type="button" aria-label="Phóng to timeline" disabled={timelineZoom>=4} onClick={()=>setTimelineZoom(value=>Math.min(4,Number((value*1.25).toFixed(2))))}>＋</button>
+                      <button type="button" onClick={()=>setTimelineZoom(1)}>Đặt lại</button>
+                    </div>
                     <div style={{display:"grid",gap:8,marginTop:10}}>
                       {canvasLayerItems.filter(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none").map(item=>({item,animation:canvasObjectAnimations[item.key]})).sort((a,b)=>(a.animation.delay+(a.animation.order-1)*a.animation.stagger)-(b.animation.delay+(b.animation.order-1)*b.animation.stagger)).map(({item,animation})=>{
                         const start=animation.delay+(animation.order-1)*animation.stagger;
@@ -2113,8 +2122,34 @@ export default function Home() {
                         const total=Math.max(1000,...canvasLayerItems.filter(layer=>(canvasObjectAnimations[layer.key]?.type||"none")!=="none").map(layer=>{const value=canvasObjectAnimations[layer.key];return value.delay+(value.order-1)*value.stagger+value.duration*Math.max(1,value.iterations||1);}));
                         return <div key={item.key} draggable onDragStart={event=>{event.dataTransfer.effectAllowed="move";event.dataTransfer.setData("text/plain",item.key);}} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const source=event.dataTransfer.getData("text/plain");if(!source||source===item.key)return;const ordered=canvasLayerItems.filter(layer=>(canvasObjectAnimations[layer.key]?.type||"none")!=="none").sort((a,b)=>{const aa=canvasObjectAnimations[a.key],bb=canvasObjectAnimations[b.key];return (aa.delay+(aa.order-1)*aa.stagger)-(bb.delay+(bb.order-1)*bb.stagger);});const from=ordered.findIndex(layer=>layer.key===source),to=ordered.findIndex(layer=>layer.key===item.key);if(from<0||to<0)return;const moved=[...ordered];const [entry]=moved.splice(from,1);moved.splice(to,0,entry);pushCanvasHistory("animation-timeline-reorder");setCanvasObjectAnimations(old=>{const next={...old};moved.forEach((layer,index)=>{const current=next[layer.key];if(current)next[layer.key]={...current,order:index+1};});return next;});}} onClick={()=>setSelectedCanvasItem(item)} style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(100px,2fr) 72px 76px",gap:7,alignItems:"center",fontSize:12,padding:5,borderRadius:6,cursor:"grab",outline:selectedCanvasItem?.key===item.key?"1px solid #b98283":"1px solid transparent",background:selectedCanvasItem?.key===item.key?"rgba(185,130,131,.08)":"transparent"}}>
                           <span title={item.label} style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.label}</span>
-                          <div style={{height:12,background:"rgba(160,130,110,.12)",borderRadius:20,position:"relative",overflow:"hidden"}}>
-                            <span style={{position:"absolute",left:(start/total*100)+"%",width:Math.max(2,duration/total*100)+"%",top:0,bottom:0,borderRadius:20,background:"linear-gradient(90deg,#c89c83,#9e6b70)"}}/>
+                          <div
+                            onPointerMove={event=>{
+                              const drag=timelineDragRef.current;if(!drag||drag.pointerId!==event.pointerId)return;
+                              const delta=(event.clientX-drag.startX)/Math.max(1,drag.trackWidth)*(timelineDurationMs/timelineZoom);
+                              const nextStart=Math.max(0,Math.min(30000,drag.start+(drag.mode==="move"||drag.mode==="start"?delta:0)));
+                              const nextDuration=Math.max(100,Math.min(10000,drag.duration+(drag.mode==="end"?delta:drag.mode==="start"?-delta:0)));
+                              setCanvasObjectAnimations(old=>({...old,[drag.key]:{...old[drag.key],delay:Math.max(0,nextStart-(old[drag.key].order-1)*old[drag.key].stagger),duration:nextDuration}}));
+                            }}
+                            onPointerUp={event=>{if(timelineDragRef.current?.pointerId===event.pointerId)timelineDragRef.current=null;}}
+                            onPointerCancel={()=>{timelineDragRef.current=null;}}
+                            style={{height:20,background:"rgba(160,130,110,.12)",borderRadius:20,position:"relative",overflow:"hidden",touchAction:"none",cursor:"crosshair"}}
+                          >
+                            <span
+                              onPointerDown={event=>{event.stopPropagation();event.preventDefault();const track=event.currentTarget.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);timelineDragRef.current={key:item.key,mode:"move",pointerId:event.pointerId,startX:event.clientX,start,duration,trackWidth:rect.width};}}
+                              title="Kéo để thay đổi thời điểm bắt đầu"
+                              style={{position:"absolute",left:(start/total*100*timelineZoom)+"%",width:Math.max(2,duration*Math.max(1,animation.iterations||1)/total*100*timelineZoom)+"%",top:3,bottom:3,borderRadius:20,background:"linear-gradient(90deg,#c89c83,#9e6b70)",cursor:"grab",minWidth:8}}
+                            >
+                              <span
+                                onPointerDown={event=>{event.stopPropagation();event.preventDefault();const track=event.currentTarget.parentElement?.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);timelineDragRef.current={key:item.key,mode:"start",pointerId:event.pointerId,startX:event.clientX,start,duration,trackWidth:rect.width};}}
+                                title="Kéo để đổi điểm bắt đầu"
+                                style={{position:"absolute",left:0,top:0,bottom:0,width:8,background:"#704c50",borderRadius:"20px 0 0 20px",cursor:"ew-resize"}}
+                              />
+                              <span
+                                onPointerDown={event=>{event.stopPropagation();event.preventDefault();const track=event.currentTarget.parentElement?.parentElement;const rect=track?.getBoundingClientRect();if(!track||!rect)return;track.setPointerCapture(event.pointerId);timelineDragRef.current={key:item.key,mode:"end",pointerId:event.pointerId,startX:event.clientX,start,duration,trackWidth:rect.width};}}
+                                title="Kéo để thay đổi thời lượng"
+                                style={{position:"absolute",right:0,top:0,bottom:0,width:8,background:"#704c50",borderRadius:"0 20px 20px 0",cursor:"ew-resize"}}
+                              />
+                            </span>
                           </div>
                           <label style={{display:"grid",gap:2}}>Bắt đầu<input aria-label={"Thời điểm bắt đầu "+item.label} type="number" min="0" max="30000" step="100" value={start} onClick={event=>event.stopPropagation()} onFocus={()=>pushCanvasHistory("animation-timeline-time:"+item.key)} onChange={event=>{const target=Math.max(0,Math.min(30000,Number(event.target.value)||0));setCanvasObjectAnimations(old=>({...old,[item.key]:{...old[item.key],delay:Math.max(0,target-(old[item.key].order-1)*old[item.key].stagger)}}));}} style={{width:"100%",minWidth:0}}/></label>
                           <label style={{display:"grid",gap:2}}>Dài<input aria-label={"Thời lượng "+item.label} type="number" min="100" max="10000" step="100" value={duration} onClick={event=>event.stopPropagation()} onFocus={()=>pushCanvasHistory("animation-timeline-duration:"+item.key)} onChange={event=>setCanvasObjectAnimations(old=>({...old,[item.key]:{...old[item.key],duration:Math.max(100,Math.min(10000,Number(event.target.value)||100))}}))} style={{width:"100%",minWidth:0}}/></label>
