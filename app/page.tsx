@@ -564,6 +564,11 @@ export default function Home() {
   const previewScrollRef = useRef<HTMLDivElement>(null);
   const [fontScale, setFontScale] = useState(1);
   const [activeTool, setActiveTool] = useState("text");
+  const [selectedCanvasItem, setSelectedCanvasItem] = useState<{key:string;kind:"text"|"image";label:string}|null>(null);
+  const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
+  const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;element:HTMLElement}|null>(null);
+  const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
+  const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [editorPage, setEditorPage] = useState(1);
   const [editorFontSize, setEditorFontSize] = useState(18);
   const [editorTextColor, setEditorTextColor] = useState("#354b5e");
@@ -696,6 +701,91 @@ export default function Home() {
   }, [selected, previewOpened, weddingMode, layoutMode, graduationLayout]);
 
   const setField = (key: string, value: string) => setValues((old) => ({ ...old, [key]: value }));
+  function selectCanvasElement(element:HTMLElement,key:string,kind:"text"|"image") {
+    selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+    element.classList.add("canvas-item-selected");
+    element.dataset.canvasEditKey=key;
+    selectedCanvasElementRef.current=element;
+    setSelectedCanvasItem({key,kind,label:kind==="image"?"Ảnh · "+key:key});
+    setActiveTool(kind==="image"?"image":"text");
+    if(kind==="image") setCanvasItemWidth(Math.round(element.getBoundingClientRect().width));
+  }
+  function handleCanvasClick(event:React.MouseEvent<HTMLDivElement>) {
+    const target=event.target as HTMLElement;
+    if(target.closest("button,a,input,textarea,select,video,iframe,[contenteditable=true]")) return;
+    const image=target.closest("img") as HTMLImageElement|null;
+    if(image){
+      const src=image.getAttribute("src")||image.src;
+      const match=Object.entries(values).find(([,value])=>typeof value==="string" && value.length>0 && (value===src || value===image.src));
+      if(match) selectCanvasElement(image,match[0],"image");
+      return;
+    }
+    const textElement=target.closest("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote") as HTMLElement|null;
+    if(!textElement || !textElement.textContent?.trim()) return;
+    const content=textElement.innerText.trim();
+    const match=Object.entries(values).find(([,value])=>typeof value==="string" && value.trim().length>0 && value.trim()===content);
+    if(match) selectCanvasElement(textElement,match[0],"text");
+  }
+  function handleCanvasDoubleClick(event:React.MouseEvent<HTMLDivElement>) {
+    const target=event.target as HTMLElement;
+    const editable=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
+    if(!editable || editable.tagName==="IMG" || !selectedCanvasItem || editable.dataset.canvasEditKey!==selectedCanvasItem.key) return;
+    editable.contentEditable="true";
+    editable.focus();
+    const selection=window.getSelection();
+    if(selection){const range=document.createRange();range.selectNodeContents(editable);range.collapse(false);selection.removeAllRanges();selection.addRange(range);}
+  }
+  function handleCanvasInput(event:React.FormEvent<HTMLDivElement>) {
+    const target=event.target as HTMLElement;
+    const key=target.dataset.canvasEditKey;
+    if(key && target.isContentEditable) setField(key,target.innerText);
+  }
+  function handleCanvasBlur(event:React.FocusEvent<HTMLDivElement>) {
+    const target=event.target as HTMLElement;
+    const key=target.dataset.canvasEditKey;
+    if(key && target.isContentEditable){setField(key,target.innerText);target.contentEditable="false";}
+  }
+  function handleCanvasPointerDown(event:React.PointerEvent<HTMLDivElement>) {
+    const target=event.target as HTMLElement;
+    const element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
+    if(!element || !selectedCanvasItem || element.dataset.canvasEditKey!==selectedCanvasItem.key || element.isContentEditable || target.closest("button,a")) return;
+    const position=canvasPositions[selectedCanvasItem.key]||{x:0,y:0};
+    canvasDragRef.current={key:selectedCanvasItem.key,startX:event.clientX,startY:event.clientY,originX:position.x,originY:position.y,element};
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function handleCanvasPointerMove(event:React.PointerEvent<HTMLDivElement>) {
+    const drag=canvasDragRef.current;if(!drag)return;
+    const x=drag.originX+event.clientX-drag.startX,y=drag.originY+event.clientY-drag.startY;
+    drag.element.style.translate=x+"px "+y+"px";
+  }
+  function handleCanvasPointerUp() {
+    const drag=canvasDragRef.current;if(!drag)return;
+    const x=drag.originX+(Number(drag.element.style.translate.split(" ")[0].replace("px",""))||drag.originX)-drag.originX;
+    const y=drag.originY+(Number(drag.element.style.translate.split(" ")[1]?.replace("px",""))||drag.originY)-drag.originY;
+    setCanvasPositions(old=>({...old,[drag.key]:{x,y}}));
+    canvasDragRef.current=null;
+  }
+  useEffect(()=>{
+    const element=selectedCanvasElementRef.current;
+    if(!element || !selectedCanvasItem) return;
+    if(selectedCanvasItem.kind==="text"){
+      if(editorFontSize) element.style.fontSize=editorFontSize+"px";
+      if(editorTextColor) element.style.color=editorTextColor;
+      if(editorFontFamily!=="inherit") element.style.fontFamily=editorFontFamily;
+      element.style.fontWeight=editorFontWeight;
+      element.style.textAlign=textAlign;
+    } else {
+      element.style.width=canvasItemWidth+"px";
+      element.style.maxWidth="none";
+      element.style.height="auto";
+    }
+  },[selectedCanvasItem,editorFontSize,editorTextColor,editorFontFamily,editorFontWeight,textAlign,canvasItemWidth]);
+  useEffect(()=>{
+    if(!selectedCanvasItem)return;
+    const position=canvasPositions[selectedCanvasItem.key];
+    const element=selectedCanvasElementRef.current;
+    if(element && position) element.style.translate=position.x+"px "+position.y+"px";
+  },[canvasPositions,selectedCanvasItem]);
   const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "");
   async function handleImageSelection(key: string, fileList: FileList | null, multiple = false) {
     if (!fileList?.length) return;
@@ -934,7 +1024,7 @@ export default function Home() {
           <div className="editor-body">
             <div className="editor-form"><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa, hình khối & nền",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng"} as Record<string,string>)[activeTool]}</b></div>
               {activeTool === "text" && <>
-                <nav className="editor-page-tabs" aria-label="Chọn trang thiệp">{EDITOR_PAGES.map(page=><button type="button" key={page.number} className={editorPage===page.number?"active":""} onClick={()=>setEditorPage(page.number)}><span>0{page.number}</span><small>{page.label}</small></button>)}</nav><div className="editor-page-heading"><b>MỤC {editorPage} · {EDITOR_PAGES[editorPage-1].label.toUpperCase()}</b><small>Chỉ hiển thị nội dung thuộc nhóm này.</small></div><section className="editor-category-intro"><span>THÔNG TIN CHÍNH CỦA THIỆP</span><p>{EDITOR_COPY[selected.category]?.intro}</p></section>
+                {selectedCanvasItem?.kind==="text" && <div className="canvas-selection-inspector"><b>ĐANG CHỌN CHỮ TRÊN THIỆP</b><span>{selectedCanvasItem.label}</span><label>Nội dung · nhấp đúp vào chữ trên thiệp để sửa tại chỗ</label>{MULTILINE_FIELDS.has(selectedCanvasItem.key)?<textarea rows={3} value={values[selectedCanvasItem.key]??""} onChange={e=>setField(selectedCanvasItem.key,e.target.value)}/>:<input value={values[selectedCanvasItem.key]??""} onChange={e=>setField(selectedCanvasItem.key,e.target.value)}/>}<button type="button" className="secondary-action" onClick={()=>{selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");selectedCanvasElementRef.current=null;setSelectedCanvasItem(null);}}>Bỏ chọn</button></div>}<nav className="editor-page-tabs" aria-label="Chọn trang thiệp">{EDITOR_PAGES.map(page=><button type="button" key={page.number} className={editorPage===page.number?"active":""} onClick={()=>setEditorPage(page.number)}><span>0{page.number}</span><small>{page.label}</small></button>)}</nav><div className="editor-page-heading"><b>MỤC {editorPage} · {EDITOR_PAGES[editorPage-1].label.toUpperCase()}</b><small>Chỉ hiển thị nội dung thuộc nhóm này.</small></div><section className="editor-category-intro"><span>THÔNG TIN CHÍNH CỦA THIỆP</span><p>{EDITOR_COPY[selected.category]?.intro}</p></section>
                 {editorPage===1 && <><label htmlFor="inv-title">{EDITOR_COPY[selected.category]?.title}</label><input id="inv-title" value={values.title ?? ""} onChange={(e) => setField("title", e.target.value)} placeholder={selectedCategory.defaultTitle} />
                 <label htmlFor="inv-host">{EDITOR_COPY[selected.category]?.host}</label><input id="inv-host" value={values.host ?? ""} onChange={(e) => setField("host", e.target.value)} placeholder={selectedCategory.defaultHost} /></>}
                 <section className="editor-fields-group"><h3>NỘI DUNG & THÔNG TIN THEO MẪU</h3><p>Toàn bộ nội dung chữ của mẫu được nhập tại đây. Các trường gia đình, bố mẹ cô dâu/chú rể và nghi lễ vẫn được giữ nguyên.</p>
@@ -945,7 +1035,7 @@ export default function Home() {
                 </section>
               </>}
               {activeTool === "image" && <>
-                <section className="image-design-controls"><nav className="editor-page-tabs" aria-label="Chọn trang thiệp">{EDITOR_PAGES.map(page=><button type="button" key={page.number} className={editorPage===page.number?"active":""} onClick={()=>setEditorPage(page.number)}><span>0{page.number}</span><small>{page.label}</small></button>)}</nav><div className="editor-page-heading"><b>TRANG {editorPage} · {EDITOR_PAGES[editorPage-1].label.toUpperCase()}</b><small>Chỉ hiển thị thông tin và ảnh thuộc trang này.</small></div><div className="image-design-heading"><b>THƯ VIỆN ẢNH & VIDEO</b><small>Chọn ảnh/video từ thiết bị. Mỗi vị trí có thể thay thế độc lập.</small></div>
+                <section className="image-design-controls">{selectedCanvasItem?.kind==="image" && <div className="canvas-selection-inspector"><b>ĐANG CHỌN ẢNH TRÊN THIỆP</b><span>{selectedCanvasItem.label}</span><label className="image-upload-button" htmlFor="replace-selected-canvas-image">▧ Thay ảnh đã chọn</label><input className="image-upload-input" id="replace-selected-canvas-image" type="file" accept="image/*" onChange={e=>{void handleImageSelection(selectedCanvasItem.key,e.currentTarget.files);e.currentTarget.value="";}}/><label>Chiều rộng ảnh · {canvasItemWidth}px</label><input type="range" min="60" max="700" value={canvasItemWidth} onChange={e=>setCanvasItemWidth(Number(e.target.value))}/><button type="button" className="secondary-action" onClick={()=>{selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");selectedCanvasElementRef.current=null;setSelectedCanvasItem(null);}}>Bỏ chọn</button></div>}<nav className="editor-page-tabs" aria-label="Chọn trang thiệp">{EDITOR_PAGES.map(page=><button type="button" key={page.number} className={editorPage===page.number?"active":""} onClick={()=>setEditorPage(page.number)}><span>0{page.number}</span><small>{page.label}</small></button>)}</nav><div className="editor-page-heading"><b>TRANG {editorPage} · {EDITOR_PAGES[editorPage-1].label.toUpperCase()}</b><small>Chỉ hiển thị thông tin và ảnh thuộc trang này.</small></div><div className="image-design-heading"><b>THƯ VIỆN ẢNH & VIDEO</b><small>Chọn ảnh/video từ thiết bị. Mỗi vị trí có thể thay thế độc lập.</small></div>
                   {extras.filter(field=>!(selected.category === "wedding" && /^extraPhoto(?:2|3|9|10)$/.test(field.key)) && (field.key === "coverPhoto" || field.key === "photo" || field.key.startsWith("extraPhoto") || field.key === "thumbnail" || /Qr/i.test(field.key)) && getEditorPageForField(field.key,selected.category)===editorPage).map(field=><div className="field image-library-slot" key={field.key}><label htmlFor={"upload-extra-"+field.key}>{selected.category === "wedding" && field.key.startsWith("extraPhoto") ? ({ extraPhoto1: "Ảnh phụ 1 · Trang 3", extraPhoto2: "Ảnh phụ 2 · Trang 4 · Cô dâu", extraPhoto3: "Ảnh phụ 3 · Trang 4 · Chú rể", extraPhoto4: "Ảnh phụ 4 · Trang 5 · Ảnh phía trên", extraPhoto5: "Ảnh phụ 5 · Trang 5 · Ảnh phía dưới", extraPhoto6: "Ảnh phụ 6 · Trang 6", extraPhoto7: "Ảnh phụ 7 · Trang 6", extraPhoto8: "Ảnh phụ 8 · Trang 7 · Ảnh nền", extraPhoto9: "Ảnh phụ 9 · Cận mặt cô dâu · Hộp quà", extraPhoto10: "Ảnh phụ 10 · Cận mặt chú rể · Hộp quà" } as Record<string, string>)[field.key] || field.label : field.label}</label>{field.key.startsWith("extraPhoto") && values[field.key] && <img src={values[field.key]} alt={field.label} className="image-slot-preview" style={{width:"100%",maxHeight:150,objectFit:"cover",borderRadius:12,margin:"8px 0"}}/>}{!field.key.startsWith("extraPhoto") && <input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/>}<div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-extra-"+field.key}>▧ {field.key.startsWith("extraPhoto") ? "Thay ảnh này từ thiết bị" : "Chọn ảnh từ thiết bị"}</label><input className="image-upload-input" id={"upload-extra-"+field.key} type="file" accept="image/*" onChange={e=>{void handleImageSelection(field.key,e.currentTarget.files);e.currentTarget.value="";}}/><small>JPG, PNG, WebP · tối đa 8 MB · ảnh được thay đúng vị trí này</small></div></div>)}
                   {selectedCategory.fields.filter(field=>/^(gallery|brideQr|groomQr)$/i.test(field.key) && getEditorPageForField(field.key,selected.category)===editorPage).map(field=><div className="field image-library-slot" key={field.key}><label htmlFor={"field-"+field.key}>{field.label}</label><input id={"field-"+field.key} placeholder={field.placeholder} value={values[field.key] ?? ""} onChange={e=>setField(field.key,e.target.value)}/>{values[field.key]&&!field.key.toLowerCase().includes("gallery")&&<img src={values[field.key]} alt={field.label} className="image-slot-preview" style={{width:"100%",maxHeight:150,objectFit:"cover",borderRadius:12,margin:"8px 0"}}/>}<div className="image-upload-control"><label className="image-upload-button" htmlFor={"upload-extra-"+field.key}>▧ Chọn ảnh từ thiết bị</label><input className="image-upload-input" id={"upload-extra-"+field.key} type="file" accept="image/*" multiple={field.key==="gallery"} onChange={e=>{void handleImageSelection(field.key,e.currentTarget.files,field.key==="gallery");e.currentTarget.value="";}}/><small>JPG, PNG, WebP · tối đa 8 MB mỗi ảnh</small></div></div>)}
                   {editorPage===6 && <div className="field"><label htmlFor="field-video">Video giới thiệu</label><input id="field-video" placeholder="Chọn video từ thiết bị" value={values.video ?? ""} onChange={e=>setField("video",e.target.value)}/><div className="image-upload-control"><label className="image-upload-button" htmlFor="upload-extra-video">▶ Chọn video từ thư viện</label><input className="image-upload-input" id="upload-extra-video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" onChange={e=>{void handleVideoSelection("video",e.currentTarget.files);e.currentTarget.value="";}}/><small>MP4, WebM, MOV, M4V · tối đa 40 MB</small>{values.video && <small>✓ Đã chọn video</small>}</div></div>}
@@ -1079,7 +1169,7 @@ export default function Home() {
                   });
                 })()}
               </div>
-              <div className={"preview-card design design-" + (selected.category === "event" ? selected.style % 60 : selected.category === "anniversary" ? selected.style % 132 : selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + (selected.style % 48) + " graduation-layout-" + graduationLayout : "") + " presentation-" + weddingMode + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") + "" : "") + (selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "anniversary" ? " anniversary-skin-a" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "congratulations" ? " congratulations-skin-c" + String(selected.style + (selected.style >= 24 ? 13 : 1)).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "") + " scroll-reveal-auto" + " image-frame-" + imageFrameStyle + " image-tilt-" + imageTilt + " image-arrangement-" + imageArrangement + " shape-" + editorShape} style={{ "--paper": editorBackground, "--editor-font-size": editorFontSize + "px", "--editor-text-color": editorTextColor, "--editor-font-family": editorFontFamily, "--editor-display-font": editorDisplayFont, "--editor-font-weight": editorFontWeight, "--editor-background": editorBackground, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, "--image-shift-x": imageOffsetX + "px", "--image-shift-y": imageOffsetY + "px", ...Object.fromEntries(Object.entries(invitationTextStyles).flatMap(([key,style])=>[[`--text-${key}-font-family`,style.fontFamily],[`--text-${key}-color`,style.color],[`--text-${key}-size`,style.fontSize+"px"],[`--text-${key}-weight`,style.fontWeight],[`--text-${key}-align`,style.textAlign]])), textAlign } as CSSVars}><div className="editor-decoration-overlay" aria-hidden="true">{editorDecoration}</div><button type="button" className={"preview-autoscroll-control "+(autoScroll?"is-playing":"")} aria-label={autoScroll?"Tạm dừng tự động cuộn":"Bắt đầu tự động cuộn"} onClick={()=>{setWeddingMode("vertical");setAutoScroll(v=>!v);}}>{autoScroll?"Ⅱ":"▶"} <span>{autoScroll?"Tạm dừng":"Tự động lướt"}</span></button>
+              <div onClick={handleCanvasClick} onDoubleClick={handleCanvasDoubleClick} onInput={handleCanvasInput} onBlur={handleCanvasBlur} onPointerDown={handleCanvasPointerDown} onPointerMove={handleCanvasPointerMove} onPointerUp={handleCanvasPointerUp} onPointerCancel={handleCanvasPointerUp} className={"preview-card design design-" + (selected.category === "event" ? selected.style % 60 : selected.category === "anniversary" ? selected.style % 132 : selected.style % 36) + " layout-" + layoutMode + " category-preview-" + selected.category + (selected.category === "graduation" ? " graduation-style-" + (selected.style % 48) + " graduation-layout-" + graduationLayout : "") + " presentation-" + weddingMode + (selected.category === "wedding" ? " wedding-" + weddingMode + " wedding-skin-w" + String(selected.style + 1).padStart(2,"0") + "" : "") + (selected.category === "birthday" ? " birthday-skin-b" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "anniversary" ? " anniversary-skin-a" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "event" ? " event-skin-e" + String(selected.style + 1).padStart(2,"0") : "") + (selected.category === "congratulations" ? " congratulations-skin-c" + String(selected.style + (selected.style >= 24 ? 13 : 1)).padStart(2,"0") : "") + (selected.category === "graduation" ? " graduation-skin-" + (selected.style % 8) : "") + (previewOpened ? " is-opened" : "") + " scroll-reveal-auto" + " image-frame-" + imageFrameStyle + " image-tilt-" + imageTilt + " image-arrangement-" + imageArrangement + " shape-" + editorShape} style={{ "--paper": editorBackground, "--editor-font-size": editorFontSize + "px", "--editor-text-color": editorTextColor, "--editor-font-family": editorFontFamily, "--editor-display-font": editorDisplayFont, "--editor-font-weight": editorFontWeight, "--editor-background": editorBackground, "--ink": palettes[selected.style % palettes.length][1], "--category-accent": palettes[selected.style % palettes.length][1], "--font-scale": fontScale, "--image-shift-x": imageOffsetX + "px", "--image-shift-y": imageOffsetY + "px", ...Object.fromEntries(Object.entries(invitationTextStyles).flatMap(([key,style])=>[[`--text-${key}-font-family`,style.fontFamily],[`--text-${key}-color`,style.color],[`--text-${key}-size`,style.fontSize+"px"],[`--text-${key}-weight`,style.fontWeight],[`--text-${key}-align`,style.textAlign]])), textAlign } as CSSVars}><div className="editor-decoration-overlay" aria-hidden="true">{editorDecoration}</div><button type="button" className={"preview-autoscroll-control "+(autoScroll?"is-playing":"")} aria-label={autoScroll?"Tạm dừng tự động cuộn":"Bắt đầu tự động cuộn"} onClick={()=>{setWeddingMode("vertical");setAutoScroll(v=>!v);}}>{autoScroll?"Ⅱ":"▶"} <span>{autoScroll?"Tạm dừng":"Tự động lướt"}</span></button>
                   <div className={"cover-face " + (selected.category === "wedding" ? "wedding-cover" : "")}>
                     <div className="universal-cover-backdrop" style={{backgroundImage:"linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.78)),url("+(values.coverPhoto||values.photo||"")+")"}} aria-hidden="true"/>
                     {selected.category === "graduation" ? <>
