@@ -14,6 +14,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   groupNames: Record<string,string>;
   layerNames: Record<string,string>;
   groupScales: Record<string,number>;
+  groupOpacities: Record<string,number>;
   shapes: TShape[];
   graphics: TGraphic[];
   blocks: TBlock[];
