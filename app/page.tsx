@@ -2084,6 +2084,27 @@ export default function Home() {
     if (!selected) return;
     window.print();
   }
+  
+  async function shareInvitationPreview() {
+    if (!selected) return;
+    const shareUrl = window.location.href.split("#")[0] + "#preview";
+    const title = designName.trim() || selected.name;
+    try {
+      await persistCurrentDraft(true);
+      if (navigator.share) {
+        await navigator.share({ title: title + " · CART", text: "Xem bản xem trước thiệp: " + title, url: shareUrl });
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        alert("Đã sao chép đường dẫn phiên CART hiện tại. Lưu ý: đây chưa phải đường dẫn thiệp công khai; bản nháp vẫn lưu trên trình duyệt này.");
+      } else {
+        window.prompt("Sao chép đường dẫn phiên CART hiện tại (chưa phải link công khai):", shareUrl);
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      alert("Không thể chia sẻ lúc này. Bạn có thể dùng In / Lưu bản xem trước để xuất PDF.");
+    }
+  }
+
 
   async function handleSaveDraft() {
     try { await persistCurrentDraft(true); } catch { /* Keep the editor open so the user can retry. */ }
@@ -3026,7 +3047,11 @@ export default function Home() {
               <div className="security-toggle"><div><b>Bảo vệ thiệp bằng mật mã</b><p>Khách cần nhập mật mã mới xem được thiệp.</p></div><input aria-label="Bật bảo vệ mật mã" type="checkbox" checked={passwordEnabled} onChange={(e) => setPasswordEnabled(e.target.checked)} /></div>
               {passwordEnabled && <><label htmlFor="inv-password">Mật mã (số hoặc chữ/ký tự)</label><input id="inv-password" type="password" autoComplete="new-password" placeholder="Nhập mật mã" value={password} onChange={(e) => setPassword(e.target.value)} /><label htmlFor="inv-hint">Gợi ý mật mã (không bắt buộc)</label><input id="inv-hint" placeholder="Ví dụ: ngày kỷ niệm của chúng tôi" value={hint} onChange={(e) => setHint(e.target.value)} /><p className="security-note">Mật mã và gợi ý này là cấu hình chung của sự kiện, áp dụng giống nhau cho toàn bộ khách trong bảng. Lưu ý: hiện mới lưu cấu hình ở bản nháp trên trình duyệt; cần backend để xác thực mật mã khi khách mở thiệp trên thiết bị khác.</p></>}
               </>}
-              <button className="primary full" onClick={() => window.print()}>In / Lưu bản xem trước</button>
+              <div className="publish-preview-actions">
+                <button className="primary full" onClick={shareInvitationPreview}>↗ Lưu bản nháp & chia sẻ phiên xem trước</button>
+                <button className="primary full" onClick={exportInvitationPdf}>↓ In / Lưu thiệp thành PDF</button>
+              </div>
+              <p className="security-note">Chia sẻ hiện gửi đường dẫn phiên CART đang mở, không phải URL thiệp công khai. Bản nháp vẫn được lưu cục bộ trên trình duyệt; người nhận dùng thiết bị khác chưa thể mở đúng thiết kế. Muốn xuất bản công khai và tạo link riêng cho từng khách cần backend.</p>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
             <div className="preview-column">
