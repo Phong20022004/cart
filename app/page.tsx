@@ -812,7 +812,7 @@ export default function Home() {
     setDraftSaveStatus("pending");
     const timeout=window.setTimeout(()=>{
       setDraftSaveStatus("saving");
-      draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(async()=>{await saveDraftVersion(draftKey(selected.id),draftSnapshot);await writeDraft(draftKey(selected.id),draftSnapshot);});
+      draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(async()=>{const key=draftKey(selected.id);await writeDraft(key,draftSnapshot);try{await saveDraftVersion(key,draftSnapshot);}catch(error){console.warn("Không thể tạo phiên bản khôi phục; bản nháp chính đã được lưu.",error);}});
       void draftWriteQueueRef.current.then(()=>{
         if(!cancelled)setDraftSaveStatus("saved");
       }).catch(()=>{
@@ -896,7 +896,7 @@ export default function Home() {
     if (!selected || draftHydratedFor!==selected.id) return;
     setDraftSaveStatus("saving");
     const key=draftKey(selected.id);
-    draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(async()=>{await saveDraftVersion(key,draftSnapshot);await writeDraft(key,draftSnapshot);});
+    draftWriteQueueRef.current=draftWriteQueueRef.current.catch(()=>{}).then(async()=>{await writeDraft(key,draftSnapshot);try{await saveDraftVersion(key,draftSnapshot);}catch(error){console.warn("Bản nháp đã lưu nhưng không tạo được phiên bản khôi phục.",error);}});
     try {
       await draftWriteQueueRef.current;
       setDraftSaveStatus("saved");
