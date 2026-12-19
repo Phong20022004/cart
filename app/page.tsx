@@ -757,7 +757,8 @@ export default function Home() {
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem)return;
     element.style.rotate=(canvasRotations[selectedCanvasItem.key]||0)+"deg";
-    element.style.position="relative";
+    // Keep inserted decorations absolutely positioned so canvas coordinates remain effective.
+    if(!element.hasAttribute("data-canvas-graphic")&&!element.hasAttribute("data-canvas-shape")) element.style.position="relative";
     element.style.zIndex=String(canvasLayers[selectedCanvasItem.key]||1);
   },[canvasRotations,canvasLayers,selectedCanvasItem]);
   const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "");
