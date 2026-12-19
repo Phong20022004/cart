@@ -1208,6 +1208,29 @@ export default function Home() {
     setSelectedCanvasItem({key:id,kind:"text",label:"Ô văn bản mới"});
     setActiveTool("text");
   };
+  const duplicateCustomTextObject=()=>{
+    const key=selectedCanvasItem?.key;
+    if(!key?.startsWith("custom-text-"))return;
+    const source=customCanvasObjects.find(item=>item.id===key&&item.kind==="text");
+    if(!source)return;
+    const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+    pushCanvasHistory();
+    setCustomCanvasObjects(items=>[...items,{...source,id,content:source.content}]);
+    setCanvasElementSizes(current=>({...current,[id]:{...(current[key]||{width:280,height:80})}}));
+    setCanvasTextStyles(current=>({...current,...(current[key]?{[id]:{...current[key]}}:{})}));
+    setCanvasPositions(current=>({...current,[id]:{x:(current[key]?.x||0)+24,y:(current[key]?.y||0)+24}}));
+    setCanvasRotations(current=>({...current,[id]:current[key]||0}));
+    setCanvasLayers(current=>({...current,[id]:current[key]||3}));
+    setSelectedCanvasItem({key:id,kind:"text",label:"Bản sao ô văn bản"});
+    setSelectedCanvasItems([]);
+    setActiveTool("text");
+  };
+  const toggleSelectedTextLock=()=>{
+    const key=selectedCanvasItem?.key;
+    if(!key?.startsWith("custom-text-"))return;
+    pushCanvasHistory();
+    setCanvasLocked(current=>({...current,[key]:!current[key]}));
+  };
   const addCustomImageObject=async(fileList:FileList|null)=>{
     const file=fileList?.[0];if(!file)return;
     if(!file.type.startsWith("image/")){alert("Vui lòng chọn tệp hình ảnh.");return;}
@@ -1773,6 +1796,10 @@ export default function Home() {
               {activeTool === "text" && <><section className="image-design-controls"><b>THÊM CHI TIẾT</b><button type="button" className="secondary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
                <section className="image-design-controls canvas-text-format-panel">
                  <b>ĐỊNH DẠNG CHỮ</b>
+                 {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="text-format-toggle-row">
+                   <button type="button" onClick={duplicateCustomTextObject}>＋ Nhân bản ô chữ</button>
+                   <button type="button" onClick={toggleSelectedTextLock}>{canvasLocked[selectedCanvasItem.key]?"Mở khóa ô chữ":"Khóa ô chữ"}</button>
+                 </div>}
                  {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="canvas-text-size-row">
                    <label htmlFor="custom-text-width">Chiều rộng khung chữ · {canvasElementSizes[selectedCanvasItem.key]?.width||280}px</label>
                    <input id="custom-text-width" type="number" min="40" max="1600" step="10" value={canvasElementSizes[selectedCanvasItem.key]?.width||280} onFocus={()=>pushCanvasHistory("text-width:"+selectedCanvasItem.key)} onChange={e=>{const width=Math.max(40,Math.min(1600,Number(e.target.value)||40));setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width,height:old[selectedCanvasItem.key]?.height||80}}));}}/>
