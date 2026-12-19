@@ -943,6 +943,79 @@ export default function Home() {
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element||!selectedCanvasItem)return;
+    if(selectedCanvasItems.length>1){
+      const card=previewScrollRef.current?.querySelector(".preview-card");
+      if(!card)return;
+      const entries=selectedCanvasItems.map(item=>({item,node:Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")).find(node=>node.dataset.canvasEditKey===item.key)})).filter((entry):entry is {item:typeof selectedCanvasItems[number];node:HTMLElement}=>Boolean(entry.node));
+      if(entries.length<2)return;
+      const frame=document.createElement("div");
+      frame.dataset.canvasSelectionFrame="true";
+      frame.className="canvas-selection-frame canvas-group-selection-frame";
+      document.body.appendChild(frame);
+      const handles:HTMLElement[]=[];
+      const corners=["top-left","top-right","bottom-left","bottom-right"];
+      const getBounds=()=>{
+        const rects=entries.map(entry=>entry.node.getBoundingClientRect());
+        return {left:Math.min(...rects.map(rect=>rect.left)),top:Math.min(...rects.map(rect=>rect.top)),right:Math.max(...rects.map(rect=>rect.right)),bottom:Math.max(...rects.map(rect=>rect.bottom))};
+      };
+      const place=()=>{
+        const bounds=getBounds();
+        frame.style.left=bounds.left+"px";frame.style.top=bounds.top+"px";frame.style.width=(bounds.right-bounds.left)+"px";frame.style.height=(bounds.bottom-bounds.top)+"px";
+        handles.forEach(handle=>{
+          const corner=handle.dataset.groupResizeHandle||"";
+          handle.style.left=(corner.endsWith("left")?bounds.left:bounds.right)+"px";
+          handle.style.top=(corner.startsWith("top")?bounds.top:bounds.bottom)+"px";
+        });
+      };
+      corners.forEach(corner=>{
+        const handle=document.createElement("span");
+        handle.dataset.groupResizeHandle=corner;
+        handle.className="canvas-group-resize-handle canvas-group-resize-"+corner;
+        handle.title="Kéo để thay đổi kích thước cả nhóm";
+        const down=(event:globalThis.PointerEvent)=>{
+          event.preventDefault();event.stopPropagation();
+          if(entries.some(({item})=>canvasLocked[item.key]))return;
+          const bounds=getBounds(),width=Math.max(1,bounds.right-bounds.left),height=Math.max(1,bounds.bottom-bounds.top);
+          const centerX=(bounds.left+bounds.right)/2,centerY=(bounds.top+bounds.bottom)/2;
+          const bases=entries.map(({item,node})=>({item,node,rect:node.getBoundingClientRect(),position:canvasPositions[item.key]||{x:0,y:0},scale:canvasGroupScales[item.key]||1}));
+          pushCanvasHistory();
+          const move=(moveEvent:globalThis.PointerEvent)=>{
+            const dx=moveEvent.clientX-event.clientX,dy=moveEvent.clientY-event.clientY;
+            const sx=corner.endsWith("left")?-1:1,sy=corner.startsWith("top")?-1:1;
+            const factor=Math.max(.2,Math.min(4,1+Math.max(sx*dx/width,sy*dy/height)));
+            bases.forEach(base=>{
+              const itemCenterX=base.rect.left+base.rect.width/2,itemCenterY=base.rect.top+base.rect.height/2;
+              const x=base.position.x+(itemCenterX-centerX)*(factor-1);
+              const y=base.position.y+(itemCenterY-centerY)*(factor-1);
+              base.node.style.scale=String(base.scale*factor);
+              base.node.style.translate=x+"px "+y+"px";
+            });
+            place();
+          };
+          const up=()=>{
+            window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+            const dx=window.event instanceof PointerEvent?0:0;
+            void dx;
+            const latest=getBounds();
+            const currentWidth=Math.max(1,latest.right-latest.left),currentHeight=Math.max(1,latest.bottom-latest.top);
+            const factor=Math.max(.2,Math.min(4,Math.min(currentWidth/width,currentHeight/height)));
+            setCanvasGroupScales(current=>({...current,...Object.fromEntries(bases.map(base=>[base.item.key,Math.max(.2,Math.min(4,base.scale*factor))]))}));
+            setCanvasPositions(current=>({...current,...Object.fromEntries(bases.map(base=>{
+              const rect=base.node.getBoundingClientRect(),itemCenterX=rect.left+rect.width/2,itemCenterY=rect.top+rect.height/2;
+              return [base.item.key,{x:Math.round(base.position.x+(itemCenterX-(base.rect.left+base.rect.width/2))-(base.rect.left+base.rect.width/2-centerX)*(factor-1)),y:Math.round(base.position.y+(itemCenterY-(base.rect.top+base.rect.height/2))-(base.rect.top+base.rect.height/2-centerY)*(factor-1))}];
+            }))}));
+          };
+          window.addEventListener("pointermove",move);window.addEventListener("pointerup",up,{once:true});window.addEventListener("pointercancel",up,{once:true});
+        };
+        handle.addEventListener("pointerdown",down);handles.push(handle);frame.appendChild(handle);
+      });
+      place();
+      window.addEventListener("scroll",place,true);window.addEventListener("resize",place);
+      return ()=>{
+        handles.forEach(handle=>handle.removeEventListener("pointerdown",()=>{}));
+        window.removeEventListener("scroll",place,true);window.removeEventListener("resize",place);frame.remove();
+      };
+    }
     document.querySelectorAll("[data-canvas-resize-handle],[data-canvas-selection-frame]").forEach(handle=>handle.remove());
     const frame=document.createElement("div");
     frame.dataset.canvasSelectionFrame="true";
@@ -1007,7 +1080,7 @@ export default function Home() {
     removeButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();deleteSelectedCanvasObject(selectedCanvasItem.key,selectedCanvasItem.kind);});
     frame.appendChild(removeButton);
     return ()=>{cleanups.forEach(cleanup=>cleanup());window.removeEventListener("scroll",placeHandles,true);window.removeEventListener("resize",placeHandles);frame.remove();};
-  },[selectedCanvasItem,canvasLocked,canvasPositions,canvasElementSizes]);
+  },[selectedCanvasItem,selectedCanvasItems,canvasLocked,canvasPositions,canvasElementSizes,canvasGroupScales]);
   useEffect(()=>{
     const card=previewScrollRef.current?.querySelector(".preview-card");
     if(!card)return;
