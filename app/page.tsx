@@ -544,6 +544,7 @@ export default function Home() {
   const [timelinePlaying,setTimelinePlaying]=useState(false);
   const [timelineElapsed,setTimelineElapsed]=useState(0);
   const [timelineRunToken,setTimelineRunToken]=useState(0);
+  const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -1188,14 +1189,22 @@ export default function Home() {
   },[canvasObjectAnimations,previewOpened,timelineRunToken]);
   useEffect(()=>{
     if(!timelinePlaying)return;
-    const timer=window.setInterval(()=>setTimelineElapsed(value=>value+50),50);
+    const timer=window.setInterval(()=>setTimelineElapsed(value=>{
+      const next=Math.min(timelineDurationMs,value+50);
+      if(next>=timelineDurationMs){window.clearInterval(timer);setTimelinePlaying(false);}
+      return next;
+    }),50);
     return ()=>window.clearInterval(timer);
-  },[timelinePlaying]);
+  },[timelinePlaying,timelineDurationMs]);
   useEffect(()=>{
     document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{
-      if(node.style.animationName&&node.style.animationName!=="none")node.style.animationPlayState=timelinePlaying?"running":"paused";
+      if(!node.style.animationName||node.style.animationName==="none")return;
+      node.getAnimations().forEach(animation=>{
+        animation.pause();
+        animation.currentTime=timelineElapsed;
+      });
     });
-  },[timelinePlaying,timelineRunToken]);
+  },[timelineElapsed,timelineRunToken,canvasObjectAnimations,previewOpened]);
   useEffect(()=>{
     const element=selectedCanvasElementRef.current;
     if(!element || !selectedCanvasItem) return;
@@ -2085,19 +2094,20 @@ export default function Home() {
                     <b>TIMELINE · TRÌNH TỰ XUẤT HIỆN</b>
                     <small>Các thanh được sắp xếp theo thời điểm bắt đầu dự kiến. Chọn vật thể trong danh sách lớp để chỉnh thông số.</small>
                     <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",marginTop:8}}>
-                      <button type="button" onClick={()=>{
-                        setTimelineElapsed(0);setTimelinePlaying(true);setTimelineRunToken(value=>value+1);
-                        window.setTimeout(()=>{document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(node=>{if(node.style.animationName&&node.style.animationName!=="none")node.style.animationPlayState="running";});},0);
-                      }}>▶ Phát lại</button>
-                      <button type="button" onClick={()=>setTimelinePlaying(value=>!value)}>{timelinePlaying?"Ⅱ Tạm dừng":"▶ Tiếp tục"}</button>
+                      <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(0);setTimelineRunToken(value=>value+1);setTimelinePlaying(true);}}>▶ Phát lại</button>
+                      <button type="button" disabled={timelineElapsed>=timelineDurationMs&&!timelinePlaying} onClick={()=>setTimelinePlaying(value=>!value)}>{timelinePlaying?"Ⅱ Tạm dừng":"▶ Tiếp tục"}</button>
                       <button type="button" onClick={()=>{setTimelinePlaying(false);setTimelineElapsed(0);setTimelineRunToken(value=>value+1);}}>↺ Đặt lại</button>
-                      <span style={{fontSize:12,fontVariantNumeric:"tabular-nums"}}>{(timelineElapsed/1000).toFixed(2)} giây</span>
+                      <span style={{fontSize:12,fontVariantNumeric:"tabular-nums"}}>{(timelineElapsed/1000).toFixed(2)} / {(timelineDurationMs/1000).toFixed(2)} giây</span>
                     </div>
+                    <label style={{display:"grid",gap:5,marginTop:10,fontSize:12}}>
+                      <span style={{display:"flex",justifyContent:"space-between"}}><b>THANH TUA THỜI GIAN</b><span>Kéo để xem tại bất kỳ thời điểm nào</span></span>
+                      <input aria-label="Tua đến thời điểm trong timeline" type="range" min="0" max={timelineDurationMs} step="10" value={Math.min(timelineElapsed,timelineDurationMs)} onChange={event=>setTimelineElapsed(Number(event.target.value))} style={{width:"100%",accentColor:"#a66f75"}}/>
+                    </label>
                     <div style={{display:"grid",gap:8,marginTop:10}}>
                       {canvasLayerItems.filter(item=>(canvasObjectAnimations[item.key]?.type||"none")!=="none").map(item=>({item,animation:canvasObjectAnimations[item.key]})).sort((a,b)=>(a.animation.delay+(a.animation.order-1)*a.animation.stagger)-(b.animation.delay+(b.animation.order-1)*b.animation.stagger)).map(({item,animation})=>{
                         const start=animation.delay+(animation.order-1)*animation.stagger;
                         const duration=Math.max(100,animation.duration||700);
-                        const total=Math.max(1000,...canvasLayerItems.filter(layer=>(canvasObjectAnimations[layer.key]?.type||"none")!=="none").map(layer=>{const value=canvasObjectAnimations[layer.key];return value.delay+(value.order-1)*value.stagger+value.duration;}));
+                        const total=Math.max(1000,...canvasLayerItems.filter(layer=>(canvasObjectAnimations[layer.key]?.type||"none")!=="none").map(layer=>{const value=canvasObjectAnimations[layer.key];return value.delay+(value.order-1)*value.stagger+value.duration*Math.max(1,value.iterations||1);}));
                         return <div key={item.key} draggable onDragStart={event=>{event.dataTransfer.effectAllowed="move";event.dataTransfer.setData("text/plain",item.key);}} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();const source=event.dataTransfer.getData("text/plain");if(!source||source===item.key)return;const ordered=canvasLayerItems.filter(layer=>(canvasObjectAnimations[layer.key]?.type||"none")!=="none").sort((a,b)=>{const aa=canvasObjectAnimations[a.key],bb=canvasObjectAnimations[b.key];return (aa.delay+(aa.order-1)*aa.stagger)-(bb.delay+(bb.order-1)*bb.stagger);});const from=ordered.findIndex(layer=>layer.key===source),to=ordered.findIndex(layer=>layer.key===item.key);if(from<0||to<0)return;const moved=[...ordered];const [entry]=moved.splice(from,1);moved.splice(to,0,entry);pushCanvasHistory("animation-timeline-reorder");setCanvasObjectAnimations(old=>{const next={...old};moved.forEach((layer,index)=>{const current=next[layer.key];if(current)next[layer.key]={...current,order:index+1};});return next;});}} onClick={()=>setSelectedCanvasItem(item)} style={{display:"grid",gridTemplateColumns:"minmax(90px,1fr) minmax(100px,2fr) 72px 76px",gap:7,alignItems:"center",fontSize:12,padding:5,borderRadius:6,cursor:"grab",outline:selectedCanvasItem?.key===item.key?"1px solid #b98283":"1px solid transparent",background:selectedCanvasItem?.key===item.key?"rgba(185,130,131,.08)":"transparent"}}>
                           <span title={item.label} style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.label}</span>
                           <div style={{height:12,background:"rgba(160,130,110,.12)",borderRadius:20,position:"relative",overflow:"hidden"}}>
