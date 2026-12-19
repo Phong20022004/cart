@@ -10,6 +10,7 @@ export type CanvasHistorySnapshot<TShape, TGraphic, TBlock = never, TWidget = ne
   layers: Record<string, number>;
   hidden: Record<string, boolean>;
   locked: Record<string, boolean>;
+  groups: Record<string,string>;
   shapes: TShape[];
   graphics: TGraphic[];
   blocks: TBlock[];
