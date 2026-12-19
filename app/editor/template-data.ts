@@ -319,7 +319,7 @@ export const demoByCategory: Partial<Record<CategoryId, Record<string, string>>>
   }
 };
 
-const palettes: [string, string][] = [
+export const palettes: [string, string][] = [
   ["#f3e9dc", "#a17b55"], ["#f5e5e8", "#a45d70"], ["#e6edf0", "#5e7887"],
   ["#f3edcf", "#9b8745"], ["#e6eee3", "#63816a"], ["#eee6f4", "#80628e"],
   ["#f4e3d1", "#ad7046"], ["#e2e8f6", "#6277a7"], ["#f1e4e0", "#986d62"],
