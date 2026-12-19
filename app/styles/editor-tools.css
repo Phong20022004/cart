@@ -838,3 +838,8 @@
 .canvas-layer-group[draggable="true"]{cursor:grab}
 .canvas-layer-group.is-dragging{opacity:.55;border-style:dashed}
 .canvas-layer-group[draggable="true"]:hover{border-color:#c8a58b}
+
+
+/* Whole-group stacking controls */
+.canvas-layer-group-order{width:25px;height:25px;padding:0;border:1px solid #eadbd0;border-radius:6px;background:#fff;color:#85634f;font-size:12px;cursor:pointer}
+.canvas-layer-group-order:hover{background:#f6ebe3;border-color:#d8bda8}
