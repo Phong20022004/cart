@@ -1193,6 +1193,7 @@ export default function Home() {
     const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
     pushCanvasHistory();
     setCustomCanvasObjects(items=>[...items,{id,kind:"text",content:"Nhập nội dung văn bản"}]);
+    setCanvasTextStyles(current=>({...current,[id]:{fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:1}}));
     setSelectedCanvasItem({key:id,kind:"text",label:"Ô văn bản mới"});
     setActiveTool("text");
   };
