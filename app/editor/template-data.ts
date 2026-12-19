@@ -19,17 +19,6 @@ export type Template = {
   style: number; palette: string; featured: boolean; premium: boolean; weddingMode?: WeddingMode;
 };
 
-const GROOM_NAME_SUGGESTIONS = [
-  "Hoài Nam", "Đức Anh", "Quốc Bảo", "Thanh Tùng", "Bảo Huy",
-  "Văn Dũng", "Minh Quân", "Gia Hưng", "Tuấn Kiệt", "Nhật Minh",
-] as const;
-
-const BRIDE_NAME_SUGGESTIONS = [
-  "Đặng Phương Thảo", "Nguyễn Ngọc Anh", "Trần Khánh Linh", "Lê Thùy Dương",
-  "Phạm Minh Châu", "Võ Thanh Mai", "Nguyễn Hà My", "Bùi Quỳnh Anh",
-  "Hoàng Yến Nhi", "Đỗ Bảo Ngọc",
-] as const;
-
 export const categories: CategoryInfo[] = [
   { id: "wedding", name: "Wedding", subtitle: "Thiệp cưới", count: 50, defaultTitle: "Together Forever", defaultHost: "Phong & Thảo",
     fields: [
