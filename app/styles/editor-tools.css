@@ -494,7 +494,7 @@
 .canvas-selection-delete:hover{background:#c92d38}
 
 /* User-created canvas elements and true element resizing */
-.custom-canvas-text{min-width:80px;max-width:90%;padding:8px 12px;color:#4b3538;background:#fffdf8cc;border:1px dashed #c8a8a0;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;cursor:move;}
+.custom-canvas-text{min-width:80px;max-width:90%;padding:8px 12px;color:#4b3538;background:transparent;border:1px solid transparent;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;cursor:move;box-sizing:border-box;}.custom-canvas-text[contenteditable=true]{cursor:text;user-select:text;outline:1px dashed #4388e8;outline-offset:3px;background:#ffffffb8;}.custom-canvas-text[contenteditable=true]:focus{outline:1px dashed #2878df;}
 .custom-canvas-image{width:240px;height:160px;max-width:none;object-fit:cover;cursor:move;}
 .preview-card [data-canvas-edit-key]{transform-origin:center center;}
 
