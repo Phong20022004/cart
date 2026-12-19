@@ -550,7 +550,7 @@ export default function Home() {
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [animationClipboard,setAnimationClipboard]=useState<{type:"none"|"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number;order:number;stagger:number}|null>(null);
   const timelineDragRef=useRef<{key:string;mode:"move"|"start"|"end";pointerId:number;startX:number;start:number;duration:number;trackWidth:number}|null>(null);
-  const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))));
+  const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
   const {
     historyRef: canvasHistoryRef,
@@ -606,7 +606,7 @@ export default function Home() {
       setCanvasObjectBorders(snapshot.objectBorders||{});
       setCanvasObjectShadows(snapshot.objectShadows||{});
       setCanvasGroupShadows(snapshot.groupShadows||{});
-      setCanvasObjectAnimations(snapshot.objectAnimations||{});\n       setCanvasObjectAnimationExtras(snapshot.objectAnimationExtras||{});
+      setCanvasObjectAnimations(snapshot.objectAnimations||{});\n       setCanvasObjectAnimationExtras(Object.fromEntries(Object.entries(snapshot.objectAnimationExtras||{}).map(([key,effects])=>[key,(effects as Array<unknown>).map((effect,index)=>typeof effect==="string"?{id:"migrated-"+key+"-"+index,type:effect as "fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float",duration:700,delay:0,iterations:1}:effect)])));
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
       setInsertedBlocks(snapshot.blocks);
