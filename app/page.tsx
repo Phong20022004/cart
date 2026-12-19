@@ -76,15 +76,7 @@ const DEFAULT_INVITATION_TEXT_STYLES: InvitationTextStyles = {
   gift:{fontFamily:"Be Vietnam Pro, sans-serif",color:"#765d55",fontSize:15,fontWeight:"500",textAlign:"center"},
   closing:{fontFamily:"Lora, serif",color:"#8a6269",fontSize:17,fontWeight:"400",textAlign:"center"}
 };
-const INVITATION_TEXT_GROUPS: {label:string;groups:{key:InvitationTextGroup;label:string}[]}[] = [
-  {label:"1. Tên cô dâu, chú rể & thông tin cá nhân",groups:[{key:"personOne",label:"Cô dâu"},{key:"personTwo",label:"Chú rể"},{key:"general",label:"Thông tin chung của cặp đôi"}]},
-  {label:"2. Thông tin hai bên gia đình",groups:[{key:"family",label:"Gia đình hai bên"}]},
-  {label:"3. Thời gian & địa điểm",groups:[{key:"time",label:"Thời gian"},{key:"venue",label:"Địa điểm"}]},
-  {label:"4. Nội dung lời mời, lời cảm ơn & hẹn gặp",groups:[{key:"invitation",label:"Lời mời"},{key:"closing",label:"Lời cảm ơn & hẹn gặp"}]},
-  {label:"5. Hành trình yêu thương & lịch trình",groups:[{key:"timeline",label:"Hành trình và lịch trình"},{key:"gallery",label:"Chú thích hình ảnh / kỷ niệm"}]},
-  {label:"6. Lời chúc, xác nhận tham dự & lời kết",groups:[{key:"rsvp",label:"Xác nhận tham dự"},{key:"closing",label:"Lời kết"}]},
-  {label:"7. Hộp quà mừng",groups:[{key:"gift",label:"Thông tin hộp quà"}]}
-];
+
 
 function parseGuestCsv(text: string): Array<{name:string;email:string;phone:string;group:string;template:string}> {
   const rows: string[][] = [];
@@ -1252,17 +1244,6 @@ export default function Home() {
     setDesignName(template.name + " · " + template.id.toUpperCase()); setVisibility("draft");
     setRsvpEnabled(true); setRsvpEmail(""); setRsvpDeadline(""); setRsvpReply(""); setRsvpGuestName(""); setRsvpGuestMessage("");
     setSelected(template);
-  }
-
-  function updateInvitationTextStyle(group:InvitationTextGroup, patch:Partial<InvitationTextStyle>) {
-    setInvitationTextStyles(old=>({...old,[group]:{...old[group],...patch}}));
-    const legacyGroup:WeddingTextGroup = group==="personOne"||group==="personTwo" ? "couple" : group==="family" ? "family" : group==="time"||group==="venue"||group==="timeline" ? "event" : group==="invitation"||group==="gallery"||group==="closing" ? "message" : "other";
-    setWeddingTextStyles(old=>({...old,[legacyGroup]:{
-      ...old[legacyGroup],
-      fontFamily:patch.fontFamily??old[legacyGroup].fontFamily,
-      color:patch.color??old[legacyGroup].color,
-      fontSize:patch.fontSize!==undefined?patch.fontSize/18:old[legacyGroup].fontSize
-    }}));
   }
 
   function addImportedGuests(rows: Array<{name:string;email:string;phone:string;group:string;template:string}>, source:string) {
