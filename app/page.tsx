@@ -629,7 +629,7 @@ export default function Home() {
   const [canvasGraphicSizes,setCanvasGraphicSizes]=useState<Record<string,number>>({});
   const [canvasGraphicColors,setCanvasGraphicColors]=useState<Record<string,string>>({});
   const [canvasElementSizes,setCanvasElementSizes]=useState<Record<string,{width:number;height:number}>>({});
-  const resizeDragRef=useRef<{key:string;handle:string;startX:number;startY:number;width:number;height:number;position:{x:number;y:number};element:HTMLElement;nextSize?:{width:number;height:number};nextPosition?:{x:number;y:number}}|null>(null);
+  const resizeDragRef=useRef<{key:string;handle:string;startX:number;startY:number;width:number;height:number;position:{x:number;y:number};element:HTMLElement;startFontSize?:number;nextFontSize?:number;nextSize?:{width:number;height:number};nextPosition?:{x:number;y:number}}|null>(null);
   const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [canvasRotations, setCanvasRotations] = useState<Record<string,number>>({});
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
@@ -1696,7 +1696,8 @@ export default function Home() {
         const rect=element.getBoundingClientRect();
         const position=canvasPositions[selectedCanvasItem.key]||{x:0,y:0};
         pushCanvasHistory();
-        resizeDragRef.current={key:selectedCanvasItem.key,handle:handleName,startX:event.clientX,startY:event.clientY,width:rect.width,height:rect.height,position,element,nextSize:{width:Math.round(rect.width),height:Math.round(rect.height)},nextPosition:position};
+        const initialFontSize=parseFloat(window.getComputedStyle(element).fontSize)||18;
+        resizeDragRef.current={key:selectedCanvasItem.key,handle:handleName,startX:event.clientX,startY:event.clientY,width:rect.width,height:rect.height,position,element,startFontSize:initialFontSize,nextFontSize:initialFontSize,nextSize:{width:Math.round(rect.width),height:Math.round(rect.height)},nextPosition:position};
         const move=(moveEvent:globalThis.PointerEvent)=>{
           const drag=resizeDragRef.current;if(!drag)return;
           const dx=moveEvent.clientX-drag.startX,dy=moveEvent.clientY-drag.startY;
@@ -1719,6 +1720,13 @@ export default function Home() {
             y=drag.position.y+dy;
           }
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.matches("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote,.custom-canvas-text,input,textarea,[contenteditable=true]")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
+          const isTextObject=selectedCanvasItem?.kind==="text"||drag.element.classList.contains("custom-canvas-text")||drag.element.isContentEditable;
+          if(isCorner&&isTextObject&&drag.startFontSize){
+            const fontScale=Math.max(.25,Math.min(4,width/Math.max(1,drag.width)));
+            const nextFontSize=Math.max(6,Math.min(240,drag.startFontSize*fontScale));
+            drag.element.style.fontSize=nextFontSize+"px";
+            drag.nextFontSize=nextFontSize;
+          }
           drag.nextSize={width:Math.round(width),height:Math.round(height)};
           drag.nextPosition={x:Math.round(x),y:Math.round(y)};
           placeHandles();
@@ -1726,7 +1734,16 @@ export default function Home() {
         const up=()=>{
           window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
           const drag=resizeDragRef.current;
-          if(drag){setCanvasElementSizes(old=>({...old,[drag.key]:drag.nextSize||{width:Math.round(drag.width),height:Math.round(drag.height)}}));setCanvasPositions(old=>({...old,[drag.key]:drag.nextPosition||drag.position}));}
+          if(drag){
+            setCanvasElementSizes(old=>({...old,[drag.key]:drag.nextSize||{width:Math.round(drag.width),height:Math.round(drag.height)}}));
+            setCanvasPositions(old=>({...old,[drag.key]:drag.nextPosition||drag.position}));
+            if(drag.nextFontSize){
+              const style=window.getComputedStyle(drag.element);
+              const color=style.color.match(/\d+/g);
+              const computed:CanvasTextStyle={fontSize:drag.nextFontSize,color:color&&color.length>=3?"#"+color.slice(0,3).map(value=>Number(value).toString(16).padStart(2,"0")).join(""):"#354b5e",fontFamily:style.fontFamily||"inherit",displayFont:editorDisplayFont,fontWeight:style.fontWeight||"400",textAlign:(["left","center","right"].includes(style.textAlign)?style.textAlign:"center") as "left"|"center"|"right",verticalAlign:"top",lineHeight:1.5,letterSpacing:parseFloat(style.letterSpacing)||0,italic:style.fontStyle==="italic",underline:style.textDecorationLine.includes("underline"),opacity:Math.max(0,Math.min(1,Number(style.opacity)||1))};
+              setCanvasTextStyles(current=>({...current,[drag.key]:{...computed,...current[drag.key],fontSize:drag.nextFontSize!}}));
+            }
+          }
           resizeDragRef.current=null;
         };
         window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
