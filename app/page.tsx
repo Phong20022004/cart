@@ -569,7 +569,6 @@ export default function Home() {
   const [customFonts,setCustomFonts]=useState<CustomFont[]>([]);
   const [customFontNotice,setCustomFontNotice]=useState("");
   const [customFontBusy,setCustomFontBusy]=useState(false);
-  const customFontInputRef=useRef<HTMLInputElement|null>(null);
   const newTextFontInputRef=useRef<HTMLInputElement|null>(null);
   const [favoriteTextStyles,setFavoriteTextStyles]=useState<Record<string,CanvasTextStyle>>({});
   const [favoriteTextStyleName,setFavoriteTextStyleName]=useState("");
@@ -3151,7 +3150,7 @@ export default function Home() {
                     {customFonts.map(font=><option key={font.id} value={'"'+font.family+'", cursive'}>{font.name} · Phông tải lên</option>)}
                   </select>
                   
-                  <div className="canvas-font-upload-row"><button type="button" className="secondary-action" onClick={()=>customFontInputRef.current?.click()} disabled={customFontBusy}>{customFontBusy?"Đang tải phông…":"＋ Tải phông chữ riêng"}</button><input ref={customFontInputRef} type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" onChange={e=>{handleCustomFontUpload(e.currentTarget.files?.[0]);e.currentTarget.value="";}} hidden/><small>TTF, OTF, WOFF, WOFF2 · tối đa 5 MB</small></div>
+                  
                   {customFontNotice&&<p className="canvas-font-notice" role="status">{customFontNotice}</p>}
                   {customFonts.length>0&&<div className="canvas-font-custom-list">{customFonts.map(font=><div key={font.id}><span style={{fontFamily:'"'+font.family+'", cursive'}}>{font.name}</span><button type="button" onClick={()=>applyCustomFont(font)}>Áp dụng</button><button type="button" aria-label={"Xóa phông "+font.name} onClick={()=>removeCustomFont(font)}>×</button></div>)}</div>}
                 {showTypographyLibrary && <div className="typography-controls canvas-inline-typography">
