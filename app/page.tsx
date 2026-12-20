@@ -510,7 +510,7 @@ export default function Home() {
     setCanvasLocked(current=>({...current,...Object.fromEntries(selectedCanvasItems.map(item=>[item.key,!allLocked]))}));
   };
   type CustomCanvasObject = {id:string;kind:"text"|"image"|"video";content:string;label?:string};
-  type CanvasTextStyle = {fontSize:number;color:string;backgroundColor?:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
+  type CanvasTextStyle = {fontSize:number;color:string;backgroundColor?:string;paragraphBackgroundColor?:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
   const [newTextPresetStyle,setNewTextPresetStyle]=useState<CanvasTextStyle|null>(null);
   const TYPOGRAPHY_FONTS = [
@@ -820,6 +820,7 @@ export default function Home() {
   const [editorFontSize, setEditorFontSize] = useState(18);
   const [editorTextColor, setEditorTextColor] = useState("#354b5e");
   const [editorTextBackground,setEditorTextBackground]=useState("transparent");
+  const [editorParagraphBackground,setEditorParagraphBackground]=useState("transparent");
   const [editorFontFamily, setEditorFontFamily] = useState("inherit");
   const [editorDisplayFont, setEditorDisplayFont] = useState("Georgia, serif");
   const [weddingTextStyles, setWeddingTextStyles] = useState<WeddingTextStyles>(DEFAULT_WEDDING_TEXT_STYLES);
@@ -1004,7 +1005,7 @@ export default function Home() {
       const channels=style.color.match(/\d+/g);
       const computed:CanvasTextStyle={fontSize:Math.max(10,Math.min(72,Math.round(parseFloat(style.fontSize)||18))),color:channels&&channels.length>=3?"#"+channels.slice(0,3).map(value=>Number(value).toString(16).padStart(2,"0")).join(""):"#354b5e",fontFamily:style.fontFamily||"inherit",displayFont:editorDisplayFont,fontWeight:style.fontWeight||"400",textAlign:(["left","center","right"].includes(style.textAlign)?style.textAlign:"center") as "left"|"center"|"right",verticalAlign:style.justifyContent==="center"?"middle":style.justifyContent==="flex-end"?"bottom":"top",lineHeight:Math.max(1,Math.min(2.5,parseFloat(style.lineHeight)/Math.max(1,parseFloat(style.fontSize)||18)||1.5)),letterSpacing:Math.max(-2,Math.min(12,parseFloat(style.letterSpacing)||0)),italic:style.fontStyle==="italic",underline:style.textDecorationLine.includes("underline"),opacity:Math.max(0,Math.min(1,Number(style.opacity)||1))};
       const saved=canvasTextStyles[key]||computed;
-      setEditorTextColor(saved.color);setEditorTextBackground(saved.backgroundColor||"transparent");setEditorFontSize(saved.fontSize);setEditorFontFamily(saved.fontFamily);setEditorDisplayFont(saved.displayFont);setEditorFontWeight(saved.fontWeight);setTextAlign(saved.textAlign);setEditorLineHeight(saved.lineHeight);setEditorLetterSpacing(saved.letterSpacing);setEditorItalic(saved.italic);setEditorUnderline(saved.underline);
+      setEditorTextColor(saved.color);setEditorTextBackground(saved.backgroundColor||"transparent");setEditorParagraphBackground(saved.paragraphBackgroundColor||"transparent");setEditorFontSize(saved.fontSize);setEditorFontFamily(saved.fontFamily);setEditorDisplayFont(saved.displayFont);setEditorFontWeight(saved.fontWeight);setTextAlign(saved.textAlign);setEditorLineHeight(saved.lineHeight);setEditorLetterSpacing(saved.letterSpacing);setEditorItalic(saved.italic);setEditorUnderline(saved.underline);
     }
   }
 
@@ -1420,7 +1421,7 @@ export default function Home() {
   };
   const updateSelectedTextStyle=(patch:Partial<CanvasTextStyle>)=>{
     if(!selectedCanvasItem||selectedCanvasItem.kind!=="text"){
-      if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);if(patch.color!==undefined)setEditorTextColor(patch.color);if(patch.backgroundColor!==undefined)setEditorTextBackground(patch.backgroundColor);if(patch.fontFamily!==undefined)setEditorFontFamily(patch.fontFamily);if(patch.displayFont!==undefined)setEditorDisplayFont(patch.displayFont);if(patch.fontWeight!==undefined)setEditorFontWeight(patch.fontWeight);if(patch.textAlign!==undefined)setTextAlign(patch.textAlign);if(patch.verticalAlign!==undefined)setEditorVerticalAlign(patch.verticalAlign);if(patch.lineHeight!==undefined)setEditorLineHeight(patch.lineHeight);if(patch.letterSpacing!==undefined)setEditorLetterSpacing(patch.letterSpacing);if(patch.italic!==undefined)setEditorItalic(patch.italic);if(patch.underline!==undefined)setEditorUnderline(patch.underline);if(patch.opacity!==undefined)setEditorTextOpacity(patch.opacity);
+      if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);if(patch.color!==undefined)setEditorTextColor(patch.color);if(patch.backgroundColor!==undefined)setEditorTextBackground(patch.backgroundColor);if(patch.paragraphBackgroundColor!==undefined)setEditorParagraphBackground(patch.paragraphBackgroundColor);if(patch.fontFamily!==undefined)setEditorFontFamily(patch.fontFamily);if(patch.displayFont!==undefined)setEditorDisplayFont(patch.displayFont);if(patch.fontWeight!==undefined)setEditorFontWeight(patch.fontWeight);if(patch.textAlign!==undefined)setTextAlign(patch.textAlign);if(patch.verticalAlign!==undefined)setEditorVerticalAlign(patch.verticalAlign);if(patch.lineHeight!==undefined)setEditorLineHeight(patch.lineHeight);if(patch.letterSpacing!==undefined)setEditorLetterSpacing(patch.letterSpacing);if(patch.italic!==undefined)setEditorItalic(patch.italic);if(patch.underline!==undefined)setEditorUnderline(patch.underline);if(patch.opacity!==undefined)setEditorTextOpacity(patch.opacity);
       setNewTextPresetStyle(current=>current?{...current,...patch}:current);
       return;
     }
@@ -1430,13 +1431,13 @@ export default function Home() {
     setCanvasTextStyles(current=>{
       const next={...current};
       keys.forEach(key=>{
-        const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,backgroundColor:editorTextBackground,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:editorVerticalAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:editorTextOpacity};
+        const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,backgroundColor:editorTextBackground,paragraphBackgroundColor:editorParagraphBackground,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:editorVerticalAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:editorTextOpacity};
         next[key]={...baseStyle,...current[key],...patch};
       });
       return next;
     });
     if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);
-    if(patch.color!==undefined)setEditorTextColor(patch.color);if(patch.backgroundColor!==undefined)setEditorTextBackground(patch.backgroundColor);
+    if(patch.color!==undefined)setEditorTextColor(patch.color);if(patch.backgroundColor!==undefined)setEditorTextBackground(patch.backgroundColor);if(patch.paragraphBackgroundColor!==undefined)setEditorParagraphBackground(patch.paragraphBackgroundColor);
     if(patch.fontFamily!==undefined)setEditorFontFamily(patch.fontFamily);
     if(patch.displayFont!==undefined)setEditorDisplayFont(patch.displayFont);
     if(patch.fontWeight!==undefined)setEditorFontWeight(patch.fontWeight);
@@ -1566,6 +1567,7 @@ export default function Home() {
       element.style.setProperty("font-size",(savedStyle?.fontSize??editorFontSize)+"px","important");
       element.style.setProperty("color",savedStyle?.color??editorTextColor,"important");
        element.style.setProperty("background-color",savedStyle?.backgroundColor||"transparent","important");
+       element.style.setProperty("box-shadow",savedStyle?.paragraphBackgroundColor&&savedStyle.paragraphBackgroundColor!=="transparent"?"inset 0 0 0 9999px "+savedStyle.paragraphBackgroundColor:"none","important");
       if(fontFamily!=="inherit") element.style.setProperty("font-family",fontFamily,"important");
       else element.style.removeProperty("font-family");
       element.style.fontWeight=savedStyle?.fontWeight??editorFontWeight;
@@ -1580,7 +1582,7 @@ export default function Home() {
       element.style.maxWidth="none";
       element.style.height="auto";
     }
-  },[editorFontSize,editorTextColor,editorTextBackground,editorFontFamily,editorDisplayFont,editorFontWeight,textAlign,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,canvasItemWidth,canvasGraphicSizes,canvasShapes,canvasTextStyles,selectedCanvasItem]);
+  },[editorFontSize,editorTextColor,editorTextBackground,editorParagraphBackground,editorFontFamily,editorDisplayFont,editorFontWeight,textAlign,editorLineHeight,editorLetterSpacing,editorItalic,editorUnderline,canvasItemWidth,canvasGraphicSizes,canvasShapes,canvasTextStyles,selectedCanvasItem]);
   useEffect(()=>{
     const card=previewScrollRef.current?.querySelector(".preview-card");
     if(!card)return;
@@ -3156,25 +3158,16 @@ export default function Home() {
                   
                 </div><div className="canvas-text-format-toolbar" role="toolbar" aria-label="Định dạng văn bản">
                    <b>ĐỊNH DẠNG VĂN BẢN</b>
-                   <div className="canvas-text-format-row">
-                     <label>Cỡ chữ <input aria-label="Cỡ chữ" type="number" min="8" max="120" value={canvasTextStyles[selectedCanvasItem.key]?.fontSize??editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/></label>
-                     <button type="button" aria-pressed={editorFontWeight==="700"} onClick={()=>updateSelectedTextStyle({fontWeight:editorFontWeight==="700"?"400":"700"})}><strong>Đậm</strong></button>
-                     <button type="button" aria-pressed={editorItalic} onClick={()=>updateSelectedTextStyle({italic:!editorItalic})}><i>Nghiêng</i></button>
-                     <button type="button" aria-pressed={editorUnderline} onClick={()=>updateSelectedTextStyle({underline:!editorUnderline})}><u>Gạch chân</u></button>
-                     <button type="button" onClick={()=>updateSelectedTextStyle({underline:false})}>Bỏ gạch chân</button>
-                   </div>
-                   <div className="canvas-text-format-row">
-                     <span>Căn lề</span>
-                     <button type="button" aria-pressed={textAlign==="left"} onClick={()=>updateSelectedTextStyle({textAlign:"left"})}>Trái</button>
-                     <button type="button" aria-pressed={textAlign==="center"} onClick={()=>updateSelectedTextStyle({textAlign:"center"})}>Giữa</button>
-                     <button type="button" aria-pressed={textAlign==="right"} onClick={()=>updateSelectedTextStyle({textAlign:"right"})}>Phải</button>
-                     <label>Giãn dòng <input aria-label="Khoảng cách dòng" type="number" min="1" max="2.5" step="0.1" value={canvasTextStyles[selectedCanvasItem.key]?.lineHeight??editorLineHeight} onChange={e=>updateSelectedTextStyle({lineHeight:Math.max(1,Math.min(2.5,Number(e.target.value)||1))})}/></label>
-                   </div>
-                   <div className="canvas-text-format-row">
-                     <label>Màu chữ <input aria-label="Màu chữ" type="color" value={canvasTextStyles[selectedCanvasItem.key]?.color||editorTextColor} onChange={e=>updateSelectedTextStyle({color:e.target.value})}/></label>
-                     <label>Màu nền chữ <input aria-label="Màu nền chữ" type="color" value={editorTextBackground==="transparent"?"#ffffff":editorTextBackground} onChange={e=>updateSelectedTextStyle({backgroundColor:e.target.value})}/></label>
-                     <button type="button" onClick={()=>updateSelectedTextStyle({backgroundColor:"transparent"})}>Bỏ màu nền</button>
-                   </div>
+                   <section className="canvas-format-group"><strong>Font</strong>
+                     <div className="canvas-format-subgroup"><span>Kích thước &amp; Kiểu chữ</span><div className="canvas-text-format-row"><label>Cỡ chữ <input aria-label="Cỡ chữ" type="number" min="8" max="120" value={canvasTextStyles[selectedCanvasItem.key]?.fontSize??editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/></label><button type="button" title="Đặt kiểu chữ thường" aria-label="Chữ thường" onClick={()=>updateSelectedTextStyle({fontWeight:"400",italic:false,underline:false})}>Aa</button></div></div>
+                     <div className="canvas-format-subgroup"><span>Nhấn mạnh</span><div className="canvas-text-format-row"><button type="button" aria-label="Đậm" title="Đậm" aria-pressed={editorFontWeight==="700"} onClick={()=>updateSelectedTextStyle({fontWeight:editorFontWeight==="700"?"400":"700"})}><strong>B</strong></button><button type="button" aria-label="Nghiêng" title="Nghiêng" aria-pressed={editorItalic} onClick={()=>updateSelectedTextStyle({italic:!editorItalic})}><i>I</i></button><button type="button" aria-label="Gạch chân / Không gạch chân" title="Gạch chân / Không gạch chân" aria-pressed={editorUnderline} onClick={()=>updateSelectedTextStyle({underline:!editorUnderline})}><u>U</u></button></div></div>
+                     <div className="canvas-format-subgroup"><span>Màu sắc ký tự</span><div className="canvas-text-format-row"><label>Màu chữ <input aria-label="Màu chữ" type="color" value={canvasTextStyles[selectedCanvasItem.key]?.color||editorTextColor} onChange={e=>updateSelectedTextStyle({color:e.target.value})}/></label><label>Highlight <input aria-label="Màu nền chữ Highlight" type="color" value={editorTextBackground==="transparent"?"#ffffff":editorTextBackground} onChange={e=>updateSelectedTextStyle({backgroundColor:e.target.value})}/></label><button type="button" onClick={()=>updateSelectedTextStyle({backgroundColor:"transparent"})}>Xóa Highlight</button></div></div>
+                   </section>
+                   <section className="canvas-format-group"><strong>Paragraph</strong>
+                     <div className="canvas-format-subgroup"><span>Căn lề</span><div className="canvas-text-format-row" role="radiogroup" aria-label="Căn lề đoạn"><button type="button" role="radio" aria-checked={textAlign==="left"} aria-pressed={textAlign==="left"} onClick={()=>updateSelectedTextStyle({textAlign:"left"})}>Trái</button><button type="button" role="radio" aria-checked={textAlign==="center"} aria-pressed={textAlign==="center"} onClick={()=>updateSelectedTextStyle({textAlign:"center"})}>Giữa</button><button type="button" role="radio" aria-checked={textAlign==="right"} aria-pressed={textAlign==="right"} onClick={()=>updateSelectedTextStyle({textAlign:"right"})}>Phải</button></div></div>
+                     <div className="canvas-format-subgroup"><span>Giãn dòng</span><div className="canvas-text-format-row"><label>Khoảng cách giữa các dòng <input aria-label="Khoảng cách giữa các dòng" type="number" min="1" max="2.5" step="0.1" value={canvasTextStyles[selectedCanvasItem.key]?.lineHeight??editorLineHeight} onChange={e=>updateSelectedTextStyle({lineHeight:Math.max(1,Math.min(2.5,Number(e.target.value)||1))})}/></label></div></div>
+                     <div className="canvas-format-subgroup"><span>Nền đoạn · Shading</span><div className="canvas-text-format-row"><label>Shading <input aria-label="Màu nền đoạn Shading" type="color" value={(canvasTextStyles[selectedCanvasItem.key]?.paragraphBackgroundColor||editorParagraphBackground)==="transparent"?"#ffffff":(canvasTextStyles[selectedCanvasItem.key]?.paragraphBackgroundColor||editorParagraphBackground)} onChange={e=>updateSelectedTextStyle({paragraphBackgroundColor:e.target.value})}/></label><button type="button" onClick={()=>updateSelectedTextStyle({paragraphBackgroundColor:"transparent"})}>Xóa Shading</button></div></div>
+                   </section>
                  </div><small className="canvas-text-edit-hint">Bạn cũng có thể nhấp đúp trực tiếp vào chữ trên thiệp để sửa.</small><button type="button" className="secondary-action" onClick={()=>{selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");selectedCanvasElementRef.current=null;setSelectedCanvasItem(null);}}>Bỏ chọn</button><div className="canvas-transform-controls"><label>Góc xoay · {canvasRotations[selectedCanvasItem.key]||0}°</label><input aria-label="Xoay đối tượng đã chọn" type="range" min="-180" max="180" step="1" value={canvasRotations[selectedCanvasItem.key]||0} onPointerDown={() => pushCanvasHistory()} onChange={e=>setCanvasRotations(old=>({...old,[selectedCanvasItem.key]:Number(e.target.value)}))}/><div className="canvas-layer-actions"><button type="button" onClick={()=>{pushCanvasHistory();setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.min(999,(old[selectedCanvasItem.key]||1)+1)}));}}>Đưa lên trước ↑</button><button type="button" onClick={()=>{pushCanvasHistory();setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.max(0,(old[selectedCanvasItem.key]||1)-1)}));}}>Đưa ra sau ↓</button><button type="button" onClick={()=>{pushCanvasHistory();setCanvasRotations(old=>({...old,[selectedCanvasItem.key]:0}));setCanvasPositions(old=>({...old,[selectedCanvasItem.key]:{x:0,y:0}}));setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:1}));if(selectedCanvasElementRef.current)selectedCanvasElementRef.current.style.translate="0px 0px";}}>Đặt lại vị trí</button></div></div></div>}{/* Đã ẩn biểu mẫu thông tin tổng hợp khỏi khu vực Chữ/Ảnh; dữ liệu và tiện ích vẫn được giữ nguyên. */}
                 {selectedCanvasItem?.kind==="text" && <section className="canvas-font-picker" aria-label="Chọn phông chữ cho văn bản">
                   <div className="canvas-font-picker-heading"><b>PHÔNG CHỮ</b><small>Chọn trực tiếp phông cho văn bản đang được chọn.</small></div>
