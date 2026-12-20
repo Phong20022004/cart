@@ -1025,7 +1025,7 @@ export default function Home() {
   function handleCanvasClick(event:MouseEvent<HTMLDivElement>) {
     if(!selected)return;
     const target=event.target as HTMLElement;
-    if(target.closest("button,a,input,textarea,select,video,iframe,[contenteditable=true]")) return;
+    if(target.closest("button,a,input,textarea,select,iframe,[contenteditable=true]")) return;
     const graphicElement=target.closest("[data-canvas-graphic]") as HTMLElement|null;if(graphicElement){const key=graphicElement.dataset.canvasEditKey||"";selectCanvasElement(graphicElement,key,"graphic");return;}
     const shapeElement=target.closest("[data-canvas-shape]") as HTMLElement|null;if(shapeElement){const key=shapeElement.dataset.canvasEditKey||"";selectCanvasElement(shapeElement,key,"shape");return;}
     const image=target.closest("img") as HTMLImageElement|null;
