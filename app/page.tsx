@@ -1793,14 +1793,22 @@ export default function Home() {
     });
   },[canvasGroupScales,canvasGroupOpacities,canvasGroupBorders,canvasObjectBorders,canvasObjectShadows,canvasGroupShadows,selected,previewOpened]);
   useEffect(()=>{
-    const element=selectedCanvasElementRef.current;
-    if(!element || !selectedCanvasItem)return;
-    element.style.rotate=(canvasRotations[selectedCanvasItem.key]||0)+"deg";
-    // Keep inserted decorations absolutely positioned so canvas coordinates remain effective.
-    const selectedKey=selectedCanvasItem.key;
-    if(!element.hasAttribute("data-canvas-graphic")&&!element.hasAttribute("data-canvas-shape")&&!selectedKey.startsWith("custom-")) element.style.position="relative";
-    element.style.zIndex=String(canvasLayers[selectedCanvasItem.key]||1);
-  },[canvasRotations,canvasLayers,selectedCanvasItem]);
+    // Apply transforms to every editable canvas object, not only the currently
+    // selected DOM reference. This keeps text, uploaded images and custom objects
+    // in sync when the inspector changes their rotation or stacking order.
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    if(!card)return;
+    card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(element=>{
+      const key=element.dataset.canvasEditKey;
+      if(!key)return;
+      const position=canvasPositions[key]||{x:0,y:0};
+      element.style.translate=position.x+"px "+position.y+"px";
+      element.style.rotate=(canvasRotations[key]||0)+"deg";
+      if(canvasLayers[key]!==undefined)element.style.zIndex=String(canvasLayers[key]);
+      // Keep standard invitation fields positioned so CSS z-index is effective.
+      if(!element.hasAttribute("data-canvas-graphic")&&!element.hasAttribute("data-canvas-shape")&&!key.startsWith("custom-"))element.style.position="relative";
+    });
+  },[canvasPositions,canvasRotations,canvasLayers,customCanvasObjects,selected,values,previewOpened]);
   const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "");
   async function handleImageSelection(key: string, fileList: FileList | null, multiple = false) {
     if (!fileList?.length) return;
