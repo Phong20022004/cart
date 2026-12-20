@@ -954,3 +954,8 @@
 /* Keep animation and timeline controls out of the image library panel. */
 .editor-form-tool-image [aria-label="Chuyển động vật thể"],
 .editor-form-tool-image [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
+
+
+/* Hide object animation and timeline controls in the Shapes tool only. */
+.editor-form-tool-shapes [aria-label="Chuyển động vật thể"],
+.editor-form-tool-shapes [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
