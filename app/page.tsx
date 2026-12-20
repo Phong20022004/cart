@@ -3142,7 +3142,7 @@ export default function Home() {
                    <button type="button" onClick={toggleSelectedTextLock}>{canvasLocked[selectedCanvasItem.key]?"Mở khóa ô chữ":"Khóa ô chữ"}</button>
                  </div>}
                  {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="canvas-text-size-row">
-                   <label htmlFor="custom-text-width">Kích thước khung chữ · {canvasElementSizes[selectedCanvasItem.key]?.width||280}px</label>
+                   <label htmlFor="custom-text-width">Kích thước · {canvasElementSizes[selectedCanvasItem.key]?.width||280}px</label>
                    <input id="custom-text-width" type="number" min="40" max="1600" step="10" value={canvasElementSizes[selectedCanvasItem.key]?.width||280} onFocus={()=>pushCanvasHistory("text-width:"+selectedCanvasItem.key)} onChange={e=>{const width=Math.max(40,Math.min(1600,Number(e.target.value)||40));setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width,height:old[selectedCanvasItem.key]?.height||80}}));}}/>
                    <input aria-label="Thanh trượt chiều rộng khung chữ" type="range" min="40" max="1000" step="5" value={Math.min(1000,canvasElementSizes[selectedCanvasItem.key]?.width||280)} onPointerDown={()=>pushCanvasHistory("text-width:"+selectedCanvasItem.key)} onChange={e=>setCanvasElementSizes(old=>({...old,[selectedCanvasItem.key]:{width:Number(e.target.value),height:old[selectedCanvasItem.key]?.height||80}}))}/>
                    <label htmlFor="custom-text-height">Chiều cao khung chữ · {canvasElementSizes[selectedCanvasItem.key]?.height||80}px</label>
