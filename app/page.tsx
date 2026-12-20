@@ -1701,6 +1701,7 @@ export default function Home() {
           const fromTop=handleName.includes("top"),fromBottom=handleName.includes("bottom");
           const isCorner=(fromLeft||fromRight)&&(fromTop||fromBottom);
           if(isCorner){
+            // Chỉ bốn góc dùng để thay đổi kích thước; giữ nguyên tỷ lệ và neo góc đối diện.
             const horizontalFactor=1+(fromLeft?-dx:dx)/Math.max(1,drag.width);
             const verticalFactor=1+(fromTop?-dy:dy)/Math.max(1,drag.height);
             const factor=Math.max(.08,Math.abs(horizontalFactor-1)>=Math.abs(verticalFactor-1)?horizontalFactor:verticalFactor);
@@ -1708,14 +1709,10 @@ export default function Home() {
             x=drag.position.x+(fromLeft?-1:1)*(width-drag.width)/2;
             y=drag.position.y+(fromTop?-1:1)*(height-drag.height)/2;
           }else{
-            if(fromLeft||fromRight){
-              width=Math.max(24,drag.width+(fromLeft?-dx:dx));
-              x=drag.position.x+(fromLeft?-1:1)*(width-drag.width)/2;
-            }
-            if(fromTop||fromBottom){
-              height=Math.max(24,drag.height+(fromTop?-dy:dy));
-              y=drag.position.y+(fromTop?-1:1)*(height-drag.height)/2;
-            }
+            // Bốn điểm giữa cạnh trên/dưới/trái/phải chỉ di chuyển toàn bộ vật thể.
+            // Không thay đổi width/height khi kéo các điểm này.
+            x=drag.position.x+dx;
+            y=drag.position.y+dy;
           }
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.classList.contains("custom-canvas-text")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           drag.nextSize={width:Math.round(width),height:Math.round(height)};
