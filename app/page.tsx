@@ -599,14 +599,14 @@ export default function Home() {
   useEffect(()=>{try{window.localStorage.setItem("cart-favorite-graphics",JSON.stringify(favoriteGraphicIds));}catch{}},[favoriteGraphicIds]);
   const [insertedGraphics,setInsertedGraphics]=useState<InsertedGraphic[]>([]);
   const [graphicNotice,setGraphicNotice]=useState("");
-  const insertGraphic=(stickerId:string,dropPoint?:{x:number;y:number})=>{const sticker=GRAPHIC_STICKERS.find(item=>item.id===stickerId);if(!sticker)return;const id="graphic-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);pushCanvasHistory();setInsertedGraphics(old=>[...old,{id,stickerId}]);if(dropPoint){const card=previewScrollRef.current?.querySelector(".preview-card");const rect=card?.getBoundingClientRect();if(rect)setCanvasPositions(old=>({...old,[id]:{x:dropPoint.x-rect.left-rect.width/2,y:dropPoint.y-rect.top-rect.height*.18}}));}setSelectedCanvasItem({key:id,kind:"graphic",label:sticker.name});setActiveTool("graphics");setGraphicNotice("Đã thêm "+sticker.name+" vào thiệp. Kéo sticker đến vị trí phù hợp trên canvas.");};
+  const insertGraphic=(stickerId:string,dropPoint?:{x:number;y:number})=>{const sticker=GRAPHIC_STICKERS.find(item=>item.id===stickerId);if(!sticker)return;const id="graphic-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const position=getCanvasInsertionPosition();const layer=getNextCanvasLayer();pushCanvasHistory();setInsertedGraphics(old=>[...old,{id,stickerId}]);setCanvasPositions(old=>({...old,[id]:position}));setCanvasLayers(old=>({...old,[id]:layer}));setSelectedCanvasItem({key:id,kind:"graphic",label:sticker.name});setActiveTool("graphics");setGraphicNotice("Đã thêm "+sticker.name+" vào thiệp. Kéo sticker đến vị trí phù hợp trên canvas.");};
   const [canvasImageFrames,setCanvasImageFrames]=useState<Record<string,"square"|"rounded"|"circle"|"arch"|"diamond">>({});
   const [canvasShapes,setCanvasShapes] = useState<CanvasShape[]>([]);
   const [shapeColor,setShapeColor] = useState("#c58b68");
   const [shapeWidth,setShapeWidth] = useState(180);
   const [shapeHeight,setShapeHeight] = useState(90);
   const [shapeNotice,setShapeNotice] = useState("");
-  const insertCanvasShape=(type:CanvasShapeType)=>{const id="shape-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const shape:CanvasShape={id,type,color:shapeColor,width:type==="line"?220:shapeWidth,height:type==="line"?3:type==="square"||type==="circle"?Math.min(shapeWidth,shapeHeight):type==="star"||type==="heart"||type==="diamond"||type==="hexagon"||type==="pentagon"?Math.min(shapeWidth,shapeHeight):shapeHeight};pushCanvasHistory();setCanvasShapes(current=>[...current,shape]);setSelectedCanvasItem({key:id,kind:"shape",label:({line:"Đường kẻ",rectangle:"Hình chữ nhật",square:"Hình vuông",circle:"Hình tròn",triangle:"Tam giác",star:"Ngôi sao",heart:"Trái tim",diamond:"Hình thoi",hexagon:"Lục giác",pentagon:"Ngũ giác",arrow:"Mũi tên"} as Record<CanvasShapeType,string>)[type]});setActiveTool("shapes");setShapeNotice("Đã thêm hình dạng vào thiệp. Kéo trực tiếp trên canvas để di chuyển.");};
+  const insertCanvasShape=(type:CanvasShapeType)=>{const id="shape-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);const shape:CanvasShape={id,type,color:shapeColor,width:type==="line"?220:shapeWidth,height:type==="line"?3:type==="square"||type==="circle"?Math.min(shapeWidth,shapeHeight):type==="star"||type==="heart"||type==="diamond"||type==="hexagon"||type==="pentagon"?Math.min(shapeWidth,shapeHeight):shapeHeight};const position=getCanvasInsertionPosition();const layer=getNextCanvasLayer();pushCanvasHistory();setCanvasShapes(current=>[...current,shape]);setCanvasPositions(current=>({...current,[id]:position}));setCanvasLayers(current=>({...current,[id]:layer}));setSelectedCanvasItem({key:id,kind:"shape",label:({line:"Đường kẻ",rectangle:"Hình chữ nhật",square:"Hình vuông",circle:"Hình tròn",triangle:"Tam giác",star:"Ngôi sao",heart:"Trái tim",diamond:"Hình thoi",hexagon:"Lục giác",pentagon:"Ngũ giác",arrow:"Mũi tên"} as Record<CanvasShapeType,string>)[type]});setActiveTool("shapes");setShapeNotice("Đã thêm hình dạng vào thiệp. Kéo trực tiếp trên canvas để di chuyển.");};
   const insertInvitationBlock = (templateId:string) => {
     const template=INVITATION_BLOCK_TEMPLATES.find(item=>item.id===templateId);
     if(!template)return;
@@ -1920,20 +1920,30 @@ export default function Home() {
   }
 
   const getCanvasInsertionPosition=()=>{
-    const card=previewScrollRef.current?.querySelector(".preview-card");
-    const pointer=lastCanvasPointerRef.current;
-    if(!card||!pointer)return {x:0,y:0};
-    const rect=card.getBoundingClientRect();
+    const viewport=previewScrollRef.current;
+    const card=viewport?.querySelector(".preview-card");
+    if(!card)return {x:0,y:0};
+    const cardRect=card.getBoundingClientRect();
+    const viewportRect=viewport!.getBoundingClientRect();
+    const visibleLeft=Math.max(cardRect.left,viewportRect.left);
+    const visibleRight=Math.min(cardRect.right,viewportRect.right);
+    const visibleTop=Math.max(cardRect.top,viewportRect.top);
+    const visibleBottom=Math.min(cardRect.bottom,viewportRect.bottom);
+    const centerX=visibleLeft<visibleRight?(visibleLeft+visibleRight)/2:(cardRect.left+cardRect.right)/2;
+    const centerY=visibleTop<visibleBottom?(visibleTop+visibleBottom)/2:(cardRect.top+cardRect.bottom)/2;
     const scale=Math.max(.1,zoom/100);
-    return {x:Math.round((pointer.x-(rect.left+rect.width/2))/scale),y:Math.round((pointer.y-(rect.top+rect.height/2))/scale)};
+    return {x:Math.round((centerX-(cardRect.left+cardRect.width/2))/scale),y:Math.round((centerY-(cardRect.top+cardRect.height/2))/scale)};
   };
+  const getNextCanvasLayer=()=>Math.max(4,...Object.values(canvasLayers).map(layer=>Number.isFinite(layer)?layer:0))+1;
   const addCustomTextObject=()=>{
     const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
     const position=getCanvasInsertionPosition();
+    const layer=getNextCanvasLayer();
     pushCanvasHistory();
     setCustomCanvasObjects(items=>[...items,{id,kind:"text",label:"Ô văn bản mới",content:"Nhập nội dung văn bản"}]);
     setCanvasElementSizes(current=>({...current,[id]:{width:280,height:80}}));
     setCanvasPositions(current=>({...current,[id]:position}));
+    setCanvasLayers(current=>({...current,[id]:layer}));
     setCanvasTextStyles(current=>({...current,[id]:{fontSize:editorFontSize,color:editorTextColor,backgroundColor:editorTextBackground,paragraphBackgroundColor:editorParagraphBackground,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:editorVerticalAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:editorTextOpacity,...(newTextPresetStyle||{})}}));
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     selectedCanvasElementRef.current=null;
@@ -1989,10 +1999,12 @@ export default function Home() {
       const content=await compressImageToDataUrl(file);
       const id="custom-image-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
       const position=getCanvasInsertionPosition();
+      const layer=getNextCanvasLayer();
       pushCanvasHistory();
       setCustomCanvasObjects(items=>[...items,{id,kind:"image",content}]);
       setCanvasElementSizes(items=>({...items,[id]:{width:280,height:180}}));
       setCanvasPositions(items=>({...items,[id]:position}));
+      setCanvasLayers(items=>({...items,[id]:layer}));
       setSelectedCanvasItem({key:id,kind:"image",label:"Ảnh mới"});
       setActiveTool("image");
     }catch{alert("Không thể tải ảnh này. Hãy thử JPG, PNG hoặc WebP.");}
@@ -2010,10 +2022,12 @@ export default function Home() {
       });
       const id="custom-video-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
       const position=getCanvasInsertionPosition();
+      const layer=getNextCanvasLayer();
       pushCanvasHistory();
       setCustomCanvasObjects(items=>[...items,{id,kind:"video",label:file.name,content}]);
       setCanvasElementSizes(items=>({...items,[id]:{width:360,height:203}}));
       setCanvasPositions(items=>({...items,[id]:position}));
+      setCanvasLayers(items=>({...items,[id]:layer}));
       setSelectedCanvasItem({key:id,kind:"image",label:"Video · "+file.name});
       setActiveTool("image");
     }catch{alert("Không thể đọc video này. Hãy thử lại với tệp MP4 hoặc WebM.");}
