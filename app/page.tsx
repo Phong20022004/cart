@@ -2037,6 +2037,39 @@ export default function Home() {
     }catch(error){alert(error instanceof Error?error.message:"Không thể tải hoặc nén ảnh. Hãy thử định dạng JPG, PNG hoặc WebP.");}
   }
 
+  function applyBuiltInAudioPreset(preset:"piano"|"bells"|"ambient"|"waltz") {
+    const sampleRate=16000;
+    const duration=6;
+    const frameCount=sampleRate*duration;
+    const buffer=new ArrayBuffer(44+frameCount*2);
+    const view=new DataView(buffer);
+    const writeText=(offset:number,value:string)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i));};
+    writeText(0,"RIFF");view.setUint32(4,36+frameCount*2,true);writeText(8,"WAVE");writeText(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);writeText(36,"data");view.setUint32(40,frameCount*2,true);
+    const notes:Record<typeof preset,number[]>={piano:[261.63,329.63,392,523.25],bells:[523.25,659.25,783.99,1046.5],ambient:[196,246.94,293.66,369.99],waltz:[293.66,369.99,440,587.33]};
+    const frequencies=notes[preset];
+    for(let i=0;i<frameCount;i++){
+      const t=i/sampleRate;
+      const fade=Math.min(1,t/0.45,(duration-t)/0.55);
+      let sample=0;
+      frequencies.forEach((frequency,index)=>{
+        const phase=2*Math.PI*frequency*t;
+        const amplitude=preset==="bells"?0.16/(1+index*.35):preset==="ambient"?0.10:preset==="waltz"?0.12:0.13;
+        const tone=preset==="bells"?(Math.sin(phase)*Math.exp(-((t%1.5)*1.7))):(Math.sin(phase)+0.22*Math.sin(phase*2)+0.08*Math.sin(phase*3));
+        sample+=tone*amplitude*Math.sin(Math.PI*Math.min(1,t/duration));
+      });
+      sample=Math.max(-1,Math.min(1,sample*fade));
+      view.setInt16(44+i*2,Math.round(sample*32767),true);
+    }
+    const bytes=new Uint8Array(buffer);
+    let binary="";
+    for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
+    const names={piano:"Piano tình yêu · Mẫu",bells:"Chuông pha lê · Mẫu",ambient:"Ambient lãng mạn · Mẫu",waltz:"Waltz dịu dàng · Mẫu"};
+    setField("audio","data:audio/wav;base64,"+btoa(binary));
+    setMusicTrackName(names[preset]);
+    setMusicTab("mine");
+    setMusicPreviewPlaying(false);
+  }
+
   async function handleAudioSelection(key: string, fileList: FileList | null) {
     const file = fileList?.[0];
     if (!file) return;
@@ -2998,6 +3031,7 @@ export default function Home() {
                 </div>
                 <audio ref={musicPreviewRef} src={values.audio||undefined} loop={musicLoopEnabled} onEnded={()=>setMusicPreviewPlaying(false)} onPause={()=>setMusicPreviewPlaying(false)} onPlay={()=>setMusicPreviewPlaying(true)} preload="metadata"/>
                 <div className="music-extra-controls"><button type="button" className={musicLoopEnabled?"active":""} onClick={()=>setMusicLoopEnabled(v=>!v)}>⟲ Lặp lại</button><button type="button" className={musicShuffleEnabled?"active":""} onClick={()=>setMusicShuffleEnabled(v=>!v)}>⤨ Phát ngẫu nhiên</button><small>Chế độ phát áp dụng khi phát nhạc xem thử.</small></div>
+                <section className="built-in-audio-presets"><div><b>MẪU NHẠC NỀN TẠO SẴN</b><small>Âm thanh mẫu tổng hợp ngay trong trình duyệt · không cần tải file ngoài.</small></div><div className="built-in-audio-grid">{([{id:"piano",name:"Piano tình yêu",icon:"♬",desc:"Hợp âm êm dịu"},{id:"bells",name:"Chuông pha lê",icon:"✧",desc:"Âm thanh trong trẻo"},{id:"ambient",name:"Ambient lãng mạn",icon:"☾",desc:"Không gian nhẹ nhàng"},{id:"waltz",name:"Waltz dịu dàng",icon:"♫",desc:"Sắc thái cổ điển"}] as const).map(item=><button type="button" key={item.id} onClick={()=>applyBuiltInAudioPreset(item.id)}><span>{item.icon}</span><b>{item.name}</b><small>{item.desc}</small><em>＋ Dùng mẫu</em></button>)}</div></section>
                 <nav className="music-source-tabs"><button type="button" className={musicTab==="library"?"active":""} onClick={()=>setMusicTab("library")}>Thư viện nhạc</button><button type="button" className={musicTab==="mine"?"active":""} onClick={()=>setMusicTab("mine")}>Nhạc của tôi</button></nav>
                 {musicTab==="library"?<>
                   <label className="music-search"><span>⌕</span><input value={musicSearch} onChange={e=>setMusicSearch(e.target.value)} placeholder="Tìm tên bài hát hoặc ca sĩ..."/></label>
