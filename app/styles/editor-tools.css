@@ -977,8 +977,3 @@
 .editor-form-tool-widgets [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
 
 
-/* Hide object animation and timeline controls in Blocks and Music tools only. */
-.editor-form-tool-blocks [aria-label="Chuyển động vật thể"],
-.editor-form-tool-blocks [aria-label="Dòng thời gian hoạt ảnh"],
-.editor-form-tool-music [aria-label="Chuyển động vật thể"],
-.editor-form-tool-music [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
