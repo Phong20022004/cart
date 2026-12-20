@@ -22,6 +22,12 @@ const SHAPE_LABELS: Record<CanvasShape["type"], string> = {
   square: "Hình vuông",
   circle: "Hình tròn",
   triangle: "Tam giác",
+  star: "Ngôi sao",
+  heart: "Trái tim",
+  diamond: "Hình thoi",
+  hexagon: "Lục giác",
+  pentagon: "Ngũ giác",
+  arrow: "Mũi tên",
 };
 
 export default function CanvasDecorationLayer({
