@@ -963,3 +963,10 @@
 
 /* Hide generic object action buttons in the Shapes tool only. */
 .editor-form-tool-shapes .canvas-quick-actions{display:none!important}
+
+
+/* Hide object animation and timeline controls in Graphics and Sound Effects tools only. */
+.editor-form-tool-graphics [aria-label="Chuyển động vật thể"],
+.editor-form-tool-graphics [aria-label="Dòng thời gian hoạt ảnh"],
+.editor-form-tool-effects [aria-label="Chuyển động vật thể"],
+.editor-form-tool-effects [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
