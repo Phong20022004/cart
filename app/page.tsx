@@ -620,6 +620,7 @@ export default function Home() {
     setTemplateShelfNotice("Đã áp dụng mẫu mới. Tên, ngày cưới, địa điểm và nội dung sự kiện được giữ nguyên; bố cục, phong cách và các khối chèn thêm đã được làm mới.");
   };
   const selectedCanvasElementRef = useRef<HTMLElement|null>(null);
+  const lastCanvasPointerRef=useRef<{x:number;y:number}|null>(null);
   const canvasDragRef = useRef<{key:string;startX:number;startY:number;originX:number;originY:number;x:number;y:number;element:HTMLElement;groupKeys:string[];groupOrigins:Record<string,{x:number;y:number}>}|null>(null);
   const [canvasPositions, setCanvasPositions] = useState<Record<string,{x:number;y:number}>>({});
   const [canvasAlignmentGuides,setCanvasAlignmentGuides]=useState<{x:number|null;y:number|null}>({x:null,y:null});
@@ -1079,6 +1080,7 @@ export default function Home() {
     }
   }
   function handleCanvasPointerDown(event:PointerEvent<HTMLDivElement>) {
+    lastCanvasPointerRef.current={x:event.clientX,y:event.clientY};
     const target=event.target as HTMLElement;
     if(target.closest("button,a,input,textarea,select,[contenteditable=true],[data-canvas-resize-handle]")) return;
     let element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
@@ -1120,6 +1122,7 @@ export default function Home() {
       return;
     }
     if(element.isContentEditable)return;
+    event.preventDefault();
     const position=canvasPositions[key]||{x:0,y:0};
     const groupKeys=canvasGroups[key]?Object.entries(canvasGroups).filter(([,id])=>id===canvasGroups[key]).map(([groupKey])=>groupKey):[key];
     const groupOrigins=Object.fromEntries(groupKeys.map(groupKey=>[groupKey,canvasPositions[groupKey]||{x:0,y:0}]));
@@ -1127,6 +1130,7 @@ export default function Home() {
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function handleCanvasPointerMove(event:React.PointerEvent<HTMLDivElement>) {
+    lastCanvasPointerRef.current={x:event.clientX,y:event.clientY};
     const drag=canvasDragRef.current;if(!drag)return;
     const card=event.currentTarget.querySelector(".preview-card") as HTMLElement|null;
     const rect=drag.element.getBoundingClientRect();
@@ -1791,11 +1795,21 @@ export default function Home() {
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     selectedCanvasElementRef.current=null;
   };
+  const getCanvasInsertionPosition=()=>{
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    const pointer=lastCanvasPointerRef.current;
+    if(!card||!pointer)return {x:0,y:0};
+    const rect=card.getBoundingClientRect();
+    const scale=Math.max(.1,zoom/100);
+    return {x:Math.round((pointer.x-(rect.left+rect.width/2))/scale),y:Math.round((pointer.y-(rect.top+rect.height/2))/scale)};
+  };
   const addCustomTextObject=()=>{
     const id="custom-text-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+    const position=getCanvasInsertionPosition();
     pushCanvasHistory();
     setCustomCanvasObjects(items=>[...items,{id,kind:"text",label:"Ô văn bản mới",content:"Nhập nội dung văn bản"}]);
     setCanvasElementSizes(current=>({...current,[id]:{width:280,height:80}}));
+    setCanvasPositions(current=>({...current,[id]:position}));
     setCanvasTextStyles(current=>({...current,[id]:{fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:"top",lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:1}}));
     setSelectedCanvasItem({key:id,kind:"text",label:"Ô văn bản mới"});
     setActiveTool("text");
@@ -1847,8 +1861,11 @@ export default function Home() {
     try{
       const content=await compressImageToDataUrl(file);
       const id="custom-image-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+      const position=getCanvasInsertionPosition();
       pushCanvasHistory();
       setCustomCanvasObjects(items=>[...items,{id,kind:"image",content}]);
+      setCanvasElementSizes(items=>({...items,[id]:{width:280,height:180}}));
+      setCanvasPositions(items=>({...items,[id]:position}));
       setSelectedCanvasItem({key:id,kind:"image",label:"Ảnh mới"});
       setActiveTool("image");
     }catch{alert("Không thể tải ảnh này. Hãy thử JPG, PNG hoặc WebP.");}
@@ -1865,9 +1882,11 @@ export default function Home() {
         reader.readAsDataURL(file);
       });
       const id="custom-video-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+      const position=getCanvasInsertionPosition();
       pushCanvasHistory();
       setCustomCanvasObjects(items=>[...items,{id,kind:"video",label:file.name,content}]);
       setCanvasElementSizes(items=>({...items,[id]:{width:360,height:203}}));
+      setCanvasPositions(items=>({...items,[id]:position}));
       setSelectedCanvasItem({key:id,kind:"image",label:"Video · "+file.name});
       setActiveTool("image");
     }catch{alert("Không thể đọc video này. Hãy thử lại với tệp MP4 hoặc WebM.");}
