@@ -2792,7 +2792,7 @@ export default function Home() {
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectBorders[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectBorders(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Dùng lại viền nhóm / mặc định</button>
                 </div>
-                {activeTool !== "blocks" && activeTool !== "music" && (
+                {(
                 <div className="canvas-object-border-controls" aria-label="Chuyển động vật thể">
                   <b>HIỆU ỨNG CHUYỂN ĐỘNG</b>
                   <div className="canvas-quick-controls-grid">
@@ -2804,6 +2804,17 @@ export default function Home() {
                     <label>Số lần lặp<input type="number" min="1" max="10" step="1" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])||!canvasObjectAnimations[selectedCanvasItem.key]||canvasObjectAnimations[selectedCanvasItem.key].type==="none"} value={selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]?.iterations??1:1} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-animation:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectAnimations(old=>({...old,[selectedCanvasItem.key]:{type:old[selectedCanvasItem.key]?.type||"fade",duration:old[selectedCanvasItem.key]?.duration??700,delay:old[selectedCanvasItem.key]?.delay??0,iterations:Math.max(1,Math.min(10,Number(e.target.value)||1)),order:old[selectedCanvasItem.key]?.order??1,stagger:old[selectedCanvasItem.key]?.stagger??250}}))}/></label>
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectAnimations[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectAnimations(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Xóa hiệu ứng riêng</button>
+                  <button type="button" className="canvas-apply-animation-all" onClick={()=>{
+                    const card=previewScrollRef.current?.querySelector(".preview-card");
+                    if(!card)return;
+                    const keys=Array.from(new Set(Array.from(card.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")).map(node=>node.dataset.canvasEditKey||"").filter(Boolean)));
+                    if(!keys.length)return;
+                    const source=selectedCanvasItem?canvasObjectAnimations[selectedCanvasItem.key]:undefined;
+                    const base={type:source?.type&&source.type!=="none"?source.type:"fade",duration:source?.duration??700,delay:source?.delay??0,iterations:source?.iterations??1,order:1,stagger:source?.stagger??250};
+                    pushCanvasHistory("apply-entrance-effects-all");
+                    setCanvasObjectAnimations(old=>Object.fromEntries(keys.map((key,index)=>[key,{...base,order:index+1}])));
+                    setCanvasObjectAnimationExtras(old=>{const next={...old};keys.forEach(key=>{delete next[key];});return next;});
+                  }}>Áp dụng hiệu ứng xuất hiện cho tất cả vật thể</button>
                   <div style={{display:"grid",gap:7,padding:9,border:"1px solid rgba(166,111,117,.25)",borderRadius:9,marginTop:8}}>
                      <b style={{fontSize:12}}>HIỆU ỨNG BỔ SUNG TRÊN CÙNG VẬT THỂ</b>
                      <small>Kết hợp nhiều chuyển động. Các hiệu ứng dùng chung thời lượng, độ trễ và số lần lặp của hiệu ứng chính.</small>
