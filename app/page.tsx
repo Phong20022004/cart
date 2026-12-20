@@ -1854,7 +1854,7 @@ export default function Home() {
   };
   const addCustomVideoObject=async(fileList:FileList|null)=>{
     const file=fileList?.[0];if(!file)return;
-    if(!(file.type.startsWith("video/")||/\\.(mp4|webm|mov|m4v)$/i.test(file.name))){alert("Chọn video MP4, WebM, MOV hoặc M4V.");return;}
+    if(!(file.type.startsWith("video/")||/\.(mp4|webm|mov|m4v)$/i.test(file.name))){alert("Chọn video MP4, WebM, MOV hoặc M4V.");return;}
     if(file.size>40*1024*1024){alert("Video tối đa 40 MB.");return;}
     try{
       const content=await new Promise<string>((resolve,reject)=>{
