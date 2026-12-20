@@ -3113,26 +3113,6 @@ export default function Home() {
                   <button type="button" className="canvas-quick-delete" disabled={!selectedCanvasItem} onClick={deleteSelectedCanvasSelection}>Xóa vật thể</button>
                   <button type="button" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasPositions(old=>({...old,[selectedCanvasItem.key]:{x:0,y:0}})),setCanvasRotations(old=>({...old,[selectedCanvasItem.key]:0})),setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:1})),setCanvasGroupScales(old=>({...old,[selectedCanvasItem.key]:1})))}>Đặt lại vị trí & góc</button>
                 </div>
-                <div className="canvas-quick-multi">
-                  <b>CHỈNH SỬA NHIỀU VẬT THỂ</b>
-                  <small>{selectedCanvasItems.length} vật thể đang chọn · Cần chọn ít nhất 2 vật thể (3 để phân bố đều). {selectedCanvasItems.some(item=>canvasLocked[item.key])?"Có vật thể đang khóa: căn chỉnh và thay đổi kích thước nhóm sẽ bị vô hiệu hóa.":""}</small>
-                  <div className="canvas-quick-actions">
-                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={groupSelectedCanvasItems}>Nhóm vật thể</button>
-                    <button type="button" disabled={!selectedCanvasItems.length||!selectedCanvasItems.some(item=>canvasGroups[item.key])} onClick={ungroupSelectedCanvasItems}>Tách nhóm</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>alignSelectedCanvasItems("left")}>Căn trái</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>alignSelectedCanvasItems("center")}>Căn giữa ngang</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>alignSelectedCanvasItems("right")}>Căn phải</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>alignSelectedCanvasItems("top")}>Căn trên</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>alignSelectedCanvasItems("middle")}>Căn giữa dọc</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>alignSelectedCanvasItems("bottom")}>Căn dưới</button>
-                    <button type="button" disabled={selectedCanvasItems.length<3||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>distributeSelectedCanvasItems("horizontal")}>Phân bố ngang</button>
-                    <button type="button" disabled={selectedCanvasItems.length<3||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>distributeSelectedCanvasItems("vertical")}>Phân bố dọc</button><button type="button" disabled={selectedCanvasItems.length<3||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>distributeSelectedCanvasCenters("horizontal")}>Tâm ngang đều</button><button type="button" disabled={selectedCanvasItems.length<3||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>distributeSelectedCanvasCenters("vertical")}>Tâm dọc đều</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>scaleSelectedCanvasGroup(1.1)}>Phóng to nhóm</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2||selectedCanvasItems.some(item=>canvasLocked[item.key])} onClick={()=>scaleSelectedCanvasGroup(.9)}>Thu nhỏ nhóm</button>
-                    <button type="button" disabled={selectedCanvasItems.length<2} onClick={toggleSelectedCanvasLocks}>Khóa / mở khóa nhóm</button>
-                  </div>
-                </div>
-                {!selectedCanvasItem&&<small className="canvas-quick-hint">Các công cụ chỉnh sửa đơn và nhóm sẽ mở khi chọn vật thể. Thêm chữ, ảnh, hình dạng và nhãn dán vẫn dùng được bình thường.</small>}
               </section>}
               {activeTool === "templates" && <section className="editor-template-shelf">
                 <header className="template-shelf-header"><span>DESIGN COLLECTION</span><h3>Chọn mẫu thiệp</h3><p>Áp dụng phong cách mới cho toàn bộ thiệp, vẫn giữ thông tin sự kiện đã nhập.</p><b>{templateShelfItems.length} mẫu</b></header>
