@@ -5,7 +5,6 @@ const TOOLS = [
   ["text", "T", "Chữ"],
   ["image", "▧", "Hình ảnh"],
   ["shapes", "◇", "Hình"],
-  ["layers", "▤", "Lớp"],
   ["blocks", "▦", "Khối mẫu"],
   ["graphics", "✿", "Đồ họa"],
   ["effects", "✧", "Hiệu ứng"],
