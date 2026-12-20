@@ -905,3 +905,11 @@
 .built-in-audio-grid button>small{font-size:9px;color:#95827a}
 .built-in-audio-grid button>em{font-size:9px;font-style:normal;font-weight:800;color:#a76568}
 @media(max-width:420px){.built-in-audio-grid{grid-template-columns:1fr}}
+
+
+/* Reliable direct manipulation for canvas objects and the eight resize grips. */
+.canvas-selection-frame{pointer-events:none!important;box-sizing:border-box}
+.canvas-selection-frame .canvas-resize-handle{position:absolute!important;pointer-events:auto!important;z-index:3!important;display:block!important}
+.canvas-item-selected{cursor:move!important;user-select:none;-webkit-user-drag:none;touch-action:none}
+.canvas-item-selected[contenteditable="true"]{cursor:text!important;user-select:text;touch-action:auto}
+.canvas-item-selected img,.canvas-item-selected video{-webkit-user-drag:none}
