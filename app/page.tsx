@@ -326,7 +326,7 @@ export default function Home() {
     setCanvasElementSizes(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>!oldKey.startsWith("__")).map(([oldKey,newKey])=>[newKey,{...(current[oldKey]||{width:280,height:80})}]))}));
     setCanvasTextStyles(current=>({...current,...Object.fromEntries(Object.entries(keyMap).filter(([oldKey])=>current[oldKey]).map(([oldKey,newKey])=>[newKey,{...current[oldKey]}]))}));
     setCanvasGroupScales(current=>({...current,[newGroupId]:canvasGroupScales[groupId]||1}));
-    setSelectedCanvasItems(newGroupKeys.map(key=>({key,kind:key.startsWith("shape-")?"shape":key.startsWith("graphic-")?"graphic":key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":(customCopies.find(item=>item.id===key)?.kind==="video"?"image":customCopies.find(item=>item.id===key)?.kind||"text"),label:canvasLayerNames[key]||"Bản sao"})));
+    setSelectedCanvasItems(newGroupKeys.map(key=>({key,kind:key.startsWith("shape-")?"shape":key.startsWith("graphic-")?"graphic":key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":(customCopies.find(item=>item.id===key)?.kind==="image"||customCopies.find(item=>item.id===key)?.kind==="video"?"image":"text"),label:canvasLayerNames[key]||"Bản sao"})));
     setSelectedCanvasItem(null);
     setActiveTool("layers");
     setGraphicNotice("Đã nhân bản nhóm thành một nhóm độc lập. Bản sao được đặt lệch 28px để dễ nhận biết.");
