@@ -3216,21 +3216,7 @@ export default function Home() {
                    </div>
                    {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length===0&&<p className="typography-preset-empty">Không tìm thấy kiểu chữ phù hợp.</p>}
                  </section>
-                 <section className="custom-text-manager" aria-label="Danh sách ô văn bản">
-                   <div className="custom-text-manager-heading"><strong>DANH SÁCH Ô VĂN BẢN</strong><span>{customCanvasObjects.filter(item=>item.kind==="text").length} ô</span></div>
-                   <input className="custom-text-manager-search" type="search" value={customTextSearch} onChange={e=>setCustomTextSearch(e.target.value)} placeholder="Tìm theo tên hoặc nội dung ô chữ..." aria-label="Tìm ô văn bản"/>
-                   {customCanvasObjects.filter(item=>item.kind==="text" && ((item.label||"").toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase())||item.content.toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase()))).length===0
-                     ? <p className="custom-text-manager-empty">{customCanvasObjects.some(item=>item.kind==="text")?"Không tìm thấy ô văn bản phù hợp.":"Chưa có ô văn bản riêng. Nhấn “Thêm ô văn bản” để bắt đầu."}</p>
-                     : customCanvasObjects.filter(item=>item.kind==="text" && ((item.label||"").toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase())||item.content.toLocaleLowerCase().includes(customTextSearch.trim().toLocaleLowerCase()))).map((item,index)=><div className={"custom-text-manager-item "+(selectedCanvasItem?.key===item.id?"is-selected":"")} key={item.id}>
-                         <button type="button" className="custom-text-manager-select" onClick={()=>{setSelectedCanvasItem({key:item.id,kind:"text",label:item.label||"Ô văn bản "+(index+1)});setSelectedCanvasItems([]);setActiveTool("text");}} title="Chọn ô văn bản">
-                           <span className="custom-text-manager-index">{index+1}</span><span className="custom-text-manager-preview">{item.content.trim()||"Ô văn bản trống"}</span>
-                         </button>
-                         <input className="custom-text-manager-name" type="text" value={item.label||"Ô văn bản "+(index+1)} aria-label={"Đổi tên ô văn bản "+(index+1)} onFocus={()=>pushCanvasHistory("text-label:"+item.id)} onChange={e=>setCustomCanvasObjects(items=>items.map(object=>object.id===item.id?{...object,label:e.target.value}:object))} />
-                         <button type="button" aria-label={"Đưa ô chữ "+(index+1)+" lên trên"} title="Đưa lên trên" onClick={()=>changeCustomTextLayer(item.id,"up")}>↑</button>
-                         <button type="button" aria-label={"Đưa ô chữ "+(index+1)+" xuống dưới"} title="Đưa xuống dưới" onClick={()=>changeCustomTextLayer(item.id,"down")}>↓</button>
-                         <button type="button" aria-label={"Xóa ô chữ "+(index+1)} title="Xóa ô chữ" onClick={()=>removeCustomTextObject(item.id)}>×</button>
-                       </div>)}
-                 </section>
+                 
                  {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="text-format-toggle-row">
                    <button type="button" onClick={duplicateCustomTextObject}>＋ Nhân bản ô chữ</button>
                    <button type="button" onClick={toggleSelectedTextLock}>{canvasLocked[selectedCanvasItem.key]?"Mở khóa ô chữ":"Khóa ô chữ"}</button>
