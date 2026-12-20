@@ -1099,7 +1099,13 @@ export default function Home() {
         if(textElement&&key){element=textElement;element.dataset.canvasEditKey=key;}
       }
     }
-    if(!element) return;
+    if(!element){
+      selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+      selectedCanvasElementRef.current=null;
+      setSelectedCanvasItem(null);
+      setSelectedCanvasItems([]);
+      return;
+    }
     const key=element.dataset.canvasEditKey||"";
     if(!key||canvasLocked[key]||canvasHidden[key])return;
     const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"||element.tagName==="VIDEO"?"image":"text";
