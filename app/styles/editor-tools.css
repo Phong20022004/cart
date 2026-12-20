@@ -909,6 +909,7 @@
 
 /* Reliable direct manipulation for canvas objects and the eight resize grips. */
 .canvas-selection-frame{pointer-events:none!important;box-sizing:border-box}
+.canvas-selection-frame .canvas-selection-delete{position:absolute!important;right:0!important;top:0!important;transform:translate(50%,-50%)!important;z-index:20!important;display:grid!important;place-items:center!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;}
 .canvas-selection-frame .canvas-resize-handle{position:absolute!important;pointer-events:auto!important;z-index:3!important;display:block!important}
 .canvas-item-selected{cursor:move!important;user-select:none;-webkit-user-drag:none;touch-action:none}
 .canvas-item-selected[contenteditable="true"]{cursor:text!important;user-select:text;touch-action:auto}
