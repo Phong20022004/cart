@@ -1796,11 +1796,22 @@ export default function Home() {
             width=Math.max(24,drag.width*factor);height=Math.max(24,drag.height*factor);
             x=drag.position.x+(fromLeft?-1:1)*(width-drag.width)/2;
             y=drag.position.y+(fromTop?-1:1)*(height-drag.height)/2;
-          }else{
-            // Bốn điểm giữa cạnh trên/dưới/trái/phải chỉ di chuyển toàn bộ vật thể.
-            // Không thay đổi width/height khi kéo các điểm này.
-            x=drag.position.x+dx;
-            y=drag.position.y+dy;
+          }else if(handleName==="left"){
+            // Kéo cạnh trái: đổi chiều rộng, giữ cố định cạnh phải.
+            width=Math.max(24,drag.width-dx);
+            x=drag.position.x+(drag.width-width)/2;
+          }else if(handleName==="right"){
+            // Kéo cạnh phải: đổi chiều rộng, giữ cố định cạnh trái.
+            width=Math.max(24,drag.width+dx);
+            x=drag.position.x+(width-drag.width)/2;
+          }else if(handleName==="top"){
+            // Kéo cạnh trên: đổi chiều cao, giữ cố định cạnh dưới.
+            height=Math.max(24,drag.height-dy);
+            y=drag.position.y+(drag.height-height)/2;
+          }else if(handleName==="bottom"){
+            // Kéo cạnh dưới: đổi chiều cao, giữ cố định cạnh trên.
+            height=Math.max(24,drag.height+dy);
+            y=drag.position.y+(height-drag.height)/2;
           }
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.matches("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote,.custom-canvas-text,input,textarea,[contenteditable=true]")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           const isTextObject=selectedCanvasItem?.kind==="text"||drag.element.classList.contains("custom-canvas-text")||drag.element.isContentEditable;
