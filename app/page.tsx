@@ -559,10 +559,10 @@ export default function Home() {
   ];
   const TYPOGRAPHY_PRESETS = TYPOGRAPHY_FONTS.flatMap(font=>TYPOGRAPHY_VARIANTS.map(variant=>({
     id:font.id+"-"+variant.id,
-    name:(font.category==="Viết tay"?"Viết tay · ":"")+font.name+" · "+variant.label,
+    name:font.name,
     description:font.category+" • "+variant.label,
     category:font.category,
-    sample:font.sample,
+    sample:"ABC",
     style:{fontSize:font.category==="Hiện đại"?variant.size-8:variant.size,color:variant.color,fontFamily:font.family,displayFont:font.family,fontWeight:variant.weight,textAlign:"center" as const,verticalAlign:"middle" as const,lineHeight:1.3,letterSpacing:variant.spacing,italic:variant.italic,underline:false,opacity:1}
   })));
   type CustomFont = {id:string;name:string;family:string;dataUrl:string;format:string};
