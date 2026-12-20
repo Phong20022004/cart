@@ -1167,7 +1167,7 @@ export default function Home() {
       if(node)node.style.translate=(origin.x+deltaX)+"px "+(origin.y+deltaY)+"px";
     });
     const frame=document.querySelector<HTMLElement>("[data-canvas-selection-frame]");
-    if(frame){const moved=drag.element.getBoundingClientRect();frame.style.left=moved.left+"px";frame.style.top=moved.top+"px";frame.style.width=moved.width+"px";frame.style.height=moved.height+"px";frame.querySelectorAll<HTMLElement>("[data-canvas-resize-handle]").forEach(handle=>{const side=handle.dataset.canvasResizeHandle;handle.style.left=(side==="left"||side==="bottom-left"?moved.left:side==="right"?moved.right:moved.left+moved.width/2)+"px";handle.style.top=(side==="top"?moved.top:side==="bottom"||side==="bottom-left"?moved.bottom:moved.top+moved.height/2)+"px";});}
+    if(frame){const moved=drag.element.getBoundingClientRect();frame.style.left=moved.left+"px";frame.style.top=moved.top+"px";frame.style.width=moved.width+"px";frame.style.height=moved.height+"px";}
   }
   function handleCanvasPointerUp() {
     const drag=canvasDragRef.current;if(!drag)return;
@@ -1663,13 +1663,8 @@ export default function Home() {
       const rect=element.getBoundingClientRect();
       frame.style.left=rect.left+"px";frame.style.top=rect.top+"px";frame.style.width=rect.width+"px";frame.style.height=rect.height+"px";
       nodes.forEach(node=>{
-        const kind=node.dataset.canvasResizeHandle;
-        let left=rect.left+rect.width/2,top=rect.top+rect.height/2;
-        if(kind.includes("left"))left=rect.left;
-        if(kind.includes("right"))left=rect.right;
-        if(kind.includes("top"))top=rect.top;
-        if(kind.includes("bottom"))top=rect.bottom;
-        node.style.position="fixed";node.style.left=left+"px";node.style.top=top+"px";node.style.right="auto";node.style.bottom="auto";
+        node.style.position="absolute";
+        node.style.left="";node.style.top="";node.style.right="";node.style.bottom="";
       });
     };
     const cleanups:Array<()=>void>=[];
