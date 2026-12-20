@@ -889,3 +889,16 @@
 .canvas-layer-group-text-color{width:28px;height:26px;padding:2px;border:1px solid #d9c9b8;border-radius:7px;background:#fff;cursor:pointer;vertical-align:middle}.canvas-layer-group-text-color:disabled{opacity:.35;cursor:not-allowed}
 
 .canvas-layer-group-text-color{flex:0 0 28px;}
+
+.built-in-audio-presets{display:grid;gap:10px;margin:14px 0;padding:13px;border:1px solid #eadbd2;border-radius:14px;background:linear-gradient(145deg,#fff9f5,#fff)}
+.built-in-audio-presets>div:first-child{display:grid;gap:4px}
+.built-in-audio-presets>div:first-child b{font-size:10px;letter-spacing:.12em;color:#805b52}
+.built-in-audio-presets>div:first-child small{font-size:10px;line-height:1.5;color:#927f76}
+.built-in-audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.built-in-audio-grid button{display:grid;justify-items:start;gap:4px;padding:11px;border:1px solid #eadbd2;border-radius:11px;background:#fff;text-align:left;color:#634b43;cursor:pointer}
+.built-in-audio-grid button:hover{border-color:#bd8d83;background:#fff7f3}
+.built-in-audio-grid button>span{font-size:19px;color:#b47d78}
+.built-in-audio-grid button>b{font-size:11px}
+.built-in-audio-grid button>small{font-size:9px;color:#95827a}
+.built-in-audio-grid button>em{font-size:9px;font-style:normal;font-weight:800;color:#a76568}
+@media(max-width:420px){.built-in-audio-grid{grid-template-columns:1fr}}
