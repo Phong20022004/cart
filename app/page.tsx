@@ -1026,7 +1026,7 @@ export default function Home() {
   function handleCanvasClick(event:MouseEvent<HTMLDivElement>) {
     if(!selected)return;
     const target=event.target as HTMLElement;
-    if(target.closest("button,a,input,textarea,select,iframe,[contenteditable=true]")) return;
+    if(target.closest("button,a,iframe,[contenteditable=true],input,textarea,select")&&!target.closest("[data-canvas-edit-key]")) return;
      const customMedia=target.closest("video[data-canvas-edit-key],img[data-canvas-edit-key]") as HTMLMediaElement|HTMLImageElement|null;
      if(customMedia){const key=customMedia.dataset.canvasEditKey||"";if(key.startsWith("custom-")){selectCanvasElement(customMedia,key,"image");return;}}
     const graphicElement=target.closest("[data-canvas-graphic]") as HTMLElement|null;if(graphicElement){const key=graphicElement.dataset.canvasEditKey||"";selectCanvasElement(graphicElement,key,"graphic");return;}
@@ -1082,7 +1082,9 @@ export default function Home() {
   function handleCanvasPointerDown(event:PointerEvent<HTMLDivElement>) {
     lastCanvasPointerRef.current={x:event.clientX,y:event.clientY};
     const target=event.target as HTMLElement;
-    if(target.closest("button,a,input,textarea,select,[contenteditable=true],[data-canvas-resize-handle]")) return;
+    if(target.closest("button,a,[data-canvas-resize-handle]"))return;
+    const interactiveTarget=target.closest("input,textarea,select,[contenteditable=true]") as HTMLElement|null;
+    if(interactiveTarget&&!interactiveTarget.closest("[data-canvas-edit-key]"))return;
     let element=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
     if(!element){
       const image=target.closest("img") as HTMLImageElement|null;
@@ -1127,7 +1129,9 @@ export default function Home() {
       setSelectedCanvasItems(current=>current.some(item=>item.key===key)?current:[...current,{key,kind,label:kind==="image"?"Ảnh · "+key:key}]);
       return;
     }
-    if(element.isContentEditable)return;
+    // Các ô nhập/ô chữ đang được chỉnh sửa vẫn nhận focus và con trỏ gõ;
+    // đối tượng có data-canvas-edit-key vẫn được chọn để hiện đủ 8 điểm điều khiển.
+    if(element.isContentEditable||interactiveTarget)return;
     event.preventDefault();
     const position=canvasPositions[key]||{x:0,y:0};
     const groupKeys=canvasGroups[key]?Object.entries(canvasGroups).filter(([,id])=>id===canvasGroups[key]).map(([groupKey])=>groupKey):[key];
@@ -1714,7 +1718,7 @@ export default function Home() {
             x=drag.position.x+dx;
             y=drag.position.y+dy;
           }
-          drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.classList.contains("custom-canvas-text")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
+          drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.matches("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote,.custom-canvas-text,input,textarea,[contenteditable=true]")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           drag.nextSize={width:Math.round(width),height:Math.round(height)};
           drag.nextPosition={x:Math.round(x),y:Math.round(y)};
           placeHandles();
