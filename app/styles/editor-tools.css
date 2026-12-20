@@ -520,9 +520,15 @@
 
 
 /* Focus the inspector on the selected canvas object type. */
-.editor-form.canvas-inspecting-text > :not(.studio-tool-title):not(.canvas-selection-inspector):not(.canvas-text-format-panel),
-.editor-form.canvas-inspecting-image > :not(.studio-tool-title):not(.canvas-image-selection-panel) {
+.editor-form.canvas-inspecting-text > :not(.studio-tool-title):not(.canvas-selection-inspector):not(.canvas-text-format-panel) {
   display: none !important;
+}
+/* Keep image library and shared image layout tools visible while editing an image. */
+.editor-form-tool-image.canvas-inspecting-image > :not(.studio-tool-title):not(.canvas-image-selection-panel):not(.canvas-media-insert-panel):not(.image-design-controls) {
+  display: none !important;
+}
+.editor-form-tool-image.canvas-inspecting-image .image-design-controls {
+  display: flex !important;
 }
 .editor-form.canvas-inspecting-text .canvas-text-format-panel {
   display: flex;
