@@ -1741,7 +1741,13 @@ export default function Home() {
           window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
           const drag=resizeDragRef.current;
           if(drag){
-            setCanvasElementSizes(old=>({...old,[drag.key]:drag.nextSize||{width:Math.round(drag.width),height:Math.round(drag.height)}}));
+            const finalSize=drag.nextSize||{width:Math.round(drag.width),height:Math.round(drag.height)};
+            if(selectedCanvasItem?.kind==="shape"&&selectedCanvasItem.key===drag.key){
+              setCanvasShapes(current=>current.map(shape=>shape.id===drag.key?{...shape,width:finalSize.width,height:finalSize.height}:shape));
+              setShapeWidth(finalSize.width);setShapeHeight(finalSize.height);
+            }else{
+              setCanvasElementSizes(old=>({...old,[drag.key]:finalSize}));
+            }
             setCanvasPositions(old=>({...old,[drag.key]:drag.nextPosition||drag.position}));
             if(drag.nextGraphicSize){setCanvasGraphicSizes(current=>({...current,[drag.key]:drag.nextGraphicSize!}));}
             if(drag.nextFontSize){
