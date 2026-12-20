@@ -1309,6 +1309,18 @@ export default function Home() {
     if(!targets.length)return;
     pushCanvasHistory();
     setCanvasTextStyles(old=>({...old,...Object.fromEntries(targets.map(key=>[key,{...style}]))}));
+    setEditorFontSize(style.fontSize);
+    setEditorTextColor(style.color);
+    setEditorFontFamily(style.fontFamily);
+    setEditorDisplayFont(style.displayFont);
+    setEditorFontWeight(style.fontWeight);
+    setTextAlign(style.textAlign);
+    setEditorVerticalAlign(style.verticalAlign||"top");
+    setEditorTextOpacity(style.opacity??1);
+    setEditorLineHeight(style.lineHeight);
+    setEditorLetterSpacing(style.letterSpacing);
+    setEditorItalic(style.italic);
+    setEditorUnderline(style.underline);
     setSelectedFavoriteTextStyle(name);
   };
   const applyTypographyPreset=(presetId:string)=>{
@@ -1332,6 +1344,8 @@ export default function Home() {
     setEditorDisplayFont(preset.style.displayFont);
     setEditorFontWeight(preset.style.fontWeight);
     setTextAlign(preset.style.textAlign);
+    setEditorVerticalAlign(preset.style.verticalAlign||"top");
+    setEditorTextOpacity(preset.style.opacity??1);
     setEditorLineHeight(preset.style.lineHeight);
     setEditorLetterSpacing(preset.style.letterSpacing);
     setEditorItalic(preset.style.italic);
@@ -1346,6 +1360,7 @@ export default function Home() {
       element.style.setProperty("color",preset.style.color,"important");
       element.style.setProperty("font-weight",preset.style.fontWeight,"important");
       element.style.setProperty("text-align",preset.style.textAlign,"important");
+      element.style.setProperty("opacity",String(preset.style.opacity??1),"important");
       element.style.setProperty("line-height",String(preset.style.lineHeight),"important");
       element.style.setProperty("letter-spacing",preset.style.letterSpacing+"px","important");
       element.style.setProperty("font-style",preset.style.italic?"italic":"normal","important");
