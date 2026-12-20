@@ -932,3 +932,12 @@
 .new-text-font-label{display:block;margin-top:10px;color:#806c63;font-size:11px;font-weight:700}
 .new-text-font-select{display:block;width:100%;min-height:39px;margin-top:6px;padding:8px 10px;border:1px solid #e7d8ce;border-radius:8px;background:#fff;color:#5f4c45;font-size:12px}
 .new-text-font-preview{display:block;margin-top:8px;padding:8px 10px;border:1px dashed #eadbd2;border-radius:8px;background:#fff;color:#8d6257;font-size:20px;text-align:center}
+
+
+/* Compact typography preset cards */
+.typography-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.typography-preset-card{min-height:68px;padding:6px;gap:3px;border-radius:7px}
+.typography-preset-sample{font-size:clamp(14px,2vw,20px)!important;line-height:1.1}
+.typography-preset-card>b{font-size:10px;line-height:1.2}
+.typography-preset-card>small{font-size:8px;line-height:1.2}
+@media(max-width:420px){.typography-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
