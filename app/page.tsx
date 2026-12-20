@@ -512,6 +512,7 @@ export default function Home() {
   type CustomCanvasObject = {id:string;kind:"text"|"image"|"video";content:string;label?:string};
   type CanvasTextStyle = {fontSize:number;color:string;fontFamily:string;displayFont:string;fontWeight:string;textAlign:"left"|"center"|"right";verticalAlign:"top"|"middle"|"bottom";lineHeight:number;letterSpacing:number;italic:boolean;underline:boolean;opacity:number};
   const [canvasTextStyles,setCanvasTextStyles]=useState<Record<string,CanvasTextStyle>>({});
+  const [newTextPresetStyle,setNewTextPresetStyle]=useState<CanvasTextStyle|null>(null);
   const TYPOGRAPHY_FONTS = [
     {id:"great-vibes",name:"Great Vibes",family:"'Great Vibes', cursive",category:"Viết tay",sample:"Forever Love"},
     {id:"dancing-script",name:"Dancing Script",family:"'Dancing Script', cursive",category:"Viết tay",sample:"Our Wedding"},
@@ -1312,12 +1313,16 @@ export default function Home() {
   const applyTypographyPreset=(presetId:string)=>{
     const preset=TYPOGRAPHY_PRESETS.find(item=>item.id===presetId);
     if(!preset)return;
-    if(!selectedCanvasItem||selectedCanvasItem.kind!=="text"){
-      setEditorFontSize(preset.style.fontSize);setEditorTextColor(preset.style.color);setEditorFontFamily(preset.style.fontFamily);setEditorDisplayFont(preset.style.displayFont);setEditorFontWeight(preset.style.fontWeight);setTextAlign(preset.style.textAlign);setEditorVerticalAlign(preset.style.verticalAlign||"top");setEditorLineHeight(preset.style.lineHeight);setEditorLetterSpacing(preset.style.letterSpacing);setEditorItalic(preset.style.italic);setEditorUnderline(preset.style.underline);setEditorTextOpacity(preset.style.opacity??1);setCustomFontNotice("Đã chọn kiểu chữ mặc định cho ô văn bản mới: "+preset.name);return;
-    }
-    const targets=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")
+    const targets=selectedCanvasItems.length>0&&selectedCanvasItems.every(item=>item.kind==="text")
       ?selectedCanvasItems.map(item=>item.key)
-      :[selectedCanvasItem.key];
+      :selectedCanvasItem?.kind==="text"?[selectedCanvasItem.key]:[];
+    if(!targets.length){
+      // Chỉ lưu kiểu chữ làm mặc định cho ô văn bản tạo sau này.
+      // Không thay đổi các biến CSS dùng chung của mẫu thiệp hiện tại.
+      setNewTextPresetStyle({...preset.style});
+      setCustomFontNotice("Đã chọn kiểu chữ mặc định cho ô văn bản mới: "+preset.name);
+      return;
+    }
     pushCanvasHistory("apply-typography:"+presetId);
     setCanvasTextStyles(old=>({...old,...Object.fromEntries(targets.map(key=>[key,{...preset.style}]))}));
     setEditorFontSize(preset.style.fontSize);
@@ -1896,7 +1901,7 @@ export default function Home() {
     setCustomCanvasObjects(items=>[...items,{id,kind:"text",label:"Ô văn bản mới",content:"Nhập nội dung văn bản"}]);
     setCanvasElementSizes(current=>({...current,[id]:{width:280,height:80}}));
     setCanvasPositions(current=>({...current,[id]:position}));
-    setCanvasTextStyles(current=>({...current,[id]:{fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:"top",lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:1}}));
+    setCanvasTextStyles(current=>({...current,[id]:{fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:editorVerticalAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:editorTextOpacity,...(newTextPresetStyle||{})}}));
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     selectedCanvasElementRef.current=null;
     setSelectedCanvasItems([]);
