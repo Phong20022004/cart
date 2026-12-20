@@ -3239,7 +3239,7 @@ export default function Home() {
                      </button>)}
                    </div>
                    {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length===0&&<p className="typography-preset-empty">Không tìm thấy kiểu chữ phù hợp.</p>}
-                 </section>}
+                 </section></section>}
                  
                  {selectedCanvasItem?.key.startsWith("custom-text-") && <div className="text-format-toggle-row">
                    <button type="button" onClick={duplicateCustomTextObject}>＋ Nhân bản ô chữ</button>
