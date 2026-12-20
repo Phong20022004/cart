@@ -970,3 +970,8 @@
 .editor-form-tool-graphics [aria-label="Dòng thời gian hoạt ảnh"],
 .editor-form-tool-effects [aria-label="Chuyển động vật thể"],
 .editor-form-tool-effects [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
+
+
+/* Hide object animation and timeline controls in Invitation Widgets tool only. */
+.editor-form-tool-widgets [aria-label="Chuyển động vật thể"],
+.editor-form-tool-widgets [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
