@@ -71,7 +71,7 @@ export const GRAPHIC_STICKERS:GraphicSticker[]=[
 {id:"frame-classic",category:"Khung viền",name:"Khung cổ điển",glyph:"❦",color:"#a87963",style:"seal"},{id:"frame-corner",category:"Khung viền",name:"Góc hoa văn",glyph:"❧",color:"#a87963",style:"symbol"},{id:"frame-ornate",category:"Khung viền",name:"Khung đối xứng",glyph:"۞",color:"#a87963",style:"symbol"},
 {id:"divider-floral",category:"Đường phân cách",name:"Đường hoa",glyph:"❀  ───  ❀",color:"#b78d7e",style:"symbol"},{id:"divider-gold",category:"Đường phân cách",name:"Đường vàng",glyph:"✦ ───── ✦",color:"#b99056",style:"symbol"},{id:"divider-heart",category:"Đường phân cách",name:"Đường trái tim",glyph:"♡ ─── ♡",color:"#c47c83",style:"symbol"}
 ];
-export type CanvasShapeType = "line"|"rectangle"|"square"|"circle"|"triangle";
+export type CanvasShapeType = "line"|"rectangle"|"square"|"circle"|"triangle"|"star"|"heart"|"diamond"|"hexagon"|"pentagon"|"arrow";
 export type CanvasShape = {id:string;type:CanvasShapeType;color:string;width:number;height:number};
 
 export type MusicTrack = {id:string;title:string;artist:string;duration:string;category:"V-POP"|"Nhạc ngoại"|"Không lời"|"Nhạc Hoa"|"Nhạc Hàn"|"Sinh nhật"|"Thánh lễ"};
