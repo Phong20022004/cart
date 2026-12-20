@@ -3137,9 +3137,7 @@ export default function Home() {
                   <div className="canvas-font-upload-row"><button type="button" className="secondary-action" onClick={()=>customFontInputRef.current?.click()} disabled={customFontBusy}>{customFontBusy?"Đang tải phông…":"＋ Tải phông chữ riêng"}</button><input ref={customFontInputRef} type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" onChange={e=>{handleCustomFontUpload(e.currentTarget.files?.[0]);e.currentTarget.value="";}} hidden/><small>TTF, OTF, WOFF, WOFF2 · tối đa 5 MB</small></div>
                   {customFontNotice&&<p className="canvas-font-notice" role="status">{customFontNotice}</p>}
                   {customFonts.length>0&&<div className="canvas-font-custom-list">{customFonts.map(font=><div key={font.id}><span style={{fontFamily:'"'+font.family+'", cursive'}}>{font.name}</span><button type="button" onClick={()=>applyCustomFont(font)}>Áp dụng</button><button type="button" aria-label={"Xóa phông "+font.name} onClick={()=>removeCustomFont(font)}>×</button></div>)}</div>}
-                </section>}
-
-                {selectedCanvasItem?.kind==="text" && showTypographyLibrary && <div className="typography-controls canvas-inline-typography">
+                {showTypographyLibrary && <div className="typography-controls canvas-inline-typography">
                   <section className="typography-preset-library" aria-label="Thư viện 50 mẫu kiểu chữ khi chỉnh sửa ô văn bản">
                     <strong>THƯ VIỆN 50 KIỂU CHỮ</strong>
                     <p>Chọn một kiểu chữ để áp dụng ngay cho ô văn bản đang chỉnh sửa.</p>
@@ -3157,6 +3155,7 @@ export default function Home() {
                     {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length===0&&<p className="typography-preset-empty">Không tìm thấy kiểu chữ phù hợp.</p>}
                   </section>
                 </div>}
+                </section>}
               </>}
               {activeTool === "image" && <>
                 <section className="canvas-media-insert-panel"><b>THÊM MEDIA VÀO THIỆP</b><div className="canvas-media-insert-actions"><label className="image-upload-button" htmlFor="insert-canvas-image">＋ Thêm ảnh</label><input id="insert-canvas-image" className="image-upload-input" type="file" accept="image/*" onChange={e=>{void addCustomImageObject(e.currentTarget.files);e.currentTarget.value="";}}/><label className="image-upload-button" htmlFor="insert-canvas-video">＋ Thêm video</label><input id="insert-canvas-video" className="image-upload-input" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" onChange={e=>{void addCustomVideoObject(e.currentTarget.files);e.currentTarget.value="";}}/></div><small>Ảnh tối đa 8 MB · Video tối đa 40 MB. Media được chèn thành vật thể riêng, có thể kéo, đổi kích thước và xóa.</small></section>
