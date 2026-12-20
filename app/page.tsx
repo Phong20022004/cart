@@ -1197,12 +1197,7 @@ export default function Home() {
       }
       if((event.key==="Delete"||event.key==="Backspace")&&!event.metaKey&&!event.ctrlKey){
         event.preventDefault();
-        const item=selectedCanvasItem;
-        pushCanvasHistory();
-        deleteSelectedCanvasObject(item.key,item.kind);
-        selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
-        selectedCanvasElementRef.current=null;
-        setSelectedCanvasItem(null);
+        deleteSelectedCanvasSelection();
         return;
       }
       if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="d"){
@@ -1733,7 +1728,7 @@ export default function Home() {
     const removeButton=document.createElement("button");
     removeButton.type="button";removeButton.className="canvas-selection-delete";removeButton.textContent="×";removeButton.title="Xóa đối tượng đang chọn";removeButton.setAttribute("aria-label","Xóa đối tượng đang chọn");
     removeButton.addEventListener("pointerdown",event=>event.stopPropagation());
-    removeButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();deleteSelectedCanvasObject(selectedCanvasItem.key,selectedCanvasItem.kind);});
+    removeButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();deleteSelectedCanvasSelection();});
     frame.appendChild(removeButton);
     return ()=>{cleanups.forEach(cleanup=>cleanup());window.removeEventListener("scroll",placeHandles,true);window.removeEventListener("resize",placeHandles);frame.remove();};
   },[selectedCanvasItem,selectedCanvasItems,canvasLocked,canvasPositions,canvasElementSizes,canvasGroupScales]);
@@ -2155,8 +2150,8 @@ export default function Home() {
   function deleteCanvasDecoration(key:string,kind:"graphic"|"shape") {
     deleteSelectedCanvasObject(key,kind);
   }
-  function deleteSelectedCanvasObject(key:string,kind:"text"|"image"|"graphic"|"shape"|"block"|"widget") {
-    pushCanvasHistory();
+  function deleteSelectedCanvasObject(key:string,kind:"text"|"image"|"graphic"|"shape"|"block"|"widget",recordHistory=true) {
+    if(recordHistory)pushCanvasHistory();
     if(kind==="graphic")setInsertedGraphics(items=>items.filter(item=>item.id!==key));
     else if(kind==="shape")setCanvasShapes(items=>items.filter(item=>item.id!==key));
     else if(key.startsWith("__block:"))setInsertedBlocks(items=>items.filter(item=>item.instanceId!==key.slice(8)));
@@ -2169,6 +2164,16 @@ export default function Home() {
     setCanvasElementSizes(items=>{const next={...items};delete next[key];return next;});
     setCanvasRotations(items=>{const next={...items};delete next[key];return next;});
     setCanvasLayers(items=>{const next={...items};delete next[key];return next;});
+    selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
+    selectedCanvasElementRef.current=null;
+    setSelectedCanvasItem(null);
+    setSelectedCanvasItems([]);
+  }
+  function deleteSelectedCanvasSelection() {
+    const items=selectedCanvasItems.length>1?selectedCanvasItems:selectedCanvasItem?[selectedCanvasItem]:[];
+    if(!items.length)return;
+    pushCanvasHistory();
+    items.forEach(item=>deleteSelectedCanvasObject(item.key,item.kind,false));
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     selectedCanvasElementRef.current=null;
     setSelectedCanvasItem(null);
