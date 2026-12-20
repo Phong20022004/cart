@@ -825,6 +825,8 @@ export default function Home() {
   const [editorLetterSpacing,setEditorLetterSpacing]=useState(0);
   const [editorItalic,setEditorItalic]=useState(false);
   const [editorUnderline,setEditorUnderline]=useState(false);
+  const [editorVerticalAlign,setEditorVerticalAlign]=useState<"top"|"middle"|"bottom">("top");
+  const [editorTextOpacity,setEditorTextOpacity]=useState(1);
   const [editorBackground, setEditorBackground] = useState("#fffaf3");
   const [backgroundMode,setBackgroundMode]=useState<"solid"|"gradient">("solid");
   const [backgroundTab,setBackgroundTab]=useState<"color"|"image">("color");
@@ -1281,6 +1283,8 @@ export default function Home() {
     setEditorLetterSpacing(style.letterSpacing);
     setEditorItalic(style.italic);
     setEditorUnderline(style.underline);
+    setEditorVerticalAlign(style.verticalAlign||"top");
+    setEditorTextOpacity(style.opacity??1);
   },[selectedCanvasItem?.key,selectedCanvasItem?.kind,canvasTextStyles]);
 
   const saveFavoriteTextStyle=()=>{
@@ -1306,7 +1310,10 @@ export default function Home() {
   };
   const applyTypographyPreset=(presetId:string)=>{
     const preset=TYPOGRAPHY_PRESETS.find(item=>item.id===presetId);
-    if(!preset||!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
+    if(!preset)return;
+    if(!selectedCanvasItem||selectedCanvasItem.kind!=="text"){
+      setEditorFontSize(preset.style.fontSize);setEditorTextColor(preset.style.color);setEditorFontFamily(preset.style.fontFamily);setEditorDisplayFont(preset.style.displayFont);setEditorFontWeight(preset.style.fontWeight);setTextAlign(preset.style.textAlign);setEditorVerticalAlign(preset.style.verticalAlign||"top");setEditorLineHeight(preset.style.lineHeight);setEditorLetterSpacing(preset.style.letterSpacing);setEditorItalic(preset.style.italic);setEditorUnderline(preset.style.underline);setEditorTextOpacity(preset.style.opacity??1);setCustomFontNotice("Đã chọn kiểu chữ mặc định cho ô văn bản mới: "+preset.name);return;
+    }
     const targets=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")
       ?selectedCanvasItems.map(item=>item.key)
       :[selectedCanvasItem.key];
@@ -1389,14 +1396,16 @@ export default function Home() {
     if(selectedFavoriteTextStyle===name)setSelectedFavoriteTextStyle("");
   };
   const updateSelectedTextStyle=(patch:Partial<CanvasTextStyle>)=>{
-    if(!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
+    if(!selectedCanvasItem||selectedCanvasItem.kind!=="text"){
+      if(patch.fontSize!==undefined)setEditorFontSize(patch.fontSize);if(patch.color!==undefined)setEditorTextColor(patch.color);if(patch.fontFamily!==undefined)setEditorFontFamily(patch.fontFamily);if(patch.displayFont!==undefined)setEditorDisplayFont(patch.displayFont);if(patch.fontWeight!==undefined)setEditorFontWeight(patch.fontWeight);if(patch.textAlign!==undefined)setTextAlign(patch.textAlign);if(patch.verticalAlign!==undefined)setEditorVerticalAlign(patch.verticalAlign);if(patch.lineHeight!==undefined)setEditorLineHeight(patch.lineHeight);if(patch.letterSpacing!==undefined)setEditorLetterSpacing(patch.letterSpacing);if(patch.italic!==undefined)setEditorItalic(patch.italic);if(patch.underline!==undefined)setEditorUnderline(patch.underline);if(patch.opacity!==undefined)setEditorTextOpacity(patch.opacity);return;
+    }
     const multiText=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text");
     const keys=multiText?selectedCanvasItems.map(item=>item.key):[selectedCanvasItem.key];
     pushCanvasHistory("text-style:"+keys.join("|"));
     setCanvasTextStyles(current=>{
       const next={...current};
       keys.forEach(key=>{
-        const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:"top",lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:1};
+        const baseStyle:CanvasTextStyle={fontSize:editorFontSize,color:editorTextColor,fontFamily:editorFontFamily,displayFont:editorDisplayFont,fontWeight:editorFontWeight,textAlign,verticalAlign:editorVerticalAlign,lineHeight:editorLineHeight,letterSpacing:editorLetterSpacing,italic:editorItalic,underline:editorUnderline,opacity:editorTextOpacity};
         next[key]={...baseStyle,...current[key],...patch};
       });
       return next;
@@ -1407,7 +1416,8 @@ export default function Home() {
     if(patch.displayFont!==undefined)setEditorDisplayFont(patch.displayFont);
     if(patch.fontWeight!==undefined)setEditorFontWeight(patch.fontWeight);
     if(patch.textAlign!==undefined)setTextAlign(patch.textAlign);
-    if(patch.verticalAlign!==undefined){}
+    if(patch.verticalAlign!==undefined)setEditorVerticalAlign(patch.verticalAlign);
+    if(patch.opacity!==undefined)setEditorTextOpacity(patch.opacity);
     if(patch.lineHeight!==undefined)setEditorLineHeight(patch.lineHeight);
     if(patch.letterSpacing!==undefined)setEditorLetterSpacing(patch.letterSpacing);
     if(patch.italic!==undefined)setEditorItalic(patch.italic);
@@ -3198,7 +3208,7 @@ export default function Home() {
                    </div>
                    <div className="typography-preset-count">{TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length} / 50 kiểu chữ</div>
                    <div className="typography-preset-grid">
-                     {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).map(preset=><button type="button" className="typography-preset-card" key={preset.id} onClick={()=>applyTypographyPreset(preset.id)} disabled={!((selectedCanvasItem?.kind==="text")||(selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")))} title={"Áp dụng mẫu "+preset.name}>
+                     {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).map(preset=><button type="button" className="typography-preset-card" key={preset.id} onClick={()=>applyTypographyPreset(preset.id)}  title={"Áp dụng mẫu "+preset.name}>
                        <span className="typography-preset-sample" style={{fontFamily:preset.style.displayFont,color:preset.style.color,fontSize:Math.min(preset.style.fontSize,25),fontWeight:preset.style.fontWeight,fontStyle:preset.style.italic?"italic":"normal",letterSpacing:preset.style.letterSpacing}}>{preset.sample}</span>
                        <b>{preset.name}</b><small>{preset.description}</small>
                      </button>)}
@@ -3257,13 +3267,11 @@ export default function Home() {
                  <select value={editorFontWeight} onChange={e=>updateSelectedTextStyle({fontWeight:e.target.value})}><option value="300">Mỏng</option><option value="400">Thường</option><option value="500">Vừa</option><option value="600">Đậm vừa</option><option value="700">Đậm</option></select>
                  <label>Căn chữ theo chiều ngang</label>
                  <select value={textAlign} onChange={e=>updateSelectedTextStyle({textAlign:e.target.value as "left"|"center"|"right"})}><option value="left">Trái</option><option value="center">Giữa</option><option value="right">Phải</option></select>
-                 {selectedCanvasItem?.key.startsWith("custom-text-") && <>
-                   <label>Căn chữ theo chiều dọc</label>
-                   <select value={canvasTextStyles[selectedCanvasItem.key]?.verticalAlign||"top"} onChange={e=>updateSelectedTextStyle({verticalAlign:e.target.value as "top"|"middle"|"bottom"})}><option value="top">Trên</option><option value="middle">Giữa</option><option value="bottom">Dưới</option></select>
-                 </>}
+                 <label>Căn chữ theo chiều dọc</label>
+                 <select value={selectedCanvasItem?.kind==="text"?(canvasTextStyles[selectedCanvasItem.key]?.verticalAlign||"top"):editorVerticalAlign} onChange={e=>updateSelectedTextStyle({verticalAlign:e.target.value as "top"|"middle"|"bottom"})}><option value="top">Trên</option><option value="middle">Giữa</option><option value="bottom">Dưới</option></select>
                  <div className="text-format-toggle-row"><button type="button" className={editorItalic?"is-active":""} onClick={()=>updateSelectedTextStyle({italic:!editorItalic})} aria-pressed={editorItalic}><i>I</i> Nghiêng</button><button type="button" className={editorUnderline?"is-active":""} onClick={()=>updateSelectedTextStyle({underline:!editorUnderline})} aria-pressed={editorUnderline}><u>U</u> Gạch chân</button></div>
-                 <label>Độ trong suốt · {Math.round((canvasTextStyles[selectedCanvasItem?.key||""]?.opacity??1)*100)}%</label>
-                 <input type="range" min="0.1" max="1" step="0.05" value={canvasTextStyles[selectedCanvasItem?.key||""]?.opacity??1} onChange={e=>updateSelectedTextStyle({opacity:Number(e.target.value)})}/>
+                 <label>Độ trong suốt · {Math.round((selectedCanvasItem?.kind==="text"?(canvasTextStyles[selectedCanvasItem.key]?.opacity??1):editorTextOpacity)*100)}%</label>
+                 <input type="range" min="0.1" max="1" step="0.05" value={selectedCanvasItem?.kind==="text"?(canvasTextStyles[selectedCanvasItem.key]?.opacity??1):editorTextOpacity} onChange={e=>updateSelectedTextStyle({opacity:Number(e.target.value)})}/>
                  <label>Khoảng cách dòng · {editorLineHeight.toFixed(1)}</label><input type="range" min="1" max="2.5" step="0.1" value={editorLineHeight} onChange={e=>updateSelectedTextStyle({lineHeight:Number(e.target.value)})}/>
                  <label>Giãn cách ký tự · {editorLetterSpacing.toFixed(1)}px</label><input type="range" min="-1" max="8" step="0.5" value={editorLetterSpacing} onChange={e=>updateSelectedTextStyle({letterSpacing:Number(e.target.value)})}/>
                </section></>}
