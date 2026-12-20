@@ -1503,10 +1503,17 @@ export default function Home() {
   },[canvasElementSizes,selected,values,previewOpened]);
   useEffect(()=>{
     if(!selectedCanvasItem)return;
-    const position=canvasPositions[selectedCanvasItem.key];
-    const element=selectedCanvasElementRef.current;
-    if(element && position) element.style.translate=position.x+"px "+position.y+"px";
-  },[canvasPositions,selectedCanvasItem]);
+    const key=selectedCanvasItem.key;
+    const position=canvasPositions[key];
+    const card=previewScrollRef.current?.querySelector(".preview-card");
+    const element=Array.from(card?.querySelectorAll<HTMLElement>("[data-canvas-edit-key]")||[]).find(node=>node.dataset.canvasEditKey===key)||null;
+    if(element){
+      if(selectedCanvasElementRef.current&&selectedCanvasElementRef.current!==element)selectedCanvasElementRef.current.classList.remove("canvas-item-selected");
+      selectedCanvasElementRef.current=element;
+      element.classList.add("canvas-item-selected");
+      if(position)element.style.translate=position.x+"px "+position.y+"px";
+    }
+  },[canvasPositions,selectedCanvasItem,customCanvasObjects,selected,previewOpened]);
 
   useEffect(()=>{
     const card=previewScrollRef.current?.querySelector(".preview-card");
@@ -1753,7 +1760,8 @@ export default function Home() {
     if(!element || !selectedCanvasItem)return;
     element.style.rotate=(canvasRotations[selectedCanvasItem.key]||0)+"deg";
     // Keep inserted decorations absolutely positioned so canvas coordinates remain effective.
-    if(!element.hasAttribute("data-canvas-graphic")&&!element.hasAttribute("data-canvas-shape")) element.style.position="relative";
+    const selectedKey=selectedCanvasItem.key;
+    if(!element.hasAttribute("data-canvas-graphic")&&!element.hasAttribute("data-canvas-shape")&&!selectedKey.startsWith("custom-")) element.style.position="relative";
     element.style.zIndex=String(canvasLayers[selectedCanvasItem.key]||1);
   },[canvasRotations,canvasLayers,selectedCanvasItem]);
   const supplementalPhotos = Array.from({ length: 10 }, (_, index) => values["extraPhoto" + (index + 1)] || "");
