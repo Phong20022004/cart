@@ -629,7 +629,7 @@ export default function Home() {
   const [canvasGraphicSizes,setCanvasGraphicSizes]=useState<Record<string,number>>({});
   const [canvasGraphicColors,setCanvasGraphicColors]=useState<Record<string,string>>({});
   const [canvasElementSizes,setCanvasElementSizes]=useState<Record<string,{width:number;height:number}>>({});
-  const resizeDragRef=useRef<{key:string;handle:string;startX:number;startY:number;width:number;height:number;position:{x:number;y:number};element:HTMLElement;startFontSize?:number;nextFontSize?:number;nextSize?:{width:number;height:number};nextPosition?:{x:number;y:number}}|null>(null);
+  const resizeDragRef=useRef<{key:string;handle:string;startX:number;startY:number;width:number;height:number;position:{x:number;y:number};element:HTMLElement;startFontSize?:number;nextFontSize?:number;nextGraphicSize?:number;nextSize?:{width:number;height:number};nextPosition?:{x:number;y:number}}|null>(null);
   const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [canvasRotations, setCanvasRotations] = useState<Record<string,number>>({});
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
@@ -1726,11 +1726,12 @@ export default function Home() {
           }
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.matches("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote,.custom-canvas-text,input,textarea,[contenteditable=true]")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           const isTextObject=selectedCanvasItem?.kind==="text"||drag.element.classList.contains("custom-canvas-text")||drag.element.isContentEditable;
-          if(isCorner&&isTextObject&&drag.startFontSize){
+          const isGraphicObject=selectedCanvasItem?.kind==="graphic";
+          if(isCorner&&(isTextObject||isGraphicObject)&&drag.startFontSize){
             const fontScale=Math.max(.25,Math.min(4,width/Math.max(1,drag.width)));
-            const nextFontSize=Math.max(6,Math.min(240,drag.startFontSize*fontScale));
+            const nextFontSize=Math.max(isGraphicObject?8:6,Math.min(isGraphicObject?320:240,drag.startFontSize*fontScale));
             drag.element.style.fontSize=nextFontSize+"px";
-            drag.nextFontSize=nextFontSize;
+            if(isGraphicObject)drag.nextGraphicSize=nextFontSize;else drag.nextFontSize=nextFontSize;
           }
           drag.nextSize={width:Math.round(width),height:Math.round(height)};
           drag.nextPosition={x:Math.round(x),y:Math.round(y)};
@@ -1742,6 +1743,7 @@ export default function Home() {
           if(drag){
             setCanvasElementSizes(old=>({...old,[drag.key]:drag.nextSize||{width:Math.round(drag.width),height:Math.round(drag.height)}}));
             setCanvasPositions(old=>({...old,[drag.key]:drag.nextPosition||drag.position}));
+            if(drag.nextGraphicSize){setCanvasGraphicSizes(current=>({...current,[drag.key]:drag.nextGraphicSize!}));}
             if(drag.nextFontSize){
               const style=window.getComputedStyle(drag.element);
               const color=style.color.match(/\d+/g);
