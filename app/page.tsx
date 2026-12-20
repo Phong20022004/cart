@@ -520,9 +520,34 @@ export default function Home() {
     {id:"sacramento",name:"Sacramento",family:"'Sacramento', cursive",category:"Viết tay",sample:"The Wedding"},
     {id:"parisienne",name:"Parisienne",family:"'Parisienne', cursive",category:"Viết tay",sample:"Our Story"},
     {id:"satisfy",name:"Satisfy",family:"'Satisfy', cursive",category:"Viết tay",sample:"With Love"},
+    {id:"alex-brush",name:"Alex Brush",family:"'Alex Brush', cursive",category:"Viết tay",sample:"Always & Forever"},
+    {id:"cookie",name:"Cookie",family:"'Cookie', cursive",category:"Viết tay",sample:"Love Story"},
+    {id:"pinyon-script",name:"Pinyon Script",family:"'Pinyon Script', cursive",category:"Viết tay",sample:"The Bride"},
+    {id:"marck-script",name:"Marck Script",family:"'Marck Script', cursive",category:"Viết tay",sample:"Our Day"},
+    {id:"kaushan-script",name:"Kaushan Script",family:"'Kaushan Script', cursive",category:"Viết tay",sample:"Celebrate"},
+    {id:"pacifico",name:"Pacifico",family:"'Pacifico', cursive",category:"Viết tay",sample:"Happy Together"},
     {id:"cormorant",name:"Cormorant Garamond",family:"'Cormorant Garamond', serif",category:"Cổ điển",sample:"The Wedding"},
     {id:"playfair",name:"Playfair Display",family:"'Playfair Display', serif",category:"Cổ điển",sample:"Celebration"},
-    {id:"montserrat",name:"Montserrat",family:"'Montserrat', sans-serif",category:"Hiện đại",sample:"SAVE THE DATE"}
+    {id:"libre-baskerville",name:"Libre Baskerville",family:"'Libre Baskerville', serif",category:"Cổ điển",sample:"A Special Day"},
+    {id:"eb-garamond",name:"EB Garamond",family:"'EB Garamond', serif",category:"Cổ điển",sample:"Together Forever"},
+    {id:"cinzel",name:"Cinzel",family:"'Cinzel', serif",category:"Cổ điển",sample:"THE WEDDING"},
+    {id:"bodoni-moda",name:"Bodoni Moda",family:"'Bodoni Moda', serif",category:"Cổ điển",sample:"Elegant Moment"},
+    {id:"lora",name:"Lora",family:"'Lora', serif",category:"Cổ điển",sample:"Our Story"},
+    {id:"dm-serif-display",name:"DM Serif Display",family:"'DM Serif Display', serif",category:"Cổ điển",sample:"Forever"},
+    {id:"montserrat",name:"Montserrat",family:"'Montserrat', sans-serif",category:"Hiện đại",sample:"SAVE THE DATE"},
+    {id:"poppins",name:"Poppins",family:"'Poppins', sans-serif",category:"Hiện đại",sample:"A BEAUTIFUL DAY"},
+    {id:"lato",name:"Lato",family:"'Lato', sans-serif",category:"Hiện đại",sample:"Join Our Celebration"},
+    {id:"raleway",name:"Raleway",family:"'Raleway', sans-serif",category:"Hiện đại",sample:"THE BIG DAY"},
+    {id:"nunito",name:"Nunito",family:"'Nunito', sans-serif",category:"Hiện đại",sample:"Welcome"},
+    {id:"open-sans",name:"Open Sans",family:"'Open Sans', sans-serif",category:"Hiện đại",sample:"Wedding Invitation"},
+    {id:"roboto",name:"Roboto",family:"'Roboto', sans-serif",category:"Hiện đại",sample:"You Are Invited"},
+    {id:"oswald",name:"Oswald",family:"'Oswald', sans-serif",category:"Hiện đại",sample:"SAVE OUR DATE"},
+    {id:"bebas-neue",name:"Bebas Neue",family:"'Bebas Neue', sans-serif",category:"Hiện đại",sample:"THE CELEBRATION"},
+    {id:"josefin-sans",name:"Josefin Sans",family:"'Josefin Sans', sans-serif",category:"Hiện đại",sample:"Our Wedding Day"},
+    {id:"raleway-dots",name:"Raleway Dots",family:"'Raleway Dots', cursive",category:"Trang trí",sample:"Special Day"},
+    {id:"abril-fatface",name:"Abril Fatface",family:"'Abril Fatface', serif",category:"Trang trí",sample:"Wonderful"},
+    {id:"righteous",name:"Righteous",family:"'Righteous', sans-serif",category:"Trang trí",sample:"Let's Celebrate"},
+    {id:"comfortaa",name:"Comfortaa",family:"'Comfortaa', sans-serif",category:"Hiện đại",sample:"Made with Love"}
   ];
   const TYPOGRAPHY_VARIANTS = [
     {id:"rose",label:"Hồng phấn",color:"#a85f70",size:34,weight:"500",italic:false,spacing:.2},
@@ -3072,7 +3097,7 @@ export default function Home() {
                 {templateShelfNotice&&<p className="template-shelf-notice">{templateShelfNotice}</p>}
               </section>}
               {activeTool === "text" && <>
-                <div className="text-add-object-card"><div><b>THÊM NỘI DUNG CHỮ</b><small>Tạo một ô văn bản mới và chỉnh sửa trực tiếp trên thiệp.</small></div><button type="button" className="primary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button></div>
+                <div className="text-add-object-card"><div><b>THÊM NỘI DUNG CHỮ</b><small>Tạo ô văn bản mới và chọn trước kiểu phông chữ sẽ dùng.</small><label className="new-text-font-label" htmlFor="new-text-default-font">Phông chữ cho ô mới</label><select id="new-text-default-font" className="new-text-font-select" value={editorFontFamily} onChange={e=>{setEditorFontFamily(e.target.value);setEditorDisplayFont(e.target.value);}}><option value="inherit">Mặc định</option>{TYPOGRAPHY_FONTS.map(font=><option key={font.id} value={font.family}>{font.name} · {font.category}</option>)}{customFonts.map(font=><option key={font.id} value={'"'+font.family+'", cursive'}>{font.name} · Phông riêng</option>)}</select><span className="new-text-font-preview" style={{fontFamily:editorFontFamily==="inherit"?"Georgia,serif":editorFontFamily}}>Aa Bb Cc · Thiệp cưới</span></div><button type="button" className="primary-action" onClick={addCustomTextObject}>＋ Thêm ô văn bản</button></div>
                 {selectedCanvasItem?.kind==="text" && <div className="canvas-selection-inspector"><b>ĐANG CHỌN CHỮ TRÊN THIỆP</b><span>{selectedCanvasItem.label}</span><label htmlFor="selected-canvas-text-content">Nội dung chữ</label><textarea id="selected-canvas-text-content" rows={4} value={selectedCanvasItem.key.startsWith("custom-text-")?(customCanvasObjects.find(item=>item.id===selectedCanvasItem.key&&item.kind==="text")?.content??""):(values[selectedCanvasItem.key]??selectedCanvasElementRef.current?.innerText??"")} onChange={e=>{const next=e.target.value;if(selectedCanvasItem.key.startsWith("custom-text-")){pushCanvasHistory("custom-text:"+selectedCanvasItem.key);setCustomCanvasObjects(items=>items.map(item=>item.id===selectedCanvasItem.key?{...item,content:next}:item));}else setField(selectedCanvasItem.key,next);if(selectedCanvasElementRef.current)selectedCanvasElementRef.current.textContent=next;}} placeholder="Nhập nội dung cần hiển thị trên thiệp..."/>
                 <div className="canvas-inline-font-control">
                   <label htmlFor="selected-canvas-font-inline">Phông chữ</label>
