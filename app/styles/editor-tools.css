@@ -520,7 +520,7 @@
 
 
 /* Focus the inspector on the selected canvas object type. */
-.editor-form.canvas-inspecting-text > :not(.studio-tool-title):not(.canvas-selection-inspector):not(.canvas-text-format-panel) {
+.editor-form-tool-text.canvas-inspecting-text > :not(.studio-tool-title):not(.canvas-selection-inspector):not(.canvas-text-format-panel) {
   display: none !important;
 }
 /* Keep image library and shared image layout tools visible while editing an image. */
@@ -975,3 +975,10 @@
 /* Hide object animation and timeline controls in Invitation Widgets tool only. */
 .editor-form-tool-widgets [aria-label="Chuyển động vật thể"],
 .editor-form-tool-widgets [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
+
+
+/* Hide object animation and timeline controls in Blocks and Music tools only. */
+.editor-form-tool-blocks [aria-label="Chuyển động vật thể"],
+.editor-form-tool-blocks [aria-label="Dòng thời gian hoạt ảnh"],
+.editor-form-tool-music [aria-label="Chuyển động vật thể"],
+.editor-form-tool-music [aria-label="Dòng thời gian hoạt ảnh"]{display:none!important}
