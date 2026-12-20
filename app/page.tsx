@@ -2776,6 +2776,7 @@ export default function Home() {
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectBorders[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectBorders(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Dùng lại viền nhóm / mặc định</button>
                 </div>
+                {activeTool !== "blocks" && activeTool !== "music" && (
                 <div className="canvas-object-border-controls" aria-label="Chuyển động vật thể">
                   <b>HIỆU ỨNG CHUYỂN ĐỘNG</b>
                   <div className="canvas-quick-controls-grid">
@@ -3092,6 +3093,7 @@ export default function Home() {
                     </div>
                   <small>Hiệu ứng chạy khi thiệp được mở; thiết bị bật giảm chuyển động sẽ tự tắt hoạt ảnh.</small>
                 </div>
+                )}
                 <div className="canvas-object-border-controls" aria-label="Đổ bóng vật thể">
                   <b>ĐỔ BÓNG RIÊNG</b>
                   <label className="canvas-shadow-toggle"><input type="checkbox" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} checked={Boolean(selectedCanvasItem&&canvasObjectShadows[selectedCanvasItem.key]?.enabled)} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("object-shadow:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasObjectShadows(old=>({...old,[selectedCanvasItem.key]:{enabled:e.target.checked,color:old[selectedCanvasItem.key]?.color||"#49372d",opacity:old[selectedCanvasItem.key]?.opacity??28,blur:old[selectedCanvasItem.key]?.blur??14,spread:old[selectedCanvasItem.key]?.spread??0,offsetX:old[selectedCanvasItem.key]?.offsetX??0,offsetY:old[selectedCanvasItem.key]?.offsetY??6}}))}/> Bật đổ bóng</label>
