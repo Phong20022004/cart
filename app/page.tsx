@@ -628,7 +628,7 @@ export default function Home() {
   const [canvasGraphicSizes,setCanvasGraphicSizes]=useState<Record<string,number>>({});
   const [canvasGraphicColors,setCanvasGraphicColors]=useState<Record<string,string>>({});
   const [canvasElementSizes,setCanvasElementSizes]=useState<Record<string,{width:number;height:number}>>({});
-  const resizeDragRef=useRef<{key:string;handle:string;startX:number;startY:number;width:number;height:number;position:{x:number;y:number};element:HTMLElement}|null>(null);
+  const resizeDragRef=useRef<{key:string;handle:string;startX:number;startY:number;width:number;height:number;position:{x:number;y:number};element:HTMLElement;nextSize?:{width:number;height:number};nextPosition?:{x:number;y:number}}|null>(null);
   const [canvasItemWidth, setCanvasItemWidth] = useState(240);
   const [canvasRotations, setCanvasRotations] = useState<Record<string,number>>({});
   const [canvasLayers, setCanvasLayers] = useState<Record<string,number>>({});
@@ -1001,7 +1001,7 @@ export default function Home() {
       node.dataset.canvasEditKey=key;
       found.push({key,kind:node.tagName==="IMG"?"image":"text",label:(node.tagName==="IMG"?"Ảnh · ":"")+((node.innerText||node.getAttribute("alt")||"Chi tiết").trim().slice(0,38))});
     });
-    customCanvasObjects.forEach(object=>found.push({key:object.id,kind:object.kind,label:object.kind==="text"?"Ô văn bản mới":"Ảnh mới"}));
+    customCanvasObjects.forEach(object=>found.push({key:object.id,kind:object.kind==="text"?"text":"image",label:object.kind==="text"?"Ô văn bản mới":object.kind==="video"?"Video mới":"Ảnh mới"}));
     insertedGraphics.forEach(entry=>{const sticker=GRAPHIC_STICKERS.find(item=>item.id===entry.stickerId);if(sticker)found.push({key:entry.id,kind:"graphic",label:sticker.name});});
     canvasShapes.forEach(shape=>found.push({key:shape.id,kind:"shape",label:({line:"Đường kẻ",rectangle:"Hình chữ nhật",square:"Hình vuông",circle:"Hình tròn",triangle:"Tam giác"} as Record<CanvasShapeType,string>)[shape.type]}));
     insertedBlocks.forEach((entry,index)=>{const item=INVITATION_BLOCK_TEMPLATES.find(template=>template.id===entry.templateId);if(item)found.push({key:"__block:"+entry.instanceId,kind:"block",label:"Khối · "+item.name+" "+(index+1)});});
@@ -1098,7 +1098,7 @@ export default function Home() {
     if(!element) return;
     const key=element.dataset.canvasEditKey||"";
     if(!key||canvasLocked[key]||canvasHidden[key])return;
-    const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"?"image":"text";
+    const kind=key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":element.hasAttribute("data-canvas-graphic")?"graphic":element.hasAttribute("data-canvas-shape")?"shape":element.tagName==="IMG"||element.tagName==="VIDEO"?"image":"text";
     const groupId=canvasGroups[key];
     if(groupId&&!event.shiftKey){
       const groupItems=Object.entries(canvasGroups).filter(([,id])=>id===groupId).map(([groupKey])=>canvasLayerItems.find(item=>item.key===groupKey)).filter((item):item is typeof canvasLayerItems[number]=>Boolean(item));
@@ -1784,7 +1784,7 @@ export default function Home() {
       key,
       mediaKeys.has(key)||/^data:(?:image|audio)\//i.test(value) ? value : ""
     ])));
-    setCustomCanvasObjects(items=>items.filter(item=>item.kind==="image"));
+    setCustomCanvasObjects(items=>items.filter(item=>item.kind==="image"||item.kind==="video"));
     setSelectedCanvasItem(null);
     setSelectedCanvasItems([]);
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
@@ -2118,6 +2118,7 @@ export default function Home() {
     selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
     selectedCanvasElementRef.current=null;
     setSelectedCanvasItem(null);
+    setSelectedCanvasItems([]);
   }
 
   function exportInvitationPdf() {
