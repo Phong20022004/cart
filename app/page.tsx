@@ -829,7 +829,9 @@ export default function Home() {
   const [birthdayLikes, setBirthdayLikes] = useState(0);
   const [birthdayWish, setBirthdayWish] = useState("");
   const [birthdayWishes, setBirthdayWishes] = useState<string[]>([]);
-  const [countdownNow, setCountdownNow] = useState(Date.now());
+  // Giữ thời điểm khởi tạo giống nhau giữa SSR và lần render đầu tiên trên trình duyệt.
+  // Đồng hồ thật chỉ được bật sau hydration để tránh HTML đếm ngược lệch 1-2 giây.
+  const [countdownNow, setCountdownNow] = useState(0);
   const birthdayAudioRef = useRef<HTMLAudioElement>(null);
   const [guestRows, setGuestRows] = useState<GuestRecord[]>([]);
   const [selectedGuestIds, setSelectedGuestIds] = useState<string[]>([]);
@@ -886,6 +888,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!selected || !values.date) return;
+    setCountdownNow(Date.now());
     const timer = window.setInterval(() => setCountdownNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, [selected?.id, values.date]);
