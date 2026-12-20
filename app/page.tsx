@@ -2669,7 +2669,7 @@ export default function Home() {
           <EditorToolRail activeTool={activeTool} onChange={setActiveTool} />
           <div className="editor-body">
             <div className={"editor-form"+(selectedCanvasItem?.kind==="text"?" canvas-inspecting-text":selectedCanvasItem?.kind==="image"?" canvas-inspecting-image":"")}><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
-              {!(activeTool==="text"&&selectedCanvasItem?.kind==="text")&&<section className="canvas-quick-controls" aria-label="Công cụ chỉnh sửa vật thể">
+              {activeTool!=="text"&&<section className="canvas-quick-controls" aria-label="Công cụ chỉnh sửa vật thể">
                 <div className="canvas-quick-controls-heading"><b>CHỈNH SỬA VẬT THỂ</b><span>{selectedCanvasItem?selectedCanvasItem.label:"Chưa chọn vật thể"}</span></div>
                 <div className="canvas-quick-controls-grid">
                   <label>Vị trí ngang<input type="number" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} value={selectedCanvasItem?canvasPositions[selectedCanvasItem.key]?.x||0:0} onFocus={()=>selectedCanvasItem&&pushCanvasHistory("position:"+selectedCanvasItem.key)} onChange={e=>selectedCanvasItem&&setCanvasPositions(old=>({...old,[selectedCanvasItem.key]:{x:Number(e.target.value)||0,y:old[selectedCanvasItem.key]?.y||0}}))}/></label>
