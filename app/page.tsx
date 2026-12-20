@@ -7,7 +7,6 @@ import EditorImageLibrary from "./components/editor/editor-image-library";
 import EditorToolRail from "./components/editor/editor-tool-rail";
 import EditorTopbar from "./components/editor/editor-topbar";
 import CanvasDecorationLayer from "./components/editor/canvas-decoration-layer";
-import CanvasLayerManager from "./components/editor/canvas-layer-manager";
 import { compressImageToDataUrl } from "../lib/editor/image-processing";
 import { useCanvasHistory } from "../lib/editor/use-canvas-history";
 import { draftKey, readDraft, writeDraft, listDraftVersions, saveDraftVersion, restoreDraftVersion, type DraftVersion } from "../lib/editor/draft-storage";
@@ -1820,21 +1819,6 @@ export default function Home() {
     }
   }
 
-  const clearAllInvitationText=()=>{
-    const confirmed=window.confirm("Xóa toàn bộ nội dung chữ trên thiệp? Ảnh, hình khối và đồ họa sẽ được giữ lại. Bạn có thể dùng Hoàn tác để khôi phục.");
-    if(!confirmed)return;
-    pushCanvasHistory();
-    const mediaKeys=new Set(["photo","photo2","photo3","gallery","brideQr","groomQr","audio"]);
-    setValues(current=>Object.fromEntries(Object.entries(current).map(([key,value])=>[
-      key,
-      mediaKeys.has(key)||/^data:(?:image|audio)\//i.test(value) ? value : ""
-    ])));
-    setCustomCanvasObjects(items=>items.filter(item=>item.kind==="image"||item.kind==="video"));
-    setSelectedCanvasItem(null);
-    setSelectedCanvasItems([]);
-    selectedCanvasElementRef.current?.classList.remove("canvas-item-selected");
-    selectedCanvasElementRef.current=null;
-  };
   const getCanvasInsertionPosition=()=>{
     const card=previewScrollRef.current?.querySelector(".preview-card");
     const pointer=lastCanvasPointerRef.current;
@@ -3108,7 +3092,7 @@ export default function Home() {
                 </div>}
                 <footer className="music-manager-foot">Lưu ý: file nhạc tải lên được lưu trong dữ liệu bản nháp của trình duyệt. Hãy ưu tiên file nhẹ, chất lượng tốt và có quyền sử dụng hợp pháp.</footer>
               </section>}
-              {activeTool === "text" && <>{<CanvasLayerManager
+              {activeTool === "text" && <>
                 items={canvasLayerItems}
                 selectedKey={selectedCanvasItem?.key || null}
                 selectedKeys={selectedCanvasItems.map(item=>item.key)}
@@ -3162,8 +3146,7 @@ export default function Home() {
                     [key]: Math.max(0, (old[key] || 1) + direction),
                   }));
                 }}
-              />}
-               <section className="image-design-controls"><b>QUẢN LÝ NỘI DUNG CHỮ</b><button type="button" className="secondary-action" onClick={clearAllInvitationText}>⌫ Xóa toàn bộ nội dung chữ</button></section>
+
                <section className="typography-controls">
                  <section className="typography-preset-library" aria-label="Thư viện 50 mẫu kiểu chữ">
                    <strong>THƯ VIỆN 50 KIỂU CHỮ</strong>
