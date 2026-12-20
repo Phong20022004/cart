@@ -1281,12 +1281,11 @@ export default function Home() {
   };
   const applyTypographyPreset=(presetId:string)=>{
     const preset=TYPOGRAPHY_PRESETS.find(item=>item.id===presetId);
-    if(!preset)return;
+    if(!preset||!selectedCanvasItem||selectedCanvasItem.kind!=="text")return;
     const targets=selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")
       ?selectedCanvasItems.map(item=>item.key)
-      :selectedCanvasItem?.kind==="text"?[selectedCanvasItem.key]:[];
-    if(!targets.length)return;
-    pushCanvasHistory();
+      :[selectedCanvasItem.key];
+    pushCanvasHistory("apply-typography:"+presetId);
     setCanvasTextStyles(old=>({...old,...Object.fromEntries(targets.map(key=>[key,{...preset.style}]))}));
     setEditorFontSize(preset.style.fontSize);
     setEditorTextColor(preset.style.color);
@@ -1299,6 +1298,21 @@ export default function Home() {
     setEditorItalic(preset.style.italic);
     setEditorUnderline(preset.style.underline);
     setSelectedFavoriteTextStyle("");
+    // Cập nhật ngay DOM của các ô chữ đang chọn; không phụ thuộc vào việc ref
+    // của phần tử đã chọn có được đồng bộ ở chu kỳ render hiện tại hay chưa.
+    document.querySelectorAll<HTMLElement>("[data-canvas-edit-key]").forEach(element=>{
+      if(!targets.includes(element.dataset.canvasEditKey||""))return;
+      element.style.setProperty("font-family",preset.style.fontFamily,"important");
+      element.style.setProperty("font-size",preset.style.fontSize+"px","important");
+      element.style.setProperty("color",preset.style.color,"important");
+      element.style.setProperty("font-weight",preset.style.fontWeight,"important");
+      element.style.setProperty("text-align",preset.style.textAlign,"important");
+      element.style.setProperty("line-height",String(preset.style.lineHeight),"important");
+      element.style.setProperty("letter-spacing",preset.style.letterSpacing+"px","important");
+      element.style.setProperty("font-style",preset.style.italic?"italic":"normal","important");
+      element.style.setProperty("text-decoration",preset.style.underline?"underline":"none","important");
+    });
+    setCustomFontNotice("Đã áp dụng kiểu chữ: "+preset.name);
   };
   const handleCustomFontUpload=(file?:File)=>{
     if(!file)return;
