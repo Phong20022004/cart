@@ -764,7 +764,7 @@ export default function Home() {
       setCanvasObjectShadows(snapshot.objectShadows||{});
       setCanvasGroupShadows(snapshot.groupShadows||{});
       setCanvasObjectAnimations(snapshot.objectAnimations||{});
-      setCanvasObjectAnimationExtras(Object.fromEntries(Object.entries(snapshot.objectAnimationExtras||{}).map(([key,effects])=>[key,(effects as Array<unknown>).map((effect,index)=>typeof effect==="string"?{id:"migrated-"+key+"-"+index,type:effect as "fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float",duration:700,delay:0,iterations:1}:effect)])));
+      setCanvasObjectAnimationExtras(Object.fromEntries(Object.entries(snapshot.objectAnimationExtras||{}).map(([key,effects])=>[key,(effects as Array<unknown>).map((effect,index)=>typeof effect==="string"?{id:"migrated-"+key+"-"+index,type:effect as "fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float",duration:700,delay:0,iterations:1}:effect)])) as Record<string,Array<{id:string;type:"fade"|"slide-up"|"slide-left"|"zoom"|"bounce"|"float";duration:number;delay:number;iterations:number}>>);
       setCanvasObjectKeyframes(snapshot.objectKeyframes||{});
       setCanvasShapes(snapshot.shapes);
       setInsertedGraphics(snapshot.graphics);
@@ -1696,13 +1696,17 @@ export default function Home() {
             const verticalFactor=1+(fromTop?-dy:dy)/Math.max(1,drag.height);
             const factor=Math.max(.08,Math.abs(horizontalFactor-1)>=Math.abs(verticalFactor-1)?horizontalFactor:verticalFactor);
             width=Math.max(24,drag.width*factor);height=Math.max(24,drag.height*factor);
-            if(fromLeft)x=drag.position.x+(drag.width-width)/2;
-            if(fromTop)y=drag.position.y+(drag.height-height)/2;
+            x=drag.position.x+(fromLeft?-1:1)*(width-drag.width)/2;
+            y=drag.position.y+(fromTop?-1:1)*(height-drag.height)/2;
           }else{
-            if(fromLeft){width=Math.max(24,drag.width-dx);x=drag.position.x+(drag.width-width)/2;}
-            if(fromRight)width=Math.max(24,drag.width+dx);
-            if(fromTop){height=Math.max(24,drag.height-dy);y=drag.position.y+(drag.height-height)/2;}
-            if(fromBottom)height=Math.max(24,drag.height+dy);
+            if(fromLeft||fromRight){
+              width=Math.max(24,drag.width+(fromLeft?-dx:dx));
+              x=drag.position.x+(fromLeft?-1:1)*(width-drag.width)/2;
+            }
+            if(fromTop||fromBottom){
+              height=Math.max(24,drag.height+(fromTop?-dy:dy));
+              y=drag.position.y+(fromTop?-1:1)*(height-drag.height)/2;
+            }
           }
           drag.element.style.width=width+"px";drag.element.style.height=height+"px";drag.element.style.minWidth="0";drag.element.style.minHeight="0";drag.element.style.maxWidth="none";drag.element.style.maxHeight="none";drag.element.style.flex="0 0 auto";drag.element.style.boxSizing="border-box";drag.element.style.overflow=drag.element.classList.contains("custom-canvas-text")?"visible":"hidden";if(drag.element.tagName==="IMG"||drag.element.tagName==="VIDEO"){(drag.element as HTMLImageElement|HTMLVideoElement).style.objectFit="cover";}drag.element.style.translate=x+"px "+y+"px";
           drag.nextSize={width:Math.round(width),height:Math.round(height)};
