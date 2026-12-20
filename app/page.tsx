@@ -1664,6 +1664,11 @@ export default function Home() {
       });
       place();placeRotateHandle();
       window.addEventListener("scroll",place,true);window.addEventListener("resize",place);
+      const groupDeleteButton=document.createElement("button");
+      groupDeleteButton.type="button";groupDeleteButton.className="canvas-selection-delete";groupDeleteButton.textContent="×";groupDeleteButton.title="Xóa toàn bộ vật thể đang chọn";groupDeleteButton.setAttribute("aria-label","Xóa toàn bộ vật thể đang chọn");
+      groupDeleteButton.addEventListener("pointerdown",event=>event.stopPropagation());
+      groupDeleteButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();deleteSelectedCanvasSelection();});
+      frame.appendChild(groupDeleteButton);
       return ()=>{
         cleanups.forEach(cleanup=>cleanup());
         window.removeEventListener("scroll",place,true);window.removeEventListener("resize",place);frame.remove();
