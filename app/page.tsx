@@ -327,7 +327,7 @@ export default function Home() {
     setCanvasGroupScales(current=>({...current,[newGroupId]:canvasGroupScales[groupId]||1}));
     setSelectedCanvasItems(newGroupKeys.map(key=>({key,kind:key.startsWith("shape-")?"shape":key.startsWith("graphic-")?"graphic":key.startsWith("__block:")?"block":key.startsWith("__widget:")?"widget":(customCopies.find(item=>item.id===key)?.kind==="image"||customCopies.find(item=>item.id===key)?.kind==="video"?"image":"text"),label:canvasLayerNames[key]||"Bản sao"})));
     setSelectedCanvasItem(null);
-    setActiveTool("layers");
+
     setGraphicNotice("Đã nhân bản nhóm thành một nhóm độc lập. Bản sao được đặt lệch 28px để dễ nhận biết.");
   };
   const groupSelectedCanvasItems=()=>{
@@ -2774,7 +2774,7 @@ export default function Home() {
           <EditorTopbar title={designName || selected.name} subtitle={selectedCategory.subtitle} canUndo={canvasHistoryRef.current.past.length>0} canRedo={canvasHistoryRef.current.future.length>0} onUndo={undoCanvas} onRedo={redoCanvas} onSave={handleSaveDraft} onExportPdf={exportInvitationPdf} saveStatus={draftSaveStatus} onTogglePreview={()=>setPreviewOpened(value=>!value)} onClose={closeEditor} />\n          <div className="draft-history-toolbar"><button type="button" className="studio-icon-button" onClick={()=>setShowDraftHistory(value=>!value)}>↶ Phiên bản ({draftVersions.length})</button>{showDraftHistory&&<section className="draft-history-panel" aria-label="Lịch sử bản nháp"><header><b>Lịch sử phiên bản</b><button type="button" onClick={()=>setShowDraftHistory(false)} aria-label="Đóng lịch sử">×</button></header>{draftVersions.length===0?<p>Chưa có phiên bản khôi phục. Các mốc sẽ được tạo khi bản nháp được lưu.</p>:draftVersions.map(version=><article key={version.id}><span>{new Date(version.createdAt).toLocaleString("vi-VN")}</span><button type="button" onClick={()=>void handleRestoreDraftVersion(version.id)}>Khôi phục</button></article>)}</section>}</div>
           <EditorToolRail activeTool={activeTool} onChange={setActiveTool} />
           <div className="editor-body">
-            <div className={"editor-form editor-form-tool-"+activeTool+(activeTool==="text"&&selectedCanvasItem?.kind==="text"?" canvas-inspecting-text":activeTool==="image"&&selectedCanvasItem?.kind==="image"?" canvas-inspecting-image":"")}><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",layers:"Quản lý lớp",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
+            <div className={"editor-form editor-form-tool-"+activeTool+(activeTool==="text"&&selectedCanvasItem?.kind==="text"?" canvas-inspecting-text":activeTool==="image"&&selectedCanvasItem?.kind==="image"?" canvas-inspecting-image":"")}><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
               {activeTool!=="text"&&<section className="canvas-quick-controls" aria-label="Công cụ chỉnh sửa vật thể">
                 <div className="canvas-quick-controls-heading"><b>CHỈNH SỬA VẬT THỂ</b><span>{selectedCanvasItem?selectedCanvasItem.label:"Chưa chọn vật thể"}</span></div>
                 <div className="canvas-quick-controls-grid">
@@ -3123,14 +3123,7 @@ export default function Home() {
                   </div>
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectShadows[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectShadows(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Xóa bóng riêng</button>
                 </div>
-                <div className="canvas-quick-actions">
-                  <button type="button" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&& (pushCanvasHistory(),setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.min(999,(old[selectedCanvasItem.key]||1)+1)})))}>Đưa lên trước ↑</button>
-                  <button type="button" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&& (pushCanvasHistory(),setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:Math.max(0,(old[selectedCanvasItem.key]||1)-1)})))}>Đưa ra sau ↓</button>
-                  <button type="button" disabled={!selectedCanvasItem} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasHidden(old=>({...old,[selectedCanvasItem.key]:!old[selectedCanvasItem.key]})))}>{selectedCanvasItem&&canvasHidden[selectedCanvasItem.key]?"Hiện vật thể":"Ẩn vật thể"}</button>
-                  <button type="button" disabled={!selectedCanvasItem} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasLocked(old=>({...old,[selectedCanvasItem.key]:!old[selectedCanvasItem.key]})))}>{selectedCanvasItem&&canvasLocked[selectedCanvasItem.key]?"Mở khóa":"Khóa vật thể"}</button>
-                  <button type="button" className="canvas-quick-delete" disabled={!selectedCanvasItem} onClick={deleteSelectedCanvasSelection}>Xóa vật thể</button>
-                  <button type="button" disabled={!selectedCanvasItem||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasPositions(old=>({...old,[selectedCanvasItem.key]:{x:0,y:0}})),setCanvasRotations(old=>({...old,[selectedCanvasItem.key]:0})),setCanvasLayers(old=>({...old,[selectedCanvasItem.key]:1})),setCanvasGroupScales(old=>({...old,[selectedCanvasItem.key]:1})))}>Đặt lại vị trí & góc</button>
-                </div>
+
               </section>}
               {activeTool === "templates" && <section className="editor-template-shelf">
                 <header className="template-shelf-header"><span>DESIGN COLLECTION</span><h3>Chọn mẫu thiệp</h3><p>Áp dụng phong cách mới cho toàn bộ thiệp, vẫn giữ thông tin sự kiện đã nhập.</p><b>{templateShelfItems.length} mẫu</b></header>
@@ -3629,7 +3622,7 @@ export default function Home() {
                       :<><span className="inserted-block-ornament">❝</span><h3 data-canvas-edit-key={"__part:block:"+entry.instanceId+":heading"}>LỜI CẢM ƠN</h3><p data-canvas-edit-key={"__part:block:"+entry.instanceId+":description"}>{values.gratitude||values.message||"Cảm ơn bạn đã cùng chúng mình lưu giữ khoảnh khắc đáng nhớ này."}</p></>}
                     </section>;})}
                   </div>
-                  {previewOpened && <button type="button" className="universal-cover-close" onClick={()=>setPreviewOpened(false)} aria-label="Đóng thiệp">ĐÓNG THIỆP</button>}
+                  {previewOpened && <button type="button" className="universal-cover-close" style={{position:"static",display:"flex",width:"calc(100% - 32px)",maxWidth:420,margin:"24px auto 28px",justifyContent:"center",alignItems:"center"}} onClick={()=>setPreviewOpened(false)} aria-label="Đóng thiệp">ĐÓNG THIỆP</button>}
                 </div>
               </div>
               <div className="preview-zoom-control">
