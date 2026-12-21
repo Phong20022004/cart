@@ -1349,3 +1349,53 @@
 .studio-preview-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:34px;padding:8px 13px;border:1px solid #b9a18a;border-radius:8px;background:#fffaf4;color:#72533d;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
 .studio-preview-button:hover{background:#f5eadc;border-color:#96704f;transform:translateY(-1px)}
 @media(max-width:560px){.studio-top-actions .studio-preview-button{display:inline-flex!important}}
+
+
+/* Restore the editor header as a guaranteed visible row. */
+.editor-workspace>.studio-topbar{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  inset:auto!important;
+  z-index:200!important;
+  grid-column:1/-1!important;
+  grid-row:1!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:62px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  background:#fff!important;
+  border-bottom:1px solid #e9e5de!important;
+}
+.editor-workspace>.studio-topbar .studio-brand,
+.editor-workspace>.studio-topbar .studio-document,
+.editor-workspace>.studio-topbar .studio-top-actions,
+.editor-workspace>.studio-topbar .studio-preview-button{
+  visibility:visible!important;
+  opacity:1!important;
+}
+.editor-workspace>.studio-topbar .studio-top-actions{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  min-width:0!important;
+}
+@media(max-width:900px){
+  .editor-workspace>.studio-topbar{
+    position:sticky!important;
+    top:0!important;
+    flex-wrap:wrap!important;
+    min-height:62px!important;
+  }
+  .editor-workspace>.studio-topbar .studio-top-actions{
+    width:100%!important;
+    overflow-x:auto!important;
+  }
+  .editor-workspace>.studio-topbar .studio-preview-button{
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+  }
+}
