@@ -45,7 +45,7 @@ export default function EditorTopbar({
         <button type="button" className="studio-save" onClick={() => { void onSave(); }}>💾 Lưu nháp</button>
         <button type="button" className="studio-icon-button" onClick={onExportPdf} title="In hoặc lưu thiệp thành PDF">⇩ PDF</button>
         <button type="button" className="studio-demo-preview" onClick={onDemoPreview} aria-label="Xem thử bản demo thiệp">▶ Xem demo</button>
-        <button type="button" className="studio-icon-button" onClick={onTogglePreview} aria-label="Bật/tắt xem trước">◉</button>
+        <button type="button" className="studio-preview-button" onClick={onTogglePreview} aria-label="Xem thử thiệp">◉ Xem thử</button>
         <button type="button" className="studio-publish" disabled title="Cần backend để xuất bản đường link">Xuất bản ↗</button>
         <button type="button" className="close studio-close" onClick={onClose} aria-label="Đóng">×</button>
       </div>
