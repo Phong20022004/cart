@@ -2773,9 +2773,7 @@ export default function Home() {
         <section className="editor editor-workspace" role="dialog" aria-modal="true" aria-labelledby="editor-title">
           <EditorTopbar title={designName || selected.name} subtitle={selectedCategory.subtitle} canUndo={canvasHistoryRef.current.past.length>0} canRedo={canvasHistoryRef.current.future.length>0} onUndo={undoCanvas} onRedo={redoCanvas} onSave={handleSaveDraft} onExportPdf={exportInvitationPdf} saveStatus={draftSaveStatus} onTogglePreview={()=>setPreviewOpened(value=>!value)} onClose={closeEditor} />\n          <div className="draft-history-toolbar"><button type="button" className="studio-icon-button" onClick={()=>setShowDraftHistory(value=>!value)}>↶ Phiên bản ({draftVersions.length})</button>{showDraftHistory&&<section className="draft-history-panel" aria-label="Lịch sử bản nháp"><header><b>Lịch sử phiên bản</b><button type="button" onClick={()=>setShowDraftHistory(false)} aria-label="Đóng lịch sử">×</button></header>{draftVersions.length===0?<p>Chưa có phiên bản khôi phục. Các mốc sẽ được tạo khi bản nháp được lưu.</p>:draftVersions.map(version=><article key={version.id}><span>{new Date(version.createdAt).toLocaleString("vi-VN")}</span><button type="button" onClick={()=>void handleRestoreDraftVersion(version.id)}>Khôi phục</button></article>)}</section>}</div>
           <EditorToolRail activeTool={activeTool} onChange={setActiveTool} />
-          <div className="editor-body">
-            <div className={"editor-form editor-form-tool-"+activeTool+(activeTool==="text"&&selectedCanvasItem?.kind==="text"?" canvas-inspecting-text":activeTool==="image"&&selectedCanvasItem?.kind==="image"?" canvas-inspecting-image":"")}><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
-              {activeTool!=="text"&&<section className="canvas-quick-controls" aria-label="Công cụ chỉnh sửa vật thể">
+          <section className="canvas-quick-controls editor-shared-toolbar" aria-label="Thanh công cụ dùng chung">
                 <div className="canvas-quick-controls-heading"><b>CHỈNH SỬA VẬT THỂ</b><span>{selectedCanvasItem?selectedCanvasItem.label:"Chưa chọn vật thể"}</span></div>
                 <div className="canvas-quick-controls-grid">
                   
@@ -2806,7 +2804,10 @@ export default function Home() {
                   <button type="button" disabled={!selectedCanvasItem||!canvasObjectShadows[selectedCanvasItem.key]||Boolean(selectedCanvasItem&&canvasLocked[selectedCanvasItem.key])} onClick={()=>selectedCanvasItem&&(pushCanvasHistory(),setCanvasObjectShadows(old=>{const next={...old};delete next[selectedCanvasItem.key];return next;}))}>Xóa bóng riêng</button>
                 </div>
 
-              </section>}
+              </section>
+          <div className="editor-body">
+            <div className={"editor-form editor-form-tool-"+activeTool+(activeTool==="text"&&selectedCanvasItem?.kind==="text"?" canvas-inspecting-text":activeTool==="image"&&selectedCanvasItem?.kind==="image"?" canvas-inspecting-image":"")}><div className="studio-tool-title"><span>THIẾT KẾ</span><b>{({templates:"Thư viện mẫu thiệp",text:"Nội dung chữ",image:"Thư viện hình ảnh",graphics:"Đồ họa & nền",shapes:"Hình dạng",music:"Âm thanh và nhạc nền",widgets:"Tiện ích thiệp",effects:"Hiệu ứng",blocks:"Thư viện khối mẫu"} as Record<string,string>)[activeTool]}</b></div>
+              
               {activeTool === "templates" && <section className="editor-template-shelf">
                 <header className="template-shelf-header"><span>DESIGN COLLECTION</span><h3>Chọn mẫu thiệp</h3><p>Áp dụng phong cách mới cho toàn bộ thiệp, vẫn giữ thông tin sự kiện đã nhập.</p><b>{templateShelfItems.length} mẫu</b></header>
                 <nav className="template-shelf-filters">{TEMPLATE_SHELF_CATEGORIES.map(category=><button type="button" key={category} onClick={()=>{setTemplateShelfCategory(category);setTemplateShelfNotice("");}} className={templateShelfCategory===category?"active":""}>{category}{category==="Yêu thích"?" ♥":""}</button>)}</nav>
