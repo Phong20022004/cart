@@ -1252,3 +1252,35 @@
 .demo-preview-mode .canvas-item-selected,.demo-preview-mode .canvas-item-multi-selected{outline:none!important;box-shadow:none!important}
 .demo-preview-mode [data-canvas-resize-handle],.demo-preview-mode [data-canvas-selection-frame],.demo-preview-mode [data-canvas-group-frame]{display:none!important}
 @media(max-width:700px){.preview-column.demo-preview-mode{padding:58px 6px 12px!important}.demo-preview-exitbar{padding:7px 10px}.demo-preview-exitbar span{font-size:10px}.demo-preview-exitbar button{padding:9px 12px;font-size:12px}.demo-preview-mode .preview-stage{padding:6px!important;min-height:calc(100dvh - 76px)!important}}
+
+
+/* Final editor layout: a persistent shared toolbar above the independent tool panels. */
+@media(min-width:901px){
+  .editor-workspace{
+    display:grid!important;
+    grid-template-columns:68px minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto auto minmax(0,1fr)!important;
+    height:calc(100dvh - 36px)!important;
+    max-height:calc(100dvh - 36px)!important;
+    overflow:hidden!important;
+  }
+  .editor-workspace>.studio-topbar{grid-column:1/-1!important;grid-row:1!important}
+  .editor-workspace>.draft-history-toolbar{grid-column:1/-1!important;grid-row:2!important}
+  .editor-workspace>.editor-shared-toolbar{grid-column:1/-1!important;grid-row:3!important;min-height:68px!important}
+  .editor-workspace>.canvas-multi-toolbar{grid-column:1/-1!important;grid-row:4!important}
+  .editor-workspace>.studio-toolrail{grid-column:1!important;grid-row:5!important;min-height:0!important}
+  .editor-workspace>.editor-body{grid-column:2!important;grid-row:5!important;min-height:0!important;height:100%!important;overflow:hidden!important}
+  .editor-workspace>.editor-body>.editor-form,.editor-workspace>.editor-body>.preview-column{min-height:0!important;max-height:100%!important;overflow:auto!important}
+}
+@media(max-width:900px){
+  .editor-workspace{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;overflow:auto!important}
+  .editor-workspace>.studio-topbar,.editor-workspace>.draft-history-toolbar,.editor-workspace>.editor-shared-toolbar,.editor-workspace>.canvas-multi-toolbar,.editor-workspace>.studio-toolrail,.editor-workspace>.editor-body{flex:0 0 auto!important;width:100%!important}
+  .editor-workspace>.studio-toolrail{order:4!important;display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important}
+  .editor-workspace>.editor-body{order:5!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:auto!important;overflow:visible!important}
+  .editor-workspace>.editor-body>.editor-form,.editor-workspace>.editor-body>.preview-column{max-height:none!important;overflow:visible!important}
+}
+.studio-demo-preview{flex:0 0 auto;min-height:34px;padding:8px 13px;border:1px solid #b98a68;border-radius:8px;background:linear-gradient(135deg,#8b6049,#684431);color:#fff!important;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px rgba(80,48,30,.15)}
+.studio-demo-preview:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.editor-shared-toolbar .canvas-quick-controls-heading b{color:#76513d;font-size:11px!important}
+.editor-shared-toolbar .canvas-quick-controls-heading span{color:#6e625a!important}
+.editor-shared-toolbar .canvas-object-border-controls> b{font-size:10px!important;color:#80634e}
