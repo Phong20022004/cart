@@ -1183,3 +1183,31 @@
   .editor-shared-toolbar>.canvas-quick-controls-grid{flex-basis:160px}
   .editor-shared-toolbar .canvas-object-border-controls{gap:6px;padding:0 7px!important}
 }
+
+
+.editor-shared-toolbar+.canvas-multi-toolbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:6px;
+  margin:0 14px 10px!important;
+  padding:7px 10px;
+  border:1px solid #e7ddd5;
+  border-radius:9px;
+  background:#fffdfa;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+.editor-shared-toolbar+.canvas-multi-toolbar button{
+  flex:0 0 auto;
+  min-height:28px;
+  padding:4px 8px;
+  border:1px solid #e8ddd5;
+  border-radius:6px;
+  background:#fff;
+  color:#70594e;
+  font-size:10px;
+  cursor:pointer;
+}
+.editor-shared-toolbar+.canvas-multi-toolbar button:hover:not(:disabled){background:#f8eee8;border-color:#d5b8a8}
+@media(max-width:700px){.editor-shared-toolbar+.canvas-multi-toolbar{margin:0 8px 8px!important}}
