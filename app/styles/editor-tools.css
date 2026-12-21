@@ -1113,3 +1113,73 @@
 @media(min-width:900px){
   .particle-effects-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+
+/* Shared Word-like object toolbar: kept above the editor panels, not repeated in each tool. */
+.editor-shared-toolbar{
+  display:flex!important;
+  align-items:center;
+  gap:12px;
+  margin:0 14px 10px!important;
+  padding:9px 12px!important;
+  border:1px solid #e7ddd5!important;
+  border-radius:10px!important;
+  background:#fffdfa!important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  scrollbar-width:thin;
+}
+.editor-shared-toolbar .canvas-quick-controls-heading{
+  display:grid;
+  flex:0 0 145px;
+  gap:3px;
+  align-content:center;
+}
+.editor-shared-toolbar .canvas-quick-controls-heading b{font-size:10px;letter-spacing:.06em}
+.editor-shared-toolbar .canvas-quick-controls-heading span{max-width:140px}
+.editor-shared-toolbar>.canvas-quick-controls-grid{
+  display:flex;
+  flex:0 0 190px;
+  align-items:center;
+  gap:8px;
+}
+.editor-shared-toolbar .canvas-quick-rotation{min-width:175px}
+.editor-shared-toolbar .canvas-object-border-controls{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:9px;
+  margin:0!important;
+  padding:0 10px!important;
+  border:0!important;
+  border-left:1px solid #eee5de!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.editor-shared-toolbar .canvas-object-border-controls>b{
+  flex:0 0 auto;
+  font-size:9px;
+  white-space:nowrap;
+}
+.editor-shared-toolbar .canvas-object-border-controls .canvas-quick-controls-grid{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.editor-shared-toolbar .canvas-object-border-controls label{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  white-space:nowrap;
+}
+.editor-shared-toolbar .canvas-object-border-controls input[type=number]{width:58px;min-width:58px}
+.editor-shared-toolbar .canvas-object-border-controls input[type=range]{width:75px}
+.editor-shared-toolbar .canvas-object-border-controls button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:700px){
+  .editor-shared-toolbar{margin:0 8px 8px!important;padding:8px!important;gap:9px}
+  .editor-shared-toolbar .canvas-quick-controls-heading{flex-basis:115px}
+  .editor-shared-toolbar>.canvas-quick-controls-grid{flex-basis:160px}
+  .editor-shared-toolbar .canvas-object-border-controls{gap:6px;padding:0 7px!important}
+}
