@@ -2996,6 +2996,43 @@ export default function Home() {
                   <b>HIỆU ỨNG XUẤT HIỆN</b>
                   <p style={{fontSize:12,color:"#806b69"}}>Chọn hiệu ứng, thời lượng và độ trễ cho từng vật thể trên thiệp.</p>
                 </div>
+                <section aria-label="Timeline trình tự xuất hiện" style={{border:"1px solid #eadcda",borderRadius:10,padding:12,marginBottom:12,background:"#fffdfc",display:"grid",gap:10}}>
+                  <div><b>TIMELINE · TRÌNH TỰ XUẤT HIỆN</b><p style={{fontSize:12,color:"#806b69",margin:"4px 0 0"}}>Quản lý hiệu ứng, thời lượng và chuyển động của chữ, hình ảnh, hình dạng, khối mẫu và đồ họa.</p></div>
+                  <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}>
+                    <span style={{fontSize:12,fontWeight:600}}>Thu phóng {timelineZoom.toFixed(1)}×</span>
+                    <button type="button" onClick={()=>setTimelineZoom(value=>Math.max(.5,Number((value-.1).toFixed(1))))}>−</button>
+                    <button type="button" onClick={()=>setTimelineZoom(value=>Math.min(3,Number((value+.1).toFixed(1))))}>＋</button>
+                    <button type="button" onClick={()=>{setTimelinePlaying(false);timelineElapsedRef.current=0;setTimelineElapsed(0);setTimelineRunToken(value=>value+1);}}>↺ Đặt lại</button>
+                    <button type="button" onClick={()=>{if(timelineElapsed>=timelineDurationMs){timelineElapsedRef.current=0;setTimelineElapsed(0);}setTimelineRunToken(value=>value+1);setTimelinePlaying(value=>!value);}}>{timelinePlaying?"Ⅱ Tạm dừng":timelineElapsed>0?"▶ Tiếp tục":"▶ Phát lại"}</button>
+                    <button type="button" onClick={()=>{const value=Math.max(0,timelineElapsed-100);timelineElapsedRef.current=value;setTimelineElapsed(value);}}>−100 ms</button>
+                    <button type="button" onClick={()=>{const value=Math.min(timelineDurationMs,timelineElapsed+100);timelineElapsedRef.current=value;setTimelineElapsed(value);}}>＋100 ms</button>
+                    <b style={{fontSize:12,marginLeft:"auto"}}>{(timelineElapsed/1000).toFixed(2)} / {(timelineDurationMs/1000).toFixed(2)} giây</b>
+                  </div>
+                  <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}>
+                    <b style={{fontSize:12}}>VẬT THỂ</b>
+                    <button type="button" onClick={()=>setSelectedAppearanceObjects(canvasLayerItems.map(item=>item.key))}>Chọn tất cả</button>
+                    <button type="button" onClick={()=>setSelectedAppearanceObjects([])}>Bỏ chọn</button>
+                    <small>Đã chọn {selectedAppearanceObjects.length}</small>
+                  </div>
+                  <div style={{display:"grid",gap:7}}>
+                    {canvasLayerItems.map(item=>{
+                      const key=item.key;
+                      const config=canvasObjectAnimations[key]||{type:"none" as const,duration:1000,delay:0,iterations:1,order:1,stagger:250};
+                      const frames=canvasObjectKeyframes[key]||[];
+                      const start=Math.max(0,config.delay+(Math.max(1,config.order)-1)*Math.max(0,config.stagger));
+                      const left=Math.min(100,start/Math.max(1,timelineDurationMs)*100*timelineZoom);
+                      const width=Math.max(1,config.duration/Math.max(1,timelineDurationMs)*100*timelineZoom);
+                      return <div key={"track-"+key} style={{display:"grid",gridTemplateColumns:"minmax(105px,150px) minmax(120px,1fr)",gap:8,alignItems:"center"}}>
+                        <button type="button" onClick={()=>setSelectedAppearanceObjects(old=>old.includes(key)?old.filter(value=>value!==key):[...old,key])} style={{textAlign:"left",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",border:selectedAppearanceObjects.includes(key)?"1px solid #b66b65":"1px solid #eadcda",background:selectedAppearanceObjects.includes(key)?"#fbf0ef":"white",padding:"6px 8px",borderRadius:6}}>{item.label}</button>
+                        <div style={{height:28,position:"relative",borderRadius:5,background:"repeating-linear-gradient(90deg,#f5efed 0,#f5efed 1px,transparent 1px,transparent 10%)",border:"1px solid #eee5e2",overflow:"hidden"}}>
+                          <div style={{position:"absolute",left:left+"%",width:Math.min(width,100-left)+"%",top:5,bottom:5,borderRadius:4,background:config.type==="none"?"#d8d1ce":"#c98780",minWidth:4}}/>
+                          {frames.map(frame=><button key={frame.id} type="button" title={"Keyframe "+frame.time+" ms"} onClick={()=>{timelineElapsedRef.current=frame.time;setTimelineElapsed(frame.time);setSelectedTimelineKeyframes([key+"::"+frame.id]);}} style={{position:"absolute",left:Math.min(99,frame.time/Math.max(1,timelineDurationMs)*100*timelineZoom)+"%",top:3,width:9,height:20,padding:0,border:0,background:"#8b5a9b",clipPath:"polygon(50% 0,100% 50%,50% 100%,0 50%)",cursor:"pointer"}}/>)}
+                        </div>
+                      </div>;
+                    })}
+                    {!canvasLayerItems.length&&<small>Thêm vật thể vào thiệp để tạo timeline.</small>}
+                  </div>
+                </section>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginBottom:10}}>
                   <button type="button" onClick={()=>setSelectedAppearanceObjects(canvasLayerItems.map(item=>item.key))}>Chọn tất cả vật thể</button>
                   <button type="button" onClick={()=>setSelectedAppearanceObjects([])}>Bỏ chọn tất cả</button>
@@ -3035,7 +3072,42 @@ export default function Home() {
                         <label>Độ trễ (ms)
                           <input type="number" min="0" max="60000" step="50" disabled={locked} value={animation.delay} onChange={event=>update({delay:Math.max(0,Number(event.target.value)||0)})}/>
                         </label>
+                        <label>Thứ tự
+                          <input type="number" min="1" max="100" disabled={locked} value={animation.order} onChange={event=>update({order:Math.max(1,Math.min(100,Number(event.target.value)||1))})}/>
+                        </label>
+                        <label>Số lần lặp
+                          <input type="number" min="1" max="10" disabled={locked} value={animation.iterations} onChange={event=>update({iterations:Math.max(1,Math.min(10,Number(event.target.value)||1))})}/>
+                        </label>
+                        <label>Giãn cách (ms)
+                          <input type="number" min="0" max="5000" step="50" disabled={locked} value={animation.stagger} onChange={event=>update({stagger:Math.max(0,Math.min(5000,Number(event.target.value)||0))})}/>
+                        </label>
                       </div>
+                      <div style={{display:"flex",gap:6,flexWrap:"wrap",borderTop:"1px solid #f0e5e3",paddingTop:8}}>
+                        <button type="button" disabled={locked} onClick={()=>{
+                          const node=previewScrollRef.current?.querySelector<HTMLElement>('[data-canvas-edit-key="'+CSS.escape(key)+'"]');
+                          const position=canvasPositions[key]||{x:0,y:0};
+                          const rect=node?.getBoundingClientRect();
+                          const frame={id:"kf-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),time:timelineElapsed,x:position.x,y:position.y,rotation:canvasRotations[key]||0,opacity:node?Number(getComputedStyle(node).opacity)||1:1,width:rect?.width,height:rect?.height,color:node?getComputedStyle(node).color:undefined,backgroundColor:node?getComputedStyle(node).backgroundColor:undefined};
+                          recordTimelineAction("add-keyframe:"+key);
+                          setCanvasObjectKeyframes(old=>({...old,[key]:[...(old[key]||[]).filter(value=>value.time!==timelineElapsed),frame].sort((a,b)=>a.time-b.time)}));
+                          setSelectedTimelineKeyframes([key+"::"+frame.id]);
+                        }}>＋ Lưu keyframe tại {timelineElapsed} ms</button>
+                        <button type="button" disabled={locked||(frames.length<2)} onClick={()=>{
+                          const current=[...(canvasObjectKeyframes[key]||[])].sort((a,b)=>a.time-b.time);
+                          const previous=current[current.length-2],last=current[current.length-1];
+                          if(!previous||!last)return;
+                          const dx=last.x-previous.x,dy=last.y-previous.y,length=Math.sqrt(dx*dx+dy*dy)||1,bend=length*.18,nx=-dy/length,ny=dx/length;
+                          recordTimelineAction("curve-keyframe-path:"+key);
+                          setCanvasObjectKeyframes(old=>({...old,[key]:(old[key]||[]).map(frame=>frame.id===last.id?{...frame,motionPath:{x1:previous.x+dx/3+nx*bend,y1:previous.y+dy/3+ny*bend,x2:previous.x+dx*2/3+nx*bend,y2:previous.y+dy*2/3+ny*bend}}:frame)}));
+                        }}>⌁ Tạo quỹ đạo cong</button>
+                        <button type="button" disabled={locked||!selectedTimelineKeyframes.some(value=>value.startsWith(key+"::"))} onClick={()=>{
+                          const ids=new Set(selectedTimelineKeyframes.filter(value=>value.startsWith(key+"::")).map(value=>value.slice(key.length+2)));
+                          recordTimelineAction("delete-keyframe:"+key);
+                          setCanvasObjectKeyframes(old=>({...old,[key]:(old[key]||[]).filter(frame=>!ids.has(frame.id))}));
+                          setSelectedTimelineKeyframes(old=>old.filter(value=>!value.startsWith(key+"::")));
+                        }}>Xóa keyframe</button>
+                      </div>
+                      <div style={{fontSize:11,color:"#806b69"}}>{frames.length} keyframe · {extras.length} hiệu ứng phụ</div>
                       <div style={{borderTop:"1px solid #f0e5e3",paddingTop:8,display:"grid",gap:7}}>
                         <b style={{fontSize:12}}>HIỆU ỨNG KẾT HỢP</b>
                         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
