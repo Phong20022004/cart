@@ -680,7 +680,7 @@ export default function Home() {
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
-  const [selectedAppearanceObjects,setSelectedTimelineObjects]=useState<string[]>([]);
+  const [selectedAppearanceObjects,setSelectedAppearanceObjects]=useState<string[]>([]);
   const [selectedTimelineKeyframes,setSelectedTimelineKeyframes]=useState<string[]>([]);
   const [timelineActionHistory,setTimelineActionHistory]=useState<Array<{id:string;label:string;time:number}>>([]);
   const [selectedKeyframeClipboard,setSelectedKeyframeClipboard]=useState<{frames:Array<{sourceKey:string;frame:{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"|"bezier";bezier?:{x1:number;y1:number;x2:number;y2:number};motionPath?:{x1:number;y1:number;x2:number;y2:number}}}>;originTime:number}|null>(null);
@@ -3014,8 +3014,8 @@ export default function Home() {
                   <p style={{fontSize:12,color:"#806b69"}}>Chọn hiệu ứng, thời lượng và độ trễ cho từng vật thể trên thiệp.</p>
                 </div>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginBottom:10}}>
-                  <button type="button" onClick={()=>setSelectedTimelineObjects(canvasLayerItems.map(item=>item.key))}>Chọn tất cả vật thể</button>
-                  <button type="button" onClick={()=>setSelectedTimelineObjects([])}>Bỏ chọn tất cả</button>
+                  <button type="button" onClick={()=>setSelectedAppearanceObjects(canvasLayerItems.map(item=>item.key))}>Chọn tất cả vật thể</button>
+                  <button type="button" onClick={()=>setSelectedAppearanceObjects([])}>Bỏ chọn tất cả</button>
                   <small>Đã chọn {selectedAppearanceObjects.length} vật thể</small>
                 </div>
                 <div style={{display:"grid",gap:10}}>
@@ -3030,7 +3030,7 @@ export default function Home() {
                     };
                     return <div key={key} style={{border:"1px solid #eadcda",borderRadius:8,padding:10,display:"grid",gap:8,background:selectedAppearanceObjects.includes(key)?"#fbf3f2":"white"}}>
                       <label style={{display:"flex",gap:8,alignItems:"center"}}>
-                        <input type="checkbox" checked={selectedAppearanceObjects.includes(key)} onChange={event=>setSelectedTimelineObjects(old=>event.target.checked?[...old,key]:old.filter(value=>value!==key))}/>
+                        <input type="checkbox" checked={selectedAppearanceObjects.includes(key)} onChange={event=>setSelectedAppearanceObjects(old=>event.target.checked?[...old,key]:old.filter(value=>value!==key))}/>
                         <b style={{fontSize:12}}>{item.label}</b>
                         {locked&&<small>Đang khóa</small>}
                       </label>
