@@ -680,7 +680,7 @@ export default function Home() {
   const [timelineRunToken,setTimelineRunToken]=useState(0);
   const [timelineZoom,setTimelineZoom]=useState(1);
   const [selectedTimelineEffects,setSelectedTimelineEffects]=useState<string[]>([]);
-  const [selectedTimelineObjects,setSelectedTimelineObjects]=useState<string[]>([]);
+  const [selectedAppearanceObjects,setSelectedTimelineObjects]=useState<string[]>([]);
   const [selectedTimelineKeyframes,setSelectedTimelineKeyframes]=useState<string[]>([]);
   const [timelineActionHistory,setTimelineActionHistory]=useState<Array<{id:string;label:string;time:number}>>([]);
   const [selectedKeyframeClipboard,setSelectedKeyframeClipboard]=useState<{frames:Array<{sourceKey:string;frame:{id:string;time:number;x:number;y:number;rotation:number;opacity:number;width?:number;height?:number;color?:string;backgroundColor?:string;easing?:"linear"|"ease-in"|"ease-out"|"ease-in-out"|"bezier";bezier?:{x1:number;y1:number;x2:number;y2:number};motionPath?:{x1:number;y1:number;x2:number;y2:number}}}>;originTime:number}|null>(null);
@@ -696,7 +696,7 @@ export default function Home() {
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       if (!selectedTimelineKeyframes.length) return;
       const shortcut = event.metaKey || event.ctrlKey;
-      const selectedFrames = selectedTimelineObjects.flatMap(sourceKey => (canvasObjectKeyframes[sourceKey] || []).filter(frame => selectedTimelineKeyframes.includes(sourceKey + "::" + frame.id)).map(frame => ({ sourceKey, frame: { ...frame } })));
+      const selectedFrames = selectedAppearanceObjects.flatMap(sourceKey => (canvasObjectKeyframes[sourceKey] || []).filter(frame => selectedTimelineKeyframes.includes(sourceKey + "::" + frame.id)).map(frame => ({ sourceKey, frame: { ...frame } })));
       if (!selectedFrames.length) return;
       if (shortcut && event.key.toLowerCase() === "c") {
         event.preventDefault();
@@ -731,7 +731,7 @@ export default function Home() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedTimelineKeyframes, selectedTimelineObjects, canvasObjectKeyframes, selectedCanvasItem, canvasLocked, selectedKeyframeClipboard, timelineElapsed]);
+  }, [selectedTimelineKeyframes, selectedAppearanceObjects, canvasObjectKeyframes, selectedCanvasItem, canvasLocked, selectedKeyframeClipboard, timelineElapsed]);
 
   const timelineDurationMs=Math.max(1000,...Object.values(canvasObjectAnimations).filter(animation=>animation.type!=="none").map(animation=>Math.max(0,animation.delay)+(Math.max(1,animation.order)-1)*Math.max(0,animation.stagger)+Math.max(100,animation.duration||700)*Math.max(1,Math.min(10,animation.iterations||1))),...Object.values(canvasObjectAnimationExtras).flat().map(effect=>Math.max(0,effect.delay)+Math.max(100,effect.duration)*Math.max(1,Math.min(10,effect.iterations))),...Object.values(canvasObjectKeyframes).flat().map(frame=>frame.time+250));
   const [canvasLayerItems,setCanvasLayerItems] = useState<Array<{key:string;kind:"text"|"image"|"shape"|"graphic"|"block"|"widget";label:string}>>([]);
@@ -3016,7 +3016,7 @@ export default function Home() {
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginBottom:10}}>
                   <button type="button" onClick={()=>setSelectedTimelineObjects(canvasLayerItems.map(item=>item.key))}>Chọn tất cả vật thể</button>
                   <button type="button" onClick={()=>setSelectedTimelineObjects([])}>Bỏ chọn tất cả</button>
-                  <small>Đã chọn {selectedTimelineObjects.length} vật thể</small>
+                  <small>Đã chọn {selectedAppearanceObjects.length} vật thể</small>
                 </div>
                 <div style={{display:"grid",gap:10}}>
                   {canvasLayerItems.map(item=>{
@@ -3028,9 +3028,9 @@ export default function Home() {
                       pushCanvasHistory("appearance-effect:"+key);
                       setCanvasObjectAnimations(old=>({...old,[key]:{...(old[key]||animation),...patch}}));
                     };
-                    return <div key={key} style={{border:"1px solid #eadcda",borderRadius:8,padding:10,display:"grid",gap:8,background:selectedTimelineObjects.includes(key)?"#fbf3f2":"white"}}>
+                    return <div key={key} style={{border:"1px solid #eadcda",borderRadius:8,padding:10,display:"grid",gap:8,background:selectedAppearanceObjects.includes(key)?"#fbf3f2":"white"}}>
                       <label style={{display:"flex",gap:8,alignItems:"center"}}>
-                        <input type="checkbox" checked={selectedTimelineObjects.includes(key)} onChange={event=>setSelectedTimelineObjects(old=>event.target.checked?[...old,key]:old.filter(value=>value!==key))}/>
+                        <input type="checkbox" checked={selectedAppearanceObjects.includes(key)} onChange={event=>setSelectedTimelineObjects(old=>event.target.checked?[...old,key]:old.filter(value=>value!==key))}/>
                         <b style={{fontSize:12}}>{item.label}</b>
                         {locked&&<small>Đang khóa</small>}
                       </label>
@@ -3087,13 +3087,13 @@ export default function Home() {
                 <div style={{marginTop:10,borderTop:"1px solid #eadcda",paddingTop:10}}>
                   <b style={{fontSize:12}}>ÁP DỤNG HIỆU ỨNG ĐÃ SAO CHÉP</b>
                   <p style={{fontSize:12,color:"#806b69"}}>Chọn các vật thể rồi áp dụng bộ hiệu ứng đã sao chép.</p>
-                  <button type="button" disabled={!selectedTimelineObjects.length||(!animationClipboard&&!keyframeClipboard)} onClick={()=>{
+                  <button type="button" disabled={!selectedAppearanceObjects.length||(!animationClipboard&&!keyframeClipboard)} onClick={()=>{
                     const copied=keyframeClipboard?.animation||animationClipboard;
                     if(!copied)return;
                     pushCanvasHistory("apply-copied-effects");
-                    setCanvasObjectAnimations(old=>{const next={...old};selectedTimelineObjects.forEach(key=>{next[key]={...copied};});return next;});
-                    if(keyframeClipboard)setCanvasObjectAnimationExtras(old=>{const next={...old};selectedTimelineObjects.forEach(key=>{next[key]=keyframeClipboard.extras.map(effect=>({...effect,id:"fx-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)}));});return next;});
-                  }}>Áp dụng cho {selectedTimelineObjects.length} vật thể đã chọn</button>
+                    setCanvasObjectAnimations(old=>{const next={...old};selectedAppearanceObjects.forEach(key=>{next[key]={...copied};});return next;});
+                    if(keyframeClipboard)setCanvasObjectAnimationExtras(old=>{const next={...old};selectedAppearanceObjects.forEach(key=>{next[key]=keyframeClipboard.extras.map(effect=>({...effect,id:"fx-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)}));});return next;});
+                  }}>Áp dụng cho {selectedAppearanceObjects.length} vật thể đã chọn</button>
                 </div>
               </section>}
 
