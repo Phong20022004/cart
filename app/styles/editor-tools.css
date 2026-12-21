@@ -1344,3 +1344,8 @@
   .editor-shared-toolbar .canvas-quick-controls-heading{align-items:flex-start!important}
   .canvas-quick-controls-title{align-items:flex-start!important;flex-direction:column!important;gap:3px!important}
 }
+
+/* Keep the actual invitation preview action visible and clearly labeled. */
+.studio-preview-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:34px;padding:8px 13px;border:1px solid #b9a18a;border-radius:8px;background:#fffaf4;color:#72533d;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.studio-preview-button:hover{background:#f5eadc;border-color:#96704f;transform:translateY(-1px)}
+@media(max-width:560px){.studio-top-actions .studio-preview-button{display:inline-flex!important}}
