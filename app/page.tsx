@@ -3153,9 +3153,9 @@ export default function Home() {
             </div>
             <div className={"preview-column"+(isDemoPreview?" demo-preview-mode":"")}>
               {!isDemoPreview&&<div className="demo-preview-entry"><button type="button" onClick={()=>{setSelectedCanvasItem(null);setSelectedCanvasItems([]);setIsDemoPreview(true);setPreviewOpened(false);setAutoScroll(false);}} aria-label="Xem thử bản demo thiệp">▶ Xem thử bản demo</button></div>}
-              {isDemoPreview&&<div className="demo-preview-exitbar"><span>ĐANG XEM THỬ · ${designName.trim() || selected.name}</span><button type="button" onClick={()=>{setIsDemoPreview(false);setPreviewOpened(false);setAutoScroll(false);}}>✕ Quay lại chỉnh sửa</button></div>}
+              {isDemoPreview&&<div className="demo-preview-exitbar"><span>ĐANG XEM THỬ · {designName.trim() || selected.name}</span><button type="button" onClick={()=>{setIsDemoPreview(false);setPreviewOpened(false);setAutoScroll(false);}}>✕ Quay lại chỉnh sửa</button></div>}
               {!isDemoPreview&&<div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>}
-              {selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")&&<div className="canvas-multi-text-toolbar" role="toolbar" aria-label="Định dạng nhiều ô chữ">
+              {!isDemoPreview&&selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")&&<div className="canvas-multi-text-toolbar" role="toolbar" aria-label="Định dạng nhiều ô chữ">
                 <strong>ĐỊNH DẠNG {selectedCanvasItems.length} Ô CHỮ</strong>
                 <label>Cỡ chữ <input aria-label="Cỡ chữ cho các ô đang chọn" type="number" min="8" max="120" value={editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/></label>
                 <label>Màu chữ <input aria-label="Màu chữ cho các ô đang chọn" type="color" value={editorTextColor} onChange={e=>updateSelectedTextStyle({color:e.target.value})}/></label>
