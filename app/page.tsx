@@ -1081,11 +1081,17 @@ export default function Home() {
     selectCanvasElement(textElement,key,"text");
   }
   function handleCanvasDoubleClick(event:React.MouseEvent<HTMLDivElement>) {
+    if(isDemoPreview || !selected)return;
     const target=event.target as HTMLElement;
-    const editable=target.closest("[data-canvas-edit-key]") as HTMLElement|null;
-    if(!editable || editable.tagName==="IMG")return;
-    const key=editable.dataset.canvasEditKey;
+    const editable=target.closest("h1,h2,h3,h4,p,span,b,strong,small,em,figcaption,li,blockquote,[data-canvas-edit-key]") as HTMLElement|null;
+    if(!editable || editable.tagName==="IMG" || !editable.innerText?.trim())return;
+    const content=editable.innerText.trim();
+    const valueMatch=Object.entries(values).find(([,value])=>typeof value==="string" && value.trim().length>0 && value.trim()===content);
+    const fallbackKeys:Record<string,string>={[selected.name]:"title","Cô dâu":"bride","Chú rể":"groom","Tên cô dâu":"bride","Tên chú rể":"groom","Tên tân cử nhân":"graduate","Happy Birthday":"title","Tên nhân vật chính":"celebrant"};
+    const existingKey=editable.dataset.canvasEditKey||"";
+    const key=existingKey.startsWith("custom-text-")?existingKey:(valueMatch?.[0]||fallbackKeys[content]||(!existingKey.startsWith("__auto:")&&!existingKey.startsWith("__editable:")?existingKey:""));
     if(!key || canvasLocked[key] || canvasHidden[key])return;
+    editable.dataset.canvasEditKey=key;
     setActiveTool("text");
     if(!selectedCanvasItem || selectedCanvasItem.kind!=="text" || key!==selectedCanvasItem.key){
       selectCanvasElement(editable,key,"text");
