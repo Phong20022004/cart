@@ -2874,24 +2874,7 @@ export default function Home() {
                   
                   {customFontNotice&&<p className="canvas-font-notice" role="status">{customFontNotice}</p>}
                   {customFonts.length>0&&<div className="canvas-font-custom-list">{customFonts.map(font=><div key={font.id}><span style={{fontFamily:'"'+font.family+'", cursive'}}>{font.name}</span><button type="button" onClick={()=>applyCustomFont(font)}>Áp dụng</button><button type="button" aria-label={"Xóa phông "+font.name} onClick={()=>removeCustomFont(font)}>×</button></div>)}</div>}
-                {showTypographyLibrary && <div className="typography-controls canvas-inline-typography">
-                  <section className="typography-preset-library" aria-label="Thư viện phông chữ khi chỉnh sửa ô văn bản">
-                    <strong>THƯ VIỆN PHÔNG CHỮ</strong>
-                    <p>Chọn kiểu chữ để áp dụng cho ô đang chọn hoặc đặt làm mặc định cho ô văn bản mới.</p>
-                    <input className="typography-preset-search" type="search" value={typographySearch} onChange={e=>setTypographySearch(e.target.value)} placeholder="Tìm tên phông hoặc kiểu chữ..." aria-label="Tìm kiểu chữ"/>
-                    <div className="typography-preset-filters">
-                      {["Tất cả","Viết tay","Cổ điển","Hiện đại"].map(category=><button type="button" key={category} className={typographyCategory===category?"is-active":""} onClick={()=>setTypographyCategory(category)}>{category}</button>)}
-                    </div>
-                    <div className="typography-preset-count">{TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length} mẫu · {TYPOGRAPHY_FONTS.length} phông</div>
-                    <div className="typography-preset-grid">
-                      {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).map(preset=><button type="button" className="typography-preset-card" key={preset.id} onClick={()=>applyTypographyPreset(preset.id)} title={"Áp dụng mẫu "+preset.name}>
-                        <span className="typography-preset-sample" style={{fontFamily:preset.style.displayFont,color:preset.style.color,fontSize:Math.min(preset.style.fontSize,25),fontWeight:preset.style.fontWeight,fontStyle:preset.style.italic?"italic":"normal",letterSpacing:preset.style.letterSpacing}}>{preset.sample}</span>
-                        <b>{preset.name}</b><small>{preset.description}</small>
-                      </button>)}
-                    </div>
-                    {TYPOGRAPHY_PRESETS.filter(preset=>(typographyCategory==="Tất cả"||preset.category===typographyCategory)&&(!typographySearch.trim()||(preset.name+" "+preset.description+" "+preset.sample).toLocaleLowerCase().includes(typographySearch.trim().toLocaleLowerCase()))).length===0&&<p className="typography-preset-empty">Không tìm thấy kiểu chữ phù hợp.</p>}
-                  </section>
-                </div>}
+                
                 </section>}
               </>}
               {activeTool === "image" && <>
