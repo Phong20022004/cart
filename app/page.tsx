@@ -198,6 +198,7 @@ export default function Home() {
   const [serviceBannerVisible, setServiceBannerVisible] = useState(true);
   const [ledLayout, setLedLayout] = useState<"triple" | "wide" | "single">("triple");
   const [previewOpened, setPreviewOpened] = useState(false);
+  const [isDemoPreview, setIsDemoPreview] = useState(false);
   const [openingEffect, setOpeningEffect] = useState<"cover"|"voice"|"envelope"|"love-letter"|"intro"|"curtain"|"sliding-door"|"animated-photo"|"photobooth"|"none">("cover");
   const [imageFrameStyle, setImageFrameStyle] = useState<"none" | "white" | "polaroid" | "gold">("white");
   const [imageTilt, setImageTilt] = useState<"none" | "left" | "right" | "alternating">("alternating");
@@ -1057,7 +1058,7 @@ export default function Home() {
     });
   },[values,selected,previewOpened,insertedBlocks,insertedWidgets]);
   function handleCanvasClick(event:MouseEvent<HTMLDivElement>) {
-    if(!selected)return;
+    if(isDemoPreview || !selected)return;
     const target=event.target as HTMLElement;
     if(target.closest("button,a,iframe,[contenteditable=true],input,textarea,select")&&!target.closest("[data-canvas-edit-key]")) return;
      const customMedia=target.closest("video[data-canvas-edit-key],img[data-canvas-edit-key]") as HTMLMediaElement|HTMLImageElement|null;
@@ -3150,8 +3151,10 @@ export default function Home() {
               <p className="security-note">Chia sẻ hiện gửi đường dẫn phiên CART đang mở, không phải URL thiệp công khai. Bản nháp vẫn được lưu cục bộ trên trình duyệt; người nhận dùng thiết bị khác chưa thể mở đúng thiết kế. Muốn xuất bản công khai và tạo link riêng cho từng khách cần backend.</p>
               <p className="security-note">Bản hiện tại là trình tạo và xem trước phía trình duyệt; chức năng xuất bản đường dẫn, lưu dữ liệu và xác thực mật mã cần kết nối backend.</p>
             </div>
-            <div className="preview-column">
-              <div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>
+            <div className={"preview-column"+(isDemoPreview?" demo-preview-mode":"")}>
+              {!isDemoPreview&&<div className="demo-preview-entry"><button type="button" onClick={()=>{setSelectedCanvasItem(null);setSelectedCanvasItems([]);setIsDemoPreview(true);setPreviewOpened(false);setAutoScroll(false);}} aria-label="Xem thử bản demo thiệp">▶ Xem thử bản demo</button></div>}
+              {isDemoPreview&&<div className="demo-preview-exitbar"><span>ĐANG XEM THỬ · ${designName.trim() || selected.name}</span><button type="button" onClick={()=>{setIsDemoPreview(false);setPreviewOpened(false);setAutoScroll(false);}}>✕ Quay lại chỉnh sửa</button></div>}
+              {!isDemoPreview&&<div className="canvas-toolbar"><span>CANVAS · THIẾT KẾ TRỰC TIẾP</span><b>{selectedCanvasItem ? "Đang chọn: "+selectedCanvasItem.label : "Nhấp chữ/ảnh để chọn · nhấp đúp chữ để sửa · kéo để di chuyển"}</b></div>}
               {selectedCanvasItems.length>1&&selectedCanvasItems.every(item=>item.kind==="text")&&<div className="canvas-multi-text-toolbar" role="toolbar" aria-label="Định dạng nhiều ô chữ">
                 <strong>ĐỊNH DẠNG {selectedCanvasItems.length} Ô CHỮ</strong>
                 <label>Cỡ chữ <input aria-label="Cỡ chữ cho các ô đang chọn" type="number" min="8" max="120" value={editorFontSize} onChange={e=>updateSelectedTextStyle({fontSize:Math.max(8,Math.min(120,Number(e.target.value)||8))})}/></label>
